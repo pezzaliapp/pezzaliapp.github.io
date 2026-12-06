@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <title>Claude: il corso completo — Alessandro Pezzali</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guida pratica all'intelligenza artificiale di Anthropic, dalle prime domande all'uso professionale. Quattro livelli, diciotto casi pratici, cento prompt pronti. Ebook e cartaceo su Amazon.">
+  <meta name="author" content="Alessandro Pezzali">
+  <meta name="theme-color" content="#c4622d">
+  <link rel="icon" href="../favicon.ico">
+  <link rel="canonical" href="https://www.alessandropezzali.it/claude/">
+  <meta property="og:type" content="book">
+  <meta property="og:title" content="Claude: il corso completo">
+  <meta property="og:description" content="Guida pratica all'intelligenza artificiale di Anthropic, dalle prime domande all'uso professionale. Quattro livelli, diciotto casi pratici, cento prompt pronti. Ebook e cartaceo su Amazon.">
+  <meta property="og:url" content="https://www.alessandropezzali.it/claude/">
+  <meta property="og:image" content="https://www.alessandropezzali.it/claude/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="it_IT">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://www.alessandropezzali.it/claude/og.jpg">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Book","name":"Claude: il corso completo","alternativeHeadline":"Guida pratica all'intelligenza artificiale di Anthropic, dalle prime domande all'uso professionale","author":{"@type":"Person","name":"Alessandro Pezzali","url":"https://www.alessandropezzali.it"},"inLanguage":"it","image":"https://www.alessandropezzali.it/claude/copertina.jpg","url":"https://www.alessandropezzali.it/claude/","workExample":[{"@type":"Book","bookFormat":"https://schema.org/EBook","url":"https://www.amazon.it/dp/B0GX311P62"},{"@type":"Book","bookFormat":"https://schema.org/Paperback","isbn":"9798146856476","numberOfPages":244,"url":"https://www.amazon.it/dp/B0HT7VRHCK"}]}
+  </script>
+  <link href="https://fonts.googleapis.com/css?family=Poppins:400,600,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <style>
+    :root{
+      --bg:#121212;
+      --panel:#1b1b1b;
+      --text:#f0f0f0;
+      --muted:#c8c8c8;
+      --soft:#9a9a9a;
+      --line:rgba(255,255,255,.08);
+      --brand:#00b894;
+      --blue:#0984e3;
+      --shadow:0 12px 32px rgba(0,0,0,.28);
+      --navH:64px;
+      --container:1180px;
+      --read-w:720px;
+      --serif: Georgia, "Iowan Old Style", "Charter", "Source Serif Pro", "Cambria", serif;
+    }
+
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;min-height:100%;font-family:'Poppins',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+    html{scroll-behavior:smooth}
+    img{max-width:100%;display:block}
+    a{color:inherit}
+
+    .container{max-width:var(--container);margin:0 auto;padding:0 20px}
+
+    /* Nav */
+    nav.topnav{
+      position:fixed;inset:0 0 auto 0;z-index:1000;
+      background:rgba(8,8,8,.88);
+      backdrop-filter:saturate(140%) blur(10px);
+      -webkit-backdrop-filter:saturate(140%) blur(10px);
+      border-bottom:1px solid rgba(255,255,255,.06);
+      height:var(--navH);
+    }
+    .nav-wrap{max-width:1320px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:18px;height:100%}
+    .logo{font-size:1rem;font-weight:700;letter-spacing:.2px;white-space:nowrap;flex-shrink:0;text-decoration:none;color:#fff}
+    .logo span{color:var(--brand)}
+    nav.topnav ul{display:flex;flex-wrap:nowrap;gap:6px;list-style:none;margin:0;padding:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;max-width:100%}
+    nav.topnav ul::-webkit-scrollbar{display:none}
+    nav.topnav li{flex:0 0 auto}
+    nav.topnav a{
+      display:inline-flex;align-items:center;justify-content:center;min-height:38px;
+      padding:8px 12px;border-radius:999px;text-decoration:none;font-size:.92rem;color:#f0f0f0;
+      transition:background .2s ease,color .2s ease,transform .2s ease;
+    }
+    nav.topnav a:hover{background:rgba(255,255,255,.06);color:#fff;transform:translateY(-1px)}
+    nav.topnav a.active{background:rgba(0,184,148,.14);border:1px solid rgba(0,184,148,.30);color:#fff}
+    .nav-blue{color:#7ec8ff !important;font-weight:700}
+    .nav-red{color:#ff8181 !important;font-weight:700}
+
+    /* Header articolo */
+    .article-header{
+      position:relative;margin-top:var(--navH);
+      padding:64px 0 32px;border-bottom:1px solid var(--line);overflow:hidden;
+      background:
+        radial-gradient(ellipse at 20% 20%, rgba(0,184,148,.10), transparent 50%),
+        radial-gradient(ellipse at 80% 30%, rgba(9,132,227,.10), transparent 55%),
+        linear-gradient(180deg, #0a0e14 0%, #121212 100%);
+    }
+    .article-header .inner{max-width:var(--read-w);margin:0 auto;padding:0 20px}
+    .breadcrumb{
+      display:inline-flex;align-items:center;gap:8px;
+      font-size:.85rem;color:var(--soft);margin-bottom:18px;text-decoration:none;
+      transition:color .2s ease
+    }
+    .breadcrumb:hover{color:#aef0df}
+    .breadcrumb i{font-size:.78rem}
+    .article-header h1{
+      font-family:'Poppins',sans-serif;
+      font-size:clamp(1.9rem,4.6vw,2.8rem);line-height:1.15;
+      margin:0 0 16px;font-weight:700;letter-spacing:-.4px
+    }
+    .article-meta{
+      display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+      font-size:.88rem;color:var(--soft)
+    }
+    .article-meta .sep{opacity:.4}
+    .article-meta strong{color:var(--muted);font-weight:600}
+
+    /* Corpo articolo: serif per leggibilità */
+    article.post{
+      max-width:var(--read-w);margin:0 auto;padding:48px 20px 32px;
+      font-family:var(--serif);
+      font-size:1.16rem;line-height:1.78;color:#e8e8e8;
+    }
+    article.post p{margin:0 0 1.4em}
+    article.post p:first-of-type{
+      font-size:1.22rem;color:#f0f0f0
+    }
+    article.post a{
+      color:#aef0df;text-decoration:underline;text-decoration-color:rgba(0,184,148,.45);
+      text-underline-offset:3px;transition:color .2s ease,text-decoration-color .2s ease
+    }
+    article.post a:hover{color:#13d2ad;text-decoration-color:#13d2ad}
+    article.post h2,article.post h3{
+      font-family:'Poppins',sans-serif;color:#fff;
+      margin:1.8em 0 .6em;line-height:1.3
+    }
+    article.post h2{font-size:1.5rem}
+    article.post h3{font-size:1.2rem}
+    article.post em{color:#f0f0f0}
+    article.post strong{color:#fff;font-weight:700}
+    article.post blockquote{
+      margin:1.6em 0;padding:8px 0 8px 22px;
+      border-left:3px solid var(--brand);
+      color:var(--muted);font-style:italic
+    }
+    article.post code{
+      font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+      font-size:.92em;background:rgba(255,255,255,.06);
+      padding:2px 6px;border-radius:5px;color:#aef0df
+    }
+
+    /* Box link al progetto / call-to-action */
+    .links-box{
+      max-width:var(--read-w);margin:8px auto 0;padding:0 20px;
+    }
+    .links-card{
+      background:linear-gradient(180deg, #1f1f1f, #181818);
+      border:1px solid var(--line);border-radius:14px;
+      padding:20px 22px;display:grid;gap:10px;box-shadow:var(--shadow);
+      font-family:'Poppins',sans-serif
+    }
+    .links-card h3{margin:0 0 4px;font-size:1rem;color:#fff;font-weight:600}
+    .links-card a{
+      display:inline-flex;align-items:center;gap:8px;
+      color:#cfe8ff;text-decoration:none;font-size:.95rem;font-weight:500;
+      padding:6px 0;transition:color .2s ease
+    }
+    .links-card a:hover{color:#7ec8ff}
+    .links-card a i{color:var(--brand);width:18px;text-align:center}
+
+    /* Navigazione tra articoli */
+    .post-nav{
+      max-width:var(--read-w);margin:48px auto 0;padding:24px 20px 0;
+      border-top:1px solid var(--line);
+      display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;
+      font-family:'Poppins',sans-serif
+    }
+    .post-nav a{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:10px 16px;border-radius:10px;
+      background:rgba(255,255,255,.05);border:1px solid var(--line);
+      color:#fff;text-decoration:none;font-size:.92rem;font-weight:500;
+      transition:background .2s ease,border-color .2s ease,transform .2s ease
+    }
+    .post-nav a:hover{background:rgba(0,184,148,.12);border-color:rgba(0,184,148,.35);transform:translateY(-1px)}
+
+    /* Footer */
+    footer.site-footer{background:#161616;border-top:1px solid rgba(255,255,255,.06);padding:30px 0 16px;margin-top:64px}
+    .footer-grid{max-width:520px;margin:0 auto;text-align:center}
+    .footer-grid p{color:var(--muted);line-height:1.7;margin:0 0 10px}
+    .footer-grid h4{margin:0 0 10px;font-size:.95rem;color:#fff}
+    .social{display:flex;gap:12px;margin-top:10px;justify-content:center}
+    .social a{
+      display:inline-flex;width:40px;height:40px;align-items:center;justify-content:center;
+      border-radius:50%;background:#232323;text-decoration:none;color:#fff;
+      transition:background .18s ease,color .18s ease,transform .18s ease
+    }
+    .social a:hover{background:#2d2d2d;color:var(--brand);transform:translateY(-2px)}
+    .footer-bottom{text-align:center;padding:16px 0 6px;color:#aaa;font-size:.85rem;border-top:1px solid rgba(255,255,255,.06);margin-top:24px}
+
+    @media (max-width: 540px){
+      .article-header{padding:48px 0 24px}
+      article.post{padding:36px 18px 24px;font-size:1.08rem;line-height:1.75}
+      article.post p:first-of-type{font-size:1.14rem}
+      .post-nav{flex-direction:column;align-items:stretch}
+      .post-nav a{justify-content:center}
+    }
+
+    .hero{margin-top:var(--navH);padding:56px 0 40px;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 15% 20%,rgba(224,138,79,.16),transparent 55%),radial-gradient(ellipse at 85% 30%,rgba(0,184,148,.08),transparent 55%),linear-gradient(180deg,#14100d 0%,#121212 100%)}
+    .hero-grid{max-width:1000px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:300px 1fr;gap:48px;align-items:center}
+    .hero img{width:100%;height:auto;border-radius:8px;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+    .hero h1{font-size:clamp(2rem,4.6vw,3rem);line-height:1.08;margin:14px 0 12px;letter-spacing:-.5px}
+    .hero .sub{font-family:var(--serif);font-style:italic;font-size:1.3rem;color:#f0b48a;margin:0 0 18px;line-height:1.4}
+    .hero .by{color:var(--muted);margin:0 0 24px}
+    .top100{display:inline-block;padding:5px 12px;border-radius:999px;border:1px solid rgba(217,164,65,.55);background:rgba(217,164,65,.12);color:#f3d08a;font-size:.82rem;font-weight:600}
+    .cta{display:flex;flex-wrap:wrap;gap:12px}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:11px;background:var(--brand);color:#fff;text-decoration:none;font-weight:600;box-shadow:0 8px 22px rgba(0,184,148,.28);transition:background .2s,transform .2s}
+    .btn:hover{background:#13d2ad;transform:translateY(-2px)}
+    .btn-sec{background:rgba(255,255,255,.06);border:1px solid var(--line);box-shadow:none}
+    .btn-sec:hover{background:rgba(255,255,255,.10)}
+    .sez{max-width:var(--read-w);margin:0 auto;padding:44px 20px 0}
+    .sez h2{font-size:1.45rem;margin:0 0 16px}
+    .sez p,.sez li{font-family:var(--serif);font-size:1.12rem;line-height:1.75;color:#e6e6e6}
+    .tre{display:grid;gap:14px;margin-top:8px}
+    .tre div{padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:#1a1a1a;font-family:var(--serif);font-size:1.06rem;line-height:1.65;color:#e3e3e3}
+    .tre b{font-family:'Poppins',sans-serif;color:#fff;display:block;margin-bottom:4px;font-size:.98rem}
+    .numeri{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:26px 0 6px}
+    .numeri div{text-align:center;padding:18px 8px;border-radius:12px;background:rgba(224,138,79,.10);border:1px solid rgba(224,138,79,.3)}
+    .numeri b{display:block;font-size:2rem;color:#f0b48a;line-height:1}
+    .numeri span{font-size:.85rem;color:var(--muted)}
+    .nota{max-width:var(--read-w);margin:40px auto 0;padding:0 20px;color:var(--soft);font-size:.85rem;line-height:1.6}
+    @media(max-width:720px){.hero-grid{grid-template-columns:1fr;gap:26px;text-align:left}.hero img{max-width:150px}.numeri{grid-template-columns:repeat(2,1fr)}}
+  </style>
+</head>
+<body>
+
+<nav class="topnav" aria-label="Navigazione principale">
+  <div class="nav-wrap">
+    <a class="logo" href="../index.html">Alessandro <span>Pezzali</span></a>
+    <ul>
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../progetti.html">Progetti</a></li>
+      <li><a href="index.html">Blog</a></li>
+      <li><a href="../ia-in-azienda/">IA in azienda</a></li>
+      <li><a href="https://pezzaliapp.com" target="_blank" rel="noopener" class="nav-blue">pezzaliAPP</a></li>
+      <li><a href="https://github.com/pezzaliapp" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="mailto:pezzalialessandro@gmail.com">Contatti</a></li>
+      <li><a href="https://www.patreon.com/c/pezzaliAPP?redirect=true" target="_blank" rel="noopener" class="nav-red">❤ Sostieni</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-grid">
+    <a href="https://www.amazon.it/dp/B0GX311P62" target="_blank" rel="noopener"><img src="copertina.jpg" alt="Copertina di Claude: il corso completo" width="480" height="768"></a>
+    <div>
+      <span class="top100">★ Top 100 Amazon · cartaceo · Software per l'ufficio e Piccole aziende · dic. 2026</span>
+      <h1>Claude: il corso completo</h1>
+      <p class="sub">Guida pratica all'intelligenza artificiale di Anthropic, dalle prime domande all'uso professionale</p>
+      <p class="by">di <strong>Alessandro Pezzali</strong></p>
+      <div class="cta">
+        <a class="btn" href="https://www.amazon.it/dp/B0GX311P62" target="_blank" rel="noopener">Ebook su Amazon →</a>
+        <a class="btn btn-sec" href="https://www.amazon.it/dp/B0HT7VRHCK" target="_blank" rel="noopener">Cartaceo · 244 pagine →</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="sez">
+  <h2>Perché questo libro</h2>
+  <p>Claude è uno degli assistenti di intelligenza artificiale più capaci oggi disponibili, ma quasi tutti lo usano in modo superficiale: una domanda, una risposta, e via. Questo libro spiega con calma come usarlo davvero, partendo dalle basi e senza dare nulla per scontato. Ogni capitolo si chiude con un riepilogo e con esercizi pratici.</p>
+  <div class="numeri">
+    <div><b>4</b><span>livelli</span></div>
+    <div><b>18</b><span>casi pratici</span></div>
+    <div><b>100</b><span>prompt pronti</span></div>
+    <div><b>30</b><span>giorni di percorso</span></div>
+  </div>
+</section>
+
+<section class="sez">
+  <h2>Per chi è</h2>
+  <div class="tre">
+    <div><b>Chi parte da zero</b>Non ha mai usato un assistente di intelligenza artificiale e vuole capire da dove cominciare, senza paura e senza gergo tecnico.</div>
+    <div><b>Chi lo usa già ogni tanto</b>Professionisti, imprenditori, impiegati e studenti che vogliono imparare a usarlo bene, risparmiando ore di lavoro ogni settimana.</div>
+    <div><b>Chi vuole spingersi oltre</b>Collegare Claude ai propri strumenti, affidargli compiti lunghi, automatizzare attività ripetitive, scrivere qualche riga di codice.</div>
+  </div>
+</section>
+
+<section class="sez">
+  <h2>Cosa contiene</h2>
+  <ul>
+    <li><strong>Le basi:</strong> cos'è Claude, primi passi, la prima conversazione e l'arte del prompt.</li>
+    <li><strong>Livello intermedio:</strong> file e documenti, progetti e memoria, ricerca web, creazione di documenti e presentazioni, scrittura professionale, voce e smartphone.</li>
+    <li><strong>Livello avanzato:</strong> connettori, skill e plugin, Claude come agente, Claude Code anche per chi non programma, API e Console.</li>
+    <li><strong>Pratica:</strong> diciotto casi pratici raccontati come piccole storie, privacy, sicurezza e uso responsabile.</li>
+    <li><strong>Appendici:</strong> 100 prompt pronti, glossario, problemi frequenti, il percorso di 30 giorni, modelli di istruzioni, liste di controllo, piani e prezzi.</li>
+  </ul>
+  <div class="cta" style="margin-top:22px">
+    <a class="btn" href="https://www.amazon.it/dp/B0GX311P62" target="_blank" rel="noopener">Ebook su Amazon →</a>
+    <a class="btn btn-sec" href="https://www.amazon.it/dp/B0HT7VRHCK" target="_blank" rel="noopener">Cartaceo →</a>
+  </div>
+</section>
+
+<p class="nota">Guida indipendente e non ufficiale: non è sponsorizzata, approvata né affiliata ad Anthropic PBC. Claude e Anthropic sono marchi dei rispettivi titolari. Le informazioni su funzioni, piani e prezzi si riferiscono a novembre 2026.</p>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <h4>Trovami qui</h4>
+      <p style="font-size:.92rem">Per email: <a href="mailto:pezzalialessandro@gmail.com" style="color:#aef0df">pezzalialessandro@gmail.com</a></p>
+      <div class="social">
+        <a href="https://github.com/pezzaliapp" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/pezzaliapp/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa fa-linkedin"></i></a>
+        <a href="https://www.youtube.com/@pezzaliapp" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa fa-youtube-play"></i></a>
+        <a href="https://www.instagram.com/ale_pezzali/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa fa-instagram"></i></a>
+        <a href="https://pezzaliapp.com" target="_blank" rel="noopener" aria-label="pezzaliAPP"><i class="fa fa-globe"></i></a>
+      </div>
+    </div>
+    <div class="footer-bottom">&copy; 2026 Alessandro Pezzali · Tutti i progetti sono open source salvo dove diversamente indicato.</div>
+  </div>
+</footer>
+
+</body>
+</html>
