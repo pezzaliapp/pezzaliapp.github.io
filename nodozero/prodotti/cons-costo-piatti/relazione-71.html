@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Relazione di consulenza: quanto guadagni su ogni piatto · NodoZero</title><meta name="robots" content="noindex"><style>:root{--bg:#14213d;--pan:#1b2c50;--tx:#f3efe6;--mu:#b9c0cf;--ac:#f47a3a;--bl:#5a9bea;--li:rgba(243,239,230,.16)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--bl)}.w{max-width:860px;margin:0 auto;padding:22px}
+.sim{background:var(--ac);color:#14213d;font-weight:700;font-size:13px;letter-spacing:.06em;text-align:center;padding:7px 12px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;line-height:1.2}h1{font-size:2rem}h2{font-size:1.35rem;margin-top:2em}h3{font-size:1.08rem;margin-top:1.6em}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:1em 0;display:block;overflow-x:auto}th,td{border-bottom:1px solid var(--li);padding:6px 8px;text-align:left;vertical-align:top}
+blockquote{margin:1em 0;padding:.2em 1em;border-left:3px solid var(--ac);color:var(--mu)}code,pre{font-family:ui-monospace,Menlo,monospace;font-size:.88em}pre{background:var(--pan);padding:12px;overflow-x:auto;border-radius:6px}
+.back{font-size:.9rem}hr{border:0;border-top:1px solid var(--li);margin:2em 0}</style></head>
+<body><div class="sim">SIMULAZIONE · azienda, clienti, numeri e prezzi sono inventati</div>
+<div class="w"><p class="back"><a href="../../index.html">← Laboratorio NodoZero</a></p>
+<h1
+id="simulazione---relazione-di-consulenza-quanto-guadagni-su-ogni-piatto">SIMULAZIONE
+- Relazione di consulenza: quanto guadagni su ogni piatto</h1>
+<p><strong>Cliente:</strong> Pizzeria Sersonia (Toscana) - commessa 71.
+Nome e dati inventati. <strong>Problema:</strong> il costo delle materie
+prime è salito del 12% e i prezzi sono fermi; non sai quanto guadagni su
+ogni piatto. <strong>Domanda a cui rispondiamo:</strong> in una pizzeria
+che ha anche una cucina toscana e la griglia, quale parte del menu regge
+il margine, quale si è mangiata l’aumento e cosa cambiare senza toccare
+il prezzo della pizza.</p>
+<blockquote>
+<p>Nota di metodo: i numeri sono un esempio costruito su una pizzeria
+con cucina tipo, aperta la sera tutti i giorni e a pranzo nel fine
+settimana, circa 2.400 coperti al mese: forno a legna con circa 1.780
+pizze al mese (un quarto da asporto), primi fatti in casa (pici e
+pappardelle), ribollita, crostini e taglieri, e la griglia con la
+bistecca venduta a peso a 5 euro l’etto, la tagliata e la grigliata
+mista. Pane toscano nel cestino a ogni coperto. Ricette, grammature,
+prezzi d’acquisto e porzioni vendute sono d’esempio: vanno sostituiti
+con i tuoi seguendo il foglio di calcolo in fondo. Tutti i conti sono
+fatti con il nostro modello di calcolo per ricette (lo stesso di
+trattorie e pizzerie: una pizza è panetto + base + farcitura) e
+ricontrollati riga per riga con un controllo separato.</p>
+</blockquote>
+<hr />
+<h2 id="cosa-abbiamo-analizzato">1. Cosa abbiamo analizzato</h2>
+<ul>
+<li><strong>Prezzo netto</strong> = prezzo in menu / 1,10 (IVA 10%,
+anche su vino e birra).</li>
+<li><strong>Costo porzione</strong> = per ogni ingrediente, grammi nel
+piatto x prezzo al kg / resa. I grammi sono <strong>grammi nel
+piatto</strong> (cotti, puliti); il crudo comprato è grammi / resa.</li>
+<li><strong>La bistecca</strong> è venduta a peso: i grammi sono quelli
+pesati al tavolo (in media 1,1 kg, una bistecca per due persone, 55
+euro). La resa dell’85% è la parte della lombata comprata che diventa
+bistecca vendibile: il resto è grasso di copertura, punte e la testa
+troppo sottile per una fiorentina. Per questo la lombata a 21,28 euro al
+kg costa 25,04 euro per ogni kg di bistecca venduta.</li>
+<li><strong>Pizza</strong> = panetto (160 g di farina 00, olio, sale,
+lievito) + base (pomodoro oppure olio, con la quota di cartone: una
+pizza su quattro va via) + farcitura.</li>
+<li><strong>Food cost</strong> = costo / prezzo netto.
+<strong>Margine</strong> = prezzo netto - costo: resta per personale,
+affitto, forno, energia e utile.</li>
+</ul>
+<p>Prezzi d’acquisto usati (già aumentati del 12%, IVA esclusa): lombata
+di manzo con osso 21,28 euro/kg, controfiletto di scottona 24,64, manzo
+da brasare 15,68, polpa di cinghiale 12,32, salame al finocchio 19,04,
+pecorino stagionato 16,80, salsiccia 9,52, fiordilatte 7,62, mozzarella
+di bufala 13,44, farina 00 1,01, pomodoro pelato 2,91, pane toscano
+2,91, olio extravergine 10,08 euro al litro, vino della casa sfuso 2,69
+euro al litro, birra chiara in fusto 2,58 euro al litro, vini della
+carta 9,00 euro a bottiglia. Le ricette complete sono al punto 7.</p>
+<h2 id="il-margine-piatto-per-piatto">2. Il margine piatto per
+piatto</h2>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Piatto</th>
+<th>Prezzo</th>
+<th>Netto IVA</th>
+<th>Costo porzione</th>
+<th>Food cost</th>
+<th>Margine/porz.</th>
+<th>Porzioni/mese</th>
+<th>Margine/mese</th>
+<th>Aumento costo/porz.</th>
+<th>Aumento/mese</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Marinara</td>
+<td>6,00</td>
+<td>5,45</td>
+<td>0,71</td>
+<td>13%</td>
+<td>4,74</td>
+<td>110</td>
+<td>521</td>
+<td>0,08</td>
+<td>8</td>
+</tr>
+<tr class="even">
+<td>Margherita</td>
+<td>7,50</td>
+<td>6,82</td>
+<td>1,52</td>
+<td>22%</td>
+<td>5,30</td>
+<td>600</td>
+<td>3.181</td>
+<td>0,16</td>
+<td>98</td>
+</tr>
+<tr class="odd">
+<td>Diavola</td>
+<td>9,00</td>
+<td>8,18</td>
+<td>2,24</td>
+<td>27%</td>
+<td>5,94</td>
+<td>220</td>
+<td>1.307</td>
+<td>0,24</td>
+<td>53</td>
+</tr>
+<tr class="even">
+<td>Prosciutto e funghi</td>
+<td>9,50</td>
+<td>8,64</td>
+<td>2,67</td>
+<td>31%</td>
+<td>5,97</td>
+<td>210</td>
+<td>1.253</td>
+<td>0,29</td>
+<td>60</td>
+</tr>
+<tr class="odd">
+<td>Salsiccia e funghi</td>
+<td>9,50</td>
+<td>8,64</td>
+<td>2,69</td>
+<td>31%</td>
+<td>5,94</td>
+<td>200</td>
+<td>1.189</td>
+<td>0,29</td>
+<td>58</td>
+</tr>
+<tr class="even">
+<td>Quattro formaggi</td>
+<td>9,50</td>
+<td>8,64</td>
+<td>2,55</td>
+<td>30%</td>
+<td>6,08</td>
+<td>120</td>
+<td>730</td>
+<td>0,27</td>
+<td>33</td>
+</tr>
+<tr class="odd">
+<td>Bufala</td>
+<td>10,00</td>
+<td>9,09</td>
+<td>2,40</td>
+<td>26%</td>
+<td>6,69</td>
+<td>150</td>
+<td>1.004</td>
+<td>0,26</td>
+<td>39</td>
+</tr>
+<tr class="even">
+<td>Toscana (finocchiona, pecorino, cipolla)</td>
+<td>10,50</td>
+<td>9,55</td>
+<td>2,86</td>
+<td>30%</td>
+<td>6,69</td>
+<td>170</td>
+<td>1.137</td>
+<td>0,31</td>
+<td>52</td>
+</tr>
+<tr class="odd">
+<td>Crostini toscani di fegatini</td>
+<td>8,00</td>
+<td>7,27</td>
+<td>1,14</td>
+<td>16%</td>
+<td>6,13</td>
+<td>150</td>
+<td>919</td>
+<td>0,12</td>
+<td>18</td>
+</tr>
+<tr class="even">
+<td>Tagliere toscano (finocchiona, salame, crudo, pecorino)</td>
+<td>14,00</td>
+<td>12,73</td>
+<td>4,25</td>
+<td>33%</td>
+<td>8,48</td>
+<td>160</td>
+<td>1.356</td>
+<td>0,46</td>
+<td>73</td>
+</tr>
+<tr class="odd">
+<td>Pici al ragù</td>
+<td>11,00</td>
+<td>10,00</td>
+<td>1,44</td>
+<td>14%</td>
+<td>8,56</td>
+<td>180</td>
+<td>1.540</td>
+<td>0,15</td>
+<td>28</td>
+</tr>
+<tr class="even">
+<td>Pappardelle al cinghiale</td>
+<td>13,00</td>
+<td>11,82</td>
+<td>3,21</td>
+<td>27%</td>
+<td>8,61</td>
+<td>170</td>
+<td>1.463</td>
+<td>0,34</td>
+<td>59</td>
+</tr>
+<tr class="odd">
+<td>Ribollita</td>
+<td>9,00</td>
+<td>8,18</td>
+<td>1,57</td>
+<td>19%</td>
+<td>6,61</td>
+<td>110</td>
+<td>727</td>
+<td>0,17</td>
+<td>19</td>
+</tr>
+<tr class="even">
+<td>Bistecca alla fiorentina (5 euro l’etto, media 1,1 kg per due)</td>
+<td>55,00</td>
+<td>50,00</td>
+<td>27,74</td>
+<td>55%</td>
+<td>22,26</td>
+<td>160</td>
+<td>3.562</td>
+<td>2,97</td>
+<td>476</td>
+</tr>
+<tr class="odd">
+<td>Tagliata di manzo, rucola e pecorino</td>
+<td>18,00</td>
+<td>16,36</td>
+<td>7,71</td>
+<td>47%</td>
+<td>8,65</td>
+<td>170</td>
+<td>1.471</td>
+<td>0,83</td>
+<td>140</td>
+</tr>
+<tr class="even">
+<td>Grigliata mista (salsiccia, rosticciana, pollo)</td>
+<td>16,00</td>
+<td>14,55</td>
+<td>4,38</td>
+<td>30%</td>
+<td>10,16</td>
+<td>140</td>
+<td>1.423</td>
+<td>0,47</td>
+<td>66</td>
+</tr>
+<tr class="odd">
+<td>Peposo con patate</td>
+<td>15,00</td>
+<td>13,64</td>
+<td>6,59</td>
+<td>48%</td>
+<td>7,05</td>
+<td>90</td>
+<td>635</td>
+<td>0,71</td>
+<td>64</td>
+</tr>
+<tr class="even">
+<td>Patate arrosto</td>
+<td>4,50</td>
+<td>4,09</td>
+<td>0,56</td>
+<td>14%</td>
+<td>3,53</td>
+<td>300</td>
+<td>1.058</td>
+<td>0,06</td>
+<td>18</td>
+</tr>
+<tr class="odd">
+<td>Fagioli all’olio</td>
+<td>4,50</td>
+<td>4,09</td>
+<td>0,33</td>
+<td>8%</td>
+<td>3,77</td>
+<td>160</td>
+<td>602</td>
+<td>0,03</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>Cantucci e vino dolce</td>
+<td>6,00</td>
+<td>5,45</td>
+<td>1,34</td>
+<td>25%</td>
+<td>4,11</td>
+<td>170</td>
+<td>699</td>
+<td>0,14</td>
+<td>24</td>
+</tr>
+<tr class="odd">
+<td>Tiramisù</td>
+<td>5,50</td>
+<td>5,00</td>
+<td>1,54</td>
+<td>31%</td>
+<td>3,46</td>
+<td>180</td>
+<td>622</td>
+<td>0,17</td>
+<td>30</td>
+</tr>
+<tr class="even">
+<td>Vino rosso della casa 1 l</td>
+<td>10,00</td>
+<td>9,09</td>
+<td>2,69</td>
+<td>30%</td>
+<td>6,40</td>
+<td>220</td>
+<td>1.409</td>
+<td>0,29</td>
+<td>63</td>
+</tr>
+<tr class="odd">
+<td>Vino rosso della casa 0,5 l</td>
+<td>6,00</td>
+<td>5,45</td>
+<td>1,34</td>
+<td>25%</td>
+<td>4,11</td>
+<td>300</td>
+<td>1.233</td>
+<td>0,14</td>
+<td>43</td>
+</tr>
+<tr class="even">
+<td>Vino in bottiglia (costo medio 9 euro)</td>
+<td>24,00</td>
+<td>21,82</td>
+<td>9,00</td>
+<td>41%</td>
+<td>12,82</td>
+<td>110</td>
+<td>1.410</td>
+<td>0,96</td>
+<td>106</td>
+</tr>
+<tr class="odd">
+<td>Birra chiara alla spina 0,4 l</td>
+<td>5,00</td>
+<td>4,55</td>
+<td>1,12</td>
+<td>25%</td>
+<td>3,43</td>
+<td>1.100</td>
+<td>3.768</td>
+<td>0,12</td>
+<td>132</td>
+</tr>
+<tr class="even">
+<td>Bibita in lattina</td>
+<td>3,00</td>
+<td>2,73</td>
+<td>0,50</td>
+<td>18%</td>
+<td>2,22</td>
+<td>350</td>
+<td>778</td>
+<td>0,05</td>
+<td>19</td>
+</tr>
+<tr class="odd">
+<td>Acqua 0,75 l</td>
+<td>2,50</td>
+<td>2,27</td>
+<td>0,36</td>
+<td>16%</td>
+<td>1,91</td>
+<td>1.000</td>
+<td>1.914</td>
+<td>0,04</td>
+<td>38</td>
+</tr>
+<tr class="even">
+<td>Caffè</td>
+<td>1,50</td>
+<td>1,36</td>
+<td>0,15</td>
+<td>11%</td>
+<td>1,22</td>
+<td>800</td>
+<td>973</td>
+<td>0,02</td>
+<td>13</td>
+</tr>
+<tr class="odd">
+<td>Coperto (cestino di pane toscano a tutti i tavoli)</td>
+<td>2,00</td>
+<td>1,82</td>
+<td>0,20</td>
+<td>11%</td>
+<td>1,61</td>
+<td>2.400</td>
+<td>3.874</td>
+<td>0,02</td>
+<td>52</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Totale del mese:</strong> ricavi netti circa 59.360 euro,
+costo delle materie 17.610 euro (29,7%), margine sulle materie circa
+41.760 euro.</p>
+<h2 id="quanto-ti-costa-laumento">3. Quanto ti costa l’aumento</h2>
+<p><strong>Circa 1.890 euro al mese, 22.640 euro l’anno: il 3,2% dei
+ricavi.</strong></p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Gruppo di piatti</th>
+<th>Ricavi netti/mese</th>
+<th>Quota ricavi</th>
+<th>Food cost</th>
+<th>Margine/mese</th>
+<th>Aumento/mese</th>
+<th>Quota aumento</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>pizze</td>
+<td>14.055</td>
+<td>24%</td>
+<td>27%</td>
+<td>10.321</td>
+<td>400</td>
+<td>21%</td>
+</tr>
+<tr class="even">
+<td>antipasti e primi</td>
+<td>7.836</td>
+<td>13%</td>
+<td>23%</td>
+<td>6.006</td>
+<td>196</td>
+<td>10%</td>
+</tr>
+<tr class="odd">
+<td>griglia e secondi</td>
+<td>14.045</td>
+<td>24%</td>
+<td>50%</td>
+<td>7.090</td>
+<td>745</td>
+<td>40%</td>
+</tr>
+<tr class="even">
+<td>contorni e dolci</td>
+<td>3.709</td>
+<td>6%</td>
+<td>20%</td>
+<td>2.982</td>
+<td>78</td>
+<td>4%</td>
+</tr>
+<tr class="odd">
+<td>bevande</td>
+<td>15.355</td>
+<td>26%</td>
+<td>25%</td>
+<td>11.485</td>
+<td>415</td>
+<td>22%</td>
+</tr>
+<tr class="even">
+<td>coperto</td>
+<td>4.364</td>
+<td>7%</td>
+<td>11%</td>
+<td>3.874</td>
+<td>52</td>
+<td>3%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Chi regge il margine e chi si è mangiato
+l’aumento:</strong></p>
+<ul>
+<li><strong>La griglia</strong> (bistecca, tagliata, grigliata, peposo)
+fa il 24% dei ricavi, il 17% del margine e <strong>il 40% dell’aumento
+(745 euro)</strong>. La bistecca da sola vale 476 euro: un quarto di
+tutto l’aumento.</li>
+<li><strong>Pizze, bevande e coperto</strong> fanno insieme il 57% dei
+ricavi, il 61% del margine (25.680 euro su 41.760) e il 46% dell’aumento
+(867 euro). Sono loro che reggono il locale.</li>
+<li><strong>Antipasti e primi fatti in casa</strong> fanno il 13% dei
+ricavi, il 14% del margine e solo il 10% dell’aumento (196 euro).</li>
+</ul>
+<h2 id="cosa-dicono-i-numeri">4. Cosa dicono i numeri</h2>
+<ol type="1">
+<li><strong>La lombata è il tuo acquisto più grande: circa 207 kg al
+mese, 4.410 euro, un quarto di tutte le materie del mese.</strong> La
+bistecca è al 55% di food cost e l’aumento le ha tolto 2,97 euro a
+bistecca. Nessun altro piatto pesa così tanto sull’aumento.</li>
+<li><strong>Ma la bistecca non è il piatto sbagliato.</strong> Lascia
+22,26 euro di margine a bistecca, cioè 11,13 euro a persona: più di
+qualunque pizza (5,30 la Margherita, 6,69 la migliore). Abbiamo provato
+a toglierla dal menu, ipotizzando che 7 persone su 10 scelgano tagliata,
+grigliata o peposo e 3 su 10 vadano altrove: <strong>perderesti circa
+1.578 euro al mese.</strong> Il food cost alto inganna: la bistecca va
+pagata il giusto, non tolta.</li>
+<li><strong>La pizza regge:</strong> 27% di food cost sul gruppo,
+Margherita al 22%. Ogni pizza ti costa oggi dai 8 ai 31 centesimi in più
+di prima; l’impasto costa 0,22 euro a pizza. Le farcite più care
+(prosciutto e funghi, salsiccia e funghi, Toscana) sono tra il 30% e il
+31%: al limite, non oltre.</li>
+<li><strong>Il peposo è messo male: costa 2,20 euro di materie più della
+grigliata ma si vende a 1 euro in meno.</strong> È al 48% di food cost
+perché il manzo da brasare perde in cottura quasi 4 grammi su 10. Anche
+la tagliata è alta (47%), ma è l’alternativa per chi mangia carne da
+solo e la lasciamo ferma.</li>
+<li><strong>I primi fatti in casa sono i piatti migliori del menu in
+proporzione:</strong> pici al ragù al 14% con 8,56 euro di margine,
+crostini al 16%, ribollita al 19%. Le pappardelle al cinghiale sono al
+27%.</li>
+<li><strong>Il pane del cestino va a tutti, anche a chi mangia solo la
+pizza.</strong> 70 g a coperto per 2.400 coperti sono circa 168 kg di
+pane al mese, 489 euro; ai tavoli della pizza resta quasi tutto nel
+cestino e si butta.</li>
+<li><strong>Le righe che ti lasciano più euro al mese sono coperto
+(3.874), birra alla spina (3.768), bistecca (3.562) e Margherita
+(3.181).</strong> I contorni sono al 14% (patate) e all’8% (fagioli), ma
+oggi ne vendi 460 al mese per circa 630 persone che mangiano carne alla
+griglia (320 con la bistecca, 170 tagliate, 140 grigliate).</li>
+</ol>
+<h2 id="raccomandazioni-in-ordine-di-priorità">5. Raccomandazioni, in
+ordine di priorità</h2>
+<p>I valori sono calcolati con il modello applicando le azioni una dopo
+l’altra, così lo stesso euro non si conta due volte. Dove cambia un
+prezzo abbiamo ipotizzato un calo delle vendite (indicato tra
+parentesi).</p>
+<p><strong>1. Bistecca da 5,00 a 5,50 euro l’etto: circa 582 euro al
+mese</strong> (calo ipotizzato 5%, circa 8 bistecche al mese). In media
+la bistecca passa da 55,00 a 60,50 euro, il margine da 22,26 a 27,26
+euro a bistecca e il food cost dal 55% al 50%. È dove sta l’aumento, ed
+è un prezzo che il cliente legge all’etto e divide per due.</p>
+<p><strong>2. Contorno proposto a voce con ogni bistecca, tagliata e
+grigliata: circa 433 euro al mese.</strong> Quando arriva l’ordine della
+carne il cameriere chiede sempre: <em>“Ci mettiamo delle patate arrosto
+o i fagioli all’olio?”</em> Abbiamo ipotizzato 80 patate e 40 fagioli in
+più al mese (da 460 a 580 contorni per circa 630 persone a carne).
+Nessun prezzo cambia.</p>
+<p><strong>3. Cestino del pane ai tavoli della cucina; ai tavoli della
+pizza solo a richiesta: circa 210 euro al mese.</strong> Il coperto
+resta a 2 euro. Abbiamo ipotizzato che ai circa 1.100 coperti della
+cucina il cestino arrivi come oggi (70 g) e che dei circa 1.300 coperti
+della pizza lo chieda uno su cinque: in media 40 g a coperto, circa 72
+kg di pane in meno al mese.</p>
+<p><strong>4. Vino rosso della casa al litro da 10,00 a 11,00 euro,
+mezzo litro fermo a 6,00: circa 149 euro al mese</strong> (calo
+ipotizzato 3%). Il litro passa dal 30% al 27% di food cost; il mezzo
+litro, che prendono le coppie, non cambia.</p>
+<p><strong>5. Peposo da 15 a 17 euro: circa 128 euro al mese</strong>
+(calo ipotizzato 5%). Torna sopra la grigliata, come è giusto per quello
+che costa, e il food cost scende dal 48% al 43%.</p>
+<p><strong>6. Rifilature magre della lombata macinate nel ragù dei pici:
+circa 67 euro al mese.</strong> Dei circa 30 kg di scarto della lombata
+al mese, circa 6,3 kg sono carne magra: macinata il giorno stesso,
+sostituisce metà del macinato del ragù (35 g su 70 a porzione). I pici
+scendono dal 14% all’11%. È carne che hai già pagato nel prezzo della
+bistecca.</p>
+<p><strong>Con le sei azioni recuperi circa 1.570 euro al mese: l’83%
+dell’aumento,</strong> senza toccare il prezzo di nessuna pizza. Il
+margine sulle materie sale da circa 41.760 a circa 43.330 euro e il food
+cost complessivo scende dal 29,7% al 28,3%. <strong>Restano scoperti
+circa 320 euro al mese.</strong> Circa 160 si possono cercare negli
+acquisti: dopo le azioni compri circa 197 kg di lombata al mese (4.190
+euro) e 1.180 euro di scottona; un preventivo al 3% in meno sulle due
+carni vale circa 160 euro al mese (non contato nel totale). Gli altri
+160 euro restano a carico del margine: lo diciamo senza gonfiare le
+ipotesi.</p>
+<p><strong>Valutate e scartate, con il numero:</strong> -
+<strong>Togliere la bistecca dal menu:</strong> circa 1.578 euro al mese
+in meno (vedi punto 4.2). È il piatto che ti lascia più euro a persona.
+- <strong>Comprare la lombata già rifilata dal macellaio</strong> (21,50
+euro al kg prima dell’aumento invece di 19,00, resa dall’85% al 95%):
+circa 55 euro al mese in meno, e perderesti le rifilature per il ragù
+dell’azione 6. - <strong>Tutte le pizze +0,50 euro, Margherita e
+Marinara comprese</strong> (calo ipotizzato 3%): circa 478 euro al mese.
+La scartiamo perché la pagherebbero 1.780 pizze al mese, asporto
+compreso, dove il cliente ti confronta con le altre pizzerie, per un
+problema che non sta nella pizza (21% dell’aumento). Le azioni 3, 4, 5 e
+6 insieme valgono di più (circa 554 euro) e stanno dove il costo è
+salito. - <strong>Solo la Margherita da 7,50 a 8,00 euro</strong> (calo
+ipotizzato 3%): circa 169 euro al mese, scartata per lo stesso
+motivo.</p>
+<h2 id="il-primo-passo-da-fare-lunedì">6. Il primo passo da fare
+lunedì</h2>
+<p>Lunedì, quando arriva la lombata, <strong>pesala intera prima di
+tagliarla e poi pesa le bistecche che ne ricavi</strong>: kg di
+bistecche / kg di lombata è la tua resa vera. Nell’esempio è 85%: se la
+tua è più bassa ogni bistecca ti costa più dei 27,54 euro calcolati, e
+sotto l’80% l’azione 1 va fatta subito. Metti da parte e pesa anche le
+rifilature magre: sono la carne del ragù dell’azione 6. Lo stesso lunedì
+<strong>spiega ai camerieri la domanda sul contorno e il cestino del
+pane solo a richiesta ai tavoli della pizza</strong>, e da martedì segna
+su un foglio quanti contorni escono con la carne: a fine mese sai se
+l’azione 2 vale 433 euro o di più. I nuovi prezzi di bistecca, vino al
+litro e peposo vanno sul menu dal primo del mese.</p>
+<h2 id="le-ricette-per-porzione-usate-nel-calcolo">7. Le ricette per
+porzione usate nel calcolo</h2>
+<p>Grammi x prezzo d’acquisto di oggi; dove c’è la resa il prezzo è
+diviso per la resa. “Varie” e giardiniera sono forfait in euro a
+porzione (qui sale, lievito, basilico, origano, rosmarino, pepe, aromi).
+Le voci in corsivo sono le ricette a parte usate nelle pizze (panetto,
+base rossa, base bianca), nei pici e nei dolci. La base contiene 0,25
+cartoni: la quota media dell’asporto.</p>
+<ul>
+<li><strong>Marinara</strong> - 0,71 euro: panetto (ricetta a parte)
+0,22; base rossa (ricetta a parte) 0,38; pomodoro pelato di qualità 20 g
+a 2,91 euro/kg = 0,06; varie: aromi, sale, brodo, guarnizioni 0,05.</li>
+<li><strong>Margherita</strong> - 1,52 euro: panetto (ricetta a parte)
+0,22; base rossa (ricetta a parte) 0,38; fiordilatte 110 g a 7,62
+euro/kg (resa 92%) = 0,91.</li>
+<li><strong>Diavola</strong> - 2,24 euro: panetto (ricetta a parte)
+0,22; base rossa (ricetta a parte) 0,38; fiordilatte 100 g a 7,62
+euro/kg (resa 92%) = 0,83; salame piccante 50 g a 15,68 euro/kg (resa
+97%) = 0,81.</li>
+<li><strong>Prosciutto e funghi</strong> - 2,67 euro: panetto (ricetta a
+parte) 0,22; base rossa (ricetta a parte) 0,38; fiordilatte 100 g a 7,62
+euro/kg (resa 92%) = 0,83; prosciutto cotto 60 g a 12,32 euro/kg (resa
+97%) = 0,76; funghi coltivati misti 60 g a 6,72 euro/kg (resa 85%) =
+0,47.</li>
+<li><strong>Salsiccia e funghi</strong> - 2,69 euro: panetto (ricetta a
+parte) 0,22; base rossa (ricetta a parte) 0,38; fiordilatte 100 g a 7,62
+euro/kg (resa 92%) = 0,83; salsiccia di maiale fresca 70 g a 9,52
+euro/kg (resa 85%) = 0,78; funghi coltivati misti 60 g a 6,72 euro/kg
+(resa 85%) = 0,47.</li>
+<li><strong>Quattro formaggi</strong> - 2,55 euro: panetto (ricetta a
+parte) 0,22; base bianca (ricetta a parte) 0,17; fiordilatte 90 g a 7,62
+euro/kg (resa 92%) = 0,75; gorgonzola 40 g a 11,76 euro/kg (resa 95%) =
+0,50; pecorino stagionato 25 g a 16,80 euro/kg (resa 92%) = 0,46;
+formaggio latteria da fondere 40 g a 11,20 euro/kg (resa 97%) =
+0,46.</li>
+<li><strong>Bufala</strong> - 2,40 euro: panetto (ricetta a parte) 0,22;
+base rossa (ricetta a parte) 0,38; mozzarella di bufala 120 g a 13,44
+euro/kg (resa 90%) = 1,79.</li>
+<li><strong>Toscana (finocchiona, pecorino, cipolla)</strong> - 2,86
+euro: panetto (ricetta a parte) 0,22; base rossa (ricetta a parte) 0,38;
+fiordilatte 90 g a 7,62 euro/kg (resa 92%) = 0,75; salame al finocchio
+50 g a 19,04 euro/kg (resa 95%) = 1,00; pecorino stagionato 25 g a 16,80
+euro/kg (resa 92%) = 0,46; cipolle 40 g a 1,12 euro/kg (resa 90%) =
+0,05.</li>
+<li><strong>Crostini toscani di fegatini</strong> - 1,14 euro: pane
+toscano senza sale 80 g a 2,91 euro/kg = 0,23; fegatini di pollo 70 g a
+6,72 euro/kg (resa 90%) = 0,52; cipolle 20 g a 1,12 euro/kg (resa 90%) =
+0,02; burro 8 g a 10,64 euro/kg = 0,09; vino della casa sfuso 15 ml a
+2,69 euro/l = 0,04; acciughe sotto sale 3 g a 20,16 euro/kg (resa 70%) =
+0,09; olio extravergine 5 ml a 10,08 euro/l = 0,05; varie: aromi, sale,
+brodo, guarnizioni 0,10.</li>
+<li><strong>Tagliere toscano (finocchiona, salame, crudo,
+pecorino)</strong> - 4,25 euro: salame al finocchio 50 g a 19,04 euro/kg
+(resa 95%) = 1,00; salame nostrano 40 g a 17,92 euro/kg (resa 95%) =
+0,75; prosciutto crudo stagionato disossato 40 g a 21,28 euro/kg (resa
+92%) = 0,93; pecorino stagionato 60 g a 16,80 euro/kg (resa 92%) = 1,10;
+pane toscano senza sale 60 g a 2,91 euro/kg = 0,17; giardiniera,
+sottaceti, miele 0,30.</li>
+<li><strong>Pici al ragù</strong> - 1,44 euro: farina 00 100 g a 1,01
+euro/kg = 0,10; olio extravergine 3 ml a 10,08 euro/l = 0,03; ragù
+(ricetta a parte) 1,13; pecorino stagionato 10 g a 16,80 euro/kg (resa
+92%) = 0,18.</li>
+<li><strong>Pappardelle al cinghiale</strong> - 3,21 euro: tagliatelle
+fresche all’uovo 110 g a 7,28 euro/kg = 0,80; polpa di cinghiale 100 g a
+12,32 euro/kg (resa 65%) = 1,90; verdure miste 40 g a 2,02 euro/kg (resa
+85%) = 0,09; passata di pomodoro 40 g a 1,57 euro/kg = 0,06; vino della
+casa sfuso 40 ml a 2,69 euro/l = 0,11; olio extravergine 10 ml a 10,08
+euro/l = 0,10; varie: aromi, sale, brodo, guarnizioni 0,15.</li>
+<li><strong>Ribollita</strong> - 1,57 euro: fagioli cannellini secchi 60
+g a 4,26 euro/kg (resa 2,4 kg per kg secco) = 0,11; cavolo nero 120 g a
+3,92 euro/kg (resa 65%) = 0,72; verza 60 g a 1,34 euro/kg (resa 80%) =
+0,10; verdure miste 100 g a 2,02 euro/kg (resa 85%) = 0,24; patate 50 g
+a 1,23 euro/kg (resa 85%) = 0,07; passata di pomodoro 30 g a 1,57
+euro/kg = 0,05; pane raffermo 60 g a 0,56 euro/kg = 0,03; olio
+extravergine 15 ml a 10,08 euro/l = 0,15; varie: aromi, sale, brodo,
+guarnizioni 0,10.</li>
+<li><strong>Bistecca alla fiorentina (5 euro l’etto, media 1,1 kg per
+due)</strong> - 27,74 euro: lombata di manzo con osso per bistecca 1.100
+g a 21,28 euro/kg (resa 85%) = 27,54; varie: aromi, sale, brodo,
+guarnizioni 0,20.</li>
+<li><strong>Tagliata di manzo, rucola e pecorino</strong> - 7,71 euro:
+controfiletto di scottona per tagliata 220 g a 24,64 euro/kg (resa 78%)
+= 6,95; insalata e rucola 40 g a 5,04 euro/kg (resa 85%) = 0,24;
+pecorino stagionato 15 g a 16,80 euro/kg (resa 92%) = 0,27; olio
+extravergine 15 ml a 10,08 euro/l = 0,15; varie: aromi, sale, brodo,
+guarnizioni 0,10.</li>
+<li><strong>Grigliata mista (salsiccia, rosticciana, pollo)</strong> -
+4,38 euro: salsiccia di maiale fresca 120 g a 9,52 euro/kg (resa 85%) =
+1,34; costine e puntine di maiale 180 g a 7,84 euro/kg = 1,41; cosce di
+pollo 180 g a 6,16 euro/kg (resa 75%) = 1,48; olio extravergine 5 ml a
+10,08 euro/l = 0,05; varie: aromi, sale, brodo, guarnizioni 0,10.</li>
+<li><strong>Peposo con patate</strong> - 6,59 euro: manzo da brasare 220
+g a 15,68 euro/kg (resa 62%) = 5,56; vino della casa sfuso 150 ml a 2,69
+euro/l = 0,40; patate 150 g a 1,23 euro/kg (resa 85%) = 0,22; olio
+extravergine 10 ml a 10,08 euro/l = 0,10; varie: aromi, sale, brodo,
+guarnizioni 0,30.</li>
+<li><strong>Patate arrosto</strong> - 0,56 euro: patate 250 g a 1,23
+euro/kg (resa 85%) = 0,36; olio extravergine 15 ml a 10,08 euro/l =
+0,15; varie: aromi, sale, brodo, guarnizioni 0,05.</li>
+<li><strong>Fagioli all’olio</strong> - 0,33 euro: fagioli cannellini
+secchi 70 g a 4,26 euro/kg (resa 2,4 kg per kg secco) = 0,12; olio
+extravergine 15 ml a 10,08 euro/l = 0,15; varie: aromi, sale, brodo,
+guarnizioni 0,05.</li>
+<li><strong>Cantucci e vino dolce</strong> - 1,34 euro: cantucci alle
+mandorle 60 g a 12,32 euro/kg = 0,74; vino dolce da dessert 60 ml a
+10,08 euro/l = 0,60.</li>
+<li><strong>Tiramisù</strong> - 1,54 euro: tiramisù (ricetta a parte)
+1,54.</li>
+<li><strong>Vino rosso della casa 1 l</strong> - 2,69 euro: vino della
+casa sfuso 1.000 ml a 2,69 euro/l = 2,69.</li>
+<li><strong>Vino rosso della casa 0,5 l</strong> - 1,34 euro: vino della
+casa sfuso 500 ml a 2,69 euro/l = 1,34.</li>
+<li><strong>Vino in bottiglia (costo medio 9 euro)</strong> - 9,00 euro:
+vino in bottiglia della carta 1 x 9,00 = 9,00.</li>
+<li><strong>Birra chiara alla spina 0,4 l</strong> - 1,12 euro: birra
+chiara in fusto 400 ml a 2,58 euro/l (resa 92%) = 1,12.</li>
+<li><strong>Bibita in lattina</strong> - 0,50 euro: bibita in lattina 1
+x 0,50 = 0,50.</li>
+<li><strong>Acqua 0,75 l</strong> - 0,36 euro: acqua minerale 0,75 l 1 x
+0,36 = 0,36.</li>
+<li><strong>Caffè</strong> - 0,15 euro: caffè (ricetta a parte)
+0,15.</li>
+<li><strong>Coperto (cestino di pane toscano a tutti i tavoli)</strong>
+- 0,20 euro: pane toscano senza sale 70 g a 2,91 euro/kg = 0,20.</li>
+<li><em>panetto</em> - 0,22 euro: farina 00 160 g a 1,01 euro/kg = 0,16;
+olio extravergine 3 ml a 10,08 euro/l = 0,03; varie: aromi, sale, brodo,
+guarnizioni 0,03.</li>
+<li><em>base rossa</em> - 0,38 euro: pomodoro pelato di qualità 80 g a
+2,91 euro/kg = 0,23; olio extravergine 5 ml a 10,08 euro/l = 0,05;
+varie: aromi, sale, brodo, guarnizioni 0,04; cartone per pizza da
+asporto 0,25 x 0,25 = 0,06.</li>
+<li><em>base bianca</em> - 0,17 euro: olio extravergine 7 ml a 10,08
+euro/l = 0,07; varie: aromi, sale, brodo, guarnizioni 0,04; cartone per
+pizza da asporto 0,25 x 0,25 = 0,06.</li>
+<li><em>ragù</em> - 1,13 euro: macinato di manzo e maiale 70 g a 10,64
+euro/kg = 0,74; passata di pomodoro 60 g a 1,57 euro/kg = 0,09; verdure
+miste 30 g a 2,02 euro/kg (resa 85%) = 0,07; vino della casa sfuso 15 ml
+a 2,69 euro/l = 0,04; olio extravergine 8 ml a 10,08 euro/l = 0,08;
+varie: aromi, sale, brodo, guarnizioni 0,10.</li>
+<li><em>tiramisù</em> - 1,54 euro: mascarpone 80 g a 8,96 euro/kg =
+0,72; uova 1 x 0,28 = 0,28; zucchero 25 g a 1,23 euro/kg = 0,03;
+savoiardi 40 g a 7,84 euro/kg = 0,31; caffè in grani 6 g a 20,16 euro/kg
+= 0,12; varie: aromi, sale, brodo, guarnizioni 0,08.</li>
+<li><em>caffè</em> - 0,15 euro: caffè in grani 7 g a 20,16 euro/kg =
+0,14; zucchero 5 g a 1,23 euro/kg = 0,01.</li>
+</ul>
+<h2 id="foglio-di-calcolo-da-tenere-aggiornato">8. Foglio di calcolo da
+tenere aggiornato</h2>
+<p>Tre fogli.</p>
+<p><strong>Foglio piatti</strong> (una riga per pizza o piatto):
+ingrediente per ingrediente, e per la pizza panetto + base +
+farcitura:</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Ingrediente</th>
+<th>Grammi</th>
+<th>Prezzo d’acquisto al kg</th>
+<th>Resa</th>
+<th>Costo = grammi / 1000 x prezzo / resa</th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+<p><strong>Foglio della lombata</strong> (uno per ogni lombata che
+arriva): data, kg comprati, prezzo al kg, kg di bistecche vendute, kg di
+rifilature magre messe nel ragù, kg buttati. Resa = kg di bistecche / kg
+comprati. Costo di un kg di bistecca = prezzo al kg / resa. Regola:
+<strong>resa sopra l’85%, bistecca sotto il 52% di food cost</strong>
+(oggi 55%, dopo l’azione 1 il 50%).</p>
+<p><strong>Foglio del pane</strong> (uno per sera): kg di pane comprati,
+cestini portati ai tavoli della cucina e a quelli della pizza, kg
+buttati. Soglie per il tuo locale: <strong>pizze sotto il 32% (oggi la
+più alta è al 31%), primi sotto il 30%, secondi della griglia sotto il
+45% (bistecca a parte; oggi la tagliata è al 47% ed è la prima da
+rivedere al prossimo listino), food cost del mese sotto il 29%</strong>
+(oggi 29,7%, dopo le azioni 28,3%). Regola utile, già usata con altre
+pizzerie: un piatto con più materie di un altro nello stesso gruppo non
+deve costare meno o uguale (oggi il peposo). Rifai il conto a ogni nuovo
+listino del macellaio, del caseificio e del forno.</p>
+<hr />
+<p><em>Documento prodotto nella simulazione NodoZero. Numeri d’esempio,
+non dati reali.</em></p>
+
+<hr><p class="back">Materiale dell'esperimento raccontato nel libro <i>L'azienda che non esiste</i> di Alessandro Pezzali.</p></div></body></html>

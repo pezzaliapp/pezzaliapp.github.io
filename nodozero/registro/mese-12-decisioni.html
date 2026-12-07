@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mese 12 - decisioni (SIMULAZIONE) · NodoZero</title><meta name="robots" content="noindex"><style>:root{--bg:#14213d;--pan:#1b2c50;--tx:#f3efe6;--mu:#b9c0cf;--ac:#f47a3a;--bl:#5a9bea;--li:rgba(243,239,230,.16)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--bl)}.w{max-width:860px;margin:0 auto;padding:22px}
+.sim{background:var(--ac);color:#14213d;font-weight:700;font-size:13px;letter-spacing:.06em;text-align:center;padding:7px 12px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;line-height:1.2}h1{font-size:2rem}h2{font-size:1.35rem;margin-top:2em}h3{font-size:1.08rem;margin-top:1.6em}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:1em 0;display:block;overflow-x:auto}th,td{border-bottom:1px solid var(--li);padding:6px 8px;text-align:left;vertical-align:top}
+blockquote{margin:1em 0;padding:.2em 1em;border-left:3px solid var(--ac);color:var(--mu)}code,pre{font-family:ui-monospace,Menlo,monospace;font-size:.88em}pre{background:var(--pan);padding:12px;overflow-x:auto;border-radius:6px}
+.back{font-size:.9rem}hr{border:0;border-top:1px solid var(--li);margin:2em 0}</style></head>
+<body><div class="sim">SIMULAZIONE · azienda, clienti, numeri e prezzi sono inventati</div>
+<div class="w"><p class="back"><a href="../index.html">← Laboratorio NodoZero</a></p>
+<h1 id="mese-12---decisioni-simulazione">Mese 12 - decisioni
+(SIMULAZIONE)</h1>
+<h2 id="situazione">Situazione</h2>
+<p>Cassa 23.817 euro, reputazione 91,6, 44 clienti attivi (31 marketing,
+13 app, 8.580 euro di canoni), 18 segnalatori, nessun abbandono da
+giugno. In coda 14 commesse: 10 piani marketing (100 ore), 1 app (45), 3
+consulenze (24) = 169 ore. Dicembre ha stagionalità 0,75: si vende
+poco.</p>
+<h2 id="cosa-decido-e-perché">Cosa decido e perché</h2>
+<ul>
+<li><strong>Ore extra ferme a 250</strong> (capacità 570). Ricorrente
+199 ore (31 x 6 + 13): <strong>consegna 368</strong>, <strong>assistenza
+66</strong> (44 x 1,5), <strong>rete 34</strong> (18 di cura + 16).
+Restano 102 ore.</li>
+<li><strong>Contenuti 70, prospezione 32.</strong> A dicembre la
+prospezione rende il 25% in meno e il tempo è poco: lo metto soprattutto
+sui contenuti, che accumulano pubblico per gennaio.</li>
+<li><strong>Soglia dei 50 clienti.</strong> Con le 11 consegne di
+dicembre si arriva a circa 54 clienti, e da gennaio la struttura costa
+600 euro al mese in più (circa 1.635 invece di 885). La supero lo
+stesso: i quattro clienti oltre la soglia, da soli, portano circa 1.000
+euro di canoni. Ma da gennaio il lavoro ricorrente supererà le 340 ore e
+servirà rivedere le ore extra.</li>
+<li>Focus, prezzi e settori invariati.</li>
+</ul>
+<h2 id="il-lavoro-prodotto">Il lavoro prodotto</h2>
+<p>Tutti riusi: <code>mkt-recensioni-locale</code> (73, 74, 78, 80, 81:
+prime officine in Piemonte e Toscana), <code>mkt-bassa-stagione</code>
+(75, 83, 84, 85, 86), <code>app-agenda-officina</code> (77, secondo
+gommista), <code>cons-costo-piatti</code> (76),
+<code>cons-tempi-officina</code> (79, primo in Toscana),
+<code>cons-prezzi-stagionali</code> (82).</p>
+<h2 id="cosa-mi-aspetto-in-numeri">Cosa mi aspetto (in numeri)</h2>
+<ul>
+<li>Consegne 14. Ricavi: canoni circa 8.410 + app 1.800 + 3 consulenze x
+400 = <strong>circa 11.410 euro</strong>. Costi: ore extra 5.500,
+struttura 885 (44 clienti), provvigioni circa 110. Imposte circa 1.380.
+<strong>Netto circa +3.540, cassa circa 27.360.</strong></li>
+<li>Clienti attivi circa 54, canoni circa 11.050.</li>
+<li>Lead circa 39 (8 prospezione, 20 contenuti, 8 rete, 3 passaparola).
+<strong>Vendite circa 7.</strong></li>
+<li>Reputazione circa 93.</li>
+</ul>
+<h2 id="confronto-con-il-risultato">Confronto con il risultato</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Voce</th>
+<th>Attesa</th>
+<th>Risultato</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Consegne</td>
+<td>14</td>
+<td>14</td>
+</tr>
+<tr class="even">
+<td>Ricavi / netto / cassa</td>
+<td>11.410 / 3.540 / 27.360</td>
+<td>11.330 / 3.483 / 27.300 (insoluti 250)</td>
+</tr>
+<tr class="odd">
+<td>Clienti attivi, canoni</td>
+<td>circa 54, 11.050</td>
+<td>54, 10.860 (1 abbandono, il primo da giugno)</td>
+</tr>
+<tr class="even">
+<td>Lead</td>
+<td>circa 39 (8 / 20 / 8 / 3)</td>
+<td>36 (8 prospezione, 23 contenuti, 5 rete, 0 passaparola)</td>
+</tr>
+<tr class="odd">
+<td>Vendite</td>
+<td>circa 7</td>
+<td>4 (1 marketing, 1 app, 2 consulenze)</td>
+</tr>
+<tr class="even">
+<td>Reputazione</td>
+<td>circa 93</td>
+<td>93,7</td>
+</tr>
+</tbody>
+</table>
+<p>Conti in linea, vendite sotto (4 contro 7): dicembre con 36 contatti
+è un mese in cui il caso pesa molto. La rete ha portato 5 contatti e
+nessuna vendita, e il reclutamento ha avuto due tentativi a vuoto: il
+motore avvisa che i segnalatori disponibili nelle regioni scelte si
+stanno esaurendo. Un segnalatore del Veneto se n’è andato. Le 14
+consegne sono avvenute tutte, nonostante il lavoro di dicembre sia stato
+interrotto a metà dal limite di utilizzo e ripreso dopo.</p>
+<h2 id="fine-anno-stato-per-gennaio">Fine anno: stato per gennaio</h2>
+<p>Struttura da gennaio circa 1.635 euro al mese (54 clienti, oltre la
+soglia dei 50). Lavoro ricorrente circa 260 ore (41 marketing x 6 + 14
+app) più 81 di assistenza: con 570 ore restano circa 230 ore per
+commesse, rete, contenuti e prospezione. I canoni (10.860) coprono da
+soli ore extra e struttura (7.135) con circa 3.700 euro al mese di
+margine prima delle imposte. In coda 4 commesse (87-90) per gennaio.</p>
+
+<hr><p class="back">Materiale dell'esperimento raccontato nel libro <i>L'azienda che non esiste</i> di Alessandro Pezzali.</p></div></body></html>

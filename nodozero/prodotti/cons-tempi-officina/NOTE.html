@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>note di prodotto cons-tempi-officina · NodoZero</title><meta name="robots" content="noindex"><style>:root{--bg:#14213d;--pan:#1b2c50;--tx:#f3efe6;--mu:#b9c0cf;--ac:#f47a3a;--bl:#5a9bea;--li:rgba(243,239,230,.16)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--bl)}.w{max-width:860px;margin:0 auto;padding:22px}
+.sim{background:var(--ac);color:#14213d;font-weight:700;font-size:13px;letter-spacing:.06em;text-align:center;padding:7px 12px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;line-height:1.2}h1{font-size:2rem}h2{font-size:1.35rem;margin-top:2em}h3{font-size:1.08rem;margin-top:1.6em}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:1em 0;display:block;overflow-x:auto}th,td{border-bottom:1px solid var(--li);padding:6px 8px;text-align:left;vertical-align:top}
+blockquote{margin:1em 0;padding:.2em 1em;border-left:3px solid var(--ac);color:var(--mu)}code,pre{font-family:ui-monospace,Menlo,monospace;font-size:.88em}pre{background:var(--pan);padding:12px;overflow-x:auto;border-radius:6px}
+.back{font-size:.9rem}hr{border:0;border-top:1px solid var(--li);margin:2em 0}</style></head>
+<body><div class="sim">SIMULAZIONE · azienda, clienti, numeri e prezzi sono inventati</div>
+<div class="w"><p class="back"><a href="../../index.html">← Laboratorio NodoZero</a></p>
+<h1 id="simulazione---note-di-prodotto-cons-tempi-officina">SIMULAZIONE
+- note di prodotto cons-tempi-officina</h1>
+<p>Relazione di consulenza sui tempi di permanenza delle auto in
+officina. Un file per cliente:
+<code>relazione-&lt;commessa&gt;.md</code>.</p>
+<h2 id="versione-1-mese-2">Versione 1 (mese 2)</h2>
+<ul>
+<li>Commessa 3, Autofficina Torbrania (Veneto), permanenza media 5
+giorni.</li>
+<li>Contenuto: mappa delle 9 fasi con tempi d’esempio, legge di Little
+per tradurre i giorni in auto ferme, costo in auto di cortesia e lavori
+persi, 6 raccomandazioni con effetto stimato, foglio di misura per la
+prima settimana.</li>
+</ul>
+<h2 id="da-migliorare">Da migliorare</h2>
+<ul>
+<li>Se arriva un cliente con l’app agenda o preventivi, collegare la
+relazione agli strumenti (stato auto nell’agenda).</li>
+</ul>
+<h2 id="versione-2-mese-5---riuso-per-commessa-29">Versione 2 (mese 5) -
+riuso per commessa 29</h2>
+<ul>
+<li>Commessa 29, Autofficina Nermemora (Lombardia), permanenza media 9
+giorni, officina più grande (3 meccanici, 4 ponti, 65 auto al
+mese).</li>
+<li>Novità nel metodo: quando la permanenza supera i 7 giorni le cause
+si sommano, quindi la mappa delle fasi include anche gli ingressi a
+ondate del lunedì e i ponti bloccati da auto smontate. Nuove
+raccomandazioni: equivalenti di qualità al posto degli originali per le
+parti standard, ordine con telaio e foto della targhetta (errori 1 su
+6), autorizzazione preventiva sotto i 150 euro, ponte che non aspetta i
+ricambi.</li>
+<li>Nuovo primo passo: “fotografia del piazzale” in mezz’ora invece
+della misura di una settimana, perché con 27 auto presenti la situazione
+si vede subito.</li>
+</ul>
+<h2
+id="versione-3-mese-6---riuso-per-commessa-35-primo-gommista">Versione 3
+(mese 6) - riuso per commessa 35, primo gommista</h2>
+<ul>
+<li>Commessa 35, Gommista Belcighera (Lombardia), 6 giorni medi sulle
+auto lasciate in attesa di gomme nuove.</li>
+<li>Variante del metodo per gommisti: il “ricambio” è la gomma e si può
+ordinare prima che l’auto arrivi (foto del fianco della gomma con testo
+pronto), preventivo a tre fasce a prezzo montato, scorta delle 15 misure
+più vendute calcolata dalle fatture, trasporto pagato invece di
+aspettare la soglia gratuita, ordine con codice completo.</li>
+<li>Idea per il catalogo: collegare questa relazione all’app agenda
+(appuntamento fissato solo quando le gomme sono arrivate, usando la
+spunta “in attesa ricambi” della versione 2).</li>
+</ul>
+<h2 id="versione-4-mese-7---riuso-per-commesse-36-41-e-42">Versione 4
+(mese 7) - riuso per commesse 36, 41 e 42</h2>
+<p>Stesso problema dichiarato (“ricambi ordinati tardi”), tre officine
+diverse: la causa vera dell’ordine tardivo cambia con il profilo.</p>
+<ul>
+<li><strong>Commessa 36, Autofficina Foncidora (Lombardia), 9
+giorni.</strong> Officina con carrozzeria interna, 44 auto al mese, metà
+sinistri. Adattato: percorso calcolato separatamente per sinistri (13,5
+giorni) e meccanica (4,5) e poi rimesso in media ponderata; il ricambio
+si ordina tardi perché si aspetta la perizia chiusa (7,1 giorni prima
+del primo ordine) e il supplemento per i danni nascosti. Raccomandazioni
+nuove: perizia su foto con set fisso di 12 foto, smontaggio esplorativo
+prima della perizia, ordine subito dei pezzi “certi”, responsabile
+pratiche con sollecito alle compagnie, programma della cabina, binario
+separato per la meccanica. Obiettivo 5,5-6 giorni. Primo passo: date
+delle ultime 10 pratiche di sinistro chiuse e telefonata alla compagnia
+sulla perizia su foto.</li>
+<li><strong>Commessa 41, Officina Fonnalume (Emilia-Romagna), 7
+giorni.</strong> Officina che lavora soprattutto per flotte aziendali e
+noleggio a lungo termine (36 auto su 48). Adattato: il ricambio si
+ordina solo dopo l’autorizzazione del gestore sul portale (3,4 giorni
+dalla diagnosi all’ordine). Raccomandazioni nuove: accordo di
+pre-autorizzazione per lavori piccoli e programmati (testo pronto),
+caricamento in due finestre fisse, scheda “a prova di rifiuto” per
+gestore, sollecito unico alle 14, pre-ordine con accordo di reso, ritiro
+concordato con il dipendente all’accettazione. Obiettivo circa 4 giorni.
+Primo passo: lista delle pratiche aperte sui portali e tre domande al
+referente.</li>
+<li><strong>Commessa 42, Officina Nerrilume (Lombardia), 5 giorni,
+arrivata tramite segnalatore.</strong> Officina di paese in valle,
+titolare e apprendista, un solo fornitore a 35 km con un giro al mattino
+e ora limite alle 17. Adattato: il ritardo nasce dall’ordine fatto la
+sera dopo l’ora limite e dall’assenza di un piano B, non dai clienti
+(che in paese rispondono presto). Raccomandazioni nuove: ordine entro le
+17 al momento della diagnosi, pre-controllo affidato all’apprendista,
+conto deposito dal fornitore storico (testo pronto), banco ricambi a 12
+km come piano B, “l’auto che cammina aspetta a casa”. Obiettivo 2,5
+giorni. Primo passo: sveglia alle 16:30 e foglio degli orari d’ordine
+per due settimane.</li>
+</ul>
+<h3 id="cosa-migliora-nel-metodo">Cosa migliora nel metodo</h3>
+<ul>
+<li><strong>Media ponderata per tipo di lavoro</strong> (36): quando
+l’officina fa due mestieri, la media nasconde due percorsi diversi; si
+calcolano separati e si ricompongono (controllo: somma auto x giorni /
+auto totali). Anche Little si fa per gruppo: si vede chi riempie il
+piazzale.</li>
+<li><strong>Colonna “chi deve muoversi”</strong> (41): per ogni fase si
+indica se dipende dall’officina, da terzi o da entrambi. Serve a
+togliere l’alibi (“è colpa del gestore”) e a scegliere prima le azioni
+che dipendono solo dal cliente.</li>
+<li><strong>Calcolo dell’ora limite</strong> (42): tabella “caso /
+quanto spesso / giorni in più / peso sulla media” che scompone le fasi
+di ordine e arrivo in probabilità x ritardo. Riutilizzabile ogni volta
+che c’è un fornitore con un solo giro di consegna.</li>
+<li>Il primo passo ora si sceglie in base al profilo: misura di una
+settimana (3), fotografia del piazzale (29), foto del fianco e conteggio
+fatture (35), date delle pratiche chiuse (36), lista delle
+autorizzazioni aperte (41), foglio degli orari d’ordine (42).</li>
+</ul>
+<h3 id="cause-tipiche-per-profilo-dofficina">Cause tipiche per profilo
+d’officina</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Profilo</th>
+<th>Dove si ferma davvero l’ordine</th>
+<th>Leva principale</th>
+<th>Relazione di riferimento</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Officina generica piccola (2 meccanici)</td>
+<td>ordini una volta al giorno, diagnosi tardiva, ok cliente lento</td>
+<td>due ordini fissi, diagnosi entro 2 ore</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>Officina grande con ingressi a ondate</td>
+<td>lunedì affollato, ordini a giorni alterni, originali, ponti
+bloccati</td>
+<td>equivalenti, ordine con telaio, ingressi su appuntamento</td>
+<td>29</td>
+</tr>
+<tr class="odd">
+<td>Gommista</td>
+<td>la misura si scopre solo con l’auto in officina</td>
+<td>gomma ordinata prima che arrivi l’auto, scorta misure</td>
+<td>35</td>
+</tr>
+<tr class="even">
+<td>Meccanica con carrozzeria e sinistri</td>
+<td>si aspetta la perizia chiusa e il supplemento</td>
+<td>perizia su foto, smontaggio esplorativo, pezzi certi subito</td>
+<td>36</td>
+</tr>
+<tr class="odd">
+<td>Officina per flotte e noleggi</td>
+<td>autorizzazione del gestore sul portale, rifiuti</td>
+<td>pre-autorizzazione, preventivo a prova di rifiuto, sollecito
+unico</td>
+<td>41</td>
+</tr>
+<tr class="even">
+<td>Officina di paese, fornitore lontano</td>
+<td>ora limite mancata, un solo canale, tutto sul titolare</td>
+<td>ordine entro l’ora limite, conto deposito, piano B</td>
+<td>42</td>
+</tr>
+<tr class="odd">
+<td>Auto d’importazione o d’epoca (non ancora usata)</td>
+<td>pezzi rari, ricerca e spedizione dall’estero</td>
+<td>ricerca del pezzo alla diagnosi, auto rimontata in attesa</td>
+<td>-</td>
+</tr>
+<tr class="even">
+<td>Lavori per concessionarie dell’usato (non ancora usata)</td>
+<td>ok del commerciale, lotti di auto tutte insieme</td>
+<td>listino concordato per i ripristini standard, ingressi
+scaglionati</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+<h2 id="da-migliorare-dopo-la-versione-4">Da migliorare (dopo la
+versione 4)</h2>
+<ul>
+<li>Un foglio di calcolo o una piccola app che, inseriti i tempi di fase
+e le auto al mese, faccia da sola somma, media ponderata e Little.</li>
+</ul>
+<h2
+id="versione-5-mese-8---riuso-per-commesse-44-e-45-i-casi-lievi">Versione
+5 (mese 8) - riuso per commesse 44 e 45, i casi lievi</h2>
+<p>Stesso problema dichiarato (“ricambi ordinati tardi”), permanenza
+media <strong>4 giorni</strong>: il caso più lieve visto finora. Due
+profili nuovi.</p>
+<ul>
+<li><strong>Commessa 44, Officina Corbramora (Lombardia), 4
+giorni.</strong> Officina meccanica, 50 auto al mese, di cui 20
+ripristini per 3 rivenditori dell’usato (primo uso del profilo “lavori
+per concessionarie dell’usato”). Adattato: media ponderata come nella 36
+(rivenditori 5,5 giorni, privati 3,0, media 4,0); Little per gruppo
+mostra che i rivenditori portano il 40% delle auto ma occupano il 55%
+del cortile (5,0 auto su 9,1). L’ordine è tardi perché si aspetta l’ok
+del commerciale, che decide insieme ripristino e prezzo di vendita (3,0
+giorni prima dell’ordine). Raccomandazioni nuove: listino concordato con
+soglia di 300 euro senza ok (testo pronto), ingressi scaglionati a 2
+auto al giorno invece del lotto del lunedì, “le riportiamo noi” con giro
+di scambio, scorta da ripristino e fornitore di riserva aperto ad
+agosto, ok dei privati per messaggio. Obiettivo 2,0 giorni (rivenditori
+2,2, privati 1,9). Primo passo: date di chiusura estiva dei ricambisti,
+conteggio delle ultime 20 auto dei rivenditori sotto i 300 euro,
+proposta al commerciale.</li>
+<li><strong>Commessa 45, Gommista Serdapiano (Lombardia), 4
+giorni.</strong> Variante gommista della 35, ma per veicoli da lavoro:
+40 mezzi al mese lasciati in attesa di gomme (24 furgoni, 16 camion),
+una sola postazione pesante. Adattato: i clienti sono sempre gli stessi
+mezzi e chi guida non decide la spesa; tabella “caso / quanto spesso /
+giorni” (dalla 42) per scomporre l’arrivo gomme tra misure “C” da
+furgone e gomme da camion. Raccomandazioni nuove: scheda mezzo per targa
+con misura per asse (evoluzione della foto del fianco), preventivo
+diretto al titolare con soglia di ok, ordine entro l’ora limite dei
+pesanti (12:00), scorta delle 8 misure “C”, codice completo con l’asse.
+Obiettivo 1,5 giorni. Primo passo: date di chiusura dei distributori,
+messaggio alle 10 ditte con più mezzi, controllo gratuito dei mezzi
+fermi per ferie.</li>
+</ul>
+<h3 id="cosa-migliora-nel-metodo-1">Cosa migliora nel metodo</h3>
+<ul>
+<li><strong>Proporzione nei casi lievi.</strong> Sotto i 5 giorni la
+relazione lo dice subito nella nota di metodo (“è il caso più lieve”),
+il conto dei costi resta modesto e l’obiettivo è circa la metà della
+permanenza, non un taglio di due terzi. Si spiega anche dove fermarsi:
+sotto 1,5-2 giorni restano il lavoro vero e la consegna del giorno dopo,
+che non dipendono dall’organizzazione.</li>
+<li><strong>Nei casi lievi si cerca il gruppo nascosto.</strong> Una
+media di 4 giorni spesso è fatta di un gruppo normale e di uno lento
+(rivenditori nella 44, camion nella 45): la scomposizione per gruppo o
+per caso è più utile della mappa generale.</li>
+<li><strong>Tabella “prima / dopo” con l’azione che sposta ogni
+fase.</strong> Ogni effetto stimato è attribuito a una fase precisa; la
+somma degli effetti deve dare l’obiettivo, e la tabella permette al
+cliente di verificarlo (nella 44 anche per gruppo, con il controllo
+della media ponderata).</li>
+<li><strong>Stagionalità.</strong> Ad agosto la chiusura estiva dei
+fornitori entra tra le cause e nel primo passo (date di chiusura, scorta
+prima della chiusura, fornitore di riserva). Per i clienti con mezzi da
+lavoro, le ferie sono anche l’occasione per controllare la flotta
+ferma.</li>
+</ul>
+<h3 id="profili-aggiunti-alla-tabella-delle-cause-tipiche">Profili
+aggiunti alla tabella delle cause tipiche</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Profilo</th>
+<th>Dove si ferma davvero l’ordine</th>
+<th>Leva principale</th>
+<th>Relazione di riferimento</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Lavori per rivenditori dell’usato</td>
+<td>ok del commerciale legato al prezzo di vendita, lotti del lunedì,
+ritiro a giorni fissi</td>
+<td>listino concordato con soglia, ingressi scaglionati, “le riportiamo
+noi”</td>
+<td>44</td>
+</tr>
+<tr class="even">
+<td>Gommista per furgoni e camion</td>
+<td>misura riscoperta ogni volta, ok del titolare della ditta, ora
+limite dei pesanti</td>
+<td>scheda mezzo per targa, preventivo diretto a chi paga, ordine entro
+le 12</td>
+<td>45</td>
+</tr>
+<tr class="odd">
+<td>Auto d’importazione o d’epoca (non ancora usata)</td>
+<td>pezzi rari, ricerca e spedizione dall’estero</td>
+<td>ricerca del pezzo alla diagnosi, auto rimontata in attesa</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+<h2 id="da-migliorare-dopo-la-versione-5">Da migliorare (dopo la
+versione 5)</h2>
+<ul>
+<li>Il foglio di calcolo per somma, media ponderata e Little resta
+utile: con la tabella “prima / dopo” potrebbe anche sommare gli effetti
+per azione.</li>
+<li>Per i gommisti con flotte, la scheda mezzo per targa sarebbe una
+buona funzione di un’app agenda o magazzino gomme.</li>
+</ul>
+<h2 id="versione-6-mese-10---riuso-per-commesse-53-e-54">Versione 6
+(mese 10) - riuso per commesse 53 e 54</h2>
+<p>Stesso problema dichiarato (“ricambi ordinati tardi”), due profili
+nuovi: un’officina che ripara ibride ed elettriche e il terzo gommista,
+con deposito stagionale e misure speciali, all’inizio del cambio
+invernale.</p>
+<ul>
+<li><strong>Commessa 53, Autofficina Valdapiano (Veneto), 4 giorni,
+arrivata dai nostri contenuti.</strong> Officina indipendente, 50 auto
+al mese, di cui 20 ibride o elettriche, un solo meccanico abilitato
+all’alta tensione, pezzi del sistema ibrido solo dal banco della
+concessionaria, codifica con accesso a pagamento al portale del
+costruttore. Adattato: media ponderata per gruppo (ibride 6,1 giorni,
+benzina e gasolio 2,6, media 4,0); Little per gruppo mostra che le
+ibride sono il 40% delle auto e occupano il 61% del cortile (5,5 auto su
+9,1), e che con 25 ibride su 50 la media salirebbe da sola a 4,35.
+L’ordine è tardi perché la diagnosi aspetta l’unico abilitato e il
+codice aspetta la telefonata di ritorno del banco (2,7 giorni prima
+dell’ordine per le ibride). Raccomandazioni nuove: fascia 8-10 del
+meccanico abilitato e secondo abilitato entro l’inverno, codice per
+messaggio con telaio e foto della targhetta (testo pronto per il banco),
+ordine prima dell’auto per i tagliandi prenotati, codifica in giornata
+(+150 euro al mese per 10 giorni-auto in meno), preventivo con una riga
+che spiega “non è la batteria”. Obiettivo 2,2 giorni (ibride 2,8, altre
+1,8). Primo passo: riorganizzare la settimana dell’abilitato, messaggio
+al banco con la domanda sull’ora del loro ordine al magazzino centrale,
+foglio delle date per ogni ibrida.</li>
+<li><strong>Commessa 54, Gommista Valmelume (Lombardia), 6
+giorni.</strong> Terzo gommista, diverso dalla 35 (auto private in
+attesa di gomme) e dalla 45 (furgoni e camion): deposito da 450 treni,
+molti SUV e sportive, 40 auto lasciate al mese (24 misure comuni a 4,0
+giorni, 16 speciali a 9,0; 26 su 40 clienti del deposito), una sola
+postazione run-flat. Primo mese ottobre: scenario del picco calcolato a
+parte (55 auto al mese, speciali esaurite 7 su 10, media 6,36, circa 16
+auto ferme). Adattato: la causa principale è che le gomme del deposito
+si guardano solo il giorno del cambio, e le misure speciali si cercano
+quando il distributore le ha finite (fase 5 delle speciali 4,0 giorni).
+Raccomandazioni nuove: controllo del deposito prima del cambio (450
+treni x 3 minuti = 22 ore, 1 su 5 da sostituire) con preventivo e ordine
+prima dell’appuntamento (testo pronto), prenotazione di stagione delle
+10 misure speciali con reso (testo pronto), due distributori fissi,
+precedenza alle auto ferme sulla postazione run-flat, convergenza solo
+quando serve. Obiettivo 1,94 giorni (comuni 1,3, speciali 2,9). Primo
+passo: controllo dei treni dei clienti prenotati nelle prossime due
+settimane, messaggio a chi va sostituito, prenotazione delle misure
+speciali.</li>
+</ul>
+<h3 id="cosa-migliora-nel-metodo-2">Cosa migliora nel metodo</h3>
+<ul>
+<li><strong>Il collo di bottiglia è una persona</strong> (53): quando
+una competenza ce l’ha uno solo, l’attesa si conta due volte (diagnosi e
+ponte). La leva è una fascia oraria riservata subito e una seconda
+persona formata dopo; il costo della formazione si mette accanto ai
+giorni-auto risparmiati.</li>
+<li><strong>Costo per giorno-auto risparmiato</strong> (53): quando
+un’azione costa ogni mese (accesso al portale), si divide il costo per i
+giorni-auto tolti (150 euro / 10 = 15 euro al giorno-auto) e si
+confronta con un giorno di auto di cortesia a noleggio. Riutilizzabile
+per trasporti pagati e scorte.</li>
+<li><strong>Il gruppo nascosto che cresce</strong> (53): oltre alla
+media di oggi si calcola la media dell’anno prossimo con la quota del
+gruppo lento aumentata.</li>
+<li><strong>“Il ricambio è già in casa”</strong> (54): per i gommisti
+con deposito la misura, il codice e lo stato delle gomme sono noti mesi
+prima; il controllo del deposito sposta l’ordine da dopo l’arrivo
+dell’auto a prima, ed è la versione stagionale della foto del fianco
+(35) e della scheda mezzo (45).</li>
+<li><strong>Scenario del picco</strong> (54): nei mesi di picco si
+ricalcola la tabella “caso / quanto spesso / giorni” con le probabilità
+del picco e si rifà Little con l’afflusso del picco: mostra il danno che
+arriva se non si interviene subito, e da’ la data entro cui agire.</li>
+</ul>
+<h3 id="profili-aggiunti-alla-tabella-delle-cause-tipiche-1">Profili
+aggiunti alla tabella delle cause tipiche</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Profilo</th>
+<th>Dove si ferma davvero l’ordine</th>
+<th>Leva principale</th>
+<th>Relazione di riferimento</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Officina indipendente con ibride ed elettriche</td>
+<td>unico meccanico abilitato all’alta tensione, codice dal banco della
+concessionaria il giorno dopo, codifica raggruppata</td>
+<td>fascia dell’abilitato e secondo abilitato, codice per messaggio con
+telaio, codifica in giornata</td>
+<td>53</td>
+</tr>
+<tr class="even">
+<td>Gommista con deposito stagionale e misure speciali</td>
+<td>treni del deposito guardati solo al cambio, misure speciali esaurite
+nel picco, una sola postazione run-flat</td>
+<td>controllo del deposito prima del cambio, prenotazione di stagione
+con reso, precedenza alle auto ferme</td>
+<td>54</td>
+</tr>
+<tr class="odd">
+<td>Auto d’importazione o d’epoca (non ancora usata)</td>
+<td>pezzi rari, ricerca e spedizione dall’estero</td>
+<td>ricerca del pezzo alla diagnosi, auto rimontata in attesa</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+<h2 id="da-migliorare-dopo-la-versione-6">Da migliorare (dopo la
+versione 6)</h2>
+<ul>
+<li>Il foglio di calcolo per somma, media ponderata, Little e tabella
+“prima / dopo” è ormai usato in ogni relazione: vale la pena costruirlo,
+con lo scenario del picco come seconda colonna.</li>
+<li>Per i gommisti con deposito, un’app di magazzino gomme con scheda
+per treno (misura, codice completo, millimetri, anno, data del cambio)
+farebbe da sola la lista dei treni da sostituire e dei messaggi da
+mandare: collegabile alla scheda mezzo della 45.</li>
+<li>Profilo ancora non usato: auto d’importazione o d’epoca.</li>
+</ul>
+<h2
+id="versione-7-mese-12---riuso-per-commessa-79-primo-uso-del-profilo-auto-dimportazione-o-depoca">Versione
+7 (mese 12) - riuso per commessa 79, primo uso del profilo “auto
+d’importazione o d’epoca”</h2>
+<ul>
+<li><strong>Commessa 79, Autofficina Fontezano (Toscana), 5
+giorni.</strong> Prima officina in Toscana per questo prodotto. Officina
+con titolare, 2 meccanici, 3 ponti, 6 posti coperti, 30 auto al mese, di
+cui 10 d’importazione o d’epoca. Adattato: media ponderata per gruppo
+(epoca 9,4 giorni, tutti i giorni 2,8, media 5,0; ogni riga della media
+calcolata e controllata, la colonna somma esattamente a 5,0); Little per
+gruppo mostra che le auto d’epoca sono un terzo delle auto ma occupano
+il 63% dei posti (4,3 su 6,8), e che 4 auto smontate sui ponti per 6,9
+giorni bloccano 28 giorni-ponte su 66. L’ordine è tardi perché prima
+bisogna <strong>trovare</strong> il pezzo (fase nuova “ricerca del
+pezzo”, 1,8 giorni; 4,1 giorni prima dell’ordine) e pagarlo in anticipo
+il venerdì. Raccomandazioni nuove: scheda dell’auto e rubrica dei
+fornitori per marca con ricerca alla diagnosi (testo pronto per il
+fornitore), auto rimontata o a casa mentre aspetta il pezzo, espresso
+per l’estero (13 euro per giorno-auto) e scorta delle marche frequenti,
+scelta del pezzo e tetto di spesa sul foglio di accettazione (testo
+pronto), fascia di diagnosi del titolare, pagamento il giorno
+dell’ordine con acconto del cliente. Obiettivo 2,7 giorni (epoca 4,5,
+altre 1,8). Primo passo: giro dei ponti con rimontaggio delle auto
+ferme, rubrica delle prime tre marche dalle fatture, foglio delle
+date.</li>
+</ul>
+<h3 id="cosa-migliora-nel-metodo-3">Cosa migliora nel metodo</h3>
+<ul>
+<li><strong>Fase “ricerca del pezzo”</strong> separata dall’ordine:
+quando il pezzo non ha codice a catalogo, il tempo per capire
+<em>dove</em> comprarlo è la causa principale e va misurato a parte
+(colonna “Ricerca iniziata” e “Fornitore trovato” nel foglio delle
+date).</li>
+<li><strong>Tabella delle alternative per lo stesso pezzo</strong>
+(originale dall’estero, riproduzione, usato revisionato, ripristinato in
+zona) con tempo, costo e quando va bene: la scelta si sposta
+all’accettazione e toglie una telefonata e mezza giornata di attesa
+ok.</li>
+<li><strong>Medie di fase esatte.</strong> Nelle versioni precedenti la
+colonna “media di tutte” poteva dare somme arrotondate; qui i tempi sono
+scelti in modo che ogni media di fase sia esatta al decimo e la colonna
+sommi esattamente alla media generale. Da mantenere.</li>
+<li><strong>Scenario della stagione</strong> applicato a un’officina
+(dalla 54): con 15 auto d’epoca in primavera la media sale a 5,6 giorni
+e le auto presenti a circa 9 su 9 posti tra ponti e cortile; da’ la data
+entro cui agire (fine gennaio).</li>
+</ul>
+<h3 id="profilo-aggiunto-alla-tabella-delle-cause-tipiche">Profilo
+aggiunto alla tabella delle cause tipiche</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Profilo</th>
+<th>Dove si ferma davvero l’ordine</th>
+<th>Leva principale</th>
+<th>Relazione di riferimento</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Auto d’importazione o d’epoca</td>
+<td>il pezzo va trovato prima di ordinarlo, la ricerca la fa il titolare
+la sera, pagamento anticipato il venerdì, auto smontate sui ponti</td>
+<td>rubrica fornitori e ricerca alla diagnosi, auto rimontata o a casa,
+espresso dall’estero, scelta del pezzo all’accettazione</td>
+<td>79</td>
+</tr>
+</tbody>
+</table>
+<p>Tutti i profili della tabella sono ora stati usati almeno una
+volta.</p>
+<h2 id="da-migliorare-dopo-la-versione-7">Da migliorare (dopo la
+versione 7)</h2>
+<ul>
+<li>Il foglio di calcolo per somma, media ponderata, Little, tabella
+“prima / dopo” e scenario di stagione resta la cosa più utile da
+costruire.</li>
+<li>Per le officine d’epoca, la scheda dell’auto con la rubrica dei
+fornitori per marca sarebbe una buona funzione di un’app di
+officina.</li>
+</ul>
+
+<hr><p class="back">Materiale dell'esperimento raccontato nel libro <i>L'azienda che non esiste</i> di Alessandro Pezzali.</p></div></body></html>

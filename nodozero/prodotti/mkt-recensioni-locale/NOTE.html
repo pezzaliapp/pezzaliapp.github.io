@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>note di prodotto mkt-recensioni-locale · NodoZero</title><meta name="robots" content="noindex"><style>:root{--bg:#14213d;--pan:#1b2c50;--tx:#f3efe6;--mu:#b9c0cf;--ac:#f47a3a;--bl:#5a9bea;--li:rgba(243,239,230,.16)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--bl)}.w{max-width:860px;margin:0 auto;padding:22px}
+.sim{background:var(--ac);color:#14213d;font-weight:700;font-size:13px;letter-spacing:.06em;text-align:center;padding:7px 12px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;line-height:1.2}h1{font-size:2rem}h2{font-size:1.35rem;margin-top:2em}h3{font-size:1.08rem;margin-top:1.6em}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:1em 0;display:block;overflow-x:auto}th,td{border-bottom:1px solid var(--li);padding:6px 8px;text-align:left;vertical-align:top}
+blockquote{margin:1em 0;padding:.2em 1em;border-left:3px solid var(--ac);color:var(--mu)}code,pre{font-family:ui-monospace,Menlo,monospace;font-size:.88em}pre{background:var(--pan);padding:12px;overflow-x:auto;border-radius:6px}
+.back{font-size:.9rem}hr{border:0;border-top:1px solid var(--li);margin:2em 0}</style></head>
+<body><div class="sim">SIMULAZIONE · azienda, clienti, numeri e prezzi sono inventati</div>
+<div class="w"><p class="back"><a href="../../index.html">← Laboratorio NodoZero</a></p>
+<h1
+id="simulazione---note-di-prodotto-mkt-recensioni-locale">SIMULAZIONE -
+note di prodotto mkt-recensioni-locale</h1>
+<p>Piano marketing per officine e gommisti che online quasi non
+esistono: scheda sulle mappe, recensioni, presenza in zona. Un file per
+cliente: <code>piano-&lt;commessa&gt;.md</code>.</p>
+<h2 id="versione-1-mese-4">Versione 1 (mese 4)</h2>
+<ul>
+<li>Commessa 12, Gommista Rivmelume (Veneto, 12 recensioni, 2
+postazioni, circa 130 auto al mese): versione completa. Scheda sulle
+mappe con descrizione e segreteria pronte, cartoncino QR sul bancone +
+frase fissa alla riconsegna + messaggio serale, risposte tipo,
+aggiornamenti settimanali già scritti, accordi con 5 attività vicine.
+Obiettivo 60 recensioni in 3 mesi.</li>
+<li>Commessa 15, Gommista Servolume (Veneto, 8 recensioni, titolare
+quasi solo): stesso modello ridotto a 10 minuti al giorno. Al posto
+della richiesta a voce un adesivo QR su ricevute ed etichette del
+deposito, messaggio ai 30 clienti di fiducia per partire, e un’azione
+nuova sui furgoni degli artigiani (conto mensile, gomme in 24 ore).
+Obiettivo 45 recensioni.</li>
+</ul>
+<h2 id="da-migliorare">Da migliorare</h2>
+<ul>
+<li>Se arriva un’officina meccanica (non gommista): servizi e testi
+diversi (tagliando, revisione, diagnosi).</li>
+<li>Collegamento con l’app agenda: il messaggio serale di richiesta
+recensione potrebbe partire dall’elenco dei lavori del giorno.</li>
+</ul>
+<h2 id="versione-2-mese-5---riuso-per-commessa-23">Versione 2 (mese 5) -
+riuso per commessa 23</h2>
+<ul>
+<li>Commessa 23, Autofficina Fonsovetto (Lombardia, 9 recensioni, 3
+meccanici, 2 ponti, revisioni in sede, circa 95 auto al mese, scontrino
+medio 260 euro): primo adattamento a un’officina meccanica. Cambiati
+categorie e servizi della scheda (officina meccanica, centro revisioni,
+clima, freni; servizi con prezzo “da”), aggiunta la zona servita con i
+comuni entro 10 km, testi riscritti sul tema della fiducia nel conto
+invece che sull’urgenza della foratura. Obiettivo 50 recensioni in 3
+mesi, circa 2.080 euro al mese da clienti nuovi.</li>
+<li>Due azioni nuove, specifiche dell’officina meccanica:
+<ul>
+<li><strong>Preventivo spiegato con la foto</strong>: foto del pezzo
+consumato mandata al cliente con il prezzo prima di sostituirlo. Toglie
+la paura del conto gonfiato e produce recensioni con una storia; le foto
+(senza targhe) diventano gli aggiornamenti della scheda.</li>
+<li><strong>Promemoria di tagliando e revisione con richiesta di
+recensione</strong>: ogni lunedì messaggio a chi ha una scadenza il mese
+dopo (solo con consenso), con la richiesta di recensione sul lavoro
+precedente. Fonte di recensioni da clienti che non sono in officina quel
+mese.</li>
+</ul></li>
+<li>Misura più precisa: posizione sulla mappa controllata da 3 punti
+(paese, 5 km, 10 km), obiettivi in tabella mese per mese, quattro regole
+di correzione (frase non detta, promemoria che non rendono, voto in
+calo, 10 km non raggiunti).</li>
+</ul>
+<h3
+id="miglioramento-del-modello-scegli-la-leva-in-base-al-tipo-di-officina">Miglioramento
+del modello: scegli la leva in base al tipo di officina</h3>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tipo di attività</th>
+<th>Ogni quanto torna il cliente</th>
+<th>Cosa lo frena dallo scegliere te</th>
+<th>Leva principale per le recensioni</th>
+<th>Esempi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Gommista con banco e personale</td>
+<td>2 volte l’anno (cambio stagionale)</td>
+<td>Attesa, disponibilità in giornata</td>
+<td>Frase alla riconsegna + cartoncino QR + messaggio serale</td>
+<td>commessa 12</td>
+</tr>
+<tr class="even">
+<td>Gommista che lavora da solo</td>
+<td>2 volte l’anno</td>
+<td>Paura di non trovarlo aperto</td>
+<td>Adesivo QR su ricevute ed etichette, 30 clienti di fiducia</td>
+<td>commessa 15</td>
+</tr>
+<tr class="odd">
+<td>Officina meccanica</td>
+<td>1-2 volte l’anno (tagliando, revisione, guasti)</td>
+<td>Paura del conto gonfiato</td>
+<td>Foto del pezzo prima del lavoro + promemoria delle scadenze</td>
+<td>commessa 23</td>
+</tr>
+</tbody>
+</table>
+<h3 id="da-migliorare-1">Da migliorare</h3>
+<ul>
+<li>Il collegamento con l’app agenda resta aperto: per l’officina
+servirebbe un elenco delle scadenze di revisione e tagliando per targa
+da cui partano i promemoria del lunedì.</li>
+<li>Se arriva un elettrauto o una carrozzeria: per la carrozzeria il
+momento della recensione è la riconsegna dopo un sinistro (foto
+prima/dopo), da preparare.</li>
+</ul>
+<h2 id="versione-3-mese-6---riuso-per-commessa-34">Versione 3 (mese 6) -
+riuso per commessa 34</h2>
+<ul>
+<li>Commessa 34, Autofficina Prabrania (Lombardia, 5 recensioni):
+officina piccola di paese, titolare formato sull’alta tensione e un
+apprendista, un ponte, niente revisioni in sede, circa 40 auto al mese
+di cui 14 ibride o elettriche, scontrino medio 230 euro (290 sulle
+ibride), in un cortile interno poco visibile. Obiettivo 40 recensioni in
+3 mesi e 6 clienti nuovi al mese, circa 1.560 euro al mese.</li>
+<li>Differenze dal piano 23 (officina con tre meccanici): partenza più
+bassa, due persone sole, una specialità da usare.</li>
+<li>Cosa è adattato:
+<ul>
+<li><strong>Primo giorno: la scheda esiste ed è tua?</strong> Controllo
+di doppioni, verifica della scheda, segnaposto sul portone del cortile,
+cellulare al posto del fisso. Con partenza bassissima il problema spesso
+non è il numero di recensioni ma una scheda sbagliata.</li>
+<li><strong>Vincere prima la ricerca specializzata</strong> (“officina
+auto ibride”, pochi concorrenti), poi quella generica. Obiettivi di
+posizione separati per le due ricerche, onesti sui tempi della ricerca
+generica.</li>
+<li><strong>Le prime 15 recensioni dai clienti di fiducia</strong>,
+messaggi personali a 45 clienti in tre giorni, per superare quota 20 in
+due settimane. Scritta la regola “mai sconti o regali in cambio di
+recensioni”.</li>
+<li><strong>Compiti fissi dell’apprendista</strong> (20 minuti al
+giorno) e del titolare (10 minuti la sera): il marketing diviso in gesti
+per chi è in due.</li>
+</ul></li>
+<li>Azioni nuove:
+<ul>
+<li><strong>Il referto dell’ibrida</strong>: un foglio sempre uguale con
+stato della batteria, raffreddamento, freni, batteria a 12 volt e
+prossimo controllo, con il codice QR in fondo. Prende il posto della
+foto del preventivo del piano 23 come oggetto che genera recensioni con
+una storia. Il check-up a 39 euro con referto è la porta d’ingresso per
+i clienti nuovi.</li>
+<li><strong>Domande e risposte sulla scheda</strong>: sei domande vere
+dei clienti con risposta pronta, per comparire nelle ricerche fatte come
+domanda.</li>
+<li><strong>Check-up pre-vendita per i rivenditori di usato</strong>: il
+referto viaggia con l’auto venduta e porta il nome dell’officina al
+nuovo proprietario.</li>
+</ul></li>
+<li>Regola di correzione nuova: se i clienti nuovi superano la capacità
+(auto ferme più di due giorni) si smette di cercarne e si organizzano
+gli appuntamenti, perché le recensioni negative sui tempi costano più
+dei clienti nuovi.</li>
+</ul>
+<h3
+id="miglioramento-del-modello-scegli-obiettivi-e-prime-azioni-in-base-al-punto-di-partenza">Miglioramento
+del modello: scegli obiettivi e prime azioni in base al punto di
+partenza</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Recensioni di partenza</th>
+<th>Prima azione</th>
+<th>Obiettivo a 3 mesi</th>
+<th>Esempi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Meno di 6</td>
+<td>Controllo e verifica della scheda (doppioni, segnaposto, telefono),
+poi messaggi personali ai clienti di fiducia per superare 20</td>
+<td>1 recensione ogni 4 auto al mese, circa 35-40 con 40 auto</td>
+<td>commessa 34</td>
+</tr>
+<tr class="even">
+<td>6-10</td>
+<td>Scheda completa, frase alla riconsegna e clienti di fiducia</td>
+<td>45-50</td>
+<td>commesse 15, 23</td>
+</tr>
+<tr class="odd">
+<td>Oltre 10</td>
+<td>Scheda completa e richiesta nel momento giusto, aggiornamenti
+settimanali</td>
+<td>60</td>
+<td>commessa 12</td>
+</tr>
+</tbody>
+</table>
+<h3 id="aggiunta-alla-tabella-leva-in-base-al-tipo-di-officina">Aggiunta
+alla tabella “leva in base al tipo di officina”</h3>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tipo di attività</th>
+<th>Ogni quanto torna il cliente</th>
+<th>Cosa lo frena dallo scegliere te</th>
+<th>Leva principale per le recensioni</th>
+<th>Esempi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Officina piccola con una specialità (ibride, elettriche)</td>
+<td>1 volta l’anno, ma resta fedele</td>
+<td>“Per l’ibrida devo andare in concessionaria”</td>
+<td>Referto scritto a ogni auto + ricerca specializzata prima di quella
+generica</td>
+<td>commessa 34</td>
+</tr>
+</tbody>
+</table>
+<h3 id="da-migliorare-2">Da migliorare</h3>
+<ul>
+<li>Il referto potrebbe diventare un modulo stampabile unico per tutte
+le officine (con le righe da adattare: gomme, freni, batteria).</li>
+<li>Restano da preparare la carrozzeria (foto prima/dopo) e l’officina
+per veicoli commerciali (flotte, conto mensile, auto sostitutiva).</li>
+</ul>
+<h2 id="versione-4-mese-7---riuso-per-commessa-40">Versione 4 (mese 7) -
+riuso per commessa 40</h2>
+<ul>
+<li>Commessa 40, Gommista Cordapiano (Veneto, 6 recensioni): gommista
+sulla strada regionale verso la costa, all’uscita di un paese di circa
+7.000 abitanti, piazzale per camper e roulotte, tre postazioni, tre
+persone più una al banco, circa 1.900 veicoli l’anno (320 al mese nei
+mesi del cambio, 110 a luglio e agosto di cui quasi la metà di
+passaggio), 260 treni in deposito. Obiettivo 50 recensioni a settembre e
+arrivare al cambio d’autunno con la scheda giusta e 90 cambi già
+prenotati. Valore: circa 390 + 650 euro nei mesi d’estate (interventi di
+passaggio a 65 euro), circa 4.900 euro nel cambio d’autunno (35 clienti
+nuovi a 140 euro), circa 9.400 euro nel primo anno.</li>
+<li>Differenze dai piani 12 e 15 (gommisti di paese) e 34 (officina
+specializzata): <strong>due pubblici in due stagioni</strong>. D’estate
+il viaggiatore che sceglie dalla mappa in trenta secondi e non torna;
+d’autunno il cliente del paese che sceglie per anni. Il piano parte a
+luglio, quando non c’è cambio gomme, e usa l’estate per preparare
+l’autunno.</li>
+<li>Cosa è adattato:
+<ul>
+<li>Con 6 recensioni si è sul confine delle fasce: si parte dal
+controllo della scheda (fascia “meno di 6”) perché il segnaposto era in
+centro paese e non sulla strada; per un gommista di passaggio il
+segnaposto è la prima cosa.</li>
+<li>Scheda pensata per chi arriva dalla strada: indicazioni “lato destro
+andando verso il mare”, camper e roulotte, aperto ad agosto, orari
+speciali di Ferragosto, segreteria che chiede “dove siete e che veicolo
+avete”.</li>
+<li>Risposte pronte alle recensioni anche in inglese e tedesco, e
+biglietto in tre lingue.</li>
+</ul></li>
+<li>Azioni nuove:
+<ul>
+<li><strong>L’archivio del deposito</strong>: le recensioni dei mesi
+morti. I 170 clienti del deposito con consenso divisi in due gruppi: a
+luglio gli 85 di fiducia con un messaggio personale, a fine agosto gli
+altri insieme all’apertura dell’agenda d’autunno. Circa 28 recensioni di
+clienti del paese, quelle che contano a ottobre.</li>
+<li><strong>Il biglietto “Buon viaggio”</strong> consegnato con le
+chiavi a chi riparte: l’unico momento per avere la recensione di chi non
+tornerà.</li>
+<li><strong>Controllo pre-partenza gratuito il sabato di luglio e agenda
+d’autunno aperta a fine agosto</strong>: porta in piazzale i clienti del
+paese quando le postazioni sono libere e abbassa la punta di
+ottobre.</li>
+<li><strong>La rete della strada</strong>: soccorsi stradali,
+distributori, bar della rotonda, area camper.</li>
+</ul></li>
+</ul>
+<h3
+id="miglioramento-del-modello-la-stagione-per-gommisti-e-officine">Miglioramento
+del modello: la stagione per gommisti e officine</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Periodo</th>
+<th>Per il gommista</th>
+<th>Cosa fare per scheda e recensioni</th>
+<th>Esempi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ottobre-novembre, marzo-aprile (cambio gomme)</td>
+<td>Banco pieno, poco tempo</td>
+<td>Frase alla riconsegna e biglietto: tante recensioni dal volume,
+niente progetti nuovi</td>
+<td>azioni dei piani 12 e 15</td>
+</tr>
+<tr class="even">
+<td>Giugno-settembre</td>
+<td>Poco lavoro locale, passaggio sulle strade delle vacanze</td>
+<td>Sistemare la scheda, chiedere recensioni all’archivio del deposito,
+biglietto per chi passa, aprire l’agenda del cambio successivo</td>
+<td>commessa 40</td>
+</tr>
+<tr class="odd">
+<td>Dicembre-febbraio, maggio</td>
+<td>Forature, gomme nuove, furgoni</td>
+<td>Aggiornamenti e accordi con artigiani e flotte</td>
+<td>azione dei furgoni del piano 15</td>
+</tr>
+<tr class="even">
+<td>Officina meccanica</td>
+<td>Lavoro più costante, picchi prima delle ferie (tagliando,
+clima)</td>
+<td>Promemoria delle scadenze, referto o foto del pezzo</td>
+<td>azioni dei piani 23 e 34</td>
+</tr>
+</tbody>
+</table>
+<p>Regola: se il piano parte fuori stagione, si dichiara e si misura
+<strong>quante recensioni per veicolo riconsegnato</strong>, non quante
+in assoluto.</p>
+<h3
+id="aggiunta-alla-tabella-leva-in-base-al-tipo-di-officina-1">Aggiunta
+alla tabella “leva in base al tipo di officina”</h3>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tipo di attività</th>
+<th>Ogni quanto torna il cliente</th>
+<th>Cosa lo frena dallo scegliere te</th>
+<th>Leva principale per le recensioni</th>
+<th>Esempi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Gommista su strada di passaggio (verso mare o montagna)</td>
+<td>Il cliente di passaggio mai, quello del paese 2 volte l’anno</td>
+<td>Non sa che esisti, non sa se entra il camper, non sa se sei
+aperto</td>
+<td>Biglietto consegnato con le chiavi a chi riparte (in più lingue) +
+archivio del deposito fuori stagione</td>
+<td>commessa 40</td>
+</tr>
+</tbody>
+</table>
+<h3 id="da-migliorare-3">Da migliorare</h3>
+<ul>
+<li>Verificare a ottobre se le recensioni dei viaggiatori (spesso
+straniere e di una riga) aiutano la posizione dal paese quanto quelle
+dei clienti locali, o se servono soprattutto sulla strada.</li>
+<li>Il collegamento con l’app agenda resta aperto: per il gommista
+servirebbe l’agenda del cambio d’autunno con le prenotazioni anticipate
+e il registro del deposito con il consenso ai messaggi.</li>
+<li>Restano da preparare carrozzeria (foto prima/dopo) e officina per
+veicoli commerciali.</li>
+</ul>
+<h2 id="versione-5-mese-9---riuso-per-commessa-46">Versione 5 (mese 9) -
+riuso per commessa 46</h2>
+<ul>
+<li>Commessa 46, Gommista Prabralume (Lombardia, 7 recensioni): gommista
+nella periferia di una città lombarda di circa 110.000 abitanti, due
+postazioni in officina e un furgone attrezzato (smontagomme ed
+equilibratrice a bordo), quattro persone (titolare, operaio, cognato sul
+furgone, figlia part-time al telefono), circa 1.600 veicoli l’anno (260
+al mese nel cambio, 90 a settembre), 340 treni in deposito.
+<strong>Sette gommisti entro 4 km</strong>, tra cui un centro gomme di
+catena con circa 380 recensioni. Obiettivo 25 recensioni a settembre, 50
+a ottobre, 70 a novembre. Valore: circa 450 euro a settembre, circa
+4.450 euro al mese in ottobre-novembre (clienti nuovi dalla mappa a 130
+euro e giornate in azienda a 75 euro per auto), circa 15.400 euro nel
+primo anno.</li>
+<li>Differenze dai gommisti 12, 15 (paese) e 40 (strada di passaggio):
+in città non si tratta di farsi vedere ma di <strong>farsi scegliere tra
+otto</strong>. La ricerca “gommista” a 3 km non si vince in tre mesi
+contro 380 recensioni, e il piano lo dice; si vince la ricerca del
+servizio che solo lui ha, “cambio gomme a domicilio”, nel raggio di 10
+km (stessa logica del piano 34: prima la ricerca specializzata, poi
+quella generica).</li>
+<li>Primo mese settembre, dichiarato: l’ultimo mese tranquillo prima del
+cambio invernale. Si prepara (scheda, clienti di fiducia, aziende,
+agenda), a ottobre e novembre niente progetti nuovi.</li>
+<li>Cosa è adattato:
+<ul>
+<li>Scheda con <strong>zona servita</strong> (quartieri e comuni entro
+10 km) per il furgone, categoria secondaria del servizio a domicilio,
+foto del furgone, e l’argomento della città contro la catena: “orario
+fisso, niente fila”.</li>
+<li>Clienti di fiducia (40 messaggi) per superare quota 20 prima di
+ottobre, dalla fascia 6-10.</li>
+<li>Agenda d’autunno aperta a metà settembre (dal piano 40) con la
+proposta del cambio sotto casa.</li>
+<li>Risposte alle recensioni che nominano il servizio (azienda,
+deposito, foratura a domicilio).</li>
+</ul></li>
+<li>Azione nuova, distintiva: <strong>la giornata gomme in
+azienda</strong>. Il furgone passa una giornata nel parcheggio di
+un’azienda (8-15 auto), i dipendenti lasciano le chiavi in portineria e
+trovano le invernali montate la sera. Lettera all’ufficio del personale,
+avviso per la bacheca con foglio di prenotazione, controllo gratuito del
+battistrada a settembre come primo passo senza impegno. Riempie le
+giornate del furgone (oggi 4-5 auto al giorno girando tra le case) e
+porta clienti che non sarebbero mai passati dall’officina.</li>
+<li>Momento nuovo per chiedere la recensione: <strong>il messaggio “auto
+pronta”</strong>, mandato appena finita ogni auto quando il cliente non
+è presente, più il cartoncino sul sedile. Stima 1 recensione ogni 5 auto
+in azienda contro 1 ogni 12 in officina.</li>
+<li>Misura con <strong>due ricerche diverse</strong> (“gommista” a 500 m
+e 3 km, “cambio gomme a domicilio” a 10 km) e regole di correzione per
+le aziende (meno di 8 auto prenotate: spostare o unire due aziende) e
+per la capacità del furgone (massimo 4 giornate a settimana).</li>
+</ul>
+<h3
+id="aggiunta-alla-tabella-leva-in-base-al-tipo-di-officina-2">Aggiunta
+alla tabella “leva in base al tipo di officina”</h3>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tipo di attività</th>
+<th>Ogni quanto torna il cliente</th>
+<th>Cosa lo frena dallo scegliere te</th>
+<th>Leva principale per le recensioni</th>
+<th>Esempi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Gommista di città con molti concorrenti vicini e un servizio fuori
+sede</td>
+<td>2 volte l’anno</td>
+<td>La fila, il tempo per andarci, “la catena ha più recensioni”</td>
+<td>Ricerca del servizio fuori sede prima di quella generica + giornate
+in azienda con messaggio “auto pronta”</td>
+<td>commessa 46</td>
+</tr>
+</tbody>
+</table>
+<h3
+id="miglioramento-del-modello-quando-i-concorrenti-vicini-hanno-molte-più-recensioni">Miglioramento
+del modello: quando i concorrenti vicini hanno molte più recensioni</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Situazione</th>
+<th>Cosa promettere</th>
+<th>Dove giocarsela</th>
+<th>Esempi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Paese, 1-2 concorrenti con 50-150 recensioni</td>
+<td>Primi tre nel raggio di 10 km in 3 mesi</td>
+<td>Ricerca generica (“gommista”, “officina”)</td>
+<td>commesse 12, 15, 23, 40</td>
+</tr>
+<tr class="even">
+<td>Un concorrente specializzato assente</td>
+<td>Primi nella ricerca specializzata in 1-2 mesi</td>
+<td>Ricerca del servizio speciale, poi la generica</td>
+<td>commessa 34</td>
+</tr>
+<tr class="odd">
+<td>Città, 5 o più concorrenti entro 4 km, uno con oltre 300
+recensioni</td>
+<td>Primi tre nel quartiere (entro 1 km); nella generica a 3 km solo
+“tra i primi cinque”</td>
+<td>Ricerca del servizio che gli altri non hanno + zona servita</td>
+<td>commessa 46</td>
+</tr>
+</tbody>
+</table>
+<p>Regola: con un concorrente oltre 300 recensioni nel raggio di 3 km,
+il piano dichiara per iscritto che la ricerca generica a quella distanza
+non si vince in tre mesi, e misura le due ricerche separate.</p>
+<h3 id="aggiunta-alla-tabella-della-stagione">Aggiunta alla tabella
+della stagione</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Periodo</th>
+<th>Per il gommista</th>
+<th>Cosa fare per scheda e recensioni</th>
+<th>Esempi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Settembre (subito prima del cambio d’autunno)</td>
+<td>Poco lavoro, ultime settimane libere</td>
+<td>Clienti di fiducia per superare 20, agenda del cambio aperta a metà
+mese, accordi con aziende e flotte per ottobre-novembre</td>
+<td>commessa 46</td>
+</tr>
+</tbody>
+</table>
+<h3 id="da-migliorare-4">Da migliorare</h3>
+<ul>
+<li>Verificare a novembre se le recensioni che arrivano dalle giornate
+in azienda aiutano anche la ricerca “gommista” dal quartiere, o solo
+quella del servizio a domicilio.</li>
+<li>Il messaggio “auto pronta” e l’agenda per azienda sono un buon caso
+per l’app agenda: elenco delle auto della giornata con targa, misura,
+gomme da portare e stato (in attesa, pronta, avvisato).</li>
+<li>Restano da preparare carrozzeria (foto prima/dopo) e officina per
+veicoli commerciali (flotte, conto mensile); la giornata in azienda è un
+primo passo verso le flotte.</li>
+</ul>
+<h2 id="versione-6-mese-10---riuso-per-commesse-56-e-62">Versione 6
+(mese 10) - riuso per commesse 56 e 62</h2>
+<ul>
+<li>Commessa 56, Officina Torvoghera (Veneto, 4 recensioni, voto 4,0 per
+una sola recensione da 1 stella sul prezzo del traino), arrivata tramite
+un segnalatore della rete (un agente assicurativo della zona).
+<strong>Officina con soccorso stradale</strong> sulla statale, a 4 km
+dal casello: titolare, figlio, un meccanico, la moglie in ufficio; due
+ponti, carro con pianale e carro con gru; circa 70 auto al mese in
+officina (270 euro) e 45 soccorsi (28 dalle centrali di assistenza, 17
+privati a 130 euro). Obiettivo 45 recensioni a dicembre, primi tre per
+“carro attrezzi” a 10 km di giorno e di notte. Valore circa 2.940 euro
+al mese al terzo mese (6 soccorsi privati in più, 4 auto soccorse che
+restano in officina, 4 clienti d’officina dalla mappa).
+<ul>
+<li>Problema nuovo: <strong>di sera la scheda dice “chiuso”</strong> e
+il soccorso non c’è. Prima azione: orari del soccorso, categoria del
+traino, cellulare del reperibile come numero principale. Prova della
+scheda alle 22, non solo a mezzogiorno.</li>
+<li><strong>Tariffe del soccorso scritte sulla scheda</strong> e
+risposta alla recensione da 1 stella prima di chiedere quelle
+nuove.</li>
+<li>Azione distintiva: <strong>il messaggio “Sto arrivando”</strong> a
+ogni soccorso (nome, carro, minuti, prezzo confermato), e la recensione
+chiesta <strong>dopo</strong>, alla riconsegna o la mattina dopo, mai
+sul ciglio della strada.</li>
+<li><strong>Cartoncino sul sedile per chi arriva dalle
+centrali</strong>: 28 soccorsi al mese che oggi non sanno il nome
+dell’officina; onesto sul fatto che l’auto si può riparare altrove.</li>
+<li>Il segnalatore usato come canale: l’agenzia consegna il cartoncino
+ai clienti con polizza senza assistenza stradale (nessun compenso,
+nessun regalo).</li>
+</ul></li>
+<li>Commessa 62, Officina Casmepiano (Lombardia, 5 recensioni, nessuna
+sui furgoni): <strong>officina per furgoni e veicoli commerciali fino a
+35 quintali</strong> nella zona artigianale di una cittadina di circa
+30.000 abitanti, a 1 km dalla tangenziale; titolare, due meccanici, un
+ragazzo in accettazione, tre ponti (uno lungo), apertura alle 7, due
+furgoni di cortesia; circa 80 veicoli al mese (55 furgoni a 360 euro, 25
+auto a 220). Obiettivo 40 recensioni a dicembre (almeno 20 che parlano
+di un furgone), primi tre per “officina furgoni” a 10 km, una flotta in
+conto mensile. Valore circa 2.740 euro al mese al terzo mese (5 furgoni
+nuovi, una flotta da 8 furgoni, un’auto).
+<ul>
+<li>Primo piano dove <strong>il cliente è un’azienda</strong>: chi guida
+non è chi paga. La recensione si chiede a chi guida, al suo cellulare,
+mai all’ufficio.</li>
+<li>Azione distintiva: <strong>il cartellino del parasole</strong>
+(prossimo tagliando, pressione a pieno carico, revisione, numero per i
+guasti, codice QR), l’erede del referto del piano 34, ma messo dove lo
+vede ogni giorno l’autista. Più il messaggio “furgone pronto” delle 6:45
+(dal piano 46).</li>
+<li><strong>Controllo pre-picco a 35 euro in ottobre</strong> per
+corrieri e artigiani: novembre e dicembre sono i mesi in cui un furgone
+fermo costa di più. Lettera a mano ai 140 capannoni della zona
+artigianale e negli spogliatoi dei depositi dei corrieri.</li>
+<li><strong>Conto mensile per le piccole flotte</strong> con lo
+scadenziario tenuto dall’officina e la precedenza sui guasti.</li>
+<li>Misura nuova: quante recensioni parlano di un furgone, non solo
+quante sono.</li>
+</ul></li>
+</ul>
+<h3
+id="aggiunta-alla-tabella-leva-in-base-al-tipo-di-officina-3">Aggiunta
+alla tabella “leva in base al tipo di officina”</h3>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tipo di attività</th>
+<th>Ogni quanto torna il cliente</th>
+<th>Cosa lo frena dallo scegliere te</th>
+<th>Leva principale per le recensioni</th>
+<th>Esempi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Officina con soccorso stradale</td>
+<td>Il soccorso una volta ogni qualche anno; l’officina 1-2 volte
+l’anno</td>
+<td>Non sa se sei aperto di notte, ha paura del prezzo del traino, non
+sa come ti chiami se lo manda la centrale</td>
+<td>Messaggio “Sto arrivando” con prezzo confermato + richiesta il
+giorno dopo + cartoncino sul sedile</td>
+<td>commessa 56</td>
+</tr>
+<tr class="even">
+<td>Officina per furgoni in zona artigianale</td>
+<td>3 volte l’anno per furgone, più l’auto del titolare</td>
+<td>Il furgone fermo, l’orario d’apertura, “per il furgone vado in
+concessionaria”</td>
+<td>Cartellino del parasole per chi guida + messaggio “furgone pronto”
+all’alba + ricerca specializzata “officina furgoni”</td>
+<td>commessa 62</td>
+</tr>
+</tbody>
+</table>
+<h3
+id="miglioramento-del-modello-chi-può-scrivere-la-recensione">Miglioramento
+del modello: chi può scrivere la recensione</h3>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Situazione</th>
+<th>Chi vive il lavoro</th>
+<th>Chi paga</th>
+<th>A chi si chiede, e quando</th>
+<th>Esempi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Cliente privato in officina</td>
+<td>Lui</td>
+<td>Lui</td>
+<td>Alla riconsegna e la sera stessa</td>
+<td>commesse 23, 34</td>
+</tr>
+<tr class="even">
+<td>Soccorso mandato da una centrale di assistenza</td>
+<td>Chi era fermo per strada</td>
+<td>La centrale</td>
+<td>Cartoncino sul sedile; la richiesta arriva il giorno dopo o alla
+riconsegna, mai sul posto</td>
+<td>commessa 56</td>
+</tr>
+<tr class="odd">
+<td>Ditta o flotta</td>
+<td>L’autista</td>
+<td>L’ufficio</td>
+<td>All’autista, con il cartellino nel parasole; al titolare della ditta
+una volta sola; mai “far scrivere” i dipendenti</td>
+<td>commessa 62</td>
+</tr>
+</tbody>
+</table>
+<p>Regola: prima di scrivere la frase della richiesta, chiedersi chi ha
+visto il lavoro con i propri occhi. Si chiede a lui.</p>
+<h3
+id="miglioramento-del-modello-partire-con-un-voto-basso-e-poche-recensioni">Miglioramento
+del modello: partire con un voto basso e poche recensioni</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Situazione</th>
+<th>Cosa fare prima di chiedere recensioni nuove</th>
+<th>Esempi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Meno di 6 recensioni, una negativa senza risposta (pesa il 20-25%
+del voto)</td>
+<td>Correggere la causa sulla scheda (prezzi scritti, orari veri), poi
+rispondere con onestà citando la correzione; solo dopo partire con i
+clienti di fiducia</td>
+<td>commessa 56</td>
+</tr>
+<tr class="even">
+<td>Recensioni buone ma sul servizio sbagliato (tutte su auto,
+l’officina lavora sui furgoni)</td>
+<td>Chiedere ai clienti di fiducia di raccontare “che mezzo hai e che
+lavoro ti abbiamo fatto”; misurare quante recensioni nominano il
+servizio</td>
+<td>commessa 62</td>
+</tr>
+</tbody>
+</table>
+<p>Regola: non si chiede mai di togliere o cambiare una recensione
+negativa.</p>
+<h3 id="aggiunta-alla-tabella-della-stagione-1">Aggiunta alla tabella
+della stagione</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Periodo</th>
+<th>Per l’officina</th>
+<th>Cosa fare per scheda e recensioni</th>
+<th>Esempi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ottobre-dicembre, officina con soccorso</td>
+<td>Nebbia, gelo, batterie scariche al mattino; a dicembre circa +20% di
+soccorsi</td>
+<td>Scheda giusta di notte prima di tutto; i soccorsi si confrontano con
+lo stesso mese dell’anno prima; se i tempi d’arrivo si allungano, si
+scrive il tempo vero</td>
+<td>commessa 56</td>
+</tr>
+<tr class="even">
+<td>Ottobre-dicembre, officina per furgoni</td>
+<td>Picco di consegne e cantieri prima di Natale, obbligo delle
+dotazioni invernali dal 15 novembre dove previsto</td>
+<td>Ottobre per i controlli pre-picco e gli accordi con le flotte; a
+dicembre si chiede meno (tutti corrono) e si protegge la promessa sui
+tempi</td>
+<td>commessa 62</td>
+</tr>
+</tbody>
+</table>
+<h3 id="da-migliorare-5">Da migliorare</h3>
+<ul>
+<li>Verificare con la commessa 56 se le recensioni dei soccorsi notturni
+aiutano anche la ricerca “officina” dal paese, o solo quella del
+soccorso.</li>
+<li>Verificare con la commessa 62 se il cartellino del parasole produce
+recensioni anche settimane dopo la riconsegna (annotare la data del
+lavoro e quella della recensione).</li>
+<li>Il collegamento con l’app agenda resta aperto: per la 56 servirebbe
+il registro dei soccorsi con l’orario del messaggio “Sto arrivando”; per
+la 62 lo scadenziario per targa della flotta.</li>
+<li>Restano da preparare la carrozzeria (foto prima/dopo) e l’officina
+che fa le revisioni con molti clienti una volta l’anno.</li>
+</ul>
+<h2 id="versione-7-mese-11---riuso-per-commessa-65">Versione 7 (mese 11)
+- riuso per commessa 65</h2>
+<ul>
+<li>Commessa 65, Autofficina Cortepiano (Emilia-Romagna, 5 recensioni):
+<strong>officina di paese con molti clienti anziani</strong> in un paese
+dell’Appennino emiliano di circa 4.500 abitanti (un residente su tre
+oltre i 65, sei frazioni, figli in pianura o in città a 35-45 km).
+Titolare, un meccanico, la moglie in ufficio la mattina; due ponti,
+niente revisioni in sede; circa 55 auto al mese, scontrino 210 euro, 6
+auto su 10 di clienti oltre i 65. Concorrenza: un’altra officina in
+paese (30 recensioni), una a 8 km (70), un centro auto in fondovalle
+(250). Obiettivo 35 recensioni a gennaio (almeno 12 di familiari), primi
+tre per “officina” dal paese e dalle frazioni, primi per “officina
+[paese]” cercata dalla città. Valore circa 1.700 euro al mese a gennaio
+(4 clienti nuovi, 3 anziani recuperati con il ritiro a casa, 6 controlli
+d’inverno); novembre circa 1.200, dicembre circa 1.230 euro.</li>
+<li>Primo mese novembre, dichiarato: buio alle 17, invernali o catene
+dal 15 novembre, batterie; <strong>dicembre con i figli in paese per le
+feste</strong>; gennaio neve e scadenze.</li>
+<li>Problema nuovo: <strong>chi vive il lavoro non scrive recensioni, e
+chi le scrive (e cerca) abita lontano.</strong> La scheda era quella
+“dal padre” creata da un cliente, con segnaposto in piazza: si rivendica
+quella (con le sue 5 recensioni), non se ne apre una nuova.</li>
+<li>Azione distintiva: <strong>il resoconto al familiare</strong>.
+Modulo firmato dal cliente con il nome e il cellulare di un familiare; a
+ogni lavoro foto, preventivo e scadenza al familiare; la recensione si
+chiede <strong>al familiare per la sua esperienza</strong>, al secondo
+messaggio, mai “a nome” del genitore. È l’erede della foto del pezzo del
+piano 23, ma mandata a chi si preoccupa da lontano.</li>
+<li>Azioni nuove: <strong>ritiro e riconsegna a casa</strong> a due
+orari fissi con <strong>il foglio del lavoro scritto grande</strong> sul
+sedile; <strong>controllo d’inverno a 39 euro</strong> fatto sapere
+prima con le telefonate e le locandine (farmacia, ambulatorio, centro
+anziani, parrocchia, bar), poi online; <strong>“L’auto dei genitori,
+mentre siete a casa”</strong> dal 27 al 30 dicembre, con il cartoncino
+dato in novembre ai clienti anziani “per quando torna tuo figlio”.
+Clienti di fiducia scelti tra chi usa i messaggi (sotto i 65 e figli già
+noti), non tra gli anziani.</li>
+<li>Misura nuova: quante recensioni scrivono i familiari, moduli
+firmati, ritiri a casa; la ricerca “officina [nome del paese]”
+controllata <strong>dalla città</strong>, non solo dal paese.</li>
+</ul>
+<h3
+id="aggiunta-alla-tabella-leva-in-base-al-tipo-di-officina-4">Aggiunta
+alla tabella “leva in base al tipo di officina”</h3>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tipo di attività</th>
+<th>Ogni quanto torna il cliente</th>
+<th>Cosa lo frena dallo scegliere te</th>
+<th>Leva principale per le recensioni</th>
+<th>Esempi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Officina di paese con molti clienti anziani e figli lontani</td>
+<td>1-2 volte l’anno, fedele per decenni (ma ogni anno qualcuno smette
+di guidare)</td>
+<td>Il figlio lontano non ti conosce e porta l’auto in fondovalle; il
+cliente anziano non può venire senza passaggio</td>
+<td>Resoconto con foto al familiare + ritiro a casa + il figlio in
+officina a Natale</td>
+<td>commessa 65</td>
+</tr>
+</tbody>
+</table>
+<h3 id="aggiunta-alla-tabella-chi-può-scrivere-la-recensione">Aggiunta
+alla tabella “chi può scrivere la recensione”</h3>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Situazione</th>
+<th>Chi vive il lavoro</th>
+<th>Chi paga</th>
+<th>A chi si chiede, e quando</th>
+<th>Esempi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Cliente anziano che non usa le recensioni, con un figlio
+lontano</td>
+<td>Il cliente (e il familiare, attraverso foto e preventivi)</td>
+<td>Il cliente, a volte il figlio</td>
+<td>Al familiare con il modulo firmato, al secondo resoconto o quando
+porta lui l’auto a Natale; racconta la sua esperienza, mai a nome del
+genitore</td>
+<td>commessa 65</td>
+</tr>
+</tbody>
+</table>
+<p>Regola: se un cliente anziano chiede aiuto per lasciare una
+recensione, gli si mostra il codice e lo si lascia fare da solo o con
+chi vuole lui. In officina nessuno scrive una recensione al posto di un
+cliente.</p>
+<h3
+id="aggiunta-alla-tabella-quando-i-concorrenti-vicini-hanno-molte-più-recensioni">Aggiunta
+alla tabella “quando i concorrenti vicini hanno molte più
+recensioni”</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Situazione</th>
+<th>Cosa promettere</th>
+<th>Dove giocarsela</th>
+<th>Esempi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Paese di montagna, centro auto con oltre 200 recensioni in
+fondovalle a 15 km</td>
+<td>Primi tre dal paese e dalle frazioni, primi per “officina [paese]”
+dalla città; il fondovalle non si promette</td>
+<td>Ricerca con il nome del paese fatta da lontano + ricerca generica
+dal paese</td>
+<td>commessa 65</td>
+</tr>
+</tbody>
+</table>
+<h3 id="aggiunta-alla-tabella-della-stagione-2">Aggiunta alla tabella
+della stagione</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Periodo</th>
+<th>Per l’officina</th>
+<th>Cosa fare per scheda e recensioni</th>
+<th>Esempi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Novembre-gennaio, officina di paese di montagna</td>
+<td>Invernali e catene dal 15 novembre, batterie, buio alle 17; a Natale
+i figli tornano in paese</td>
+<td>Controllo d’inverno fatto sapere su carta e al telefono; a dicembre
+il figlio porta l’auto del genitore ed è il momento migliore per modulo
+e recensione</td>
+<td>commessa 65</td>
+</tr>
+</tbody>
+</table>
+<h3 id="da-migliorare-6">Da migliorare</h3>
+<ul>
+<li>Verificare con la commessa 65 quanti familiari firmati diventano
+recensioni, e se le recensioni dei familiari aiutano anche la ricerca
+“officina” dal paese o soprattutto quella con il nome del paese dalla
+città.</li>
+<li>Il modulo del familiare e il foglio del lavoro scritto grande sono
+un buon caso per l’app agenda: elenco delle auto con il familiare di
+riferimento, le uscite del ritiro delle 8 e delle 13:30, le scadenze per
+targa.</li>
+<li>Resta da preparare la carrozzeria (foto prima/dopo) e l’officina che
+fa le revisioni con molti clienti una volta l’anno.</li>
+</ul>
+<h2 id="mese-12-commesse-80-81">mese 12 (commesse 80, 81)</h2>
+<ul>
+<li>Commessa 80, Autofficina Casdalisca (Piemonte, 11 recensioni):
+<strong>officina di paese con reparto auto d’epoca</strong> nelle
+colline del Piemonte meridionale (paese di circa 6.500 abitanti, 38.000
+persone entro 10 km). Titolare appassionato di storiche, figlio
+meccanico, un meccanico, impiegata part-time; tre ponti (uno per le
+storiche), 14 posti di rimessaggio invernale. Circa 62 auto di tutti i
+giorni al mese (240 euro), 5 lavori su storiche (650 euro), 10 auto in
+rimessaggio (45 euro al mese). Le 11 recensioni (voto 4,6) sono quasi
+tutte di appassionati di fuori zona, l’ultima di 26 mesi fa, nessuna
+risposta; categoria principale “restauro auto d’epoca”. Obiettivo 44
+recensioni a febbraio con almeno una ogni settimana (almeno 25 delle
+nuove su auto di tutti i giorni), primi tre per “officina” dal paese.
+Valore circa 1.015 euro a dicembre, 1.540 a gennaio, 1.950 a febbraio.
+<ul>
+<li>Azione distintiva: <strong>il sabato delle storiche</strong> (13
+dicembre): il rimessaggio aperto al paese con la prova gratuita della
+batteria; il reparto che faceva pensare “non è roba per me” diventa il
+motivo per entrare. Nessuna recensione chiesta all’evento.</li>
+<li>Azioni nuove: risposte alle 11 recensioni vecchie (anche la 3 stelle
+sui tempi di un restauro), categoria principale spostata su “Officina
+meccanica”, foto nuove con 4 su 5 di auto di tutti i giorni, <strong>la
+foto dal rimessaggio</strong> ogni 15 giorni ai proprietari delle
+storiche (richiesta al secondo messaggio), messaggi di fiducia a
+<strong>3 al giorno</strong> invece che tutti insieme.</li>
+</ul></li>
+<li>Commessa 81, Officina Nerdalisca (Toscana, prima officina in
+regione, 11 recensioni): <strong>centro auto con officina, gommista e
+lavaggio</strong> sul viale all’uscita di una cittadina di circa 42.000
+abitanti. Circa 75 auto in officina (250 euro), 150 interventi gomme a
+dicembre (90 euro), 950 lavaggi al mese (1.200 a dicembre). Solo 1
+cliente abituale del lavaggio su 9 ha mai usato l’officina. Scheda
+“Lavaggio Nerdalisca” con categoria “Autolavaggio”, orari e telefono del
+lavaggio, doppione del gommista; 11 recensioni (voto 4,4), 7 sul
+lavaggio e 1 sola sull’officina, l’ultima di 19 mesi fa. Nessun
+segnalatore in Toscana: il piano usa solo il piazzale e i clienti che ci
+sono. Obiettivo 52 recensioni a febbraio, almeno 2 a settimana, almeno
+20 nuove sull’officina; primi tre per “officina” dal viale e dal
+quartiere. Valore circa 1.690 euro a dicembre, 1.770 a gennaio, 2.600 a
+febbraio (senza contare lavaggi in più).
+<ul>
+<li>Azione distintiva: <strong>il cartellino “Abbiamo notato”</strong>:
+gli addetti al lavaggio a mano guardano gomme, luci, spazzole e spie e
+lo scrivono su un cartellino lasciato sempre sul sedile, anche con
+“tutto a posto”. Circa 1 cartellino su 6 con una nota, 1 su 6 di questi
+prenota: 9 lavori al mese.</li>
+<li>Azioni nuove: <strong>il registro delle richieste</strong> (una per
+targa ogni sei mesi, dal primo reparto che la fa), richiesta al lavaggio
+solo alla seconda visita dei clienti con tessera, regola “la tessera non
+c’entra con le recensioni”; orari principali dell’officina e quelli del
+lavaggio a parte; correzione della causa (interni del sabato su
+prenotazione, cellulare sul banco) prima di rispondere alle due
+recensioni negative.</li>
+</ul></li>
+</ul>
+<h3 id="cosa-cambia-quando-si-parte-da-una-decina-di-recensioni">Cosa
+cambia quando si parte da una decina di recensioni</h3>
+<p>Con 10-15 recensioni la tabella del mese 6 diceva “oltre 10: scheda
+completa e richiesta nel momento giusto”. Le commesse 80 e 81 mostrano
+che non basta: 11 recensioni <strong>vecchie</strong> valgono meno di 5
+recenti. Prima di chiederne altre si guarda <strong>quando</strong> sono
+state scritte, <strong>di cosa parlano</strong> e <strong>sotto quale
+categoria</strong> stanno.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Partenza</th>
+<th>Cosa controllare prima</th>
+<th>Come chiedere</th>
+<th>Cosa misurare</th>
+<th>Esempi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>10-15 recensioni recenti (l’ultima entro 2 mesi), sul servizio
+giusto</td>
+<td>Scheda completa</td>
+<td>Frase alla riconsegna, aggiornamenti settimanali</td>
+<td>Recensioni totali e posizione</td>
+<td>commessa 12</td>
+</tr>
+<tr class="even">
+<td>10-15 recensioni vecchie (l’ultima oltre 12 mesi), senza
+risposte</td>
+<td>Proprietà della scheda, orari veri e delle feste, foto nuove;
+rispondere a tutte le vecchie, prima alle negative dopo averne corretto
+la causa</td>
+<td>Clienti di fiducia <strong>a piccoli gruppi</strong> (2-3 al giorno
+per 3-4 settimane), poi riconsegna: conta il ritmo, non il picco</td>
+<td>Recensioni per settimana, giorni dall’ultima recensione (obiettivo
+7-10), settimane con almeno una recensione</td>
+<td>commesse 80, 81</td>
+</tr>
+<tr class="odd">
+<td>10-15 recensioni sul servizio sbagliato (restauri, lavaggio)</td>
+<td>Categoria principale: è quella della ricerca che si vuole vincere?
+Il servizio secondario va nelle categorie secondarie, non nel nome</td>
+<td>Chiedere di scrivere “che lavoro ti abbiamo fatto”; misurare quante
+parlano del servizio giusto</td>
+<td>Recensioni sul servizio giusto (totale)</td>
+<td>commesse 80, 81 (e 62 da 5)</td>
+</tr>
+</tbody>
+</table>
+<p>Regole nuove: - <strong>Il ritmo prima del numero</strong>: dopo mesi
+di silenzio quindici recensioni in un giorno sembrano strane a chi legge
+e possono essere trattenute. I messaggi di fiducia si dividono in gruppi
+da 10-12 a settimana; se in una settimana ne arrivano più di 8, la
+settimana dopo si ferma. - <strong>Si risponde a tutte le recensioni
+vecchie, anche di anni fa</strong>, firmando con il nome: è il segnale
+più rapido che la scheda è viva. Una risposta che promette una
+correzione si pubblica solo quando la correzione è già in atto. -
+<strong>Gli orari delle feste</strong> sono la prima modifica di
+dicembre: dicono a chi cerca e alla mappa che qualcuno cura la scheda. -
+Con più reparti e clienti che tornano spesso (lavaggio): <strong>una
+richiesta per persona ogni sei mesi</strong>, con un registro, e nessun
+legame tra tessere fedeltà e recensioni. - Cambiare la categoria
+principale può far perdere qualcosa sulla ricerca vecchia (restauri,
+autolavaggio): si dichiara e la si misura una volta al mese.</p>
+<h3
+id="aggiunta-alla-tabella-leva-in-base-al-tipo-di-officina-5">Aggiunta
+alla tabella “leva in base al tipo di officina”</h3>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tipo di attività</th>
+<th>Ogni quanto torna il cliente</th>
+<th>Cosa lo frena dallo scegliere te</th>
+<th>Leva principale per le recensioni</th>
+<th>Esempi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Officina di paese con reparto auto d’epoca</td>
+<td>Il cliente del paese 1-2 volte l’anno; l’appassionato in primavera e
+per il rimessaggio</td>
+<td>“Fanno solo auto vecchie, saranno cari”, scheda ferma da anni</td>
+<td>Categoria principale giusta + messaggi di fiducia a piccoli gruppi +
+le storiche come evento per il paese</td>
+<td>commessa 80</td>
+</tr>
+<tr class="even">
+<td>Centro auto con officina, gommista e lavaggio</td>
+<td>Il lavaggio ogni 2-3 settimane, l’officina 1-2 volte l’anno</td>
+<td>“È un autolavaggio”, telefono che non risponde</td>
+<td>Cartellino “Abbiamo notato” dal lavaggio all’officina + registro
+delle richieste per targa</td>
+<td>commessa 81</td>
+</tr>
+</tbody>
+</table>
+<h3 id="aggiunta-alla-tabella-chi-può-scrivere-la-recensione-1">Aggiunta
+alla tabella “chi può scrivere la recensione”</h3>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Situazione</th>
+<th>Chi vive il lavoro</th>
+<th>Chi paga</th>
+<th>A chi si chiede, e quando</th>
+<th>Esempi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Proprietario di un’auto d’epoca in rimessaggio, lontano</td>
+<td>Lui, attraverso le foto dell’avviamento</td>
+<td>Lui</td>
+<td>Al secondo messaggio con la foto, solo se non ha mai scritto</td>
+<td>commessa 80</td>
+</tr>
+<tr class="even">
+<td>Visitatore di un evento in officina</td>
+<td>Nessuno: ha guardato, non ha ricevuto un lavoro</td>
+<td>-</td>
+<td>Mai all’evento; solo se poi porta l’auto</td>
+<td>commessa 80</td>
+</tr>
+<tr class="odd">
+<td>Cliente abituale del lavaggio</td>
+<td>Lui, ogni due settimane</td>
+<td>Lui</td>
+<td>Alla seconda visita da quando si chiede, una volta ogni sei
+mesi</td>
+<td>commessa 81</td>
+</tr>
+</tbody>
+</table>
+<h3 id="aggiunta-alla-tabella-della-stagione-3">Aggiunta alla tabella
+della stagione</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Periodo</th>
+<th>Per l’officina</th>
+<th>Cosa fare per scheda e recensioni</th>
+<th>Esempi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Dicembre (feste, chiusure, poi gennaio)</td>
+<td>Partenze per la montagna, lavaggio prima dei viaggi, 8 dicembre e
+24-26 chiusi, poi chiuso l’1 e il 6; le storiche ferme in
+rimessaggio</td>
+<td>Orari delle feste sulla scheda la prima settimana; messaggi di
+fiducia nelle settimane 1-3 e mai dal 22 dicembre al 6 gennaio (si
+riprende la seconda settimana di gennaio); controllo prima del viaggio o
+della montagna; nelle feste si risponde comunque entro 24 ore</td>
+<td>commesse 80, 81</td>
+</tr>
+</tbody>
+</table>
+<h3 id="da-migliorare-7">Da migliorare</h3>
+<ul>
+<li>Verificare con le commesse 80 e 81 se le risposte alle recensioni
+vecchie e il ritmo regolare spostano la posizione prima delle recensioni
+nuove, e quanto tempo serve perché il cambio di categoria principale si
+veda nella ricerca “officina”.</li>
+<li>Il registro delle richieste per targa e il cartellino “Abbiamo
+notato” sono un buon caso per l’app agenda: per ogni targa data
+dell’ultima richiesta, note del lavaggio, prenotazione nata.</li>
+<li>Resta da preparare la carrozzeria (foto prima/dopo) e l’officina che
+fa le revisioni con molti clienti una volta l’anno.</li>
+</ul>
+<h2 id="mese-12-commesse-73-74-78">mese 12 (commesse 73, 74, 78)</h2>
+<p>Tre piani che partono tutti a <strong>dicembre</strong>, con tre
+profili nuovi: un gommista di montagna (73), un’officina del gas (74),
+un’officina camper (78). I messaggi ai clienti di fiducia sono divisi in
+<strong>tre gruppi settimanali (3-4, 9-11, 15-17 dicembre)</strong>
+secondo la regola del ritmo delle commesse 80 e 81, e finiscono prima
+del 20 dicembre.</p>
+<ul>
+<li>Commessa 73, Gommista Monrimora (<strong>Piemonte, primo gommista e
+prima officina in regione</strong>, 8 recensioni): gommista all’imbocco
+di una valle alpina, cittadina di circa 9.000 abitanti (22.000 entro 10
+km), titolare, figlio, un operaio, la moglie al banco; due postazioni,
+circa 1.450 veicoli l’anno (110 a dicembre, 60 a gennaio e febbraio),
+310 treni in deposito, <strong>38 invernali ancora in deposito al 1
+dicembre</strong>. Scheda “negozio di pneumatici” con il sabato chiuso.
+In valle nessun gommista; in pianura un centro gomme con 220 recensioni.
+Obiettivo 29 recensioni a dicembre, 36 a gennaio, 42 a febbraio; primi
+per “catene da neve” dalla valle, 60 cambi di primavera prenotati.
+Valore circa 2.770 euro a dicembre, 1.410 a gennaio, 910 a febbraio
+(clienti nuovi a 115 euro e catene a 90, incasso e non margine), più
+circa 1.125 euro ad aprile dai clienti nuovi che tornano.
+<ul>
+<li>Azione distintiva: <strong>la prova catene del sabato e la busta
+delle catene</strong>. Venti minuti nel piazzale, gratis anche con
+catene comprate altrove: misura controllata, il cliente le monta una
+volta con le sue mani; le catene tornano in bagagliaio in una busta con
+misura, istruzioni, numero per chi resta bloccato e codice QR. Stima 1
+recensione ogni 5 prove.</li>
+<li>Azioni nuove: <strong>il messaggio ai ritardatari</strong>
+(invernali ancora in deposito) e quello della sera prima della neve
+prevista; <strong>il bollettino della neve</strong> sulla scheda entro
+le 7:30 di ogni mattina di neve (aperti, misure di catene disponibili,
+fino a che ora senza appuntamento); orari delle feste e 8 dicembre
+aperto la mattina; <strong>la rete della valle</strong> costruita da
+zero (noleggio sci, alberghi, distributore che vende catene, scuola
+guida, pro loco) perché in Piemonte non c’è ancora nessun
+segnalatore.</li>
+</ul></li>
+<li>Commessa 74, Officina Monvodora (Emilia-Romagna, 7 recensioni,
+<strong>arrivata da un segnalatore</strong>: il gestore di un
+distributore con GPL e metano sulla statale a 2 km): <strong>officina
+specializzata in impianti a GPL e metano</strong> in una cittadina di
+pianura di circa 24.000 abitanti; titolare installatore, due meccanici,
+la sorella in ufficio; circa 75 auto al mese (45 a gas a 120 euro, 26 a
+benzina o diesel a 230, 4 trasformazioni a 1.700-2.300). Solo 2
+recensioni su 7 nominano il gas. Obiettivo 22, 31, 40 recensioni (22 sul
+gas), tra i primi tre per “impianto gpl” e “officina metano” a 10 km, da
+4 a 5 trasformazioni al mese da gennaio. Valore circa 900 euro a
+dicembre, 2.720 a gennaio, 3.720 a febbraio.
+<ul>
+<li>Azione distintiva: <strong>il conto del risparmio scritto</strong>
+sui chilometri del cliente (esempio: 15.000 km l’anno, impianto ripagato
+in circa 25 mesi; 8.000 km, circa 4 anni e mezzo: “non glielo
+consiglio”) e <strong>la recensione chiesta al controllo dei 1.000
+km</strong>, quando il cliente ha fatto i primi pieni e rifà il conto
+con lo scontrino vero. Recensioni con numeri veri, che sono quelle che
+cerca chi sta decidendo.</li>
+<li>Azioni nuove: <strong>il foglio del gas</strong> a ogni auto
+(scadenza del serbatoio GPL o delle bombole, prossima manutenzione); il
+segnalatore usato come canale con il cartoncino alla cassa e <strong>una
+mattina al mese al distributore a leggere gratis la targhetta del
+serbatoio</strong>. Regola: mai cambiare i numeri del conto per far
+sembrare il risparmio più grande; nessuna cifra suggerita al cliente
+nella recensione.</li>
+</ul></li>
+<li>Commessa 78, Autofficina Fonmepiano (Emilia-Romagna, 5 recensioni,
+tutte su auto): <strong>officina per camper e caravan con
+rimessaggio</strong> a 3 km dal casello, cittadina di circa 17.000
+abitanti; titolare camperista, un tecnico per gli impianti di bordo, un
+apprendista, la moglie in ufficio; portone alto e ponte fino a 5
+tonnellate, 40 posti di rimessaggio (26 occupati a 45 euro al mese);
+circa 300 lavori l’anno su camper (380 euro; 18 a dicembre, 40 al mese
+in primavera) e 30 auto al mese. Seconda scheda “Rimessaggio camper” con
+il numero sbagliato. Obiettivo 22, 29, 36 recensioni (24 su camper o
+caravan), primi per “officina camper” a 10 km, 8 posti di rimessaggio in
+più, 12 preparazioni di primavera di clienti nuovi prenotate a febbraio.
+Valore circa 1.450 euro a dicembre, 1.490 a gennaio, 2.340 a febbraio,
+poi circa 1.520 euro al mese in primavera.
+<ul>
+<li>Azione distintiva: <strong>il bollettino del rimessaggio</strong>:
+ogni primo sabato del mese foto del camper e tensione delle batterie
+(ricarica gratuita sotto 12,2 volt) mandate al proprietario che abita
+lontano; recensione chiesta al secondo bollettino, solo se tutto è a
+posto (lo schema del resoconto al familiare del piano 65, applicato al
+mezzo fermo).</li>
+<li>Azioni nuove: dicembre diviso tra <strong>chi parte</strong>
+(controllo d’inverno a 69 euro prima dell’Immacolata e di Capodanno, poi
+<strong>il messaggio del ritorno</strong> il giorno dopo il rientro, con
+la recensione solo se il viaggio è andato bene) e <strong>chi ferma il
+camper</strong> (invernaggio a 120 euro con verbale e foto); cartoncini
+nei punti dei camperisti (area di sosta, accessori, carico e scarico);
+agenda di primavera aperta il 1 febbraio con al massimo 4 clienti nuovi
+al mese, perché il collo di bottiglia è la primavera.</li>
+</ul></li>
+</ul>
+<h3
+id="aggiunta-alla-tabella-leva-in-base-al-tipo-di-officina-6">Aggiunta
+alla tabella “leva in base al tipo di officina”</h3>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tipo di attività</th>
+<th>Ogni quanto torna il cliente</th>
+<th>Cosa lo frena dallo scegliere te</th>
+<th>Leva principale per le recensioni</th>
+<th>Esempi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Gommista di montagna, all’imbocco di una valle</td>
+<td>2 volte l’anno, più le catene e le forature d’inverno</td>
+<td>Non sa se sei aperto quando nevica; ha catene sbagliate o mai
+provate; trova il distributore e la pianura</td>
+<td>Prova catene del sabato con la busta in bagagliaio + bollettino
+della neve la mattina + rete della valle</td>
+<td>commessa 73</td>
+</tr>
+<tr class="even">
+<td>Officina specializzata in impianti a GPL e metano</td>
+<td>La manutenzione dell’impianto 1 volta l’anno; la trasformazione una
+volta per auto</td>
+<td>“Conviene davvero? In quanto mi ripago 1.700 euro?”</td>
+<td>Conto del risparmio scritto sui suoi chilometri + recensione al
+controllo dei 1.000 km + foglio del gas con la scadenza del
+serbatoio</td>
+<td>commessa 74</td>
+</tr>
+<tr class="odd">
+<td>Officina per camper e caravan con rimessaggio</td>
+<td>1-2 lavori l’anno, concentrati in primavera; il mezzo resta fermo
+per mesi</td>
+<td>“Di loro ci si può fidare con il camper?”; in primavera settimane
+d’attesa altrove</td>
+<td>Bollettino mensile del rimessaggio + messaggio del ritorno dal
+viaggio + agenda di primavera aperta a febbraio</td>
+<td>commessa 78</td>
+</tr>
+</tbody>
+</table>
+<h3 id="aggiunta-alla-tabella-chi-può-scrivere-la-recensione-2">Aggiunta
+alla tabella “chi può scrivere la recensione”</h3>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Situazione</th>
+<th>Chi vive il lavoro</th>
+<th>Chi paga</th>
+<th>A chi si chiede, e quando</th>
+<th>Esempi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Cliente che ha fatto una spesa grande per risparmiare
+(trasformazione a gas)</td>
+<td>Lui, ma il risultato lo vede solo dopo settimane</td>
+<td>Lui</td>
+<td>Al controllo dei 1.000 km, dopo aver rifatto il conto con lo
+scontrino vero; mai alla consegna dell’impianto</td>
+<td>commessa 74</td>
+</tr>
+<tr class="even">
+<td>Camperista in viaggio</td>
+<td>Lui, lontano dall’officina</td>
+<td>Lui</td>
+<td>Il giorno dopo il rientro, solo se il viaggio è andato bene; se
+segnala un problema, prima si risolve</td>
+<td>commessa 78</td>
+</tr>
+<tr class="odd">
+<td>Proprietario di un mezzo fermo in rimessaggio</td>
+<td>Lui, attraverso foto e misure mandate ogni mese</td>
+<td>Lui</td>
+<td>Al secondo bollettino, solo se tutto è a posto (come commessa 80 per
+le storiche)</td>
+<td>commessa 78</td>
+</tr>
+<tr class="even">
+<td>Cliente che ha imparato qualcosa in officina (montare le
+catene)</td>
+<td>Lui, con le sue mani</td>
+<td>Lui, o nessuno (prova gratuita)</td>
+<td>Alla fine della prova, con il codice sulla busta che resta in
+bagagliaio; nessun obbligo di acquisto</td>
+<td>commessa 73</td>
+</tr>
+</tbody>
+</table>
+<h3 id="aggiunta-alla-tabella-della-stagione-4">Aggiunta alla tabella
+della stagione</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Periodo</th>
+<th>Per l’officina</th>
+<th>Cosa fare per scheda e recensioni</th>
+<th>Esempi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Dicembre-febbraio, gommista di montagna</td>
+<td>Coda del cambio e ritardatari, catene, forature sulle buche; picco
+nei giorni di neve</td>
+<td>Orari delle feste e sabato aperto; bollettino della neve la mattina;
+recensioni per veicolo riconsegnato (1 ogni 20 a dicembre, 1 ogni 12
+dopo); a fine febbraio si apre l’agenda di primavera</td>
+<td>commessa 73</td>
+</tr>
+<tr class="even">
+<td>Dicembre-febbraio, officina del gas</td>
+<td>Il freddo fa emergere filtri e riduttori trascurati; si decide la
+trasformazione dopo le feste</td>
+<td>Dicembre per i conti del risparmio, gennaio e febbraio per le
+trasformazioni; aggiornare i prezzi del conto ogni mese</td>
+<td>commessa 74</td>
+</tr>
+<tr class="odd">
+<td>Dicembre-febbraio, officina camper</td>
+<td>Chi parte (Immacolata, Capodanno) e chi ferma il mezzo; gennaio
+fermo; febbraio si prenota la primavera</td>
+<td>Controllo prima di partire e messaggio del ritorno; invernaggio e
+bollettino; agenda di primavera dal 1 febbraio con posti limitati per i
+nuovi</td>
+<td>commessa 78</td>
+</tr>
+</tbody>
+</table>
+<p>Regola per i piani che partono a dicembre: le richieste ai clienti di
+fiducia finiscono entro il 17-19 dicembre, dal 21 dicembre al 6 gennaio
+si chiede solo alla riconsegna o dopo un servizio appena reso (ritorno
+dal viaggio, prova catene), e il valore del mese 1 è basso per
+costruzione: si dichiara, e si misura cosa prepara per gennaio-febbraio
+(conti del risparmio, prenotazioni di primavera, clienti
+conosciuti).</p>
+<h3 id="da-migliorare-8">Da migliorare</h3>
+<ul>
+<li>Verificare con la commessa 73 se le recensioni delle prove catene
+(spesso di chi viene da fuori) aiutano “gommista” dalla cittadina o solo
+“catene da neve” dalla valle; e se il bollettino della neve sposta
+davvero la posizione nelle mattine di neve.</li>
+<li>Verificare con la commessa 74 quanti conti del risparmio diventano
+trasformazioni entro due mesi (obiettivo 1 su 4) e se le recensioni con
+i numeri vengono lette come credibili o come pubblicità.</li>
+<li>Verificare con la commessa 78 se il bollettino del rimessaggio porta
+recensioni (obiettivo 1 ogni 6 dal secondo) e posti di rimessaggio
+nuovi.</li>
+<li>Per l’app agenda: per la 73 la lista dei ritardatari e delle buste
+delle catene per targa; per la 74 lo scadenziario dei serbatoi e dei
+controlli dei 1.000 km; per la 78 il registro del rimessaggio con le
+tensioni delle batterie mese per mese e le date di rientro dai
+viaggi.</li>
+<li>Resta da preparare la carrozzeria (foto prima/dopo) e l’officina che
+fa le revisioni con molti clienti una volta l’anno; manca ancora
+un’officina di moto e scooter (a dicembre in rimessaggio, come la 78) e
+una che lavora per i noleggi a lungo termine.</li>
+</ul>
+
+<hr><p class="back">Materiale dell'esperimento raccontato nel libro <i>L'azienda che non esiste</i> di Alessandro Pezzali.</p></div></body></html>

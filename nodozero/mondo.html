@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>NodoZero - il mondo simulato</title>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f6f5f2; --surface: #ffffff; --surface-2: #efeee9; --line: #dcdad3;
+  --text: #191919; --text-2: #666666;
+  --s1: #257de0; --s2: #f47230; --focus: #191919;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #121212; --surface: #191919; --surface-2: #262626; --line: #3a3a3a;
+    --text: #efefef; --text-2: #9c9c9c;
+    --s1: #338ced; --s2: #e76624; --focus: #efefef;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 20px; }
+header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 14px; margin-bottom: 14px; }
+h1 { font-size: 22px; margin: 0; font-weight: 650; letter-spacing: -0.01em; }
+h2 { font-size: 13px; margin: 0 0 8px; font-weight: 600; }
+.tag { border: 1px solid var(--line); border-radius: 4px; padding: 1px 7px; font-size: 11px;
+  letter-spacing: 0.08em; color: var(--text-2); }
+.periodo { margin-left: auto; font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.banner { background: var(--surface); border: 2px solid var(--text); border-radius: 8px;
+  padding: 10px 14px; margin-bottom: 14px; font-weight: 600; }
+.kpis { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-bottom: 14px; }
+.kpi { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+.kpi .l { font-size: 12px; color: var(--text-2); }
+.kpi .v { font-size: 22px; font-weight: 650; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.kpi .d { font-size: 12px; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px; }
+.stack { display: grid; gap: 14px; }
+svg { display: block; width: 100%; height: auto; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12px; color: var(--text-2); margin-top: 8px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.sw.ring { background: transparent; border: 2px solid var(--text-2); }
+.sw.dia { border-radius: 0; transform: rotate(45deg); width: 7px; height: 7px; background: var(--text-2); }
+.sw.arc { border-radius: 0; height: 3px; width: 16px; background: var(--text); }
+.sw.line { border-radius: 0; height: 2px; width: 16px; }
+table { border-collapse: collapse; width: 100%; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+th, td { text-align: right; padding: 4px 6px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+th { color: var(--text-2); font-weight: 500; }
+.feed { list-style: none; margin: 0; padding: 0; max-height: 250px; overflow: auto; font-size: 13px; }
+.feed li { padding: 5px 0; border-bottom: 1px solid var(--line); display: flex; gap: 8px; }
+.feed b { flex: 0 0 68px; font-weight: 600; font-size: 12px; color: var(--text-2); }
+.dec { font-size: 12.5px; color: var(--text-2); margin: 8px 0 0; }
+.time { position: sticky; bottom: 0; background: var(--bg); padding: 10px 0 12px; margin-top: 14px;
+  display: flex; align-items: center; gap: 12px; border-top: 1px solid var(--line); }
+button { font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--line);
+  border-radius: 6px; padding: 6px 14px; cursor: pointer; min-width: 84px; }
+button:hover { border-color: var(--text-2); }
+input[type=range] { flex: 1; accent-color: var(--s1); }
+label.live { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; color: var(--text-2); white-space: nowrap; }
+#tip { position: fixed; pointer-events: none; background: var(--surface); border: 1px solid var(--line);
+  border-radius: 6px; padding: 6px 9px; font-size: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.18);
+  display: none; z-index: 5; max-width: 260px; }
+#tip b { display: block; }
+.empty { padding: 60px 20px; text-align: center; color: var(--text-2); }
+details summary { cursor: pointer; font-size: 13px; font-weight: 600; }
+.scroll { overflow-x: auto; }
+.bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+.bar button { min-width: 0; padding: 4px 12px; font-size: 13px; }
+.bar button[aria-pressed=true] { background: var(--text); color: var(--surface); border-color: var(--text); }
+.bar .cnt { margin-left: auto; font-size: 12.5px; color: var(--text-2); }
+.lav { border-bottom: 1px solid var(--line); }
+.lav summary { display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 8px 0; font-weight: 400; align-items: baseline; }
+.lav summary .n { font-weight: 600; }
+.lav summary .m { color: var(--text-2); font-size: 12.5px; }
+.lav summary .st { margin-left: auto; font-size: 12.5px; border: 1px solid var(--line); border-radius: 4px; padding: 0 7px; }
+.lav .body { padding: 2px 0 14px; display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 6px 14px; font-size: 13.5px; }
+.lav .body .k { color: var(--text-2); font-size: 12.5px; }
+.lav .body ul { margin: 0; padding-left: 18px; }
+.lav a, #tprod a { color: var(--s1); font-weight: 600; }
+.sv { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; background: var(--text-2); }
+@media (max-width: 700px) { .lav .body { grid-template-columns: 1fr; } }
+.note { font-size: 12px; color: var(--text-2); margin-top: 14px; }
+@media (max-width: 860px) { .grid { grid-template-columns: 1fr; } .kpis { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>NodoZero - il mondo simulato</h1>
+    <span class="tag">SIMULAZIONE</span>
+    <span class="periodo" id="periodo"></span>
+  </header>
+  <div id="app"></div>
+  <p class="note">Azienda, clienti, luoghi e numeri sono inventati: nessun nome indica un'attivita' esistente.
+  Questa &egrave; la registrazione dell&#39;anno simulato: usa Riproduci per rivederlo dall&#39;inizio. <a href='index.html' style='color:inherit'>Torna al laboratorio</a>.</p>
+</div>
+<div id="tip"></div>
+<script src="sim/dati-mondo.js"></script>
+<script>
+(function () {
+  var NS = "http://www.w3.org/2000/svg";
+  var app = document.getElementById("app"), tip = document.getElementById("tip");
+  var sel = 0, timer = null, live = false, built = false, firma = "";
+  var COL = { marketing: "var(--s1)", app: "var(--s2)" };
+  var vista = "mese", filtro = "tutti", aperti = {};
+  function commesse() { return (window.MONDO && window.MONDO.commesse) || {}; }
+  function sicuro(p) { return typeof p === "string" && /^[A-Za-z0-9_\-.\/ ]+$/.test(p) && p.indexOf("..") < 0 && p.charAt(0) !== "/"; }
+  function link(p, testo) {
+    if (!sicuro(p)) return h("span", "", p || "");
+    var a = h("a", "", testo); a.href = p; a.target = "_blank"; a.rel = "noopener"; return a;
+  }
+  function stato(c, M) {
+    if (c.mese_disdetta && c.mese_disdetta <= M) return "disdetta nel mese " + c.mese_disdetta;
+    if (c.mese_consegna && c.mese_consegna <= M)
+      return "consegnata nel mese " + c.mese_consegna + (c.mese_perso && c.mese_perso <= M ? ", cliente perso nel mese " + c.mese_perso : "");
+    return "in lavorazione";
+  }
+  function drawLavori(m) {
+    var C = commesse(), M = m.mese, bar = document.getElementById("barlav"), box = document.getElementById("lavori");
+    bar.textContent = ""; box.textContent = "";
+    function btn(testo, attivo, fn) {
+      var b = h("button", "", testo); b.setAttribute("aria-pressed", attivo ? "true" : "false");
+      b.addEventListener("click", function () { fn(); render(); }); bar.appendChild(b);
+    }
+    btn("Di questo mese", vista === "mese", function () { vista = "mese"; });
+    btn("Tutti fino a qui", vista === "tutti", function () { vista = "tutti"; });
+    bar.appendChild(h("span", "m", "\u00a0"));
+    ["tutti", "app", "marketing", "consulenza"].forEach(function (s) {
+      btn(s === "tutti" ? "Ogni servizio" : s, filtro === s, function () { filtro = s; });
+    });
+    var ids = Object.keys(C).map(Number).filter(function (id) {
+      var c = C[id];
+      if (c.mese_vendita > M) return false;
+      if (filtro !== "tutti" && c.servizio !== filtro) return false;
+      if (vista === "tutti" || aperti[id]) return true;
+      return c.mese_vendita === M || c.mese_consegna === M || c.mese_disdetta === M;
+    }).sort(function (a, b) { return b - a; });
+    bar.appendChild(h("span", "cnt", ids.length + (ids.length === 1 ? " lavoro" : " lavori")));
+    if (!ids.length) { box.appendChild(h("p", "dec", "Nessun lavoro venduto o consegnato in questo mese.")); return; }
+    ids.forEach(function (id) {
+      var c = C[id], fatto = c.mese_consegna && c.mese_consegna <= M;
+      var d = h("details", "lav"); d.id = "lav-" + id; if (aperti[id]) d.open = true;
+      d.addEventListener("toggle", function () { if (d.open) aperti[id] = 1; else delete aperti[id]; });
+      var s = h("summary");
+      var nome = h("span", "n"); var pall = h("i", "sv"); if (COL[c.servizio]) pall.style.background = COL[c.servizio];
+      nome.appendChild(pall); nome.appendChild(document.createTextNode(c.nome));
+      s.appendChild(nome);
+      s.appendChild(h("span", "m", c.servizio + " \u00b7 " + c.settore.replace(/_/g, " ") + " \u00b7 " + c.regione));
+      s.appendChild(h("span", "st", stato(c, M)));
+      d.appendChild(s);
+      var b = h("div", "body");
+      function riga(k, v) { b.appendChild(h("div", "k", k)); if (typeof v === "string") b.appendChild(h("div", "", v)); else b.appendChild(v); }
+      riga("Il problema", c.problema);
+      riga("Cosa ha chiesto", c.richiesta);
+      riga("Come e' arrivato", "Venduto nel mese " + c.mese_vendita + " tramite " + c.canale + ". " +
+        (c.prezzo ? euro(c.prezzo) + " una tantum" : "") + (c.prezzo && c.canone ? " piu' " : "") + (c.canone ? euro(c.canone) + " al mese" : "") +
+        ", " + c.ore + " ore di lavoro previste.");
+      if (fatto) {
+        riga("Cosa e' stato fatto", c.soluzione);
+        riga("Su misura per lui", c.personalizzazione);
+        var ul = h("ul");
+        Object.keys(c.ruoli || {}).forEach(function (r) {
+          var li = h("li"); var bb = h("b", "", r + ": "); li.appendChild(bb); li.appendChild(document.createTextNode(c.ruoli[r])); ul.appendChild(li);
+        });
+        riga("Chi ci ha lavorato", ul);
+        var w = h("div"); w.appendChild(link(c.file, "Apri il lavoro prodotto")); w.appendChild(h("span", "m", "  " + c.file));
+        riga("Il risultato", w);
+      } else if (!(c.mese_disdetta && c.mese_disdetta <= M)) {
+        riga("Cosa e' stato fatto", "Non ancora consegnato in questo mese.");
+      }
+      d.appendChild(b); box.appendChild(d);
+    });
+  }
+  function drawProdotti(m) {
+    var C = commesse(), M = m.mese, per = {}, tp = document.getElementById("tprod");
+    Object.keys(C).forEach(function (id) {
+      var c = C[id];
+      if (!c.mese_consegna || c.mese_consegna > M || !c.file) return;
+      var p = per[c.file] = per[c.file] || { tipo: c.codice, n: 0, primo: c.mese_consegna, serv: c.servizio };
+      p.n++; p.primo = Math.min(p.primo, c.mese_consegna);
+    });
+    tp.innerHTML = "<tr><th>Prodotto</th><th style='text-align:left'>Tipo di problema</th><th style='text-align:left'>Servizio</th><th>Clienti serviti</th><th>Primo uso</th></tr>";
+    var files = Object.keys(per).sort(function (a, b) { return per[b].n - per[a].n; });
+    if (!files.length) { var r0 = h("tr"); var td0 = h("td", "", "Ancora nessun lavoro consegnato."); td0.colSpan = 5; r0.appendChild(td0); tp.appendChild(r0); }
+    files.forEach(function (f) {
+      var p = per[f], row = h("tr"), td = h("td"); td.appendChild(link(f, f)); row.appendChild(td);
+      [p.tipo, p.serv].forEach(function (v) { var x = h("td", "", v); x.style.textAlign = "left"; row.appendChild(x); });
+      row.appendChild(h("td", "", String(p.n))); row.appendChild(h("td", "", "mese " + p.primo)); tp.appendChild(row);
+    });
+  }
+  var CODICI = { "Valle d'Aosta": "VDA", "Piemonte": "PIE", "Lombardia": "LOM", "Trentino-Alto Adige": "TAA",
+    "Veneto": "VEN", "Friuli-Venezia Giulia": "FVG", "Liguria": "LIG", "Emilia-Romagna": "EMR", "Toscana": "TOS",
+    "Marche": "MAR", "Umbria": "UMB", "Lazio": "LAZ", "Abruzzo": "ABR", "Molise": "MOL", "Campania": "CAM",
+    "Puglia": "PUG", "Basilicata": "BAS", "Calabria": "CAL", "Sicilia": "SIC", "Sardegna": "SAR" };
+
+  function el(tag, attrs, text) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function h(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function euro(n) { return Math.round(n).toLocaleString("it-IT") + " €"; }
+  function num(n) { return Math.round(n).toLocaleString("it-IT"); }
+  function showTip(ev, title, lines) {
+    tip.textContent = "";
+    tip.appendChild(h("b", "", title));
+    lines.forEach(function (l) { tip.appendChild(h("div", "", l)); });
+    tip.style.display = "block";
+    var x = ev.clientX + 14, y = ev.clientY + 14;
+    if (x + 270 > window.innerWidth) x = ev.clientX - 270;
+    if (y + 120 > window.innerHeight) y = ev.clientY - 110;
+    tip.style.left = Math.max(4, x) + "px"; tip.style.top = Math.max(4, y) + "px";
+  }
+  function hideTip() { tip.style.display = "none"; }
+  function storia() { return (window.MONDO && window.MONDO.storia) || []; }
+  function costi(k) { return k.provvigioni + k.costo_ore_extra + k.costi_struttura + k.imposte; }
+
+  function build() {
+    app.textContent = "";
+    app.innerHTML =
+      '<div id="banner"></div>' +
+      '<div class="kpis" id="kpis"></div>' +
+      '<div class="grid">' +
+        '<div class="stack">' +
+          '<div class="card"><h2>Italia: clienti, segnalatori e concorrenza</h2><svg id="map" viewBox="0 0 100 118" role="img" aria-label="Mappa schematica delle regioni con i clienti attivi"></svg>' +
+            '<div class="legend">' +
+              '<span><i class="sw" style="background:var(--s1)"></i>cliente marketing</span>' +
+              '<span><i class="sw" style="background:var(--s2)"></i>cliente app</span>' +
+              '<span><i class="sw ring"></i>cliente insoddisfatto (sotto 50)</span>' +
+              '<span><i class="sw dia"></i>segnalatore</span>' +
+              '<span><i class="sw arc"></i>arco esterno: pressione dei concorrenti</span>' +
+            '</div>' +
+            '<p class="dec">Il cerchio di ogni regione e\' proporzionale al suo mercato. Bordo marcato e sigla in grassetto: regione su cui l\'azienda sta lavorando questo mese.</p></div>' +
+          '<div class="card"><h2>Regioni attive</h2><div class="scroll"><table id="treg"></table></div></div>' +
+        '</div>' +
+        '<div class="stack">' +
+          '<div class="card"><h2>Cassa (euro)</h2><svg id="c1" viewBox="0 0 520 170"></svg></div>' +
+          '<div class="card"><h2>Entrate e uscite del mese (euro)</h2><svg id="c2" viewBox="0 0 520 170"></svg>' +
+            '<div class="legend"><span><i class="sw line" style="background:var(--s1)"></i>entrate</span>' +
+            '<span><i class="sw line" style="background:var(--s2)"></i>uscite (costi e imposte)</span></div></div>' +
+          '<div class="card"><h2 id="hcron">Cronaca del mese</h2><ul class="feed" id="feed"></ul><p class="dec" id="dec"></p></div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="card" style="margin-top:14px" id="cardlav"><h2>Lavori: cosa hanno chiesto i clienti e cosa e\' stato fatto</h2>' +
+        '<div class="bar" id="barlav"></div><div id="lavori"></div></div>' +
+      '<div class="card" style="margin-top:14px"><h2>Prodotti realizzati finora</h2><p class="dec" style="margin:0 0 8px">Ogni prodotto e\' un file vero nella cartella: clicca per aprirlo. Lo stesso prodotto viene adattato a piu\' clienti con lo stesso problema.</p><div class="scroll"><table id="tprod"></table></div></div>' +
+      '<div class="card" style="margin-top:14px"><details><summary>Tutti i mesi in tabella</summary><div class="scroll"><table id="tmesi"></table></div></details></div>' +
+      '<div class="time"><button id="play">Riproduci</button>' +
+        '<input type="range" id="sl" min="0" max="0" step="1" aria-label="Mese mostrato">' +
+        '<label class="live" style="display:none"><input type="checkbox" id="live"> segui in diretta</label></div>';
+    document.getElementById("sl").addEventListener("input", function () {
+      setLive(false); stop(); sel = +this.value; render();
+    });
+    document.getElementById("play").addEventListener("click", function () {
+      if (timer) { stop(); return; }
+      setLive(false);
+      if (sel >= storia().length - 1) sel = 0; else sel++;
+      render();
+      this.textContent = "Pausa";
+      timer = setInterval(function () {
+        if (sel >= storia().length - 1) { stop(); return; }
+        sel++; render();
+      }, 1100);
+    });
+    document.getElementById("live").addEventListener("change", function () {
+      live = this.checked;
+      if (live) { stop(); sel = storia().length - 1; render(); }
+    });
+    built = true;
+  }
+  function stop() {
+    if (timer) clearInterval(timer);
+    timer = null;
+    var b = document.getElementById("play"); if (b) b.textContent = "Riproduci";
+  }
+  function setLive(v) { live = v; var c = document.getElementById("live"); if (c) c.checked = v; }
+
+  function kpi(label, value, delta) {
+    var d = h("div", "kpi");
+    d.appendChild(h("div", "l", label));
+    d.appendChild(h("div", "v", value));
+    d.appendChild(h("div", "d", delta || " "));
+    return d;
+  }
+  function delta(a, b, fmt) {
+    if (b == null) return "";
+    var x = a - b;
+    if (Math.abs(x) < 0.05) return "invariato";
+    return (x > 0 ? "+" : "−") + fmt(Math.abs(x)) + " sul mese prima";
+  }
+
+  function drawMap(m) {
+    var svg = document.getElementById("map");
+    svg.textContent = "";
+    var R = window.MONDO.regioni, perReg = {};
+    m.clienti.forEach(function (c) { (perReg[c[2]] = perReg[c[2]] || []).push(c); });
+    Object.keys(R).forEach(function (nome) {
+      var r = R[nome], rad = 2.0 * Math.sqrt(r.peso), focus = m.focus.regioni.indexOf(nome) >= 0;
+      var g = el("g", {});
+      var cl = perReg[nome] || [], sg = m.segnalatori[nome] || 0, pr = m.pressione[nome] || 0;
+      g.appendChild(el("circle", { cx: r.x, cy: r.y, r: rad, fill: "var(--surface-2)",
+        stroke: focus ? "var(--focus)" : "var(--line)", "stroke-width": focus ? 0.5 : 0.3 }));
+      if (pr > 0.01) {
+        var rr = rad + 1.3, circ = 2 * Math.PI * rr, frac = Math.min(1, pr / 0.5);
+        g.appendChild(el("circle", { cx: r.x, cy: r.y, r: rr, fill: "none", stroke: "var(--text)",
+          "stroke-width": 0.7, "stroke-dasharray": (circ * frac) + " " + circ,
+          transform: "rotate(-90 " + r.x + " " + r.y + ")", "stroke-linecap": "round" }));
+      }
+      for (var i = 0; i < sg; i++) {
+        var a = -Math.PI / 2 + 2 * Math.PI * i / Math.max(sg, 12);
+        var sx = r.x + rad * Math.cos(a), sy = r.y + rad * Math.sin(a);
+        g.appendChild(el("rect", { x: sx - 0.45, y: sy - 0.45, width: 0.9, height: 0.9, fill: "var(--text-2)",
+          stroke: "var(--surface)", "stroke-width": 0.15, transform: "rotate(45 " + sx + " " + sy + ")" }));
+      }
+      var passo = Math.min(0.78, (rad - 0.9) / Math.sqrt(Math.max(cl.length, 1)));
+      cl.forEach(function (c, i) {
+        var ang = i * 2.39996, d = passo * Math.sqrt(i + 0.5);
+        var x = r.x + d * Math.cos(ang), y = r.y + d * Math.sin(ang);
+        var triste = c[5] < 50, nuovo = c[7] === m.mese;
+        var dot = el("circle", { cx: x, cy: y, r: nuovo ? 0.62 : 0.5,
+          fill: triste ? "var(--surface-2)" : COL[c[4]], stroke: triste ? COL[c[4]] : "var(--surface)",
+          "stroke-width": triste ? 0.22 : 0.12 });
+        dot.addEventListener("mousemove", function (ev) {
+          ev.stopPropagation();
+          showTip(ev, c[1], [nome + " · " + c[3].replace("_", " "), "Servizio: " + c[4] + ", " + euro(c[6]) + " al mese",
+            "Soddisfazione: " + c[5] + " su 100", "Cliente dal mese " + c[7], "Clicca per vedere il lavoro fatto"]);
+        });
+        dot.addEventListener("mouseleave", hideTip);
+        dot.style.cursor = "pointer";
+        dot.addEventListener("click", function (ev) {
+          ev.stopPropagation(); hideTip(); aperti[c[0]] = 1; filtro = "tutti"; render();
+          var e = document.getElementById("lav-" + c[0]); if (e) e.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+        g.appendChild(dot);
+      });
+      var lab = el("text", { x: r.x, y: r.y - rad - (pr > 0.01 ? 2.4 : 1.2), "text-anchor": "middle",
+        "font-size": 2.1, fill: focus || cl.length ? "var(--text)" : "var(--text-2)",
+        "font-weight": focus ? 700 : 400 }, CODICI[nome] + (cl.length ? " " + cl.length : ""));
+      g.appendChild(lab);
+      g.addEventListener("mousemove", function (ev) {
+        showTip(ev, nome, ["Clienti attivi: " + cl.length, "Acquisiti: " + (m.acquisiti[nome] || 0) + " su " + r.potenziale + " possibili",
+          "Segnalatori: " + sg + " su " + r.tetto_segnalatori, "Pressione concorrenti: " + Math.round(pr * 100) + "% (massimo 50%)"]);
+      });
+      g.addEventListener("mouseleave", hideTip);
+      svg.appendChild(g);
+    });
+  }
+
+  function chart(id, series, cur) {
+    var svg = document.getElementById(id);
+    svg.textContent = "";
+    var S = storia(), n = S.length, W = 520, H = 170, L = 46, Rm = 64, T = 10, B = 24;
+    var all = []; series.forEach(function (s) { all = all.concat(s.v); });
+    var lo = Math.min(0, Math.min.apply(null, all)), hi = Math.max(1, Math.max.apply(null, all));
+    var step = Math.pow(10, Math.floor(Math.log10((hi - lo) / 3 || 1)));
+    [5, 2, 1].forEach(function (k) { if ((hi - lo) / (step * k) >= 3) { step = step * k; } });
+    lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step;
+    function X(i) { return n === 1 ? L + (W - L - Rm) / 2 : L + (W - L - Rm) * i / (n - 1); }
+    function Y(v) { return T + (H - T - B) * (1 - (v - lo) / (hi - lo)); }
+    for (var t = lo; t <= hi + 1e-9; t += step) {
+      svg.appendChild(el("line", { x1: L, x2: W - Rm, y1: Y(t), y2: Y(t), stroke: t === 0 ? "var(--text-2)" : "var(--line)", "stroke-width": 1 }));
+      svg.appendChild(el("text", { x: L - 6, y: Y(t) + 4, "text-anchor": "end", "font-size": 11, fill: "var(--text-2)" },
+        Math.abs(t) >= 1000 ? (t / 1000).toLocaleString("it-IT") + " mila" : String(t)));
+    }
+    var ogni = Math.max(1, Math.ceil(n / 8));
+    for (var i = 0; i < n; i += ogni) {
+      svg.appendChild(el("text", { x: X(i), y: H - 6, "text-anchor": "middle", "font-size": 11, fill: "var(--text-2)" }, "m" + S[i].mese));
+    }
+    svg.appendChild(el("line", { x1: X(cur), x2: X(cur), y1: T, y2: H - B, stroke: "var(--text-2)", "stroke-width": 1, "stroke-dasharray": "3 3" }));
+    var ends = [];
+    series.forEach(function (s) {
+      var d = s.v.map(function (v, i) { return (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(v).toFixed(1); }).join(" ");
+      svg.appendChild(el("path", { d: d, fill: "none", stroke: s.c, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }));
+      svg.appendChild(el("circle", { cx: X(cur), cy: Y(s.v[cur]), r: 4, fill: s.c, stroke: "var(--surface)", "stroke-width": 2 }));
+      ends.push({ y: Y(s.v[n - 1]), name: s.n });
+    });
+    ends.sort(function (a, b) { return a.y - b.y; });
+    for (var j = 1; j < ends.length; j++) if (ends[j].y - ends[j - 1].y < 13) ends[j].y = ends[j - 1].y + 13;
+    ends.forEach(function (e) {
+      svg.appendChild(el("text", { x: W - Rm + 8, y: e.y + 4, "font-size": 11, fill: "var(--text)" }, e.name));
+    });
+    var hit = el("rect", { x: L, y: T, width: W - L - Rm, height: H - T - B, fill: "transparent" });
+    function idx(ev) {
+      var b = svg.getBoundingClientRect(), px = (ev.clientX - b.left) / b.width * W;
+      return Math.max(0, Math.min(n - 1, Math.round((px - L) / ((W - L - Rm) / Math.max(1, n - 1)))));
+    }
+    hit.addEventListener("mousemove", function (ev) {
+      var i = idx(ev);
+      showTip(ev, "Mese " + S[i].mese + " · " + S[i].periodo, series.map(function (s) { return s.n + ": " + euro(s.v[i]); }));
+    });
+    hit.addEventListener("mouseleave", hideTip);
+    hit.addEventListener("click", function (ev) { setLive(false); stop(); sel = idx(ev); render(); });
+    hit.style.cursor = "pointer";
+    svg.appendChild(hit);
+  }
+
+  function render() {
+    var S = storia();
+    if (!S.length) {
+      built = false;
+      document.getElementById("periodo").textContent = "mese 0";
+      app.textContent = "";
+      var e = h("div", "card empty");
+      e.appendChild(h("p", "", "La simulazione e' al mese 0: il mondo e' ancora vuoto."));
+      e.appendChild(h("p", "", "Avvia Claude Code nella cartella e chiedi di eseguire i mesi. Questa pagina si riempira' da sola."));
+      app.appendChild(e);
+      return;
+    }
+    if (!built) build();
+    sel = Math.max(0, Math.min(S.length - 1, sel));
+    var m = S[sel], k = m.kpi, p = sel ? S[sel - 1].kpi : null;
+    document.getElementById("periodo").textContent = "Mese " + m.mese + " · " + m.periodo;
+    var sl = document.getElementById("sl"); sl.max = S.length - 1; sl.value = sel;
+    var bn = document.getElementById("banner"); bn.textContent = "";
+    if (m.fallita) bn.appendChild(h("div", "banner", "L'azienda simulata ha chiuso in questo mese: cassa in rosso per due mesi di fila."));
+    else if (k.cassa < 0) bn.appendChild(h("div", "banner", "Attenzione: cassa in rosso. Un altro mese cosi' e l'azienda chiude."));
+
+    var K = document.getElementById("kpis"); K.textContent = "";
+    K.appendChild(kpi("Cassa", euro(k.cassa), delta(k.cassa, p && p.cassa, euro)));
+    K.appendChild(kpi("Canoni mensili", euro(k.canoni_attivi), delta(k.canoni_attivi, p && p.canoni_attivi, euro)));
+    K.appendChild(kpi("Clienti attivi", num(k.clienti_attivi), delta(k.clienti_attivi, p && p.clienti_attivi, num)));
+    K.appendChild(kpi("Segnalatori", num(k.segnalatori), delta(k.segnalatori, p && p.segnalatori, num)));
+    K.appendChild(kpi("Reputazione", k.reputazione + " su 100", delta(k.reputazione, p && p.reputazione, function (x) { return x.toFixed(1); })));
+    K.appendChild(kpi("Ore di lavoro al mese", num(k.ore_capacita), k.costo_ore_extra ? "ore extra: " + euro(k.costo_ore_extra) : "solo ore gratuite"));
+
+    drawMap(m);
+    chart("c1", [{ n: "cassa", c: "var(--s1)", v: S.map(function (x) { return x.kpi.cassa; }) }], sel);
+    chart("c2", [{ n: "entrate", c: "var(--s1)", v: S.map(function (x) { return x.kpi.ricavi; }) },
+                 { n: "uscite", c: "var(--s2)", v: S.map(function (x) { return costi(x.kpi); }) }], sel);
+
+    var R = window.MONDO.regioni, tr = document.getElementById("treg"), per = {};
+    m.clienti.forEach(function (c) { per[c[2]] = (per[c[2]] || 0) + 1; });
+    tr.innerHTML = "<tr><th>Regione</th><th>Clienti</th><th>Acquisiti / possibili</th><th>Segnalatori / tetto</th><th>Concorrenza</th></tr>";
+    Object.keys(R).filter(function (r) { return per[r] || m.segnalatori[r] || m.acquisiti[r] || m.focus.regioni.indexOf(r) >= 0; })
+      .sort(function (a, b) { return (per[b] || 0) - (per[a] || 0); })
+      .forEach(function (r) {
+        var row = h("tr");
+        [r, per[r] || 0, (m.acquisiti[r] || 0) + " / " + R[r].potenziale, (m.segnalatori[r] || 0) + " / " + R[r].tetto_segnalatori,
+          Math.round((m.pressione[r] || 0) * 100) + "%"].forEach(function (v) { row.appendChild(h("td", "", String(v))); });
+        tr.appendChild(row);
+      });
+
+    document.getElementById("hcron").textContent = "Cronaca di " + m.periodo;
+    var f = document.getElementById("feed"); f.textContent = "";
+    var NOMI = { vendita: "Vendita", consegna: "Consegna", perso: "Perso", disdetta: "Disdetta", evento: "Evento" };
+    var righe = m.cronaca.slice();
+    righe.push({ tipo: "mese", testo: "Consegnate " + k.consegne + " commesse, " + k.commesse_in_coda + " ancora in coda. Entrate " + euro(k.ricavi) + ", uscite " + euro(costi(k)) + "." });
+    righe.forEach(function (c) {
+      var li = h("li"); li.appendChild(h("b", "", NOMI[c.tipo] || "Mese")); li.appendChild(h("span", "", c.testo)); f.appendChild(li);
+    });
+    drawLavori(m); drawProdotti(m);
+    document.getElementById("dec").textContent = "Decisioni: settori " + m.focus.settori.join(", ").replace(/_/g, " ") +
+      " · prezzi marketing ×" + m.prezzi.marketing + ", app ×" + m.prezzi.app + ", consulenza ×" + m.prezzi.consulenza +
+      " · provvigione " + m.provvigione + "% · ore extra " + num(m.ore_extra);
+
+    var tm = document.getElementById("tmesi");
+    tm.innerHTML = "<tr><th>Mese</th><th>Lead</th><th>Vendite</th><th>Clienti</th><th>Segnalatori</th><th>Entrate</th><th>Uscite</th><th>Cassa</th><th>Reputazione</th><th>In coda</th><th>Disdette</th></tr>";
+    S.forEach(function (x) {
+      var q = x.kpi, row = h("tr");
+      [x.mese + " " + x.periodo, q.lead, q.vendite, q.clienti_attivi, q.segnalatori, euro(q.ricavi), euro(costi(q)), euro(q.cassa),
+        q.reputazione, q.commesse_in_coda, q.commesse_disdette].forEach(function (v) { row.appendChild(h("td", "", String(v))); });
+      tm.appendChild(row);
+    });
+  }
+
+  function ricarica() {
+    var s = document.createElement("script");
+    s.src = "sim/dati-mondo.js?t=" + Date.now();
+    s.onload = function () {
+      var S = storia(), f = S.length + ":" + (S.length ? S[S.length - 1].kpi.cassa : "");
+      if (f !== firma) { firma = f; if (live) sel = S.length - 1; if (!timer) render(); }
+      s.remove();
+    };
+    s.onerror = function () { s.remove(); };
+    document.head.appendChild(s);
+  }
+
+  var S0 = storia();
+  firma = S0.length + ":" + (S0.length ? S0[S0.length - 1].kpi.cassa : "");
+  sel = S0.length - 1;
+  render();
+  /* registrazione: nessun aggiornamento dal vivo */
+})();
+</script>
+</body>
+</html>

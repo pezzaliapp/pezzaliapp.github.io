@@ -1,0 +1,2228 @@
+<!DOCTYPE html>
+<!-- SIMULAZIONE - prodotto dimostrativo di NodoZero (azienda fittizia). App prenotazioni tavoli, versione 3. Dati e nomi inventati. -->
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7a2e2e">
+<title>Prenotazioni</title>
+<style>
+:root{--bordo:#7a2e2e;--bordo2:#5c2020;--crema:#faf6f0;--carta:#fff;--testo:#2b2320;--grigio:#756a63;--linea:#e6ddd3;
+--verde:#2f7d4a;--verdech:#e3f3e8;--rosso:#b3261e;--rossoch:#fbe5e3;--blu:#245a8d;--bluch:#e2edf8;--giallo:#8a5a00;--giallch:#fff3d6}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--crema);color:var(--testo);font-size:16px;line-height:1.35;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+.simulazione{background:#222;color:#ffd54f;font-size:13px;text-align:center;padding:6px 10px;font-weight:600}
+header{background:var(--bordo);color:#fff;padding:10px 12px;display:flex;gap:8px;align-items:center;position:sticky;top:0;z-index:20;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+header .titolo{flex:1;min-width:0}
+header h1{font-size:18px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header .luogo{font-size:12px;opacity:.85}
+header button{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:10px;min-height:44px;padding:6px 10px;font-size:14px;font-weight:600}
+header button.persa{background:#fff;color:var(--rosso);border-color:#fff}
+main{max-width:760px;margin:0 auto;padding:12px}
+h2{font-size:18px;margin:16px 0 8px}
+h3{font-size:16px;margin:12px 0 6px}
+button,select,input,textarea{font:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--linea);background:var(--carta);color:var(--testo);font-weight:600;text-decoration:none;cursor:pointer}
+.btn.pri{background:var(--bordo);border-color:var(--bordo);color:#fff}
+.btn.ver{background:var(--verde);border-color:var(--verde);color:#fff}
+.btn.ros{color:var(--rosso);border-color:#e9b9b5}
+.btn.blu{color:var(--blu);border-color:#b8cfe6}
+.btn.picc{min-height:38px;padding:6px 10px;font-size:14px}
+.btn.larga{width:100%}
+.btn:disabled{opacity:.45}
+.riga{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.riga>.cresce{flex:1;min-width:0}
+.card{background:var(--carta);border:1px solid var(--linea);border-radius:12px;padding:12px;margin:8px 0}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.stat{background:var(--carta);border:1px solid var(--linea);border-radius:12px;padding:10px}
+.stat b{display:block;font-size:22px}
+.stat span{font-size:13px;color:var(--grigio)}
+.barra{height:8px;background:var(--linea);border-radius:4px;overflow:hidden;margin-top:6px}
+.barra i{display:block;height:100%;background:var(--bordo)}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+input[type=text],input[type=tel],input[type=date],input[type=number],input[type=time],input[type=search],select,textarea{width:100%;min-height:48px;padding:10px 12px;border:1px solid #cfc4b8;border-radius:10px;background:#fff;font-size:17px;color:var(--testo)}
+textarea{min-height:70px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.scorri{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+.chip{min-height:42px;min-width:48px;padding:6px 12px;border-radius:21px;border:1px solid #cfc4b8;background:#fff;font-weight:600;white-space:nowrap;cursor:pointer;color:var(--testo)}
+.chip.on{background:var(--bordo);border-color:var(--bordo);color:#fff}
+.chip.ok{border-color:#9fd0ae}
+.chip.pieno{background:#f1ece6;color:#a59a91;text-decoration:line-through}
+.chip.pieno.on{background:#7d6d66;color:#fff;text-decoration:none}
+.chip.passato{opacity:.6}
+.persone{display:flex;align-items:center;gap:10px}
+.persone .num{font-size:30px;font-weight:700;min-width:48px;text-align:center}
+.persone .btn{min-width:56px;font-size:24px}
+.proposta{border-radius:12px;padding:12px;margin-top:12px;border:1px solid var(--linea)}
+.proposta.ok{background:var(--verdech);border-color:#9fd0ae}
+.proposta.ko{background:var(--rossoch);border-color:#e9b9b5}
+.proposta.avv{background:var(--giallch);border-color:#ecd08f}
+.pren{border-left:6px solid var(--bordo)}
+.pren.s-arrivata{border-left-color:var(--blu)}
+.pren.s-noshow{border-left-color:var(--giallo);opacity:.8}
+.pren.s-cancellata{border-left-color:#bbb;opacity:.6}
+.pren.evid{box-shadow:0 0 0 3px #e7b04a}
+.pren .r1{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.pren .ora{font-size:20px;font-weight:700}
+.pren .nome{font-size:18px;font-weight:600;flex:1;min-width:120px}
+.pren .tav{font-weight:700;background:#f3ebe2;border-radius:8px;padding:2px 8px}
+.pren .dett{font-size:14px;color:var(--grigio);margin-top:4px}
+.pren .nota{font-size:14px;background:var(--giallch);border-radius:8px;padding:4px 8px;margin-top:6px;display:inline-block}
+.pren .azioni{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.badge{display:inline-block;font-size:12px;font-weight:700;border-radius:10px;padding:2px 8px;background:#eee;color:#555}
+.badge.confermata{background:#f3e3e3;color:var(--bordo)}
+.badge.arrivata{background:var(--bluch);color:var(--blu)}
+.badge.noshow{background:var(--giallch);color:var(--giallo)}
+.badge.cancellata{background:#eee;color:#777}
+.avviso{color:var(--rosso);font-size:14px;font-weight:600;margin-top:6px}
+.mappa{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:8px}
+.tavolo{border-radius:12px;border:2px solid #9fd0ae;background:var(--verdech);padding:8px;min-height:84px;text-align:left;cursor:pointer;font-size:13px;color:var(--testo)}
+.tavolo b{font-size:17px;display:block}
+.tavolo.occ{border-color:#e0a19b;background:var(--rossoch)}
+.tavolo.arr{border-color:#93b6da;background:var(--bluch)}
+.tavolo.spost{border-style:dashed;border-color:var(--rosso)}
+.tavolo.chiuso{border-color:#cfc4b8;background:#eee8e1;color:#8a7f77;cursor:default}
+.tavolo .chi{font-weight:600;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.leg{font-size:12px;color:var(--grigio);margin-top:6px}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin:0 4px 0 8px;vertical-align:middle}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--linea);display:grid;grid-template-columns:repeat(5,1fr);z-index:20;padding-bottom:env(safe-area-inset-bottom)}
+nav button{background:none;border:0;min-height:62px;font-size:13px;font-weight:600;color:var(--grigio);position:relative;padding:6px 2px}
+nav button .ic{display:block;font-size:20px;line-height:1.1}
+nav button.on{color:var(--bordo)}
+nav button.on::after{content:"";position:absolute;left:20%;right:20%;top:0;height:3px;background:var(--bordo);border-radius:0 0 3px 3px}
+nav .nb{position:absolute;top:4px;right:calc(50% - 26px);background:var(--rosso);color:#fff;border-radius:9px;font-size:11px;min-width:18px;padding:1px 5px}
+table{border-collapse:collapse;width:100%;font-size:14px;background:#fff}
+th,td{padding:8px 6px;border-bottom:1px solid var(--linea);text-align:right}
+th:first-child,td:first-child{text-align:left}
+tr.oggi td{background:#fdf2e3;font-weight:700}
+.minibar{display:inline-block;height:8px;background:var(--bordo);border-radius:4px;vertical-align:middle;margin-right:4px}
+.vuoto{color:var(--grigio);text-align:center;padding:20px}
+.tavrow{display:grid;grid-template-columns:1fr 1fr 2fr auto;gap:6px;align-items:center;margin:6px 0}
+.tavrow input{min-height:44px;font-size:16px;padding:8px}
+.piccolo{font-size:13px;color:var(--grigio)}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;z-index:50}
+#modal.aperto{display:flex}
+#modal .box{background:#fff;width:100%;max-width:560px;border-radius:16px 16px 0 0;padding:16px;max-height:90vh;overflow:auto;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+#toast{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto;background:#2b2320;color:#fff;border-radius:12px;padding:12px 14px;display:none;z-index:60;align-items:center;gap:10px}
+#toast.vis{display:flex}
+#toast span{flex:1}
+#toast button{background:#fff;color:var(--testo);border:0;border-radius:8px;min-height:38px;padding:6px 10px;font-weight:700}
+nav.sei{grid-template-columns:repeat(6,1fr)}
+nav.sei button{font-size:12px}
+.fascia{display:grid;grid-template-columns:54px 1fr 58px;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--linea);font-size:14px;width:100%;background:none;border-left:0;border-right:0;border-top:0;text-align:left;color:var(--testo);cursor:pointer}
+.fascia b{font-size:15px}
+.fascia .barra{margin-top:0;display:block}
+.fascia .chi{display:block;font-size:12px;color:var(--grigio);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}
+.fascia .num{text-align:right;font-weight:700}
+.fascia.piena .barra i{background:var(--giallo)}
+.fascia.oltre .barra i{background:var(--rosso)}
+.fascia.oltre .num{color:var(--rosso)}
+@media (min-width:600px){.stats{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<div class="simulazione">SIMULAZIONE - prodotto dimostrativo di NodoZero (azienda fittizia)</div>
+<header>
+  <div class="titolo"><h1 id="nomeLocale">Prenotazioni</h1><div class="luogo" id="luogoLocale"></div></div>
+  <button class="persa" data-az="apri-persa" title="Annota un numero da richiamare">Tel. persa</button>
+  <button data-az="vista" data-v="impostazioni" title="Sala, orari e backup">Sala</button>
+</header>
+<main id="main"></main>
+<nav id="nav">
+  <button data-az="vista" data-v="serata"><span class="ic">&#9776;</span>Serata</button>
+  <button data-az="vista" data-v="nuova"><span class="ic">&#65291;</span>Nuova</button>
+  <button data-az="vista" data-v="attesa"><span class="ic">&#8987;&#xFE0E;</span>Attesa<span class="nb" id="nbAttesa" hidden></span></button>
+  <button data-az="vista" data-v="richiami"><span class="ic">&#9742;&#xFE0E;</span>Richiami<span class="nb" id="nbRichiami" hidden></span></button>
+  <button data-az="vista" data-v="asporto" id="navAsporto" hidden><span class="ic">&#9684;</span>Asporto<span class="nb" id="nbAsporto" hidden></span></button>
+  <button data-az="vista" data-v="riepilogo"><span class="ic">&#9636;</span>Riepilogo</button>
+</nav>
+<div id="modal"><div class="box" id="modalBox"></div></div>
+<div id="toast"><span id="toastTesto"></span><button id="toastAz" hidden></button></div>
+<input type="file" id="fileImporta" accept="application/json,.json" hidden>
+<noscript><p style="padding:16px">Per usare l'app serve JavaScript attivo nel browser.</p></noscript>
+<script>
+/*CONFIG-INIZIO*/
+const CONFIG = {
+ "attivita": "Osteria Dimostrativa",
+ "luogo": "Italia",
+ "telefonoLocale": "0000 000 000",
+ "chiaveArchivio": "nz-prenotazioni-demo",
+ "messaggioFirma": "A presto!",
+ "durata": 120,
+ "orari": {
+  "inizio": "19:00",
+  "fine": "22:30",
+  "passo": 30
+ },
+ "tavoli": [
+  {
+   "numero": "1",
+   "posti": 2,
+   "zona": "Sala"
+  },
+  {
+   "numero": "2",
+   "posti": 2,
+   "zona": "Sala"
+  },
+  {
+   "numero": "3",
+   "posti": 2,
+   "zona": "Sala"
+  },
+  {
+   "numero": "4",
+   "posti": 2,
+   "zona": "Sala"
+  },
+  {
+   "numero": "5",
+   "posti": 4,
+   "zona": "Sala"
+  },
+  {
+   "numero": "6",
+   "posti": 4,
+   "zona": "Sala"
+  },
+  {
+   "numero": "7",
+   "posti": 4,
+   "zona": "Sala"
+  },
+  {
+   "numero": "8",
+   "posti": 4,
+   "zona": "Sala"
+  },
+  {
+   "numero": "9",
+   "posti": 4,
+   "zona": "Sala"
+  },
+  {
+   "numero": "10",
+   "posti": 4,
+   "zona": "Sala"
+  },
+  {
+   "numero": "11",
+   "posti": 4,
+   "zona": "Sala"
+  },
+  {
+   "numero": "12",
+   "posti": 6,
+   "zona": "Saletta"
+  },
+  {
+   "numero": "13",
+   "posti": 6,
+   "zona": "Saletta"
+  },
+  {
+   "numero": "14",
+   "posti": 6,
+   "zona": "Saletta"
+  }
+ ],
+ "noteRapide": [
+  "Seggiolone",
+  "Celiaco",
+  "Allergia",
+  "Vegetariani",
+  "Compleanno",
+  "Carrozzina"
+ ],
+ "esempio": {
+  "prenotazioni": [
+   {
+    "giorno": 0,
+    "ora": "19:00",
+    "nome": "Paolo V.",
+    "telefono": "000 000 1211",
+    "persone": 2,
+    "note": "",
+    "stato": "confermata"
+   },
+   {
+    "giorno": 0,
+    "ora": "19:00",
+    "nome": "Chiara M.",
+    "telefono": "000 000 1248",
+    "persone": 4,
+    "note": "Seggiolone",
+    "stato": "confermata"
+   },
+   {
+    "giorno": 0,
+    "ora": "19:00",
+    "nome": "Davide C.",
+    "telefono": "000 000 1285",
+    "persone": 4,
+    "note": "Celiaco: menu senza glutine",
+    "stato": "confermata"
+   },
+   {
+    "giorno": 0,
+    "ora": "19:00",
+    "nome": "Sara L.",
+    "telefono": "000 000 1322",
+    "persone": 6,
+    "note": "Allergia frutta a guscio",
+    "stato": "confermata"
+   },
+   {
+    "giorno": 0,
+    "ora": "21:00",
+    "nome": "Andrea P.",
+    "telefono": "000 000 1359",
+    "persone": 2,
+    "note": "Compleanno: candelina sul dolce",
+    "stato": "confermata"
+   },
+   {
+    "giorno": 0,
+    "ora": "21:00",
+    "nome": "Francesca G.",
+    "telefono": "000 000 1396",
+    "persone": 2,
+    "note": "",
+    "stato": "confermata"
+   },
+   {
+    "giorno": 0,
+    "ora": "21:00",
+    "nome": "Luca Z.",
+    "telefono": "000 000 1433",
+    "persone": 4,
+    "note": "Tavolo tranquillo se possibile",
+    "stato": "confermata"
+   },
+   {
+    "giorno": 0,
+    "ora": "21:00",
+    "nome": "Marta S.",
+    "telefono": "000 000 1470",
+    "persone": 4,
+    "note": "",
+    "stato": "confermata"
+   },
+   {
+    "giorno": -6,
+    "ora": "19:00",
+    "nome": "Stefano O.",
+    "telefono": "000 000 1507",
+    "persone": 2,
+    "note": "Carrozzina: tavolo vicino all'ingresso",
+    "stato": "arrivata"
+   },
+   {
+    "giorno": -6,
+    "ora": "19:00",
+    "nome": "Silvia N.",
+    "telefono": "000 000 1544",
+    "persone": 2,
+    "note": "",
+    "stato": "arrivata"
+   },
+   {
+    "giorno": -6,
+    "ora": "19:00",
+    "nome": "Matteo D.",
+    "telefono": "000 000 1581",
+    "persone": 4,
+    "note": "Vegetariani",
+    "stato": "arrivata"
+   },
+   {
+    "giorno": -6,
+    "ora": "19:00",
+    "nome": "Valeria F.",
+    "telefono": "000 000 1618",
+    "persone": 6,
+    "note": "",
+    "stato": "cancellata"
+   },
+   {
+    "giorno": -6,
+    "ora": "21:00",
+    "nome": "Simone A.",
+    "telefono": "000 000 1655",
+    "persone": 2,
+    "note": "Arrivano con un cane piccolo",
+    "stato": "arrivata"
+   },
+   {
+    "giorno": -6,
+    "ora": "21:00",
+    "nome": "Laura Q.",
+    "telefono": "000 000 1692",
+    "persone": 4,
+    "note": "",
+    "stato": "noshow"
+   },
+   {
+    "giorno": -6,
+    "ora": "21:00",
+    "nome": "Fabio E.",
+    "telefono": "000 000 1729",
+    "persone": 4,
+    "note": "",
+    "stato": "arrivata"
+   },
+   {
+    "giorno": -5,
+    "ora": "19:00",
+    "nome": "Anna U.",
+    "telefono": "000 000 1766",
+    "persone": 2,
+    "note": "",
+    "stato": "arrivata"
+   },
+   {
+    "giorno": -5,
+    "ora": "19:00",
+    "nome": "Roberto I.",
+    "telefono": "000 000 1803",
+    "persone": 2,
+    "note": "",
+    "stato": "arrivata"
+   },
+   {
+    "giorno": -5,
+    "ora": "19:00",
+    "nome": "Ilaria K.",
+    "telefono": "000 000 1840",
+    "persone": 4,
+    "note": "Seggiolone",
+    "stato": "arrivata"
+   },
+   {
+    "giorno": -5,
+    "ora": "19:00",
+    "nome": "Giorgio W.",
+    "telefono": "000 000 1877",
+    "persone": 6,
+    "note": "Celiaco: menu senza glutine",
+    "stato": "noshow"
+   },
+   {
+    "giorno": -5,
+    "ora": "21:00",
+    "nome": "Noemi H.",
+    "telefono": "000 000 1914",
+    "persone": 2,
+    "note": "Allergia frutta a guscio",
+    "stato": "arrivata"
+   },
+   {
+    "giorno": -5,
+    "ora": "21:00",
+    "nome": "Pietro J.",
+    "telefono": "000 000 1951",
+    "persone": 4,
+    "note": "Compleanno: candelina sul dolce",
+    "stato": "arrivata"
+   },
+   {
+    "giorno": -5,
+    "ora": "21:00",
+    "nome": "Alessia Y.",
+    "telefono": "000 000 1988",
+    "persone": 4,
+    "note": "",
+    "stato": "arrivata"
+   },
+   {
+    "giorno": -4,
+    "ora": "19:00",
+    "nome": "Tommaso X.",
+    "telefono": "000 000 2025",
+    "persone": 2,
+    "note": "Tavolo tranquillo se possibile",
+    "stato": "noshow"
+   },
+   {
+    "giorno": -4,
+    "ora": "19:00",
+    "nome": "Beatrice R.",
+    "telefono": "000 000 2062",
+    "persone": 4,
+    "note": "",
+    "stato": "arrivata"
+   },
+   {
+    "giorno": -4,
+    "ora": "19:00",
+    "nome": "Emanuele C.",
+    "telefono": "000 000 2099",
+    "persone": 4,
+    "note": "Carrozzina: tavolo vicino all'ingresso",
+    "stato": "arrivata"
+   },
+   {
+    "giorno": -4,
+    "ora": "19:00",
+    "nome": "Federica T.",
+    "telefono": "000 000 2136",
+    "persone": 6,
+    "note": "",
+    "stato": "arrivata"
+   },
+   {
+    "giorno": -4,
+    "ora": "21:00",
+    "nome": "Lorenzo M.",
+    "telefono": "000 000 2173",
+    "persone": 2,
+    "note": "Vegetariani",
+    "stato": "arrivata"
+   },
+   {
+    "giorno": -4,
+    "ora": "21:00",
+    "nome": "Irene V.",
+    "telefono": "000 000 2210",
+    "persone": 2,
+    "note": "",
+    "stato": "arrivata"
+   },
+   {
+    "giorno": -4,
+    "ora": "21:00",
+    "nome": "Cristian B.",
+    "telefono": "000 000 2247",
+    "persone": 4,
+    "note": "Arrivano con un cane piccolo",
+    "stato": "arrivata"
+   },
+   {
+    "giorno": -3,
+    "ora": "19:00",
+    "nome": "Sofia L.",
+    "telefono": "000 000 2284",
+    "persone": 2,
+    "note": "",
+    "stato": "arrivata"
+   },
+   {
+    "giorno": -3,
+    "ora": "19:00",
+    "nome": "Nicola P.",
+    "telefono": "000 000 2321",
+    "persone": 4,
+    "note": "",
+    "stato": "cancellata"
+   },
+   {
+    "giorno": -3,
+    "ora": "19:00",
+    "nome": "Camilla G.",
+    "telefono": "000 000 2358",
+    "persone": 4,
+    "note": "",
+    "stato": "arrivata"
+   },
+   {
+    "giorno": -3,
+    "ora": "19:00",
+    "nome": "Riccardo S.",
+    "telefono": "000 000 2395",
+    "persone": 6,
+    "note": "",
+    "stato": "arrivata"
+   },
+   {
+    "giorno": -3,
+    "ora": "21:00",
+    "nome": "Giulia B.",
+    "telefono": "000 000 2432",
+    "persone": 2,
+    "note": "Seggiolone",
+    "stato": "arrivata"
+   },
+   {
+    "giorno": -3,
+    "ora": "21:00",
+    "nome": "Marco T.",
+    "telefono": "000 000 2469",
+    "persone": 2,
+    "note": "Celiaco: menu senza glutine",
+    "stato": "arrivata"
+   },
+   {
+    "giorno": -3,
+    "ora": "21:00",
+    "nome": "Elena R.",
+    "telefono": "000 000 2506",
+    "persone": 4,
+    "note": "Allergia frutta a guscio",
+    "stato": "arrivata"
+   },
+   {
+    "giorno": -2,
+    "ora": "19:00",
+    "nome": "Paolo V.",
+    "telefono": "000 000 2543",
+    "persone": 2,
+    "note": "Compleanno: candelina sul dolce",
+    "stato": "arrivata"
+   },
+   {
+    "giorno": -2,
+    "ora": "19:00",
+    "nome": "Chiara M.",
+    "telefono": "000 000 2580",
+    "persone": 4,
+    "note": "",
+    "stato": "arrivata"
+   },
+   {
+    "giorno": -2,
+    "ora": "19:00",
+    "nome": "Davide C.",
+    "telefono": "000 000 2617",
+    "persone": 6,
+    "note": "Tavolo tranquillo se possibile",
+    "stato": "arrivata"
+   },
+   {
+    "giorno": -2,
+    "ora": "21:00",
+    "nome": "Sara L.",
+    "telefono": "000 000 2654",
+    "persone": 2,
+    "note": "",
+    "stato": "arrivata"
+   },
+   {
+    "giorno": -2,
+    "ora": "21:00",
+    "nome": "Andrea P.",
+    "telefono": "000 000 2691",
+    "persone": 2,
+    "note": "Carrozzina: tavolo vicino all'ingresso",
+    "stato": "noshow"
+   },
+   {
+    "giorno": -2,
+    "ora": "21:00",
+    "nome": "Francesca G.",
+    "telefono": "000 000 2728",
+    "persone": 4,
+    "note": "",
+    "stato": "arrivata"
+   },
+   {
+    "giorno": -2,
+    "ora": "21:00",
+    "nome": "Luca Z.",
+    "telefono": "000 000 2765",
+    "persone": 4,
+    "note": "Vegetariani",
+    "stato": "arrivata"
+   },
+   {
+    "giorno": -1,
+    "ora": "19:00",
+    "nome": "Marta S.",
+    "telefono": "000 000 2802",
+    "persone": 2,
+    "note": "",
+    "stato": "arrivata"
+   },
+   {
+    "giorno": -1,
+    "ora": "19:00",
+    "nome": "Stefano O.",
+    "telefono": "000 000 2839",
+    "persone": 4,
+    "note": "Arrivano con un cane piccolo",
+    "stato": "arrivata"
+   },
+   {
+    "giorno": -1,
+    "ora": "19:00",
+    "nome": "Silvia N.",
+    "telefono": "000 000 2876",
+    "persone": 6,
+    "note": "",
+    "stato": "arrivata"
+   },
+   {
+    "giorno": -1,
+    "ora": "21:00",
+    "nome": "Matteo D.",
+    "telefono": "000 000 2913",
+    "persone": 2,
+    "note": "",
+    "stato": "cancellata"
+   },
+   {
+    "giorno": -1,
+    "ora": "21:00",
+    "nome": "Valeria F.",
+    "telefono": "000 000 2950",
+    "persone": 2,
+    "note": "",
+    "stato": "arrivata"
+   },
+   {
+    "giorno": -1,
+    "ora": "21:00",
+    "nome": "Simone A.",
+    "telefono": "000 000 2987",
+    "persone": 4,
+    "note": "",
+    "stato": "arrivata"
+   },
+   {
+    "giorno": -1,
+    "ora": "21:00",
+    "nome": "Laura Q.",
+    "telefono": "000 000 3024",
+    "persone": 4,
+    "note": "Seggiolone",
+    "stato": "arrivata"
+   },
+   {
+    "giorno": 1,
+    "ora": "19:00",
+    "nome": "Fabio E.",
+    "telefono": "000 000 3061",
+    "persone": 2,
+    "note": "Celiaco: menu senza glutine",
+    "stato": "confermata"
+   },
+   {
+    "giorno": 1,
+    "ora": "19:00",
+    "nome": "Anna U.",
+    "telefono": "000 000 3098",
+    "persone": 4,
+    "note": "Allergia frutta a guscio",
+    "stato": "confermata"
+   },
+   {
+    "giorno": 1,
+    "ora": "19:00",
+    "nome": "Roberto I.",
+    "telefono": "000 000 3135",
+    "persone": 6,
+    "note": "Compleanno: candelina sul dolce",
+    "stato": "confermata"
+   },
+   {
+    "giorno": 1,
+    "ora": "21:00",
+    "nome": "Ilaria K.",
+    "telefono": "000 000 3172",
+    "persone": 2,
+    "note": "",
+    "stato": "confermata"
+   },
+   {
+    "giorno": 1,
+    "ora": "21:00",
+    "nome": "Giorgio W.",
+    "telefono": "000 000 3209",
+    "persone": 4,
+    "note": "Tavolo tranquillo se possibile",
+    "stato": "confermata"
+   },
+   {
+    "giorno": 2,
+    "ora": "19:00",
+    "nome": "Noemi H.",
+    "telefono": "000 000 3246",
+    "persone": 2,
+    "note": "",
+    "stato": "confermata"
+   },
+   {
+    "giorno": 2,
+    "ora": "19:00",
+    "nome": "Pietro J.",
+    "telefono": "000 000 3283",
+    "persone": 4,
+    "note": "Carrozzina: tavolo vicino all'ingresso",
+    "stato": "confermata"
+   },
+   {
+    "giorno": 2,
+    "ora": "19:00",
+    "nome": "Alessia Y.",
+    "telefono": "000 000 3320",
+    "persone": 4,
+    "note": "",
+    "stato": "confermata"
+   },
+   {
+    "giorno": 2,
+    "ora": "19:00",
+    "nome": "Tommaso X.",
+    "telefono": "000 000 3357",
+    "persone": 6,
+    "note": "Vegetariani",
+    "stato": "confermata"
+   },
+   {
+    "giorno": 2,
+    "ora": "21:00",
+    "nome": "Beatrice R.",
+    "telefono": "000 000 3394",
+    "persone": 2,
+    "note": "",
+    "stato": "confermata"
+   },
+   {
+    "giorno": 2,
+    "ora": "21:00",
+    "nome": "Emanuele C.",
+    "telefono": "000 000 3431",
+    "persone": 2,
+    "note": "Arrivano con un cane piccolo",
+    "stato": "confermata"
+   },
+   {
+    "giorno": 2,
+    "ora": "21:00",
+    "nome": "Federica T.",
+    "telefono": "000 000 3468",
+    "persone": 4,
+    "note": "",
+    "stato": "confermata"
+   },
+   {
+    "giorno": 2,
+    "ora": "21:00",
+    "nome": "Lorenzo M.",
+    "telefono": "000 000 3505",
+    "persone": 4,
+    "note": "",
+    "stato": "confermata"
+   },
+   {
+    "giorno": 3,
+    "ora": "19:00",
+    "nome": "Irene V.",
+    "telefono": "000 000 3542",
+    "persone": 2,
+    "note": "",
+    "stato": "confermata"
+   },
+   {
+    "giorno": 3,
+    "ora": "19:00",
+    "nome": "Cristian B.",
+    "telefono": "000 000 3579",
+    "persone": 4,
+    "note": "",
+    "stato": "confermata"
+   },
+   {
+    "giorno": 3,
+    "ora": "19:00",
+    "nome": "Sofia L.",
+    "telefono": "000 000 3616",
+    "persone": 6,
+    "note": "Seggiolone",
+    "stato": "confermata"
+   },
+   {
+    "giorno": 3,
+    "ora": "21:00",
+    "nome": "Nicola P.",
+    "telefono": "000 000 3653",
+    "persone": 2,
+    "note": "Celiaco: menu senza glutine",
+    "stato": "confermata"
+   },
+   {
+    "giorno": 3,
+    "ora": "21:00",
+    "nome": "Camilla G.",
+    "telefono": "000 000 3690",
+    "persone": 4,
+    "note": "Allergia frutta a guscio",
+    "stato": "confermata"
+   }
+  ],
+  "attesa": [
+   {
+    "giorno": 0,
+    "ora": "20:00",
+    "nome": "Ospite in attesa",
+    "telefono": "000 000 9001",
+    "persone": 4,
+    "note": ""
+   }
+  ],
+  "richiami": [
+   {
+    "giorno": 0,
+    "ora": "19:20",
+    "telefono": "000 000 9002",
+    "nome": "",
+    "nota": "Chiamata persa durante il servizio",
+    "fatto": false
+   }
+  ]
+ }
+};
+/*CONFIG-FINE*/
+
+/* ===== SIMULAZIONE - NodoZero (azienda fittizia) - app prenotazioni tavoli v3 ===== */
+
+const STATI = { confermata: "Confermata", arrivata: "Arrivata", noshow: "Non presentata", cancellata: "Cancellata" };
+const ATTIVI = ["confermata", "arrivata"]; // solo questi stati occupano un tavolo
+const GIORNI = ["domenica", "lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato"];
+const GIORNI_BREVI = ["dom", "lun", "mar", "mer", "gio", "ven", "sab"];
+const MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
+
+/* ---------- funzioni di calcolo (pure, senza pagina) ---------- */
+
+function pad2(n) { return String(n).padStart(2, "0"); }
+function minuti(hhmm) {
+  const m = /^(\d{1,2}):(\d{2})$/.exec(String(hhmm == null ? "" : hhmm).trim());
+  if (!m || +m[1] > 23 || +m[2] > 59) return NaN;
+  return +m[1] * 60 + +m[2];
+}
+function orario(min) { min = ((Math.round(min) % 1440) + 1440) % 1440; return pad2(Math.floor(min / 60)) + ":" + pad2(min % 60); }
+function dataISO(d) { return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
+function oggiISO() { return dataISO(new Date()); }
+function adessoMinuti() { const d = new Date(); return d.getHours() * 60 + d.getMinutes(); }
+function partiData(iso) { const p = String(iso).split("-").map(Number); return { y: p[0], m: p[1], d: p[2] }; }
+function sommaGiorni(iso, n) { const p = partiData(iso); return dataISO(new Date(p.y, p.m - 1, p.d + n)); }
+function giorniTra(a, b) { const x = partiData(a), y = partiData(b); return Math.round((Date.UTC(y.y, y.m - 1, y.d) - Date.UTC(x.y, x.m - 1, x.d)) / 86400000); }
+function dataValida(iso) { if (!/^\d{4}-\d{2}-\d{2}$/.test(String(iso))) return false; return dataISO(new Date(partiData(iso).y, partiData(iso).m - 1, partiData(iso).d)) === iso; }
+function giornoLungo(iso) { const p = partiData(iso); const d = new Date(p.y, p.m - 1, p.d); return GIORNI[d.getDay()] + " " + p.d + " " + MESI[p.m - 1]; }
+function giornoBreve(iso) { const p = partiData(iso); const d = new Date(p.y, p.m - 1, p.d); return GIORNI_BREVI[d.getDay()] + " " + p.d + "/" + p.m; }
+function etichettaGiorno(iso, oggi) {
+  const g = giorniTra(oggi || oggiISO(), iso);
+  if (g === 0) return "oggi, " + giornoLungo(iso);
+  if (g === 1) return "domani, " + giornoLungo(iso);
+  if (g === -1) return "ieri, " + giornoLungo(iso);
+  return giornoLungo(iso);
+}
+function soloCifre(tel) { return String(tel || "").replace(/[^\d+]/g, ""); }
+
+/* Orari prenotabili della serata, da inizio a fine compresi, ogni "passo" minuti. */
+function slotSerata(orari) {
+  const a = minuti(orari && orari.inizio), b = minuti(orari && orari.fine);
+  const passo = Math.max(5, Math.round(Number(orari && orari.passo) || 30));
+  const out = [];
+  if (isNaN(a) || isNaN(b) || b < a) return out;
+  for (let t = a; t <= b; t += passo) out.push(orario(t));
+  return out;
+}
+
+/* Due prenotazioni occupano lo stesso tavolo se gli intervalli [ora, ora+durata) si toccano. */
+function siSovrappongono(oraA, oraB, durata) {
+  const a = minuti(oraA), b = minuti(oraB);
+  return a < b + durata && b < a + durata;
+}
+function occupaTavolo(p) { return ATTIVI.indexOf(p.stato) >= 0 && p.tavolo != null; }
+/* Tavoli uniti (v2): una prenotazione occupa p.tavolo e, per le tavolate, anche p.unito.
+   Una "scelta" e' l'id di un tavolo ("t9") oppure di una coppia unita ("t9+t10"). */
+function idTavolo(numero) { return "t" + String(numero).trim().replace(/[+\s]/g, "_"); }
+function tavoliOccupati(p) { return p.unito ? [p.tavolo, p.unito] : [p.tavolo]; }
+function sceltaDi(p) { return p.tavolo && p.unito ? p.tavolo + "+" + p.unito : p.tavolo; }
+function partiScelta(id) { return String(id == null ? "" : id).split("+"); }
+/* Due tavoli dichiarati unibili diventano un tavolo virtuale con i posti sommati (null se uno manca dall'elenco). */
+function tavoloUnito(tavoli, coppia) {
+  const a = tavoli.find(function (x) { return x.id === coppia[0]; }), b = tavoli.find(function (x) { return x.id === coppia[1]; });
+  if (!a || !b || a.id === b.id) return null;
+  return { id: a.id + "+" + b.id, numero: a.numero + "+" + b.numero, posti: a.posti + b.posti, zona: a.zona === b.zona ? a.zona : [a.zona, b.zona].filter(Boolean).join(" / "), parti: [a.id, b.id] };
+}
+function applicaTavolo(p, t) { p.tavolo = t ? (t.parti ? t.parti[0] : t.id) : null; p.unito = t && t.parti ? t.parti[1] : null; }
+/* Coppie unibili da CONFIG (per numero di tavolo) a id interni, scartando quelle non valide o ripetute. */
+function unioniValide(coppie, tavoli, perNumero) {
+  const out = [], viste = {};
+  (Array.isArray(coppie) ? coppie : []).forEach(function (c) {
+    if (!Array.isArray(c) || c.length !== 2) return;
+    const ids = c.map(function (x) { const t = tavoli.find(function (y) { return perNumero ? y.numero === String(x).trim() : y.id === String(x); }); return t ? t.id : null; });
+    if (!ids[0] || !ids[1] || ids[0] === ids[1]) return;
+    const k = ids.slice().sort().join("|"); if (viste[k]) return; viste[k] = 1;
+    out.push(ids);
+  });
+  return out;
+}
+/* Zone chiudibili (v2): per una data una zona (es. il dehors con la pioggia) puo' essere chiusa. */
+function zonaChiusa(stato, data, zona) { return !!zona && (stato.chiusure || []).some(function (c) { return c.data === data && c.zona === zona; }); }
+function tavoliAperti(stato, data) { return stato.tavoli.filter(function (t) { return !zonaChiusa(stato, data, t.zona); }); }
+function daSpostare(stato, p) {
+  if (!occupaTavolo(p)) return false;
+  return tavoliOccupati(p).some(function (id) { const t = stato.tavoli.find(function (x) { return x.id === id; }); return t && zonaChiusa(stato, p.data, t.zona); });
+}
+function seduteAlle(p, m, durata) { const s = minuti(p.ora); return s <= m && m < s + durata; }
+function ordinaTavoli(a, b) { return String(a.numero).localeCompare(String(b.numero), "it", { numeric: true }); }
+
+function tavoloLibero(tavoloId, prenotazioni, data, ora, durata, escludiId) {
+  const parti = partiScelta(tavoloId);
+  return !prenotazioni.some(function (p) {
+    return p.data === data && p.id !== escludiId && occupaTavolo(p) && siSovrappongono(p.ora, ora, durata) &&
+      tavoliOccupati(p).some(function (x) { return parti.indexOf(x) >= 0; });
+  });
+}
+function tavoliLiberi(tavoli, prenotazioni, data, ora, durata, escludiId) {
+  return tavoli.filter(function (t) { return tavoloLibero(t.id, prenotazioni, data, ora, durata, escludiId); });
+}
+/* Il tavolo libero piu' piccolo che basta (a parita' di posti, il numero piu' basso).
+   Se "preferito" e' libero e basta, si tiene quello (utile quando si modifica una prenotazione).
+   Solo se nessun tavolo singolo basta, prova le coppie unibili libere (la piu' piccola che basta). */
+function scegliTavolo(tavoli, prenotazioni, data, ora, persone, durata, escludiId, preferito, unioni) {
+  const adatti = tavoliLiberi(tavoli, prenotazioni, data, ora, durata, escludiId).filter(function (t) { return t.posti >= persone; });
+  if (!adatti.length) {
+    const uniti = (unioni || []).map(function (c) { return tavoloUnito(tavoli, c); }).filter(function (u) {
+      return u && u.posti >= persone && tavoloLibero(u.id, prenotazioni, data, ora, durata, escludiId);
+    });
+    if (!uniti.length) return null;
+    if (preferito) { const u = uniti.find(function (x) { return x.id === preferito; }); if (u) return u; }
+    uniti.sort(function (a, b) { return a.posti - b.posti || ordinaTavoli(a, b); });
+    return uniti[0];
+  }
+  if (preferito) { const t = adatti.find(function (x) { return x.id === preferito; }); if (t) return t; }
+  adatti.sort(function (a, b) { return a.posti - b.posti || ordinaTavoli(a, b); });
+  return adatti[0];
+}
+/* Coppie unibili libere a quell'ora (per la scelta a mano). */
+function unitiLiberi(tavoli, unioni, prenotazioni, data, ora, durata, escludiId) {
+  return (unioni || []).map(function (c) { return tavoloUnito(tavoli, c); }).filter(function (u) { return u && tavoloLibero(u.id, prenotazioni, data, ora, durata, escludiId); });
+}
+/* Orari della serata con un tavolo libero, dal piu' vicino a quello chiesto. */
+function orariAlternativi(tavoli, prenotazioni, data, ora, persone, durata, slots, escludiId, quanti, minimo, unioni) {
+  const m0 = minuti(ora), out = [];
+  slots.forEach(function (s) {
+    if (s === ora) return;
+    if (minimo != null && minuti(s) < minimo) return;
+    const t = scegliTavolo(tavoli, prenotazioni, data, s, persone, durata, escludiId, null, unioni);
+    if (t) out.push({ ora: s, tavolo: t, distanza: Math.abs(minuti(s) - m0) });
+  });
+  out.sort(function (a, b) { return a.distanza - b.distanza || minuti(a.ora) - minuti(b.ora); });
+  return out.slice(0, quanti || 3);
+}
+function capienza(tavoli) { return tavoli.reduce(function (s, t) { return s + t.posti; }, 0); }
+
+/* Numeri di una serata: prenotazioni, coperti, picco di persone sedute. */
+function statGiorno(stato, data) {
+  const durata = stato.impostazioni.durata;
+  const ps = stato.prenotazioni.filter(function (p) { return p.data === data; });
+  const conta = function (st) { return ps.filter(function (p) { return p.stato === st; }); };
+  const somma = function (l) { return l.reduce(function (s, p) { return s + p.persone; }, 0); };
+  const attive = ps.filter(function (p) { return ATTIVI.indexOf(p.stato) >= 0; });
+  let picco = 0, oraPicco = null, tavoliPicco = 0;
+  slotSerata(stato.impostazioni.orari).forEach(function (s) {
+    const m = minuti(s);
+    const sedute = attive.filter(function (p) { return seduteAlle(p, m, durata); });
+    const n = somma(sedute);
+    if (n > picco) { picco = n; oraPicco = s; tavoliPicco = sedute.filter(function (p) { return p.tavolo != null; }).length; }
+  });
+  return {
+    prenotazioni: ps.length - conta("cancellata").length,
+    coperti: somma(attive),
+    confermate: conta("confermata").length,
+    arrivate: conta("arrivata").length,
+    copertiArrivati: somma(conta("arrivata")),
+    noshow: conta("noshow").length,
+    copertiNoshow: somma(conta("noshow")),
+    cancellate: conta("cancellata").length,
+    picco: picco, oraPicco: oraPicco, tavoliPicco: tavoliPicco,
+    capienza: capienza(tavoliAperti(stato, data))
+  };
+}
+/* Prenotazioni attive sullo stesso tavolo con orari che si sovrappongono (es. dopo un cambio di durata). */
+function conflitti(prenotazioni, data, durata) {
+  const att = prenotazioni.filter(function (p) { return p.data === data && occupaTavolo(p); });
+  const out = {};
+  for (let i = 0; i < att.length; i++) for (let j = i + 1; j < att.length; j++) {
+    const a = att[i], b = att[j];
+    const comune = tavoliOccupati(a).some(function (x) { return tavoliOccupati(b).indexOf(x) >= 0; });
+    if (comune && siSovrappongono(a.ora, b.ora, durata)) { out[a.id] = b; out[b.id] = a; }
+  }
+  return out;
+}
+/* Riepilogo da (oggi - indietro) a (oggi + avanti). */
+function riepilogo(stato, oggi, indietro, avanti) {
+  const righe = [];
+  for (let g = -indietro; g <= avanti; g++) { const d = sommaGiorni(oggi, g); const s = statGiorno(stato, d); s.data = d; s.giorno = g; righe.push(s); }
+  return righe;
+}
+/* Zona chiusa: sposta le prenotazioni di quella data sui tavoli aperti (prima i gruppi piu' grandi).
+   Chi non trova posto resta segnalato "da spostare": va richiamato per un altro orario. */
+function spostaDaZoneChiuse(stato, data) {
+  const durata = stato.impostazioni.durata, aperti = tavoliAperti(stato, data);
+  const lista = stato.prenotazioni.filter(function (p) { return p.data === data && daSpostare(stato, p); })
+    .sort(function (a, b) { return b.persone - a.persone || minuti(a.ora) - minuti(b.ora); });
+  const esito = { spostate: [], senzaPosto: [] };
+  lista.forEach(function (p) {
+    const t = scegliTavolo(aperti, stato.prenotazioni, data, p.ora, p.persone, durata, p.id, null, stato.unioni);
+    if (t) { applicaTavolo(p, t); esito.spostate.push(p); } else esito.senzaPosto.push(p);
+  });
+  return esito;
+}
+/* Asporto (v3, facoltativo: CONFIG.asporto). Ogni ordine ha un'ora di ritiro. Il forno regge al massimo
+   "pizzePerFascia" pizze d'asporto per fascia di "passo" minuti (le fasce partono da "inizio").
+   Occupano il forno tutti gli ordini tranne gli annullati: anche le pizze non ritirate sono state sfornate. */
+const STATI_ORDINE = { ordinato: "Da preparare", ritirato: "Ritirato", nonritirato: "Non ritirato", annullato: "Annullato" };
+const CLASSE_ORDINE = { ordinato: "confermata", ritirato: "arrivata", nonritirato: "noshow", annullato: "cancellata" };
+/* Impostazioni dell'asporto pulite: valori dell'archivio se validi, altrimenti quelli di CONFIG (null se l'asporto non c'e'). */
+function impAsporto(a, base) {
+  if (!base) return null;
+  a = a || {};
+  const scegliV = function (k, valido, def) { return valido(a[k]) ? a[k] : valido(base[k]) ? base[k] : def; };
+  const ora = function (x) { return !isNaN(minuti(x)); };
+  const tra = function (lo, hi) { return function (x) { return x != null && x !== "" && Number(x) >= lo && Number(x) <= hi; }; };
+  const out = {
+    inizio: orario(minuti(scegliV("inizio", ora, "18:30"))), fine: orario(minuti(scegliV("fine", ora, "22:00"))),
+    passo: Math.round(Number(scegliV("passo", tra(5, 60), 15))), pizzePerFascia: Math.round(Number(scegliV("pizzePerFascia", tra(1, 200), 10)))
+  };
+  if (minuti(out.fine) < minuti(out.inizio)) out.fine = out.inizio;
+  return out;
+}
+function slotAsporto(imp) { return imp ? slotSerata({ inizio: imp.inizio, fine: imp.fine, passo: imp.passo }) : []; }
+/* Fascia del forno di un orario di ritiro: inizio + k * passo (un ritiro fuori griglia, es. 20:20, va nella fascia 20:15). */
+function fasciaDi(ora, imp) {
+  const m = minuti(ora), a = minuti(imp.inizio);
+  if (isNaN(m)) return null;
+  return orario(a + Math.floor((m - a) / imp.passo) * imp.passo);
+}
+function ordineAttivo(o) { return o.stato !== "annullato"; }
+function pizzeInFascia(ordini, data, ora, imp, escludiId) {
+  const f = fasciaDi(ora, imp);
+  return ordini.reduce(function (s, o) { return s + (o.data === data && o.id !== escludiId && ordineAttivo(o) && fasciaDi(o.ora, imp) === f ? o.pizze : 0); }, 0);
+}
+function ritiroLibero(ordini, data, ora, pizze, imp, escludiId) { return pizzeInFascia(ordini, data, ora, imp, escludiId) + pizze <= imp.pizzePerFascia; }
+/* Orari di ritiro con posto nel forno, dal piu' vicino; a pari distanza prima il piu' tardi (il forno non anticipa). */
+function ritiriAlternativi(ordini, data, ora, pizze, imp, escludiId, quanti, minimo) {
+  const m0 = minuti(ora), out = [];
+  slotAsporto(imp).forEach(function (s) {
+    if (fasciaDi(s, imp) === fasciaDi(ora, imp) || (minimo != null && minuti(s) < minimo)) return;
+    const n = pizzeInFascia(ordini, data, s, imp, escludiId);
+    if (n + pizze <= imp.pizzePerFascia) out.push({ ora: s, libere: imp.pizzePerFascia - n, distanza: Math.abs(minuti(s) - m0) });
+  });
+  out.sort(function (a, b) { return a.distanza - b.distanza || minuti(b.ora) - minuti(a.ora); });
+  return out.slice(0, quanti || 3);
+}
+/* Carico del forno fascia per fascia: tutte le fasce della serata, piu' quelle con ordini fuori orario. */
+function caricoAsporto(stato, data) {
+  const imp = stato.impostazioni.asporto;
+  if (!imp) return [];
+  const righe = {};
+  const riga = function (f) { return righe[f] || (righe[f] = { ora: f, pizze: 0, ordini: [] }); };
+  slotAsporto(imp).forEach(riga);
+  stato.ordini.filter(function (o) { return o.data === data && ordineAttivo(o); }).sort(function (a, b) { return minuti(a.ora) - minuti(b.ora); })
+    .forEach(function (o) { const r = riga(fasciaDi(o.ora, imp)); r.pizze += o.pizze; r.ordini.push(o); });
+  return Object.keys(righe).sort(function (a, b) { return minuti(a) - minuti(b); }).map(function (f) {
+    const r = righe[f]; r.max = imp.pizzePerFascia; r.piena = r.pizze >= r.max; r.oltre = r.pizze > r.max; return r;
+  });
+}
+function statAsporto(stato, data) {
+  const os = (stato.ordini || []).filter(function (o) { return o.data === data; });
+  const di = function (st) { return os.filter(function (o) { return o.stato === st; }); };
+  const pizze = function (l) { return l.reduce(function (s, o) { return s + o.pizze; }, 0); };
+  const att = os.filter(ordineAttivo);
+  const car = caricoAsporto(stato, data);
+  const top = car.reduce(function (m, r) { return r.pizze > (m ? m.pizze : 0) ? r : m; }, null);
+  return {
+    ordini: att.length, pizze: pizze(att), daPreparare: di("ordinato").length, ritirati: di("ritirato").length,
+    nonRitirati: di("nonritirato").length, pizzeNonRitirate: pizze(di("nonritirato")), annullati: di("annullato").length,
+    fascePiene: car.filter(function (r) { return r.piena; }).length, oltre: car.filter(function (r) { return r.oltre; }).length,
+    oraMax: top ? top.ora : null, pizzeMax: top ? top.pizze : 0
+  };
+}
+function testoConfermaOrdine(cfg, stato, o) {
+  let testo = "Buongiorno " + (o.nome || "") + ", le confermiamo l'ordine d'asporto da " + cfg.attivita + (cfg.luogo ? " (" + cfg.luogo + ")" : "") +
+    ": " + o.pizze + (o.pizze === 1 ? " pizza" : " pizze") + " per " + giornoLungo(o.data) + ", ritiro alle " + o.ora + ".";
+  if (o.note) testo += " Abbiamo annotato: " + o.note + ".";
+  if (stato.impostazioni.telefonoLocale) testo += " Per modifiche o disdette: " + stato.impostazioni.telefonoLocale + ".";
+  const firma = cfg.asporto && cfg.asporto.messaggioFirma != null ? cfg.asporto.messaggioFirma : cfg.messaggioFirma;
+  if (firma) testo += " " + firma;
+  return testo;
+}
+function nuovoId(pref) { return pref + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+
+/* Primo avvio: i dati d'esempio di CONFIG hanno "giorno" relativo a oggi (0 = oggi, 1 = domani, -1 = ieri). */
+function statoIniziale(cfg, oggi) {
+  const tavoli = (cfg.tavoli || []).map(function (t) { return { id: idTavolo(t.numero), numero: String(t.numero), posti: Math.max(1, Math.round(Number(t.posti) || 2)), zona: String(t.zona || "") }; });
+  const s = {
+    versione: 3,
+    impostazioni: { orari: { inizio: cfg.orari.inizio, fine: cfg.orari.fine, passo: Number(cfg.orari.passo) || 30 }, durata: Number(cfg.durata) || 120, telefonoLocale: String(cfg.telefonoLocale || "") },
+    tavoli: tavoli, unioni: unioniValide(cfg.unioni, tavoli, true), chiusure: [], prenotazioni: [], attesa: [], richiami: [], ordini: []
+  };
+  if (cfg.asporto) s.impostazioni.asporto = impAsporto(null, cfg.asporto);
+  const es = cfg.esempio || {};
+  const durata = s.impostazioni.durata;
+  const lista = (es.prenotazioni || []).map(function (p, i) { return Object.assign({}, p, { data: sommaGiorni(oggi, Number(p.giorno) || 0), _i: i }); });
+  lista.sort(function (a, b) { return a.data < b.data ? -1 : a.data > b.data ? 1 : (minuti(a.ora) - minuti(b.ora)) || (a._i - b._i); });
+  lista.forEach(function (e, i) {
+    const p = { id: "p" + (i + 1), nome: String(e.nome || ""), telefono: String(e.telefono || ""), persone: Math.max(1, Math.round(Number(e.persone) || 2)),
+      data: e.data, ora: orario(minuti(e.ora)), note: String(e.note || ""), stato: STATI[e.stato] ? e.stato : "confermata", tavolo: null, unito: null, creata: "" };
+    let t = e.tavolo != null ? tavoli.find(function (x) { return x.numero === String(e.tavolo); }) : null;
+    if (t && !tavoloLibero(t.id, s.prenotazioni, p.data, p.ora, durata, null)) t = null;
+    if (!t) t = scegliTavolo(tavoli, s.prenotazioni, p.data, p.ora, p.persone, durata, null, null, s.unioni);
+    applicaTavolo(p, t);
+    s.prenotazioni.push(p);
+  });
+  s.attesa = (es.attesa || []).map(function (a, i) {
+    return { id: "a" + (i + 1), nome: String(a.nome || ""), telefono: String(a.telefono || ""), persone: Math.max(1, Math.round(Number(a.persone) || 2)),
+      data: sommaGiorni(oggi, Number(a.giorno) || 0), ora: orario(minuti(a.ora)), note: String(a.note || ""), creata: "" };
+  });
+  s.richiami = (es.richiami || []).map(function (r, i) {
+    return { id: "r" + (i + 1), telefono: String(r.telefono || ""), nome: String(r.nome || ""), nota: String(r.nota || ""),
+      quando: sommaGiorni(oggi, Number(r.giorno) || 0) + "T" + orario(minuti(r.ora) || 0), fatto: !!r.fatto, esito: String(r.esito || (r.fatto ? "richiamato" : "")) };
+  });
+  // chiusure d'esempio applicate dopo l'assegnazione: le prenotazioni gia' nel dehors risultano "da spostare"
+  s.chiusure = normalizzaChiusure((es.chiusure || []).map(function (c) { return { data: sommaGiorni(oggi, Number(c.giorno) || 0), zona: c.zona }; }));
+  // ordini d'asporto d'esempio (v3), solo se l'asporto e' attivo
+  if (cfg.asporto) s.ordini = normalizzaOrdini((es.ordini || []).map(function (o, i) { return Object.assign({}, o, { id: "o" + (i + 1), data: sommaGiorni(oggi, Number(o.giorno) || 0) }); }));
+  return s;
+}
+/* Controlla e ripulisce un archivio (salvato o importato). */
+function normalizzaChiusure(lista) {
+  const viste = {};
+  return (Array.isArray(lista) ? lista : []).filter(function (c) { return c && dataValida(c.data) && String(c.zona || "").trim(); }).map(function (c) {
+    return { data: c.data, zona: String(c.zona).trim() };
+  }).filter(function (c) { const k = c.data + "|" + c.zona; if (viste[k]) return false; viste[k] = 1; return true; });
+}
+function normalizzaOrdini(lista) {
+  return (Array.isArray(lista) ? lista : []).filter(function (o) { return o && dataValida(o.data) && !isNaN(minuti(o.ora)); }).map(function (o) {
+    return { id: String(o.id || nuovoId("o")), nome: String(o.nome || ""), telefono: String(o.telefono || ""), pizze: Math.max(1, Math.round(Number(o.pizze) || 1)),
+      data: o.data, ora: orario(minuti(o.ora)), note: String(o.note || ""), stato: STATI_ORDINE[o.stato] ? o.stato : "ordinato", creata: String(o.creata || "") };
+  });
+}
+function normalizza(s, cfg) {
+  const imp = s.impostazioni || {}, o = imp.orari || {};
+  const out = {
+    versione: 3,
+    impostazioni: {
+      orari: { inizio: isNaN(minuti(o.inizio)) ? cfg.orari.inizio : orario(minuti(o.inizio)), fine: isNaN(minuti(o.fine)) ? cfg.orari.fine : orario(minuti(o.fine)), passo: Math.max(5, Math.round(Number(o.passo) || Number(cfg.orari.passo) || 30)) },
+      durata: Math.max(15, Math.round(Number(imp.durata) || Number(cfg.durata) || 120)),
+      telefonoLocale: imp.telefonoLocale != null ? String(imp.telefonoLocale) : String(cfg.telefonoLocale || "")
+    }
+  };
+  if (cfg.asporto) out.impostazioni.asporto = impAsporto(imp.asporto, cfg.asporto); // archivi v1/v2: valori di CONFIG
+  const visti = {}, rinomina = {};
+  out.tavoli = (s.tavoli || []).filter(function (t) { return t && t.numero != null && String(t.numero).trim() !== ""; }).map(function (t) {
+    let id = String(t.id || idTavolo(t.numero));
+    if (id.indexOf("+") >= 0) { const nuovo = id.replace(/\+/g, "_"); rinomina[id] = nuovo; id = nuovo; } // "+" e' riservato ai tavoli uniti
+    if (visti[id]) id = nuovoId("t"); visti[id] = 1;
+    return { id: id, numero: String(t.numero).trim(), posti: Math.max(1, Math.round(Number(t.posti) || 2)), zona: String(t.zona || "") };
+  });
+  out.prenotazioni = (s.prenotazioni || []).filter(function (p) { return p && dataValida(p.data) && !isNaN(minuti(p.ora)); }).map(function (p) {
+    const q = { id: String(p.id || nuovoId("p")), nome: String(p.nome || ""), telefono: String(p.telefono || ""), persone: Math.max(1, Math.round(Number(p.persone) || 1)),
+      data: p.data, ora: orario(minuti(p.ora)), note: String(p.note || ""), stato: STATI[p.stato] ? p.stato : "confermata",
+      tavolo: p.tavolo == null || p.tavolo === "" ? null : String(p.tavolo), unito: null, creata: String(p.creata || "") };
+    if (q.tavolo && rinomina[q.tavolo]) q.tavolo = rinomina[q.tavolo];
+    if (q.tavolo && p.unito != null && p.unito !== "" && String(p.unito) !== q.tavolo) q.unito = String(p.unito);
+    return q;
+  });
+  // archivi della versione 1 non hanno "unioni": si prendono quelle di CONFIG
+  out.unioni = Array.isArray(s.unioni) ? unioniValide(s.unioni, out.tavoli, false) : unioniValide(cfg.unioni, out.tavoli, true);
+  out.chiusure = normalizzaChiusure(s.chiusure);
+  out.attesa = (s.attesa || []).filter(function (a) { return a && dataValida(a.data); }).map(function (a) {
+    return { id: String(a.id || nuovoId("a")), nome: String(a.nome || ""), telefono: String(a.telefono || ""), persone: Math.max(1, Math.round(Number(a.persone) || 1)),
+      data: a.data, ora: isNaN(minuti(a.ora)) ? out.impostazioni.orari.inizio : orario(minuti(a.ora)), note: String(a.note || ""), creata: String(a.creata || "") };
+  });
+  out.richiami = (s.richiami || []).filter(function (r) { return r && (r.telefono || r.nome); }).map(function (r) {
+    return { id: String(r.id || nuovoId("r")), telefono: String(r.telefono || ""), nome: String(r.nome || ""), nota: String(r.nota || ""),
+      quando: String(r.quando || ""), fatto: !!r.fatto, esito: String(r.esito || "") };
+  });
+  out.ordini = normalizzaOrdini(s.ordini); // archivi v1/v2: nessun ordine
+  return out;
+}
+function testoConferma(cfg, stato, p) {
+  const t = stato.tavoli.find(function (x) { return x.id === p.tavolo; });
+  const t2 = p.unito ? stato.tavoli.find(function (x) { return x.id === p.unito; }) : null;
+  const tav = t && t2 ? ", tavoli " + t.numero + " e " + t2.numero + " uniti per voi" : t ? ", tavolo " + t.numero : "";
+  let testo = "Buongiorno " + (p.nome || "") + ", le confermiamo la prenotazione da " + cfg.attivita + (cfg.luogo ? " (" + cfg.luogo + ")" : "") +
+    " per " + giornoLungo(p.data) + " alle " + p.ora + ", " + p.persone + (p.persone === 1 ? " persona" : " persone") + tav + ".";
+  if (p.note) testo += " Abbiamo annotato: " + p.note + ".";
+  if (stato.impostazioni.telefonoLocale) testo += " Per modifiche o disdette: " + stato.impostazioni.telefonoLocale + ".";
+  if (cfg.messaggioFirma) testo += " " + cfg.messaggioFirma;
+  return testo;
+}
+
+/* ---------- interfaccia ---------- */
+
+let S = null;
+let erroreSalvataggio = false;
+const UI = { vista: "serata", data: null, oraMappa: null, filtro: "tutte", cerca: "", form: null, imp: null, evid: null };
+
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+function $(id) { return document.getElementById(id); }
+function tavoloDi(id) {
+  if (id != null && String(id).indexOf("+") >= 0) return tavoloUnito(S.tavoli, partiScelta(id));
+  return S.tavoli.find(function (t) { return t.id === id; }) || null;
+}
+/* Scelte sempre sui tavoli aperti quel giorno e con le coppie unibili della sala. */
+function aperti(data) { return tavoliAperti(S, data); }
+function scegli(data, ora, persone, escl, pref) { return scegliTavolo(aperti(data), S.prenotazioni, data, ora, persone, S.impostazioni.durata, escl, pref, S.unioni); }
+function alternativi(data, ora, persone, escl, quanti, minimo) { return orariAlternativi(aperti(data), S.prenotazioni, data, ora, persone, S.impostazioni.durata, slots(), escl, quanti, minimo, S.unioni); }
+function inZonaChiusa(t, data) { return !!t && (t.parti || [t.id]).some(function (id) { const x = tavoloDi(id); return x && zonaChiusa(S, data, x.zona); }); }
+function zoneChiudibili() { return (CONFIG.zoneChiudibili || []).filter(function (z) { return S.tavoli.some(function (t) { return t.zona === z; }); }); }
+function testoUnioni(unioni, tavoli) {
+  return (unioni || []).map(function (c) { return c.map(function (id) { const t = tavoli.find(function (x) { return x.id === id; }); return t ? t.numero : "?"; }).join("+"); }).join(", ");
+}
+/* "5+6, 7+8" -> coppie di id. Un numero di tavolo puo' contenere "+": si prova ogni punto di divisione. */
+function leggiUnioni(testo, tavoli) {
+  const coppie = [], errori = [];
+  String(testo || "").split(/[,;\n]+/).map(function (x) { return x.trim(); }).filter(Boolean).forEach(function (pezzo) {
+    const parti = pezzo.split("+").map(function (x) { return x.trim(); });
+    let trovata = null;
+    for (let i = 1; i < parti.length && !trovata; i++) {
+      const a = tavoli.find(function (t) { return t.numero === parti.slice(0, i).join("+"); }), b = tavoli.find(function (t) { return t.numero === parti.slice(i).join("+"); });
+      if (a && b && a.id !== b.id) trovata = [a.id, b.id];
+    }
+    if (trovata) coppie.push(trovata); else errori.push(pezzo);
+  });
+  return { unioni: unioniValide(coppie, tavoli, false), errori: errori };
+}
+function testoSpostamento(e) {
+  if (!e.spostate.length && !e.senzaPosto.length) return "Nessuna prenotazione da spostare.";
+  const parti = [];
+  if (e.spostate.length) parti.push(e.spostate.length + " spostate sui tavoli aperti");
+  if (e.senzaPosto.length) parti.push(e.senzaPosto.length + " senza posto, da richiamare: " + e.senzaPosto.map(function (p) { return p.nome + " " + p.ora; }).join(", "));
+  return parti.join("; ") + ".";
+}
+function nomeTavolo(id) { const t = tavoloDi(id); return t ? "T" + t.numero : "senza tavolo"; }
+function slots() { return slotSerata(S.impostazioni.orari); }
+function adessoStringa() { const d = new Date(); return dataISO(d) + "T" + orario(d.getHours() * 60 + d.getMinutes()); }
+/* Asporto (v3): visibile solo se CONFIG.asporto c'e'. */
+function asportoAttivo() { return !!(CONFIG.asporto && S.impostazioni.asporto); }
+function slotsAsporto() { return slotAsporto(S.impostazioni.asporto); }
+
+function carica() {
+  let s = null;
+  try { const raw = localStorage.getItem(CONFIG.chiaveArchivio); if (raw) s = JSON.parse(raw); } catch (e) { s = null; }
+  if (s && Array.isArray(s.prenotazioni) && Array.isArray(s.tavoli)) { S = normalizza(s, CONFIG); }
+  else { S = statoIniziale(CONFIG, oggiISO()); salva(); }
+}
+function salva() {
+  try { localStorage.setItem(CONFIG.chiaveArchivio, JSON.stringify(S)); erroreSalvataggio = false; }
+  catch (e) { erroreSalvataggio = true; }
+}
+
+let timerToast = null;
+function toast(testo, azione) {
+  $("toastTesto").textContent = testo;
+  const b = $("toastAz");
+  if (azione) { b.hidden = false; b.textContent = azione.etichetta; b.onclick = function () { $("toast").classList.remove("vis"); azione.fai(); }; }
+  else { b.hidden = true; b.onclick = null; }
+  $("toast").classList.add("vis");
+  clearTimeout(timerToast);
+  timerToast = setTimeout(function () { $("toast").classList.remove("vis"); }, azione ? 6000 : 3000);
+}
+function apriModal(html) { $("modalBox").innerHTML = html; $("modal").classList.add("aperto"); }
+function chiudiModal() { $("modal").classList.remove("aperto"); $("modalBox").innerHTML = ""; }
+
+function render() {
+  document.title = CONFIG.attivita + " - prenotazioni";
+  $("nomeLocale").textContent = CONFIG.attivita;
+  $("luogoLocale").textContent = (CONFIG.luogo || "") + " - prenotazioni tavoli";
+  const oggi = oggiISO();
+  const nA = S.attesa.filter(function (a) { return a.data === oggi; }).length;
+  const nR = S.richiami.filter(function (r) { return !r.fatto; }).length;
+  $("nbAttesa").hidden = !nA; $("nbAttesa").textContent = nA;
+  $("nbRichiami").hidden = !nR; $("nbRichiami").textContent = nR;
+  const conAsporto = asportoAttivo();
+  $("navAsporto").hidden = !conAsporto; $("nav").classList.toggle("sei", conAsporto);
+  const nO = conAsporto ? S.ordini.filter(function (o) { return o.data === oggi && o.stato === "ordinato"; }).length : 0;
+  $("nbAsporto").hidden = !nO; $("nbAsporto").textContent = nO;
+  document.querySelectorAll("#nav button").forEach(function (b) { b.classList.toggle("on", b.dataset.v === UI.vista); });
+  const viste = { serata: renderSerata, nuova: renderNuova, attesa: renderAttesa, richiami: renderRichiami, riepilogo: renderRiepilogo, impostazioni: renderImpostazioni };
+  if (conAsporto) viste.asporto = renderAsporto;
+  let html = (viste[UI.vista] || renderSerata)();
+  if (erroreSalvataggio) html = '<div class="card avviso">Attenzione: il browser non permette di salvare. Le modifiche andranno perse alla chiusura: esporta un backup da "Sala".</div>' + html;
+  $("main").innerHTML = html;
+  if (UI.vista === "nuova") aggiornaProposta();
+  if (UI.evid) { const el = $((UI.vista === "asporto" ? "o-" : "p-") + UI.evid); if (el) { el.classList.add("evid"); el.scrollIntoView({ block: "center" }); } UI.evid = null; }
+}
+function vai(v) { UI.vista = v; render(); window.scrollTo(0, 0); }
+
+function barraData() {
+  return '<div class="riga">' +
+    '<button class="btn" data-az="giorno" data-n="-1" aria-label="Giorno prima">&#8249;</button>' +
+    '<input type="date" class="cresce" id="selData" value="' + esc(UI.data) + '" style="flex:1">' +
+    '<button class="btn" data-az="giorno" data-n="1" aria-label="Giorno dopo">&#8250;</button>' +
+    '<button class="btn" data-az="giorno" data-n="0">Oggi</button></div>' +
+    '<div class="piccolo" style="margin-top:4px">' + esc(etichettaGiorno(UI.data)) + '</div>';
+}
+
+function oraPredefinita(data, sl, st) {
+  if (!sl.length) return null;
+  if (data === oggiISO()) {
+    const m = adessoMinuti(), a = minuti(sl[0]), b = minuti(sl[sl.length - 1]) + S.impostazioni.durata;
+    if (m >= a - 30 && m < b) {
+      let best = sl[0];
+      sl.forEach(function (s) { if (minuti(s) <= m) best = s; });
+      return best;
+    }
+  }
+  return st.oraPicco || sl[0];
+}
+
+function renderSerata() {
+  const imp = S.impostazioni, data = UI.data, sl = slots();
+  const st = statGiorno(S, data);
+  if (!UI.oraMappa || sl.indexOf(UI.oraMappa) < 0) UI.oraMappa = oraPredefinita(data, sl, st);
+  let h = barraData();
+  const pct = st.capienza ? Math.round(st.picco / st.capienza * 100) : 0;
+  h += '<div class="stats" style="margin-top:10px">' +
+    '<div class="stat"><b>' + st.prenotazioni + '</b><span>prenotazioni' + (st.cancellate ? " (+" + st.cancellate + " cancellate)" : "") + '</span></div>' +
+    '<div class="stat"><b>' + st.coperti + '</b><span>coperti previsti</span></div>' +
+    '<div class="stat"><b>' + st.picco + '/' + st.capienza + '</b><span>persone sedute al picco' + (st.oraPicco ? " (" + st.oraPicco + ")" : "") + '</span><div class="barra"><i style="width:' + Math.min(100, pct) + '%"></i></div></div>' +
+    '<div class="stat"><b>' + st.arrivate + '/' + (st.confermate + st.arrivate) + '</b><span>arrivati' + (st.noshow ? ", " + st.noshow + " non presentati" : "") + '</span></div></div>';
+  const attesaOggi = S.attesa.filter(function (a) { return a.data === data; }).length;
+  if (attesaOggi) h += '<div class="card riga" style="background:var(--giallch)"><span class="cresce">' + attesaOggi + ' in lista d\'attesa per questa sera</span><button class="btn picc" data-az="vista" data-v="attesa">Apri</button></div>';
+  if (asportoAttivo()) {
+    const sa = statAsporto(S, data);
+    h += '<div class="card riga"' + (sa.oltre ? ' style="background:var(--rossoch)"' : '') + '><span class="cresce"><b>Asporto</b>: ' + sa.ordini + ' ordini, ' + sa.pizze + ' pizze' +
+      (sa.oraMax ? ' · fascia più carica ' + sa.oraMax + ' (' + sa.pizzeMax + '/' + S.impostazioni.asporto.pizzePerFascia + ')' : '') + (sa.oltre ? ' · <b>forno oltre il limite</b>' : '') + '</span>' +
+      '<button class="btn picc" data-az="vista" data-v="asporto">Apri</button></div>';
+  }
+  zoneChiudibili().forEach(function (z) {
+    const tz = S.tavoli.filter(function (t) { return t.zona === z; });
+    if (zonaChiusa(S, data, z)) {
+      const n = S.prenotazioni.filter(function (p) { return p.data === data && daSpostare(S, p) && tavoliOccupati(p).some(function (id) { return tz.some(function (t) { return t.id === id; }); }); }).length;
+      h += '<div class="card riga" style="background:var(--giallch)"><span class="cresce"><b>' + esc(z) + ': chiuso</b> in questa data' + (n ? ', <b>' + n + ' prenotazioni da spostare</b>' : ', nessuna prenotazione da spostare') + '</span>' +
+        (n ? '<button class="btn picc pri" data-az="sposta-zona">Sposta sui tavoli aperti</button>' : '') + '<button class="btn picc" data-az="zona-riapri" data-z="' + esc(z) + '">Riapri</button></div>';
+    } else {
+      h += '<div class="card riga"><span class="cresce">' + esc(z) + ': aperto · ' + tz.length + ' tavoli, ' + capienza(tz) + ' posti</span><button class="btn picc" data-az="zona-chiudi" data-z="' + esc(z) + '">Chiudi (maltempo)</button></div>';
+    }
+  });
+
+  // mappa dei tavoli all'orario scelto
+  h += '<h2>Sala alle ' + esc(UI.oraMappa || "-") + '</h2><div class="scorri">' + sl.map(function (s) {
+    return '<button class="chip' + (s === UI.oraMappa ? " on" : "") + '" data-az="ora-mappa" data-ora="' + s + '">' + s + '</button>';
+  }).join("") + '</div>';
+  h += '<div class="mappa">' + mappaTavoli(data, UI.oraMappa) + '</div>';
+  h += '<div class="leg"><i style="background:var(--verdech);border:1px solid #9fd0ae"></i>libero<i style="background:var(--rossoch);border:1px solid #e0a19b"></i>prenotato<i style="background:var(--bluch);border:1px solid #93b6da"></i>al tavolo. Tocca un tavolo libero per prenotarlo.' + (S.unioni.length ? ' Le tavolate occupano due tavoli uniti.' : '') + '</div>';
+
+  // elenco
+  h += '<h2>Prenotazioni</h2>';
+  h += '<input type="search" id="cerca" placeholder="Cerca per nome o telefono (tutte le date)" value="' + esc(UI.cerca) + '">';
+  const filtri = [["tutte", "Tutte"], ["confermata", "Da arrivare"], ["arrivata", "Arrivate"], ["noshow", "Non presentate"], ["cancellata", "Cancellate"]];
+  h += '<div class="scorri" style="margin-top:8px">' + filtri.map(function (f) { return '<button class="chip' + (UI.filtro === f[0] ? " on" : "") + '" data-az="filtro" data-f="' + f[0] + '">' + f[1] + '</button>'; }).join("") + '</div>';
+  h += '<div id="elenco">' + elencoPrenotazioni() + '</div>';
+  h += '<button class="btn pri larga" style="margin-top:12px" data-az="vista" data-v="nuova">+ Nuova prenotazione</button>';
+  return h;
+}
+
+function mappaTavoli(data, ora) {
+  if (!ora) return '<div class="vuoto">Imposta gli orari della serata in "Sala".</div>';
+  const durata = S.impostazioni.durata, m = minuti(ora);
+  const att = S.prenotazioni.filter(function (p) { return p.data === data && occupaTavolo(p); });
+  return S.tavoli.slice().sort(ordinaTavoli).map(function (t) {
+    const chiuso = zonaChiusa(S, data, t.zona);
+    const qui = att.filter(function (p) { return tavoliOccupati(p).indexOf(t.id) >= 0; });
+    const ora_ = qui.find(function (p) { return seduteAlle(p, m, durata); });
+    if (ora_) {
+      const altro = ora_.unito ? tavoloDi(ora_.tavolo === t.id ? ora_.unito : ora_.tavolo) : null;
+      return '<button class="tavolo ' + (chiuso ? "occ spost" : ora_.stato === "arrivata" ? "arr" : "occ") + '" data-az="evidenzia" data-id="' + ora_.id + '"><b>T' + esc(t.numero) + ' <small>(' + t.posti + ')</small></b>' +
+        '<span class="chi">' + (chiuso ? "DA SPOSTARE · " : "") + esc(ora_.nome || "-") + '</span>' + ora_.persone + ' pers. ' + ora_.ora + '-' + orario(minuti(ora_.ora) + durata) + (altro ? ' · unito a T' + esc(altro.numero) : "") + '</button>';
+    }
+    if (chiuso) return '<div class="tavolo chiuso"><b>T' + esc(t.numero) + ' <small>(' + t.posti + ')</small></b><span class="chi">' + esc(t.zona) + '</span>chiuso</div>';
+    const dopo = qui.filter(function (p) { return minuti(p.ora) > m; }).sort(function (a, b) { return minuti(a.ora) - minuti(b.ora); })[0];
+    return '<button class="tavolo" data-az="tavolo-libero" data-t="' + t.id + '"><b>T' + esc(t.numero) + ' <small>(' + t.posti + ')</small></b>' +
+      '<span class="chi">' + esc(t.zona || "libero") + '</span>' + (dopo ? "libero fino " + dopo.ora : "libero") + '</button>';
+  }).join("") || '<div class="vuoto">Nessun tavolo: aggiungili in "Sala".</div>';
+}
+
+function elencoPrenotazioni() {
+  const q = UI.cerca.trim().toLowerCase();
+  let lista;
+  if (q) {
+    const qc = soloCifre(q);
+    lista = S.prenotazioni.filter(function (p) {
+      return p.nome.toLowerCase().indexOf(q) >= 0 || (qc.length >= 3 && soloCifre(p.telefono).indexOf(qc) >= 0);
+    });
+    const oggi = oggiISO();
+    lista.sort(function (a, b) {
+      const fa = a.data >= oggi ? 0 : 1, fb = b.data >= oggi ? 0 : 1;
+      if (fa !== fb) return fa - fb;
+      if (a.data !== b.data) return fa === 0 ? (a.data < b.data ? -1 : 1) : (a.data < b.data ? 1 : -1);
+      return minuti(a.ora) - minuti(b.ora);
+    });
+    lista = lista.slice(0, 40);
+  } else {
+    lista = S.prenotazioni.filter(function (p) { return p.data === UI.data; });
+    lista.sort(function (a, b) {
+      const ca = a.stato === "cancellata" ? 1 : 0, cb = b.stato === "cancellata" ? 1 : 0;
+      return ca - cb || minuti(a.ora) - minuti(b.ora) || a.nome.localeCompare(b.nome, "it");
+    });
+  }
+  if (UI.filtro !== "tutte") lista = lista.filter(function (p) { return p.stato === UI.filtro; });
+  if (!lista.length) return '<div class="vuoto">' + (q ? "Nessuna prenotazione trovata." : "Nessuna prenotazione per questa sera.") + '</div>';
+  const conf = {};
+  const date = {};
+  lista.forEach(function (p) { date[p.data] = 1; });
+  Object.keys(date).forEach(function (d) { Object.assign(conf, conflitti(S.prenotazioni, d, S.impostazioni.durata)); });
+  return lista.map(function (p) { return cardPrenotazione(p, conf[p.id], !!q); }).join("");
+}
+
+function cardPrenotazione(p, conflitto, mostraData) {
+  const t = tavoloDi(sceltaDi(p));
+  const attiva = ATTIVI.indexOf(p.stato) >= 0;
+  const spost = attiva && !!t && daSpostare(S, p);
+  let h = '<div class="card pren s-' + p.stato + '" id="p-' + esc(p.id) + '">';
+  h += '<div class="r1"><span class="ora">' + esc(p.ora) + '</span><span class="nome">' + esc(p.nome || "(senza nome)") + '</span>' +
+    '<span>' + p.persone + ' pers.</span><span class="tav">' + (t ? "T" + esc(t.numero) : "-") + '</span></div>';
+  h += '<div class="dett">' + (mostraData ? esc(etichettaGiorno(p.data)) + " · " : "") + esc(p.telefono || "nessun telefono") + ' · <span class="badge ' + p.stato + '">' + STATI[p.stato] + '</span></div>';
+  if (p.note) h += '<div class="nota">' + esc(p.note) + '</div>';
+  if (attiva && !t) h += '<div class="avviso">Senza tavolo: assegnane uno.</div>';
+  if (attiva && t && t.posti < p.persone) h += '<div class="avviso">Tavolo da ' + t.posti + ' posti per ' + p.persone + ' persone (tavoli uniti?).</div>';
+  if (conflitto) h += '<div class="avviso">Sovrapposta a ' + esc(conflitto.nome) + ' (' + conflitto.ora + ') sullo stesso tavolo.</div>';
+  if (spost) h += '<div class="avviso">Zona chiusa in questa data (' + esc(t.zona) + '): sposta la prenotazione o richiama il cliente.</div>';
+  h += '<div class="azioni">';
+  const tel = soloCifre(p.telefono);
+  if (p.stato === "confermata") {
+    h += '<button class="btn picc blu" data-az="stato" data-id="' + p.id + '" data-s="arrivata">Arrivati</button>';
+    h += '<button class="btn picc" data-az="stato" data-id="' + p.id + '" data-s="noshow">Non presentati</button>';
+  }
+  if (p.stato === "arrivata") h += '<button class="btn picc" data-az="stato" data-id="' + p.id + '" data-s="confermata">Annulla arrivo</button>';
+  if (p.stato === "noshow" || p.stato === "cancellata") h += '<button class="btn picc" data-az="stato" data-id="' + p.id + '" data-s="confermata">Ripristina</button>';
+  if (attiva && (!t || conflitto || spost)) h += '<button class="btn picc pri" data-az="assegna" data-id="' + p.id + '">' + (spost && !conflitto ? "Sposta" : "Assegna tavolo") + '</button>';
+  if (attiva) h += '<button class="btn picc" data-az="modifica" data-id="' + p.id + '">Modifica</button>';
+  if (p.stato === "confermata") h += '<button class="btn picc" data-az="messaggio" data-id="' + p.id + '">Messaggio</button>';
+  if (tel) h += '<a class="btn picc" href="tel:' + esc(tel) + '">Chiama</a>';
+  if (p.stato === "confermata") h += '<button class="btn picc ros" data-az="cancella" data-id="' + p.id + '">Cancella</button>';
+  h += '</div></div>';
+  return h;
+}
+
+/* ---------- nuova prenotazione / modifica ---------- */
+
+function formVuoto(extra) {
+  const sl = slots();
+  return Object.assign({ id: null, nome: "", telefono: "", persone: 2, data: UI.data || oggiISO(), ora: sl.length ? sl[Math.min(2, sl.length - 1)] : "20:00", note: "", tavolo: "", richiamoId: null, attesaId: null }, extra || {});
+}
+function renderNuova() {
+  if (!UI.form) UI.form = formVuoto();
+  const f = UI.form, oggi = oggiISO();
+  if (f.tipo === "asporto" && asportoAttivo()) return renderNuovaAsporto();
+  let h = '<h2>' + (f.id ? "Modifica prenotazione" : "Nuova prenotazione") + '</h2>' + sceltaTipo(f);
+  if (f.richiamoId) h += '<div class="piccolo">Dal richiamo: alla fine il numero viene segnato come richiamato.</div>';
+  if (f.attesaId) h += '<div class="piccolo">Dalla lista d\'attesa: al salvataggio esce dalla lista.</div>';
+  h += '<div class="card">';
+  h += '<label for="fNome">Nome</label><input type="text" id="fNome" data-f="nome" autocomplete="off" autocapitalize="words" value="' + esc(f.nome) + '" placeholder="Es. Rossana B.">';
+  h += '<label for="fTel">Telefono</label><input type="tel" id="fTel" data-f="telefono" autocomplete="off" value="' + esc(f.telefono) + '" placeholder="Numero da richiamare">';
+  h += '<label>Persone</label><div class="persone"><button class="btn" data-az="persone" data-n="-1" aria-label="Una persona in meno">&minus;</button><span class="num" id="fPersone">' + f.persone + '</span><button class="btn" data-az="persone" data-n="1" aria-label="Una persona in piu">+</button></div>';
+  h += '<div class="chips" style="margin-top:6px">' + [1, 2, 3, 4, 5, 6, 8, 10].map(function (n) { return '<button class="chip' + (f.persone === n ? " on" : "") + '" data-az="persone-set" data-n="' + n + '">' + n + '</button>'; }).join("") + '</div>';
+  h += '<label for="fData">Giorno</label><div class="riga"><input type="date" id="fData" data-f="data" value="' + esc(f.data) + '" style="flex:1">' +
+    '<button class="btn" data-az="form-giorno" data-n="0">Oggi</button><button class="btn" data-az="form-giorno" data-n="1">Domani</button></div>';
+  h += '<div class="piccolo" id="fDataTesto">' + esc(etichettaGiorno(f.data, oggi)) + '</div>';
+  h += '<label>Ora <span class="piccolo">(barrate: nessun tavolo libero)</span></label><div class="chips" id="fOrari"></div>';
+  h += '<label for="fNote">Note</label><input type="text" id="fNote" data-f="note" autocomplete="off" value="' + esc(f.note) + '" placeholder="Allergie, seggiolone, compleanno...">';
+  h += '<div class="chips" style="margin-top:6px">' + (CONFIG.noteRapide || ["Seggiolone", "Celiaco", "Allergia", "Compleanno"]).map(function (n) { return '<button class="chip" data-az="nota" data-t="' + esc(n) + '">+ ' + esc(n) + '</button>'; }).join("") + '</div>';
+  h += '<label for="fTavolo">Tavolo</label><select id="fTavolo" data-f="tavolo"></select>';
+  h += '<div id="fProposta"></div>';
+  h += '</div>';
+  h += '<button class="btn pri larga" style="min-height:56px;font-size:18px" data-az="salva-pren">' + (f.id ? "Salva modifiche" : "Salva prenotazione") + '</button>';
+  h += '<div class="riga" style="margin-top:8px">';
+  if (!f.id) h += '<button class="btn cresce" data-az="in-attesa">Metti in lista d\'attesa</button>';
+  h += '<button class="btn cresce" data-az="annulla-form">' + (f.id ? "Annulla" : "Svuota") + '</button></div>';
+  return h;
+}
+function leggiForm() {
+  const f = UI.form;
+  document.querySelectorAll("#main [data-f]").forEach(function (el) { f[el.dataset.f] = el.value; });
+  if (!dataValida(f.data)) f.data = oggiISO();
+}
+function prenotazioneInModifica() { return UI.form && UI.form.id ? S.prenotazioni.find(function (p) { return p.id === UI.form.id; }) : null; }
+function aggiornaProposta() {
+  if (UI.form.tipo === "asporto" && asportoAttivo()) { aggiornaPropostaAsporto(); return; }
+  const f = UI.form, imp = S.impostazioni, sl = slots(), oggi = oggiISO();
+  const inMod = prenotazioneInModifica();
+  const escl = f.id || null;
+  const pref = inMod && inMod.data === f.data ? sceltaDi(inMod) : null;
+  const ap = aperti(f.data);
+  $("fDataTesto").textContent = etichettaGiorno(f.data, oggi);
+  $("fPersone").textContent = f.persone;
+  const ora_ = f.ora;
+  const adesso = f.data === oggi ? adessoMinuti() : null;
+  const lista = sl.slice();
+  if (ora_ && lista.indexOf(ora_) < 0) { lista.push(ora_); lista.sort(function (a, b) { return minuti(a) - minuti(b); }); }
+  $("fOrari").innerHTML = lista.map(function (s) {
+    const libero = !!scegli(f.data, s, f.persone, escl);
+    const passato = adesso != null && minuti(s) + 15 < adesso;
+    return '<button class="chip' + (s === ora_ ? " on" : "") + (libero ? " ok" : " pieno") + (passato ? " passato" : "") + '" data-az="ora" data-ora="' + s + '">' + s + '</button>';
+  }).join("");
+  // tavoli liberi per la scelta a mano
+  const perPosti = function (a, b) { return a.posti - b.posti || ordinaTavoli(a, b); };
+  const liberi = tavoliLiberi(ap, S.prenotazioni, f.data, ora_, imp.durata, escl).sort(perPosti)
+    .concat(unitiLiberi(ap, S.unioni, S.prenotazioni, f.data, ora_, imp.durata, escl).sort(perPosti));
+  if (f.tavolo && !liberi.some(function (t) { return t.id === f.tavolo; })) f.tavolo = "";
+  const sel = $("fTavolo");
+  if (document.activeElement !== sel) {
+    sel.innerHTML = '<option value="">Automatico: il più piccolo libero che basta</option>' + liberi.map(function (t) {
+      return '<option value="' + t.id + '"' + (f.tavolo === t.id ? " selected" : "") + '>T' + esc(t.numero) + ' - ' + t.posti + ' posti' + (t.parti ? " uniti" : "") + (t.zona ? " - " + esc(t.zona) : "") + (t.posti < f.persone ? " (troppo piccolo)" : "") + '</option>';
+    }).join("");
+  }
+  // proposta
+  const box = $("fProposta");
+  const fine = orario(minuti(ora_) + imp.durata);
+  const maxPosti = ap.concat(S.unioni.map(function (c) { return tavoloUnito(ap, c); }).filter(Boolean)).reduce(function (m, t) { return Math.max(m, t.posti); }, 0);
+  let t = f.tavolo ? tavoloDi(f.tavolo) : scegli(f.data, ora_, f.persone, escl, pref);
+  if (t) {
+    const avv = t.posti < f.persone;
+    box.innerHTML = '<div class="proposta ' + (avv ? "avv" : "ok") + '"><b>' + (f.tavolo ? "Tavolo scelto" : "Tavolo proposto") + ': T' + esc(t.numero) + '</b> · ' + t.posti + ' posti' + (t.zona ? " · " + esc(t.zona) : "") +
+      '<div class="piccolo">Occupato dalle ' + esc(ora_) + ' alle ' + fine + ' (durata ' + imp.durata + ' min).' + (avv ? " Attenzione: posti insufficienti, servono tavoli uniti." : "") +
+      (t.parti ? " Tavolata: unire T" + esc(tavoloDi(t.parti[0]).numero) + " e T" + esc(tavoloDi(t.parti[1]).numero) + " prima dell'arrivo." : "") + '</div></div>';
+    return;
+  }
+  const alt = alternativi(f.data, ora_, f.persone, escl, 3, adesso != null ? adesso - 15 : null);
+  let h = '<div class="proposta ko"><b>' + (f.persone > maxPosti ? "Nessun tavolo da " + f.persone + " posti in sala." : "Nessun tavolo libero alle " + esc(ora_) + " per " + f.persone + " persone.") + '</b>';
+  if (f.persone > maxPosti) h += '<div class="piccolo">Il tavolo più grande' + (S.unioni.length ? " (anche unendo due tavoli)" : "") + ' ha ' + maxPosti + ' posti: scegli a mano un tavolo libero (e uniscine un altro) oppure metti in lista d\'attesa.</div>';
+  else if (alt.length) h += '<div class="piccolo" style="margin:6px 0">Orari liberi più vicini (tocca per sceglierlo):</div><div class="chips">' + alt.map(function (a) { return '<button class="chip ok" data-az="ora" data-ora="' + a.ora + '">' + a.ora + ' · T' + esc(a.tavolo.numero) + '</button>'; }).join("") + '</div>';
+  else h += '<div class="piccolo">Serata piena per ' + f.persone + ' persone: proponi un altro giorno o la lista d\'attesa.</div>';
+  box.innerHTML = h + '</div>';
+}
+function salvaPrenotazione() {
+  leggiForm();
+  const f = UI.form, imp = S.impostazioni;
+  f.persone = Math.max(1, Math.round(Number(f.persone) || 1));
+  if (!f.nome.trim()) { toast("Scrivi il nome di chi prenota."); $("fNome").focus(); return; }
+  if (isNaN(minuti(f.ora))) { toast("Scegli l'ora."); return; }
+  const inMod = prenotazioneInModifica();
+  const pref = inMod && inMod.data === f.data ? sceltaDi(inMod) : null;
+  let t = null;
+  if (f.tavolo) {
+    t = tavoloDi(f.tavolo);
+    if (!t || inZonaChiusa(t, f.data) || !tavoloLibero(t.id, S.prenotazioni, f.data, f.ora, imp.durata, f.id)) { toast("Il tavolo scelto non è più libero a quell'ora."); aggiornaProposta(); return; }
+    if (t.posti < f.persone && !confirm("T" + t.numero + " ha " + t.posti + " posti per " + f.persone + " persone. Salvare lo stesso (tavoli uniti)?")) return;
+  } else {
+    t = scegli(f.data, f.ora, f.persone, f.id, pref);
+    if (!t) { toast("Nessun tavolo libero: scegli un altro orario o la lista d'attesa."); return; }
+  }
+  const tel = soloCifre(f.telefono);
+  if (!f.id && tel.length >= 6) {
+    const doppia = S.prenotazioni.find(function (p) { return p.data === f.data && ATTIVI.indexOf(p.stato) >= 0 && soloCifre(p.telefono) === tel; });
+    if (doppia && !confirm("Questo numero ha già una prenotazione " + etichettaGiorno(f.data) + " alle " + doppia.ora + " (" + doppia.nome + "). Salvare comunque?")) return;
+  }
+  let p;
+  if (inMod) {
+    p = inMod;
+    Object.assign(p, { nome: f.nome.trim(), telefono: f.telefono.trim(), persone: f.persone, data: f.data, ora: f.ora, note: f.note.trim() });
+  } else {
+    p = { id: nuovoId("p"), nome: f.nome.trim(), telefono: f.telefono.trim(), persone: f.persone, data: f.data, ora: f.ora, note: f.note.trim(), stato: "confermata", tavolo: null, unito: null, creata: adessoStringa() };
+    S.prenotazioni.push(p);
+  }
+  applicaTavolo(p, t);
+  if (f.richiamoId) { const r = S.richiami.find(function (x) { return x.id === f.richiamoId; }); if (r) { r.fatto = true; r.esito = "prenotato"; } }
+  if (f.attesaId) S.attesa = S.attesa.filter(function (a) { return a.id !== f.attesaId; });
+  salva();
+  UI.form = null; UI.data = p.data; UI.oraMappa = p.ora; UI.evid = p.id; UI.cerca = ""; UI.filtro = "tutte";
+  vai("serata");
+  toast((inMod ? "Modificata: " : "Prenotata: ") + p.nome + ", " + p.persone + " pers. alle " + p.ora + ", T" + t.numero, { etichetta: "Messaggio", fai: function () { mostraMessaggio(p.id); } });
+}
+function inAttesa() {
+  leggiForm();
+  const f = UI.form;
+  if (!f.nome.trim() && !soloCifre(f.telefono)) { toast("Serve almeno il nome o il telefono."); return; }
+  S.attesa.push({ id: nuovoId("a"), nome: f.nome.trim(), telefono: f.telefono.trim(), persone: Math.max(1, Number(f.persone) || 1), data: f.data, ora: f.ora, note: f.note.trim(), creata: adessoStringa() });
+  if (f.richiamoId) { const r = S.richiami.find(function (x) { return x.id === f.richiamoId; }); if (r) { r.fatto = true; r.esito = "in attesa"; } }
+  salva();
+  UI.data = f.data; UI.form = null;
+  vai("attesa");
+  toast("Aggiunto alla lista d'attesa.");
+}
+
+/* ---------- asporto (v3): ordini con ora di ritiro e pizze per fascia del forno ---------- */
+
+function sceltaTipo(f) {
+  if (!asportoAttivo() || f.id || f.attesaId) return "";
+  return '<div class="chips" style="margin-bottom:6px"><button class="chip' + (f.tipo !== "asporto" ? " on" : "") + '" data-az="tipo" data-t="tavolo">Tavolo in sala</button>' +
+    '<button class="chip' + (f.tipo === "asporto" ? " on" : "") + '" data-az="tipo" data-t="asporto">Asporto (pizze da ritirare)</button></div>';
+}
+function oraRitiroPredefinita(data) {
+  const sl = slotsAsporto();
+  if (!sl.length) return "20:00";
+  if (data === oggiISO()) { const m = adessoMinuti() + 20; const s = sl.find(function (x) { return minuti(x) >= m; }); if (s) return s; }
+  return sl[Math.min(4, sl.length - 1)];
+}
+function formVuotoAsporto(extra) {
+  const f = formVuoto(Object.assign({ tipo: "asporto", pizze: 2 }, extra || {}));
+  if (!(extra && extra.ora)) f.ora = oraRitiroPredefinita(f.data);
+  return f;
+}
+function renderNuovaAsporto() {
+  const f = UI.form, oggi = oggiISO(), imp = S.impostazioni.asporto;
+  let h = '<h2>' + (f.id ? "Modifica ordine d'asporto" : "Nuovo ordine d'asporto") + '</h2>' + sceltaTipo(f);
+  if (f.richiamoId) h += '<div class="piccolo">Dal richiamo: alla fine il numero viene segnato come richiamato.</div>';
+  h += '<div class="card">';
+  h += '<label for="fNome">Nome</label><input type="text" id="fNome" data-f="nome" autocomplete="off" autocapitalize="words" value="' + esc(f.nome) + '" placeholder="Es. Rossana B.">';
+  h += '<label for="fTel">Telefono</label><input type="tel" id="fTel" data-f="telefono" autocomplete="off" value="' + esc(f.telefono) + '" placeholder="Numero da richiamare">';
+  h += '<label>Pizze</label><div class="persone"><button class="btn" data-az="pizze" data-n="-1" aria-label="Una pizza in meno">&minus;</button><span class="num" id="fPizze">' + f.pizze + '</span><button class="btn" data-az="pizze" data-n="1" aria-label="Una pizza in piu">+</button></div>';
+  h += '<div class="chips" style="margin-top:6px">' + [1, 2, 3, 4, 5, 6, 8, 10].map(function (n) { return '<button class="chip' + (f.pizze === n ? " on" : "") + '" data-az="pizze-set" data-n="' + n + '">' + n + '</button>'; }).join("") + '</div>';
+  h += '<label for="fData">Giorno</label><div class="riga"><input type="date" id="fData" data-f="data" value="' + esc(f.data) + '" style="flex:1">' +
+    '<button class="btn" data-az="form-giorno" data-n="0">Oggi</button><button class="btn" data-az="form-giorno" data-n="1">Domani</button></div>';
+  h += '<div class="piccolo" id="fDataTesto">' + esc(etichettaGiorno(f.data, oggi)) + '</div>';
+  h += '<label>Ritiro <span class="piccolo">(pizze d\'asporto già ordinate in quella fascia / massimo ' + imp.pizzePerFascia + '; barrate: forno pieno)</span></label><div class="chips" id="fOrari"></div>';
+  h += '<label for="fNote">Note</label><input type="text" id="fNote" data-f="note" autocomplete="off" value="' + esc(f.note) + '" placeholder="Gusti particolari, intolleranze, pagamento...">';
+  h += '<div class="chips" style="margin-top:6px">' + ((CONFIG.asporto && CONFIG.asporto.noteRapide) || ["Senza glutine", "Senza lattosio", "Tagliata a spicchi"]).map(function (n) { return '<button class="chip" data-az="nota" data-t="' + esc(n) + '">+ ' + esc(n) + '</button>'; }).join("") + '</div>';
+  h += '<div id="fProposta"></div>';
+  h += '</div>';
+  h += '<button class="btn pri larga" style="min-height:56px;font-size:18px" data-az="salva-ordine">' + (f.id ? "Salva modifiche" : "Salva ordine d'asporto") + '</button>';
+  h += '<div class="riga" style="margin-top:8px"><button class="btn cresce" data-az="annulla-form">' + (f.id ? "Annulla" : "Svuota") + '</button></div>';
+  return h;
+}
+function aggiornaPropostaAsporto() {
+  const f = UI.form, imp = S.impostazioni.asporto, oggi = oggiISO();
+  $("fDataTesto").textContent = etichettaGiorno(f.data, oggi);
+  $("fPizze").textContent = f.pizze;
+  const adesso = f.data === oggi ? adessoMinuti() : null;
+  const lista = slotsAsporto();
+  if (f.ora && !isNaN(minuti(f.ora)) && lista.indexOf(f.ora) < 0) { lista.push(f.ora); lista.sort(function (a, b) { return minuti(a) - minuti(b); }); }
+  $("fOrari").innerHTML = lista.map(function (s) {
+    const n = pizzeInFascia(S.ordini, f.data, s, imp, f.id);
+    const passato = adesso != null && minuti(s) < adesso;
+    return '<button class="chip' + (s === f.ora ? " on" : "") + (n + f.pizze <= imp.pizzePerFascia ? " ok" : " pieno") + (passato ? " passato" : "") + '" data-az="ora" data-ora="' + s + '">' + s + ' · ' + n + '/' + imp.pizzePerFascia + '</button>';
+  }).join("");
+  const box = $("fProposta");
+  if (isNaN(minuti(f.ora))) { box.innerHTML = '<div class="proposta avv">Scegli l\'ora di ritiro.</div>'; return; }
+  const n = pizzeInFascia(S.ordini, f.data, f.ora, imp, f.id), tot = n + f.pizze, fa = fasciaDi(f.ora, imp);
+  if (tot <= imp.pizzePerFascia) {
+    box.innerHTML = '<div class="proposta ok"><b>Ritiro alle ' + esc(f.ora) + '</b> · ' + f.pizze + (f.pizze === 1 ? " pizza" : " pizze") +
+      '<div class="piccolo">Forno, fascia delle ' + fa + ': ' + n + ' già ordinate + ' + f.pizze + ' = ' + tot + ' su ' + imp.pizzePerFascia + '.' +
+      (adesso != null && minuti(f.ora) < adesso ? " Attenzione: l'orario è già passato." : "") + '</div></div>';
+    return;
+  }
+  const alt = ritiriAlternativi(S.ordini, f.data, f.ora, f.pizze, imp, f.id, 3, adesso);
+  let h = '<div class="proposta ko"><b>Forno pieno per le ' + fa + ': ' + n + ' pizze d\'asporto già ordinate su ' + imp.pizzePerFascia + '.</b>';
+  if (f.pizze > imp.pizzePerFascia) h += '<div class="piccolo">' + f.pizze + ' pizze sono più di una fascia intera (' + imp.pizzePerFascia + '): dividi l\'ordine su due ritiri vicini, oppure salva comunque e avvisa il pizzaiolo.</div>';
+  else if (alt.length) h += '<div class="piccolo" style="margin:6px 0">Ritiri più vicini con posto nel forno (tocca per sceglierlo):</div><div class="chips">' + alt.map(function (a) { return '<button class="chip ok" data-az="ora" data-ora="' + a.ora + '">' + a.ora + ' · ' + a.libere + ' libere</button>'; }).join("") + '</div>';
+  else h += '<div class="piccolo">Forno pieno per tutta la serata per ' + f.pizze + ' pizze: proponi un altro giorno o dividi l\'ordine.</div>';
+  box.innerHTML = h + '</div>';
+}
+function aggiornaChipPizze() {
+  document.querySelectorAll('[data-az="pizze-set"]').forEach(function (b) { b.classList.toggle("on", Number(b.dataset.n) === UI.form.pizze); });
+}
+function salvaOrdine() {
+  leggiForm();
+  const f = UI.form, imp = S.impostazioni.asporto;
+  f.pizze = Math.max(1, Math.round(Number(f.pizze) || 1));
+  if (!f.nome.trim()) { toast("Scrivi il nome di chi ordina."); $("fNome").focus(); return; }
+  if (isNaN(minuti(f.ora))) { toast("Scegli l'ora di ritiro."); return; }
+  const n = pizzeInFascia(S.ordini, f.data, f.ora, imp, f.id);
+  if (n + f.pizze > imp.pizzePerFascia && !confirm("Per le " + fasciaDi(f.ora, imp) + " il forno ha già " + n + " pizze d'asporto su " + imp.pizzePerFascia + ": con questo ordine diventano " + (n + f.pizze) + ". Salvare lo stesso?")) return;
+  const tel = soloCifre(f.telefono);
+  if (!f.id && tel.length >= 6) {
+    const doppio = S.ordini.find(function (o) { return o.data === f.data && o.stato === "ordinato" && soloCifre(o.telefono) === tel; });
+    if (doppio && !confirm("Questo numero ha già un ordine d'asporto " + etichettaGiorno(f.data) + " alle " + doppio.ora + " (" + doppio.nome + ", " + doppio.pizze + " pizze). Salvare comunque?")) return;
+  }
+  const dati = { nome: f.nome.trim(), telefono: f.telefono.trim(), pizze: f.pizze, data: f.data, ora: f.ora, note: f.note.trim() };
+  let o = f.id ? S.ordini.find(function (x) { return x.id === f.id; }) : null;
+  const modifica = !!o;
+  if (o) Object.assign(o, dati);
+  else { o = Object.assign({ id: nuovoId("o") }, dati, { stato: "ordinato", creata: adessoStringa() }); S.ordini.push(o); }
+  if (f.richiamoId) { const r = S.richiami.find(function (x) { return x.id === f.richiamoId; }); if (r) { r.fatto = true; r.esito = "asporto"; } }
+  salva();
+  UI.form = null; UI.data = o.data; UI.evid = o.id;
+  vai("asporto");
+  const id = o.id;
+  toast((modifica ? "Modificato: " : "Asporto: ") + o.nome + ", " + o.pizze + (o.pizze === 1 ? " pizza" : " pizze") + ", ritiro " + o.ora, { etichetta: "Messaggio", fai: function () { mostraMessaggioOrdine(id); } });
+}
+function cambiaStatoOrdine(id, nuovo) {
+  const o = S.ordini.find(function (x) { return x.id === id; });
+  if (!o || !STATI_ORDINE[nuovo]) return;
+  if (nuovo === "annullato" && !confirm("Annullare l'ordine di " + o.nome + " (" + o.pizze + " pizze, ritiro " + o.ora + ")? Il posto nel forno torna libero.")) return;
+  const rientra = !ordineAttivo(o) && nuovo !== "annullato";
+  o.stato = nuovo;
+  salva(); render();
+  const imp = S.impostazioni.asporto, n = pizzeInFascia(S.ordini, o.data, o.ora, imp, null);
+  const testi = { ritirato: o.nome + ": ritirato.", nonritirato: o.nome + ": non ritirato.", annullato: "Ordine annullato, posto nel forno libero.", ordinato: "Ordine di nuovo da preparare." };
+  toast(rientra && n > imp.pizzePerFascia ? "Ripristinato, ma per le " + fasciaDi(o.ora, imp) + " il forno ha " + n + " pizze su " + imp.pizzePerFascia + ": valuta di spostare il ritiro." : testi[nuovo]);
+}
+function renderAsporto() {
+  const data = UI.data, imp = S.impostazioni.asporto, sa = statAsporto(S, data);
+  let h = barraData();
+  h += '<div class="stats" style="margin-top:10px">' +
+    '<div class="stat"><b>' + sa.ordini + '</b><span>ordini d\'asporto' + (sa.annullati ? " (+" + sa.annullati + " annullati)" : "") + '</span></div>' +
+    '<div class="stat"><b>' + sa.pizze + '</b><span>pizze d\'asporto</span></div>' +
+    '<div class="stat"><b>' + sa.ritirati + '/' + sa.ordini + '</b><span>ritirati' + (sa.nonRitirati ? ", " + sa.nonRitirati + " non ritirati" : "") + '</span></div>' +
+    '<div class="stat"><b>' + sa.fascePiene + '</b><span>fasce col forno pieno' + (sa.oltre ? ", " + sa.oltre + " oltre il limite" : "") + '</span></div></div>';
+  h += '<h2>Forno: pizze d\'asporto ogni ' + imp.passo + ' minuti</h2><div class="piccolo">Massimo ' + imp.pizzePerFascia + ' per fascia (si cambia in "Sala"). Tocca una fascia per un nuovo ordine a quell\'ora.</div>';
+  h += '<div class="card" style="padding:4px 12px">' + caricoAsporto(S, data).map(function (r) {
+    const pct = Math.min(100, Math.round(r.pizze / r.max * 100));
+    return '<button class="fascia' + (r.oltre ? " oltre" : r.piena ? " piena" : "") + '" data-az="asporto-nuovo" data-ora="' + r.ora + '"><b>' + r.ora + '</b><span><span class="barra"><i style="width:' + pct + '%"></i></span>' +
+      (r.ordini.length ? '<span class="chi">' + esc(r.ordini.map(function (o) { return (o.nome || "?") + " " + o.pizze; }).join(", ")) + '</span>' : '') +
+      '</span><span class="num">' + r.pizze + '/' + r.max + '</span></button>';
+  }).join("") + '</div>';
+  const lista = S.ordini.filter(function (o) { return o.data === data; }).sort(function (a, b) {
+    return (a.stato === "annullato" ? 1 : 0) - (b.stato === "annullato" ? 1 : 0) || minuti(a.ora) - minuti(b.ora) || a.nome.localeCompare(b.nome, "it");
+  });
+  h += '<h2>Ordini</h2>' + (lista.length ? lista.map(cardOrdine).join("") : '<div class="vuoto">Nessun ordine d\'asporto per questa sera.</div>');
+  h += '<button class="btn pri larga" style="margin-top:12px" data-az="asporto-nuovo">+ Nuovo ordine d\'asporto</button>';
+  return h;
+}
+function cardOrdine(o) {
+  const imp = S.impostazioni.asporto, cl = CLASSE_ORDINE[o.stato];
+  const n = o.stato === "ordinato" ? pizzeInFascia(S.ordini, o.data, o.ora, imp, null) : 0;
+  let h = '<div class="card pren s-' + cl + '" id="o-' + esc(o.id) + '">';
+  h += '<div class="r1"><span class="ora">' + esc(o.ora) + '</span><span class="nome">' + esc(o.nome || "(senza nome)") + '</span><span class="tav">' + o.pizze + (o.pizze === 1 ? " pizza" : " pizze") + '</span></div>';
+  h += '<div class="dett">' + esc(o.telefono || "nessun telefono") + ' · <span class="badge ' + cl + '">' + STATI_ORDINE[o.stato] + '</span></div>';
+  if (o.note) h += '<div class="nota">' + esc(o.note) + '</div>';
+  if (n > imp.pizzePerFascia) h += '<div class="avviso">Forno oltre il limite per le ' + fasciaDi(o.ora, imp) + ': ' + n + ' pizze su ' + imp.pizzePerFascia + '. Sposta un ritiro o avvisa il pizzaiolo.</div>';
+  h += '<div class="azioni">';
+  const tel = soloCifre(o.telefono);
+  if (o.stato === "ordinato") {
+    h += '<button class="btn picc blu" data-az="ordine-stato" data-id="' + o.id + '" data-s="ritirato">Ritirato</button>';
+    h += '<button class="btn picc" data-az="ordine-stato" data-id="' + o.id + '" data-s="nonritirato">Non ritirato</button>';
+  }
+  if (o.stato === "ritirato") h += '<button class="btn picc" data-az="ordine-stato" data-id="' + o.id + '" data-s="ordinato">Annulla ritiro</button>';
+  if (o.stato === "nonritirato" || o.stato === "annullato") h += '<button class="btn picc" data-az="ordine-stato" data-id="' + o.id + '" data-s="ordinato">Ripristina</button>';
+  if (o.stato === "ordinato") h += '<button class="btn picc" data-az="ordine-modifica" data-id="' + o.id + '">Modifica</button><button class="btn picc" data-az="ordine-messaggio" data-id="' + o.id + '">Messaggio</button>';
+  if (tel) h += '<a class="btn picc" href="tel:' + esc(tel) + '">Chiama</a>';
+  if (o.stato === "ordinato") h += '<button class="btn picc ros" data-az="ordine-stato" data-id="' + o.id + '" data-s="annullato">Annulla ordine</button>';
+  h += '</div></div>';
+  return h;
+}
+
+/* ---------- lista d'attesa ---------- */
+
+function renderAttesa() {
+  const data = UI.data;
+  let h = barraData() + '<h2>Lista d\'attesa</h2>';
+  const lista = S.attesa.filter(function (a) { return a.data === data; }).sort(function (a, b) { return minuti(a.ora) - minuti(b.ora); });
+  if (!lista.length) h += '<div class="vuoto">Nessuno in attesa per questa sera.</div>';
+  const adesso = data === oggiISO() ? adessoMinuti() - 15 : null;
+  lista.forEach(function (a) {
+    const qui = scegli(a.data, a.ora, a.persone, null);
+    let opz = qui ? [{ ora: a.ora, tavolo: qui }] : [];
+    if (!qui) opz = alternativi(a.data, a.ora, a.persone, null, 2, adesso);
+    const tel = soloCifre(a.telefono);
+    h += '<div class="card pren"><div class="r1"><span class="ora">' + esc(a.ora) + '</span><span class="nome">' + esc(a.nome || "(senza nome)") + '</span><span>' + a.persone + ' pers.</span></div>';
+    h += '<div class="dett">' + esc(a.telefono || "nessun telefono") + (a.creata ? " · in lista dalle " + esc(a.creata.slice(11)) : "") + '</div>';
+    if (a.note) h += '<div class="nota">' + esc(a.note) + '</div>';
+    h += '<div class="proposta ' + (qui ? "ok" : opz.length ? "avv" : "ko") + '">' + (qui ? "Si è liberato un tavolo all'ora chiesta." : opz.length ? "All'ora chiesta è ancora pieno. Orari liberi più vicini:" : "Ancora nessun tavolo libero in serata.") + '</div>';
+    h += '<div class="azioni">' + opz.map(function (o) {
+      return '<button class="btn picc ver" data-az="assegna-attesa" data-id="' + a.id + '" data-ora="' + o.ora + '" data-t="' + o.tavolo.id + '">Assegna T' + esc(o.tavolo.numero) + ' alle ' + o.ora + '</button>';
+    }).join("");
+    h += '<button class="btn picc" data-az="attesa-modifica" data-id="' + a.id + '">Altro orario/tavolo</button>';
+    if (tel) h += '<a class="btn picc" href="tel:' + esc(tel) + '">Chiama</a>';
+    h += '<button class="btn picc ros" data-az="attesa-rimuovi" data-id="' + a.id + '">Togli</button></div></div>';
+  });
+  h += '<button class="btn larga" style="margin-top:12px" data-az="vista-nuova-attesa">+ Aggiungi qualcuno (dal modulo Nuova)</button>';
+  return h;
+}
+function assegnaAttesa(id, ora, tavoloId) {
+  const a = S.attesa.find(function (x) { return x.id === id; });
+  if (!a) return;
+  const t = tavoloDi(tavoloId);
+  if (!t || inZonaChiusa(t, a.data) || !tavoloLibero(t.id, S.prenotazioni, a.data, ora, S.impostazioni.durata, null)) { toast("Quel tavolo non è più libero."); render(); return; }
+  const p = { id: nuovoId("p"), nome: a.nome || "(da lista d'attesa)", telefono: a.telefono, persone: a.persone, data: a.data, ora: ora, note: a.note, stato: "confermata", tavolo: null, unito: null, creata: adessoStringa() };
+  applicaTavolo(p, t);
+  S.prenotazioni.push(p);
+  S.attesa = S.attesa.filter(function (x) { return x.id !== id; });
+  salva(); render();
+  toast("Assegnato T" + t.numero + " alle " + ora + " a " + p.nome + " - avvisalo!", { etichetta: "Messaggio", fai: function () { mostraMessaggio(p.id); } });
+}
+
+/* ---------- richiami (telefonate perse) ---------- */
+
+function quandoTesto(q) {
+  if (!q) return "";
+  const d = q.slice(0, 10), o = q.slice(11, 16);
+  const g = giorniTra(oggiISO(), d);
+  return (g === 0 ? "oggi" : g === -1 ? "ieri" : giornoBreve(d)) + (o ? " alle " + o : "");
+}
+function formRichiamo(prefisso) {
+  return '<label for="' + prefisso + 'Tel">Numero da richiamare</label><input type="tel" id="' + prefisso + 'Tel" autocomplete="off" placeholder="Es. 000 000 1234">' +
+    '<label for="' + prefisso + 'Nome">Nome (se lo sai)</label><input type="text" id="' + prefisso + 'Nome" autocomplete="off">' +
+    '<label for="' + prefisso + 'Nota">Nota</label><input type="text" id="' + prefisso + 'Nota" autocomplete="off" placeholder="Es. voleva un tavolo per 4 sabato">';
+}
+function aggiungiRichiamo(prefisso) {
+  const tel = $(prefisso + "Tel").value.trim(), nome = $(prefisso + "Nome").value.trim(), nota = $(prefisso + "Nota").value.trim();
+  if (!soloCifre(tel) && !nome) { toast("Scrivi almeno il numero."); $(prefisso + "Tel").focus(); return false; }
+  S.richiami.push({ id: nuovoId("r"), telefono: tel, nome: nome, nota: nota, quando: adessoStringa(), fatto: false, esito: "" });
+  salva();
+  return true;
+}
+function renderRichiami() {
+  let h = '<h2>Telefonate perse da richiamare</h2>';
+  h += '<div class="card">' + formRichiamo("rv") + '<button class="btn pri larga" style="margin-top:10px" data-az="salva-richiamo-vista">Annota da richiamare</button></div>';
+  const da = S.richiami.filter(function (r) { return !r.fatto; }).sort(function (a, b) { return a.quando < b.quando ? -1 : 1; });
+  h += '<h3>Da fare (' + da.length + ')</h3>';
+  if (!da.length) h += '<div class="vuoto">Nessun richiamo in sospeso.</div>';
+  da.forEach(function (r) {
+    const tel = soloCifre(r.telefono);
+    h += '<div class="card pren"><div class="r1"><span class="nome">' + esc(r.telefono || "-") + '</span><span class="piccolo">' + esc(quandoTesto(r.quando)) + '</span></div>';
+    if (r.nome || r.nota) h += '<div class="dett">' + esc([r.nome, r.nota].filter(Boolean).join(" · ")) + '</div>';
+    h += '<div class="azioni">' + (tel ? '<a class="btn picc ver" href="tel:' + esc(tel) + '">Chiama</a>' : "") +
+      '<button class="btn picc pri" data-az="richiamo-prenota" data-id="' + r.id + '">Prenota</button>' +
+      '<button class="btn picc" data-az="richiamo-fatto" data-id="' + r.id + '">Fatto</button>' +
+      '<button class="btn picc ros" data-az="richiamo-elimina" data-id="' + r.id + '">Elimina</button></div></div>';
+  });
+  const fatti = S.richiami.filter(function (r) { return r.fatto; }).sort(function (a, b) { return a.quando < b.quando ? 1 : -1; }).slice(0, 10);
+  if (fatti.length) {
+    h += '<h3>Già richiamati</h3>';
+    fatti.forEach(function (r) {
+      h += '<div class="card"><div class="riga"><span class="cresce">' + esc(r.telefono) + (r.nome ? " · " + esc(r.nome) : "") + '<div class="piccolo">' + esc(quandoTesto(r.quando)) + ' · esito: ' + esc(r.esito || "richiamato") + '</div></span>' +
+        '<button class="btn picc" data-az="richiamo-riapri" data-id="' + r.id + '">Riapri</button></div></div>';
+    });
+  }
+  return h;
+}
+
+/* ---------- riepilogo ---------- */
+
+function renderRiepilogo() {
+  const oggi = oggiISO();
+  const righe = riepilogo(S, oggi, 7, 7);
+  const max = righe.reduce(function (m, r) { return Math.max(m, r.coperti); }, 1);
+  const passati = righe.filter(function (r) { return r.giorno < 0; });
+  const futuri = righe.filter(function (r) { return r.giorno > 0; });
+  const somma = function (l, k) { return l.reduce(function (s, r) { return s + r[k]; }, 0); };
+  const arr = somma(passati, "arrivate"), ns = somma(passati, "noshow");
+  const tasso = arr + ns ? Math.round(ns / (arr + ns) * 1000) / 10 : 0;
+  const daChiudere = somma(passati, "confermate");
+  const inizio7 = sommaGiorni(oggi, -6);
+  const r7 = S.richiami.filter(function (r) { const d = r.quando.slice(0, 10); return d >= inizio7 && d <= oggi; });
+  const conAsporto = asportoAttivo();
+  const r7p = r7.filter(function (r) { return r.esito === "prenotato" || r.esito === "asporto"; }).length;
+  let h = '<h2>Riepilogo</h2><div class="stats">' +
+    '<div class="stat"><b>' + somma(passati, "prenotazioni") + '</b><span>prenotazioni ultimi 7 giorni</span></div>' +
+    '<div class="stat"><b>' + somma(passati, "copertiArrivati") + '</b><span>coperti serviti ultimi 7 giorni</span></div>' +
+    '<div class="stat"><b>' + ns + ' (' + String(tasso).replace(".", ",") + '%)</b><span>non presentati su ' + (arr + ns) + ' attesi, ' + somma(passati, "copertiNoshow") + ' coperti persi</span></div>' +
+    '<div class="stat"><b>' + somma(futuri, "coperti") + '</b><span>coperti già prenotati nei prossimi 7 giorni</span></div></div>';
+  h += '<div class="card piccolo">Telefonate perse annotate negli ultimi 7 giorni: <b>' + r7.length + '</b>, richiamate: <b>' + r7.filter(function (r) { return r.fatto; }).length + '</b>, diventate prenotazione' + (conAsporto ? " o asporto" : "") + ': <b>' + r7p + '</b>.' +
+    (daChiudere ? '<br>Nei giorni passati restano ' + daChiudere + ' prenotazioni ancora "confermate": segnatele come arrivate o non presentate per avere il tasso giusto.' : "") + '</div>';
+  const asp = {};
+  if (conAsporto) {
+    righe.forEach(function (r) { asp[r.data] = statAsporto(S, r.data); });
+    const sp = function (k) { return passati.reduce(function (s, r) { return s + asp[r.data][k]; }, 0); };
+    const aperti7 = passati.reduce(function (s, r) { return s + asp[r.data].daPreparare; }, 0);
+    h += '<div class="card piccolo">Asporto ultimi 7 giorni: <b>' + sp("ordini") + '</b> ordini, <b>' + sp("pizze") + '</b> pizze; non ritirati: <b>' + sp("nonRitirati") + '</b> (' + sp("pizzeNonRitirate") + ' pizze sprecate). ' +
+      'Prossimi 7 giorni: <b>' + futuri.reduce(function (s, r) { return s + asp[r.data].ordini; }, 0) + '</b> ordini già presi.' +
+      (aperti7 ? '<br>Nei giorni passati restano ' + aperti7 + ' ordini "da preparare": segnateli come ritirati o non ritirati.' : '') + '</div>';
+  }
+  h += '<div style="overflow-x:auto"><table><thead><tr><th>Giorno</th><th>Pren.</th><th>Coperti</th><th>No-show</th><th>Canc.</th>' + (conAsporto ? '<th>Pizze asp.</th>' : '') + '</tr></thead><tbody>';
+  righe.forEach(function (r) {
+    h += '<tr class="' + (r.giorno === 0 ? "oggi" : "") + '"><td><a href="#" data-az="vai-giorno" data-d="' + r.data + '">' + (r.giorno === 0 ? "Oggi" : giornoBreve(r.data)) + '</a></td><td>' + r.prenotazioni + '</td>' +
+      '<td><span class="minibar" style="width:' + Math.round(r.coperti / max * 60) + 'px"></span>' + r.coperti + '</td><td>' + (r.noshow || "") + '</td><td>' + (r.cancellate || "") + '</td>' + (conAsporto ? '<td>' + (asp[r.data].pizze || "") + '</td>' : '') + '</tr>';
+  });
+  h += '</tbody></table></div><p class="piccolo">Coperti = persone delle prenotazioni confermate o arrivate. Tocca un giorno per aprire la serata.</p>';
+  return h;
+}
+
+/* ---------- sala, orari, backup ---------- */
+
+function renderImpostazioni() {
+  if (!UI.imp) UI.imp = JSON.parse(JSON.stringify({ tavoli: S.tavoli, orari: S.impostazioni.orari, durata: S.impostazioni.durata, telefonoLocale: S.impostazioni.telefonoLocale, unioni: testoUnioni(S.unioni, S.tavoli), asporto: asportoAttivo() ? S.impostazioni.asporto : undefined }));
+  const d = UI.imp;
+  let h = '<h2>Sala e orari</h2><div class="card">';
+  h += '<div class="riga"><div class="cresce"><label for="iInizio">Prima prenotazione</label><input type="time" id="iInizio" data-i="inizio" value="' + esc(d.orari.inizio) + '"></div>' +
+    '<div class="cresce"><label for="iFine">Ultima prenotazione</label><input type="time" id="iFine" data-i="fine" value="' + esc(d.orari.fine) + '"></div></div>';
+  h += '<div class="riga"><div class="cresce"><label for="iPasso">Ogni (minuti)</label><input type="number" id="iPasso" data-i="passo" min="5" max="120" step="5" value="' + d.orari.passo + '"></div>' +
+    '<div class="cresce"><label for="iDurata">Durata media tavolo (min)</label><input type="number" id="iDurata" data-i="durata" min="30" max="300" step="5" value="' + d.durata + '"></div></div>';
+  h += '<label for="iTel">Telefono del locale (va nel messaggio)</label><input type="tel" id="iTel" data-i="telefonoLocale" value="' + esc(d.telefonoLocale) + '">';
+  h += '</div><h3>Tavoli (' + d.tavoli.length + ', ' + capienza(d.tavoli.map(function (t) { return { posti: Number(t.posti) || 0 }; })) + ' posti)</h3>';
+  h += '<div class="tavrow piccolo"><span>Numero</span><span>Posti</span><span>Zona</span><span></span></div>';
+  d.tavoli.forEach(function (t, i) {
+    h += '<div class="tavrow"><input type="text" data-ti="' + i + '" data-k="numero" value="' + esc(t.numero) + '" aria-label="Numero tavolo">' +
+      '<input type="number" min="1" max="30" data-ti="' + i + '" data-k="posti" value="' + esc(t.posti) + '" aria-label="Posti">' +
+      '<input type="text" data-ti="' + i + '" data-k="zona" value="' + esc(t.zona) + '" aria-label="Zona">' +
+      '<button class="btn picc ros" data-az="tav-elimina" data-i="' + i + '" aria-label="Elimina tavolo">&times;</button></div>';
+  });
+  h += '<button class="btn larga" data-az="tav-aggiungi">+ Aggiungi tavolo</button>';
+  h += '<label for="iUnioni">Tavoli unibili per le tavolate (coppie vicine)</label><input type="text" id="iUnioni" data-i="unioni" autocomplete="off" value="' + esc(d.unioni || "") + '" placeholder="Es. 5+6, 7+8 (vuoto: nessuna)">' +
+    '<div class="piccolo">Se nessun tavolo singolo basta, l\'app propone la coppia libera più piccola che basta.</div>';
+  if (d.asporto) {
+    h += '<h3>Asporto</h3><div class="card">' +
+      '<div class="riga"><div class="cresce"><label for="aInizio" style="margin-top:0">Primo ritiro</label><input type="time" id="aInizio" data-ia="inizio" value="' + esc(d.asporto.inizio) + '"></div>' +
+      '<div class="cresce"><label for="aFine" style="margin-top:0">Ultimo ritiro</label><input type="time" id="aFine" data-ia="fine" value="' + esc(d.asporto.fine) + '"></div></div>' +
+      '<div class="riga"><div class="cresce"><label for="aPasso">Fascia del forno (min)</label><input type="number" id="aPasso" data-ia="passo" min="5" max="60" step="5" value="' + esc(d.asporto.passo) + '"></div>' +
+      '<div class="cresce"><label for="aPizze">Pizze d\'asporto per fascia</label><input type="number" id="aPizze" data-ia="pizzePerFascia" min="1" max="200" value="' + esc(d.asporto.pizzePerFascia) + '"></div></div>' +
+      '<div class="piccolo">Oltre questo numero l\'orario di ritiro viene barrato e l\'app propone i ritiri più vicini con posto nel forno.</div></div>';
+  }
+  h += '<div class="riga" style="margin-top:12px"><button class="btn pri cresce" data-az="salva-imp">Salva sala e orari</button><button class="btn" data-az="annulla-imp">Annulla</button></div>';
+  h += '<h2>Backup</h2><div class="card"><p class="piccolo" style="margin-top:0">I dati restano solo su questo telefono (archivio "' + esc(CONFIG.chiaveArchivio) + '"). Esporta un backup ogni tanto e conservalo.</p>' +
+    '<div class="riga"><button class="btn cresce" data-az="esporta">Esporta backup</button><button class="btn cresce" data-az="importa">Importa backup</button></div>' +
+    '<button class="btn ros larga" style="margin-top:8px" data-az="ripristina">Ripristina i dati d\'esempio</button>' +
+    '<p class="piccolo">' + S.prenotazioni.length + ' prenotazioni, ' + S.attesa.length + ' in attesa, ' + S.richiami.length + ' richiami in archivio.</p></div>';
+  return h;
+}
+function salvaImpostazioni() {
+  const d = UI.imp;
+  const inizio = minuti(d.orari.inizio), fine = minuti(d.orari.fine);
+  const passo = Math.round(Number(d.orari.passo)), durata = Math.round(Number(d.durata));
+  if (isNaN(inizio) || isNaN(fine) || fine < inizio) { toast("Controlla gli orari: l'ultima prenotazione deve venire dopo la prima."); return; }
+  if (!(passo >= 5 && passo <= 120)) { toast("L'intervallo tra gli orari va da 5 a 120 minuti."); return; }
+  if (!(durata >= 30 && durata <= 300)) { toast("La durata del tavolo va da 30 a 300 minuti."); return; }
+  let nuovoAsporto = null;
+  if (d.asporto) {
+    const ai = minuti(d.asporto.inizio), af = minuti(d.asporto.fine), ap = Math.round(Number(d.asporto.passo)), an = Math.round(Number(d.asporto.pizzePerFascia));
+    if (isNaN(ai) || isNaN(af) || af < ai) { toast("Asporto: l'ultimo ritiro deve venire dopo il primo."); return; }
+    if (!(ap >= 5 && ap <= 60)) { toast("Asporto: la fascia del forno va da 5 a 60 minuti."); return; }
+    if (!(an >= 1 && an <= 200)) { toast("Asporto: le pizze per fascia vanno da 1 a 200."); return; }
+    nuovoAsporto = { inizio: orario(ai), fine: orario(af), passo: ap, pizzePerFascia: an };
+  }
+  const numeri = {};
+  for (let i = 0; i < d.tavoli.length; i++) {
+    const t = d.tavoli[i], n = String(t.numero).trim(), p = Math.round(Number(t.posti));
+    if (!n) { toast("Ogni tavolo deve avere un numero."); return; }
+    if (numeri[n]) { toast("Il numero di tavolo " + n + " è ripetuto."); return; }
+    if (!(p >= 1 && p <= 30)) { toast("Il tavolo " + n + " deve avere da 1 a 30 posti."); return; }
+    numeri[n] = 1;
+  }
+  const nuoviTavoli = d.tavoli.map(function (t) { return { id: t.id || nuovoId("t"), numero: String(t.numero).trim(), posti: Math.round(Number(t.posti)), zona: String(t.zona || "").trim() }; });
+  const un = leggiUnioni(d.unioni, nuoviTavoli);
+  if (un.errori.length) { toast("Tavoli unibili: non trovo " + un.errori.join(", ") + ". Scrivi coppie di tavoli esistenti, es. 5+6."); return; }
+  S.impostazioni.orari = { inizio: orario(inizio), fine: orario(fine), passo: passo };
+  S.impostazioni.durata = durata;
+  S.impostazioni.telefonoLocale = String(d.telefonoLocale || "").trim();
+  if (nuovoAsporto) S.impostazioni.asporto = nuovoAsporto;
+  S.tavoli = nuoviTavoli;
+  S.unioni = un.unioni;
+  const ids = {}; S.tavoli.forEach(function (t) { ids[t.id] = 1; });
+  const oggi = oggiISO();
+  let orfane = 0;
+  S.prenotazioni.forEach(function (p) {
+    if ((p.tavolo && !ids[p.tavolo]) || (p.unito && !ids[p.unito])) { p.tavolo = null; p.unito = null; if (p.data >= oggi && ATTIVI.indexOf(p.stato) >= 0) orfane++; }
+  });
+  salva(); UI.imp = null; UI.oraMappa = null;
+  vai("serata");
+  let sovr = 0;
+  const giorni = {}; S.prenotazioni.forEach(function (p) { if (p.data >= oggi) giorni[p.data] = 1; });
+  Object.keys(giorni).forEach(function (g) { sovr += Object.keys(conflitti(S.prenotazioni, g, durata)).length; });
+  const avvisi = [];
+  if (orfane) avvisi.push(orfane + " prenotazioni future erano su tavoli tolti");
+  if (sovr) avvisi.push(sovr + " prenotazioni future ora si sovrappongono (durata cambiata)");
+  toast(avvisi.length ? "Salvato. " + avvisi.join("; ") + ": usa \"Assegna tavolo\" sulle schede segnalate." : "Sala e orari salvati.");
+}
+function esporta() {
+  const blob = new Blob([JSON.stringify({ app: "app-prenotazioni-tavoli", attivita: CONFIG.attivita, esportato: adessoStringa(), dati: S }, null, 1)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "backup-prenotazioni-" + CONFIG.chiaveArchivio + "-" + oggiISO() + ".json";
+  document.body.appendChild(a); a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  toast("Backup esportato.");
+}
+function importa(file) {
+  const r = new FileReader();
+  r.onload = function () {
+    let o;
+    try { o = JSON.parse(r.result); } catch (e) { toast("File non valido: non è un backup JSON."); return; }
+    const dati = o && o.dati ? o.dati : o;
+    if (!dati || !Array.isArray(dati.prenotazioni) || !Array.isArray(dati.tavoli)) { toast("File non valido: mancano tavoli o prenotazioni."); return; }
+    if (!confirm("Sostituire i dati attuali con il backup (" + dati.prenotazioni.length + " prenotazioni)?")) return;
+    S = normalizza(dati, CONFIG); salva(); UI.imp = null; UI.oraMappa = null;
+    vai("serata"); toast("Backup importato.");
+  };
+  r.readAsText(file);
+}
+
+/* ---------- messaggio di conferma ---------- */
+
+function mostraMessaggio(id) {
+  const p = S.prenotazioni.find(function (x) { return x.id === id; });
+  if (!p) return;
+  finestraMessaggio(testoConferma(CONFIG, S, p), p.telefono);
+}
+function mostraMessaggioOrdine(id) {
+  const o = S.ordini.find(function (x) { return x.id === id; });
+  if (!o) return;
+  finestraMessaggio(testoConfermaOrdine(CONFIG, S, o), o.telefono);
+}
+function finestraMessaggio(testo, telefono) {
+  const tel = soloCifre(telefono);
+  apriModal('<h2 style="margin-top:0">Messaggio di conferma</h2><textarea id="msgTesto" rows="7">' + esc(testo) + '</textarea>' +
+    '<div class="riga" style="margin-top:10px"><button class="btn pri cresce" data-az="copia">Copia testo</button>' +
+    (tel ? '<a class="btn cresce" href="sms:' + esc(tel) + '?body=' + encodeURIComponent(testo) + '">Apri SMS</a><a class="btn" href="tel:' + esc(tel) + '">Chiama</a>' : "") + '</div>' +
+    '<p class="piccolo">L\'app non invia nulla da sola: copia il testo e incollalo nel messaggio al cliente.</p>' +
+    '<button class="btn larga" data-az="chiudi">Chiudi</button>');
+}
+function copia() {
+  const ta = $("msgTesto");
+  const fallback = function () { ta.focus(); ta.select(); let ok = false; try { ok = document.execCommand("copy"); } catch (e) { ok = false; } toast(ok ? "Testo copiato." : "Seleziona il testo e copialo a mano."); };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(ta.value).then(function () { toast("Testo copiato."); }, fallback);
+  else fallback();
+}
+
+/* ---------- azioni ---------- */
+
+function cambiaStato(id, nuovo) {
+  const p = S.prenotazioni.find(function (x) { return x.id === id; });
+  if (!p) return;
+  if (nuovo === "cancellata" && !confirm("Cancellare la prenotazione di " + p.nome + " (" + p.persone + " pers. alle " + p.ora + ")? Il tavolo torna libero.")) return;
+  let msg = "";
+  if (nuovo === "confermata" && ATTIVI.indexOf(p.stato) < 0) {
+    // torna a occupare un tavolo: controlla che sia ancora libero
+    if (!p.tavolo || !tavoloLibero(sceltaDi(p), S.prenotazioni, p.data, p.ora, S.impostazioni.durata, p.id)) {
+      const t = scegli(p.data, p.ora, p.persone, p.id);
+      applicaTavolo(p, t);
+      msg = t ? "Ripristinata su T" + t.numero + " (il tavolo di prima è occupato)." : "Ripristinata, ma non c'è un tavolo libero: modifica l'orario.";
+    }
+  }
+  p.stato = nuovo;
+  salva(); render();
+  const testi = { arrivata: p.nome + ": arrivati.", noshow: p.nome + ": non presentati, tavolo libero.", cancellata: "Prenotazione cancellata, tavolo libero.", confermata: "Prenotazione di nuovo confermata." };
+  toast(msg || testi[nuovo]);
+}
+function assegnaTavolo(id) {
+  const p = S.prenotazioni.find(function (x) { return x.id === id; });
+  if (!p) return;
+  const t = scegli(p.data, p.ora, p.persone, p.id);
+  if (!t) { toast("Nessun tavolo libero a quell'ora: apri Modifica e scegli un altro orario."); return; }
+  applicaTavolo(p, t); salva(); render(); toast("Assegnato T" + t.numero + (t.parti ? " (tavoli da unire)" : "") + ".");
+}
+
+const AZIONI = {
+  "vista": function (d) { if (d.v === "nuova" && UI.form && UI.form.id) UI.form = null; if (d.v === "impostazioni") UI.imp = null; vai(d.v); },
+  "giorno": function (d) { const n = Number(d.n); UI.data = n === 0 ? oggiISO() : sommaGiorni(UI.data, n); UI.oraMappa = null; render(); },
+  "ora-mappa": function (d) { UI.oraMappa = d.ora; render(); },
+  "filtro": function (d) { UI.filtro = d.f; $("elenco").innerHTML = elencoPrenotazioni(); document.querySelectorAll('[data-az="filtro"]').forEach(function (b) { b.classList.toggle("on", b.dataset.f === d.f); }); },
+  "evidenzia": function (d) {
+    UI.filtro = "tutte"; UI.cerca = ""; UI.evid = d.id; render();
+  },
+  "tavolo-libero": function (d) { UI.form = formVuoto({ data: UI.data, ora: UI.oraMappa, tavolo: d.t }); const t = tavoloDi(d.t); if (t) UI.form.persone = Math.min(t.posti, 2); vai("nuova"); },
+  "stato": function (d) { cambiaStato(d.id, d.s); },
+  "cancella": function (d) { cambiaStato(d.id, "cancellata"); },
+  "assegna": function (d) { assegnaTavolo(d.id); },
+  "modifica": function (d) {
+    const p = S.prenotazioni.find(function (x) { return x.id === d.id; }); if (!p) return;
+    UI.form = { id: p.id, nome: p.nome, telefono: p.telefono, persone: p.persone, data: p.data, ora: p.ora, note: p.note, tavolo: "", richiamoId: null, attesaId: null };
+    vai("nuova");
+  },
+  "messaggio": function (d) { mostraMessaggio(d.id); },
+  "copia": copia,
+  "chiudi": chiudiModal,
+  "persone": function (d) { leggiForm(); UI.form.persone = Math.max(1, Math.min(60, Number(UI.form.persone) + Number(d.n))); aggiornaChipPersone(); aggiornaProposta(); },
+  "persone-set": function (d) { leggiForm(); UI.form.persone = Number(d.n); aggiornaChipPersone(); aggiornaProposta(); },
+  "form-giorno": function (d) { leggiForm(); UI.form.data = sommaGiorni(oggiISO(), Number(d.n)); $("fData").value = UI.form.data; aggiornaProposta(); },
+  "ora": function (d) { leggiForm(); UI.form.ora = d.ora; aggiornaProposta(); },
+  "nota": function (d) { const el = $("fNote"); el.value = el.value.trim() ? el.value.trim().replace(/[.,;]$/, "") + ", " + d.t : d.t; UI.form.note = el.value; },
+  "salva-pren": salvaPrenotazione,
+  "in-attesa": inAttesa,
+  "annulla-form": function () {
+    const f = UI.form || {}; UI.form = null;
+    if (f.id) vai(f.tipo === "asporto" ? "asporto" : "serata");
+    else { if (f.tipo === "asporto") UI.form = formVuotoAsporto({ data: f.data }); render(); }
+  },
+  "tipo": function (d) {
+    leggiForm(); const f = UI.form;
+    f.tipo = d.t === "asporto" ? "asporto" : "tavolo";
+    if (f.tipo === "asporto") { if (!f.pizze) f.pizze = Math.max(1, Number(f.persone) || 1); if (slotsAsporto().indexOf(f.ora) < 0) f.ora = oraRitiroPredefinita(f.data); }
+    else if (slots().indexOf(f.ora) < 0) f.ora = formVuoto().ora;
+    render();
+  },
+  "pizze": function (d) { leggiForm(); UI.form.pizze = Math.max(1, Math.min(200, Number(UI.form.pizze) + Number(d.n))); aggiornaChipPizze(); aggiornaProposta(); },
+  "pizze-set": function (d) { leggiForm(); UI.form.pizze = Number(d.n); aggiornaChipPizze(); aggiornaProposta(); },
+  "salva-ordine": salvaOrdine,
+  "ordine-stato": function (d) { cambiaStatoOrdine(d.id, d.s); },
+  "ordine-modifica": function (d) {
+    const o = S.ordini.find(function (x) { return x.id === d.id; }); if (!o) return;
+    UI.form = { tipo: "asporto", id: o.id, nome: o.nome, telefono: o.telefono, pizze: o.pizze, persone: 2, data: o.data, ora: o.ora, note: o.note, tavolo: "", richiamoId: null, attesaId: null };
+    vai("nuova");
+  },
+  "ordine-messaggio": function (d) { mostraMessaggioOrdine(d.id); },
+  "asporto-nuovo": function (d) { UI.form = formVuotoAsporto({ data: UI.data, ora: d.ora || null }); vai("nuova"); },
+  "assegna-attesa": function (d) { assegnaAttesa(d.id, d.ora, d.t); },
+  "attesa-modifica": function (d) {
+    const a = S.attesa.find(function (x) { return x.id === d.id; }); if (!a) return;
+    UI.form = formVuoto({ nome: a.nome, telefono: a.telefono, persone: a.persone, data: a.data, ora: a.ora, note: a.note, attesaId: a.id });
+    vai("nuova");
+  },
+  "attesa-rimuovi": function (d) { if (!confirm("Togliere dalla lista d'attesa?")) return; S.attesa = S.attesa.filter(function (x) { return x.id !== d.id; }); salva(); render(); },
+  "vista-nuova-attesa": function () { UI.form = formVuoto({ data: UI.data }); vai("nuova"); toast("Compila e premi \"Metti in lista d'attesa\"."); },
+  "apri-persa": function () {
+    apriModal('<h2 style="margin-top:0">Telefonata persa</h2><p class="piccolo" style="margin:0">Annota il numero adesso, lo richiami a fine servizio.</p>' + formRichiamo("mp") +
+      '<button class="btn pri larga" style="margin-top:12px" data-az="salva-persa">Salva da richiamare</button><button class="btn larga" style="margin-top:8px" data-az="chiudi">Annulla</button>');
+    setTimeout(function () { $("mpTel").focus(); }, 50);
+  },
+  "salva-persa": function () { if (aggiungiRichiamo("mp")) { chiudiModal(); render(); toast("Annotato: lo trovi in Richiami."); } },
+  "salva-richiamo-vista": function () { if (aggiungiRichiamo("rv")) { render(); toast("Annotato da richiamare."); } },
+  "richiamo-fatto": function (d) { const r = S.richiami.find(function (x) { return x.id === d.id; }); if (r) { r.fatto = true; r.esito = "richiamato"; salva(); render(); } },
+  "richiamo-riapri": function (d) { const r = S.richiami.find(function (x) { return x.id === d.id; }); if (r) { r.fatto = false; r.esito = ""; salva(); render(); } },
+  "richiamo-elimina": function (d) { if (!confirm("Eliminare questo richiamo?")) return; S.richiami = S.richiami.filter(function (x) { return x.id !== d.id; }); salva(); render(); },
+  "richiamo-prenota": function (d) {
+    const r = S.richiami.find(function (x) { return x.id === d.id; }); if (!r) return;
+    UI.form = formVuoto({ nome: r.nome, telefono: r.telefono, note: "", data: oggiISO(), richiamoId: r.id });
+    vai("nuova");
+  },
+  "vai-giorno": function (d) { UI.data = d.d; UI.oraMappa = null; vai("serata"); },
+  "tav-aggiungi": function () {
+    const nums = UI.imp.tavoli.map(function (t) { return parseInt(t.numero, 10) || 0; });
+    UI.imp.tavoli.push({ id: "", numero: String((nums.length ? Math.max.apply(null, nums) : 0) + 1), posti: 4, zona: "" }); render();
+  },
+  "tav-elimina": function (d) {
+    const t = UI.imp.tavoli[Number(d.i)];
+    const future = S.prenotazioni.filter(function (p) { return tavoliOccupati(p).indexOf(t.id) >= 0 && p.data >= oggiISO() && ATTIVI.indexOf(p.stato) >= 0; }).length;
+    if (future && !confirm("Il tavolo " + t.numero + " ha " + future + " prenotazioni future: resteranno senza tavolo. Toglierlo?")) return;
+    // toglie anche le coppie unibili che contengono quel tavolo (le parti non riconosciute restano da correggere)
+    const tmp = UI.imp.tavoli.map(function (x, i) { return { id: "i" + i, numero: String(x.numero).trim() }; });
+    const un = leggiUnioni(UI.imp.unioni, tmp);
+    const resta = un.unioni.filter(function (c) { return c.indexOf("i" + d.i) < 0; });
+    if (resta.length !== un.unioni.length) UI.imp.unioni = [testoUnioni(resta, tmp)].concat(un.errori).filter(Boolean).join(", ");
+    UI.imp.tavoli.splice(Number(d.i), 1); render();
+  },
+  "salva-imp": salvaImpostazioni,
+  "zona-chiudi": function (d) {
+    const data = UI.data, z = d.z;
+    const n = S.prenotazioni.filter(function (p) { return p.data === data && occupaTavolo(p) && tavoliOccupati(p).some(function (id) { const t = tavoloDi(id); return t && t.zona === z; }); }).length;
+    if (!confirm("Chiudere " + z + " per " + etichettaGiorno(data) + "? " + (n ? n + " prenotazioni verranno spostate sui tavoli aperti, dove c'è posto." : "Non ci sono prenotazioni da spostare."))) return;
+    if (!zonaChiusa(S, data, z)) S.chiusure.push({ data: data, zona: z });
+    const e = spostaDaZoneChiuse(S, data);
+    salva(); render(); toast(z + " chiuso. " + testoSpostamento(e));
+  },
+  "zona-riapri": function (d) {
+    S.chiusure = S.chiusure.filter(function (c) { return !(c.data === UI.data && c.zona === d.z); });
+    salva(); render(); toast(d.z + " riaperto. Le prenotazioni già spostate restano dove sono.");
+  },
+  "sposta-zona": function () { const e = spostaDaZoneChiuse(S, UI.data); salva(); render(); toast(testoSpostamento(e)); },
+  "annulla-imp": function () { UI.imp = null; vai("serata"); },
+  "esporta": esporta,
+  "importa": function () { $("fileImporta").value = ""; $("fileImporta").click(); },
+  "ripristina": function () {
+    if (!confirm("Cancellare tutti i dati e tornare ai dati d'esempio? Esporta prima un backup se ti servono.")) return;
+    S = statoIniziale(CONFIG, oggiISO()); salva(); UI.imp = null; UI.form = null; UI.data = oggiISO(); UI.oraMappa = null;
+    vai("serata"); toast("Dati d'esempio ripristinati.");
+  }
+};
+function aggiornaChipPersone() {
+  document.querySelectorAll('[data-az="persone-set"]').forEach(function (b) { b.classList.toggle("on", Number(b.dataset.n) === UI.form.persone); });
+}
+
+function avvia() {
+  carica();
+  UI.data = oggiISO();
+  document.addEventListener("click", function (e) {
+    const b = e.target.closest("[data-az]");
+    if (!b) { if (e.target === $("modal")) chiudiModal(); return; }
+    const f = AZIONI[b.dataset.az];
+    if (!f) return;
+    e.preventDefault();
+    f(b.dataset, b);
+  });
+  $("main").addEventListener("input", function (e) {
+    const el = e.target;
+    if (el.id === "cerca") { UI.cerca = el.value; $("elenco").innerHTML = elencoPrenotazioni(); return; }
+    if (UI.vista === "nuova" && el.dataset.f && UI.form) {
+      leggiForm();
+      if (el.dataset.f === "data" || el.dataset.f === "tavolo") aggiornaProposta();
+      return;
+    }
+    if (UI.vista === "impostazioni" && UI.imp) {
+      if (el.dataset.i) { if (el.dataset.i === "inizio" || el.dataset.i === "fine" || el.dataset.i === "passo") UI.imp.orari[el.dataset.i] = el.value; else UI.imp[el.dataset.i] = el.value; }
+      if (el.dataset.ti != null) UI.imp.tavoli[Number(el.dataset.ti)][el.dataset.k] = el.value;
+      if (el.dataset.ia && UI.imp.asporto) UI.imp.asporto[el.dataset.ia] = el.value;
+    }
+  });
+  $("main").addEventListener("change", function (e) {
+    const el = e.target;
+    if (el.id === "selData" && dataValida(el.value)) { UI.data = el.value; UI.oraMappa = null; render(); }
+    if (UI.vista === "nuova" && (el.dataset.f === "data" || el.dataset.f === "tavolo")) { leggiForm(); aggiornaProposta(); }
+  });
+  $("fileImporta").addEventListener("change", function (e) { if (e.target.files && e.target.files[0]) importa(e.target.files[0]); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") chiudiModal(); });
+  render();
+}
+
+if (typeof document !== "undefined") avvia();
+</script>
+</body>
+</html>

@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>note di prodotto app-preventivi-officina · NodoZero</title><meta name="robots" content="noindex"><style>:root{--bg:#14213d;--pan:#1b2c50;--tx:#f3efe6;--mu:#b9c0cf;--ac:#f47a3a;--bl:#5a9bea;--li:rgba(243,239,230,.16)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--bl)}.w{max-width:860px;margin:0 auto;padding:22px}
+.sim{background:var(--ac);color:#14213d;font-weight:700;font-size:13px;letter-spacing:.06em;text-align:center;padding:7px 12px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;line-height:1.2}h1{font-size:2rem}h2{font-size:1.35rem;margin-top:2em}h3{font-size:1.08rem;margin-top:1.6em}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:1em 0;display:block;overflow-x:auto}th,td{border-bottom:1px solid var(--li);padding:6px 8px;text-align:left;vertical-align:top}
+blockquote{margin:1em 0;padding:.2em 1em;border-left:3px solid var(--ac);color:var(--mu)}code,pre{font-family:ui-monospace,Menlo,monospace;font-size:.88em}pre{background:var(--pan);padding:12px;overflow-x:auto;border-radius:6px}
+.back{font-size:.9rem}hr{border:0;border-top:1px solid var(--li);margin:2em 0}</style></head>
+<body><div class="sim">SIMULAZIONE · azienda, clienti, numeri e prezzi sono inventati</div>
+<div class="w"><p class="back"><a href="../../index.html">← Laboratorio NodoZero</a></p>
+<h1
+id="simulazione---note-di-prodotto-app-preventivi-officina">SIMULAZIONE
+- note di prodotto app-preventivi-officina</h1>
+<p>NodoZero è un’azienda fittizia; l’officina e i clienti citati sono
+inventati dal motore di simulazione.</p>
+<h2 id="versione-1-prima-stesura">Versione 1 (prima stesura)</h2>
+<h3 id="cosa-fa">Cosa fa</h3>
+<p>Un preventivatore per officina auto, in un solo file
+<code>index.html</code>. Funziona offline, si usa dal telefono e salva i
+dati sul dispositivo (localStorage, chiave presa solo da
+<code>CONFIG.chiaveArchivio</code>).</p>
+<ul>
+<li><strong>Listino ricambi</strong>: codice interno, descrizione,
+categoria e costo d’acquisto netto. Il prezzo di vendita non si scrive
+mai a mano: si calcola sempre dal costo con il ricarico della categoria,
+oppure con il ricarico specifico dell’articolo, che prevale. Per ogni
+articolo si vedono costo, ricarico (e da dove viene) e prezzo, IVA
+esclusa e inclusa. I ricarichi per categoria si cambiano dal listino e
+si possono aggiungere categorie nuove.</li>
+<li><strong>Manodopera e lavori standard</strong>: tariffa oraria
+configurabile; i lavori standard (tagliando, pastiglie, distribuzione…)
+aggiungono in un tocco ricambi e ore. Si creano e si modificano
+dall’app; da ogni lavoro si apre direttamente un nuovo preventivo.</li>
+<li><strong>Nuovo preventivo</strong>: cliente, telefono, targa,
+modello, km; righe ricambio (ricerca nel listino), righe manodopera in
+ore, voci libere (es. smaltimento, lavorazioni esterne, con costo
+facoltativo), sconto in % o in euro, note. Calcolo di imponibile, IVA e
+totale tutto in centesimi interi (niente errori di virgola mobile).
+Ricambi uguali aggiunti due volte si sommano in una riga. Il preventivo
+“fotografa” i prezzi del momento; un pulsante li riallinea a listino e
+tariffa attuali.</li>
+<li><strong>Margine solo per il titolare</strong>: costo ricambi,
+margine (imponibile meno costi, quindi al netto dello sconto), margine %
+e ricarico medio effettivo. Il pulsante in alto nasconde costi e margini
+quando si mostra lo schermo al cliente; si può impostare un PIN per
+rivederli.</li>
+<li><strong>Numerazione e stati</strong>: numero progressivo per anno
+(es. 2026/001), stato bozza / inviato / accettato / rifiutato
+(cambiabile anche dall’elenco), validità configurabile (30 giorni),
+segnalazione dei preventivi scaduti, duplicazione con prezzi aggiornati,
+eliminazione.</li>
+<li><strong>Uscita</strong>: stampa / PDF pulita per il cliente (<span
+class="citation" data-cites="media">@media</span> print) senza costi nè
+margini, con spazio per la firma di accettazione; testo riepilogativo
+pronto da copiare in un messaggio, con il pulsante “segna come
+inviato”.</li>
+<li><strong>Riepilogo</strong>: settimana in corso, ultimi 7 o 30 giorni
+o tutto: preventivi fatti, tasso di accettazione (accettati su quelli
+con risposta), valore accettato, margine medio dei preventivi accettati,
+preventivi per giorno, ritmo settimanale, elenco “da richiamare”
+(inviati da 3+ giorni).</li>
+<li><strong>Dati</strong>: esporta / importa backup JSON, ripristino dei
+dati d’esempio.</li>
+</ul>
+<h3 id="per-quale-cliente">Per quale cliente</h3>
+<p>Commessa 8 - <strong>Officina Galcidora</strong> (Lombardia, officine
+auto). Problema: circa 27 preventivi a settimana fatti a mano su carta,
+con errori frequenti nei ricarichi sui ricambi. Copia consegnata:
+<code>commessa-8.html</code>, generata da <code>index.html</code> +
+<code>clienti/8.json</code> con
+<code>prodotti/strumenti/personalizza.py</code>.</p>
+<p>Personalizzato per Galcidora (<code>clienti/8.json</code>, chiave
+archivio <code>nz-preventivi-8</code>):</p>
+<ul>
+<li>tariffa manodopera 48 euro/h + IVA 22%, validità 30 giorni, nota a
+piè di stampa;</li>
+<li>9 categorie con ricarico proprio (filtri 40%, lubrificanti 45%,
+freni 35%, distribuzione e sospensioni 30%, elettrico 35%, pneumatici
+20%, clima 40%, varie 40%);</li>
+<li>listino di 42 ricambi comuni con costi d’acquisto verosimili,
+descrizioni generiche senza marchi; tre articoli con ricarico specifico
+che prevale sulla categoria (kit distribuzione diesel 25%, batteria AGM
+25%, pneumatico 17” 15%) per mostrare come si gestiscono i pezzi
+costosi;</li>
+<li>11 lavori standard (tagliando benzina e diesel, pastiglie, dischi e
+pastiglie, distribuzione benzina e diesel, batteria, ammortizzatori,
+liquido freni, 4 pneumatici, ricarica clima);</li>
+<li>15 preventivi d’esempio negli ultimi 10 giorni (ritmo reale circa 27
+a settimana), con stati misti, uno sconto flotta del 5%, uno sconto in
+euro e voci libere.</li>
+</ul>
+<h3 id="controlli-fatti">Controlli fatti</h3>
+<ul>
+<li><code>personalizza.py --controlla</code> su <code>index.html</code>
+e <code>commessa-8.html</code>: OK (sintassi con node –check).</li>
+<li>Test dei calcoli con node su casi fatti a mano, tutti
+corrispondenti: prezzo da costo e ricarico (32,80 +35% = 44,28; 6,90
++35% = 9,315 -&gt; 9,32; ricarico articolo 25% che prevale sul 30% di
+categoria), pastiglie anteriori (imponibile 111,20, IVA 24,46, totale
+135,66, margine 71,50), tagliando diesel + pastiglie con sconto 5%
+(lordo 301,03, sconto 15,05, imponibile 285,98, IVA 62,92, totale
+348,90), distribuzione benzina con sconto di 20 euro (totale
+505,26).</li>
+<li>Prova di tutte le schermate con un DOM simulato (nessun errore in
+esecuzione).</li>
+</ul>
+<h3 id="limiti-noti">Limiti noti</h3>
+<ul>
+<li>Non è un software di fatturazione nè un gestionale fiscale: niente
+fatture, ricevute o invio allo SdI. Il preventivo stampato non ha valore
+fiscale.</li>
+<li>I dati stanno solo sul dispositivo e nel browser in cui si usa
+l’app: cambiando telefono o cancellando i dati del browser si perdono.
+Serve esportare il backup ogni tanto.</li>
+<li>Nessuna sincronizzazione tra più dispositivi o più utenti.</li>
+<li>Il PIN del titolare evita sguardi indiscreti ma non è una protezione
+vera: i costi restano leggibili nel backup e negli strumenti del
+browser.</li>
+<li>Il listino va tenuto aggiornato a mano (nessun collegamento ai
+fornitori); non gestisce magazzino, ordini nè disponibilità dei
+pezzi.</li>
+<li>Il testo del messaggio si copia e incolla: l’app non invia nulla da
+sola.</li>
+</ul>
+<h2 id="versione-2-mese-5">Versione 2 (mese 5)</h2>
+<h3 id="cosa-è-cambiato-nel-prodotto-base-index.html">Cosa è cambiato
+nel prodotto base (<code>index.html</code>)</h3>
+<p>Due controlli per il titolare, pensati per chi sbaglia i ricarichi o
+lavora con costi vecchi. Non compaiono mai nella stampa nè nel testo per
+il cliente (restano nella vista titolare).</p>
+<ul>
+<li><strong>Ricarico minimo</strong>: soglia in % (impostazione
+“Ricarico minimo”, 0 = spento). Una riga ricambio con ricarico sotto la
+soglia è segnata in rosso nel preventivo; il riquadro “Solo per il
+titolare” elenca le righe da controllare prima di inviare. Nel listino
+gli articoli sotto soglia hanno un segno, si possono filtrare (“Ricarico
+basso”), e salvare un articolo o un ricarico di categoria sotto soglia
+mostra un avviso (non blocca: a volte è una scelta voluta).</li>
+<li><strong>Costo non aggiornato</strong>: ogni articolo del listino ha
+la data dell’ultimo aggiornamento del costo d’acquisto. Oltre N giorni
+(impostazione, predefinito 90, 0 = spento) l’articolo è segnato “da
+aggiornare” nel listino (filtro “Costi da aggiornare”) e nelle righe del
+preventivo. La data si aggiorna da sola quando cambia il costo, oppure
+con il pulsante “Costo controllato oggi” se il fornitore conferma lo
+stesso prezzo.</li>
+<li>Chiavi CONFIG nuove, tutte facoltative con valore predefinito:
+<code>ricaricoMinimo</code> (15), <code>giorniCostoVecchio</code> (90)
+e, per articolo, <code>costoAggiornatoGiorniFa</code> (0 = aggiornato
+oggi). <code>clienti/8.json</code> resta valido senza modifiche.</li>
+<li>Migrazione: un archivio o un backup della versione 1 viene portato
+alla 2 all’apertura (soglie predefinite, data del costo = giorno della
+migrazione); i preventivi e i totali non cambiano.</li>
+<li>Copia di Galcidora rigenerata (<code>commessa-8.html</code>): stessi
+dati e stessi conti, con i nuovi controlli (soglia 15%, nessun articolo
+segnalato).</li>
+</ul>
+<h3 id="per-quale-cliente-1">Per quale cliente</h3>
+<p>Commessa 24 - <strong>Autofficina Prarilume</strong> (Veneto).
+Problema: circa 30 preventivi a settimana fatti a mano su carta,
+ricarichi sui ricambi spesso sbagliati. Copia consegnata:
+<code>commessa-24.html</code>, da <code>clienti/24.json</code> (chiave
+archivio <code>nz-preventivi-24</code>).</p>
+<p>Personalizzato per Prarilume (officina meccanica con molto lavoro di
+elettrauto e climatizzazione):</p>
+<ul>
+<li>tariffa manodopera 52 euro/h + IVA 22%, validità preventivi 20
+giorni, ricarico minimo 20%, avviso costi oltre 90 giorni; nota di
+stampa con reso dei pezzi rigenerati e smaltimento del gas;</li>
+<li>9 categorie: filtri 45%, lubrificanti 50%, freni 38%, frizione 28%,
+distribuzione 32%, elettrico 35%, clima 42%, sensori 40%, varie
+40%;</li>
+<li>listino di 46 ricambi senza marchi, con il reparto clima (gas R134a
+e R1234yf, tracciante UV, olio PAG, filtro deidratatore, valvola
+d’espansione, compressore, igienizzante, O-ring) ed elettrico/sensori
+(alternatore e motorino rigenerati, batterie AGM, relè, fusibili, sonda
+lambda, sensore giri, sensori di parcheggio e TPMS); ricarichi specifici
+sui pezzi costosi (compressore 22%, frizione con volano bimassa 22%,
+rigenerati e AGM 25%);</li>
+<li>dati d’esempio che mostrano i controlli: 4 articoli con costo
+vecchio (gas R1234yf 150 giorni, compressore 120, alternatore 100,
+volano bimassa 200) e una batteria da furgone con ricarico 12%, sotto la
+soglia del 20%, usata in un preventivo in bozza per la flotta;</li>
+<li>14 lavori standard (tagliandi, diagnosi, ricarica clima R134a e
+R1234yf, igienizzazione, compressore, alternatore, motorino, batteria
+start &amp; stop, candelette, frizione con volano, pastiglie, 4 sensori
+TPMS);</li>
+<li>24 preventivi d’esempio negli ultimi 6 giorni (ritmo circa 28 a
+settimana, vicino ai 30 reali), stati misti, cliente flotta con sconto
+4%, uno sconto di 15 euro, voci libere e ore extra.</li>
+</ul>
+<h3 id="controlli-fatti-versione-2">Controlli fatti (versione 2)</h3>
+<ul>
+<li><code>personalizza.py</code> su 8 e 24 e <code>--controlla</code> su
+<code>index.html</code>: OK.</li>
+<li>Test v1 su <code>commessa-8.html</code> ripassato: 29 su 29 (conti
+invariati).</li>
+<li>Test nuovi con node, 38 su 38: conti della 24 fatti a mano (ricarica
+R1234yf: imponibile 174,57, IVA 38,41, totale 212,98, margine 77,27;
+tagliando diesel + pastiglie con sconto flotta 4%: sconto 13,46,
+imponibile 323,06, totale 394,13; motorino con sconto 15 euro: totale
+321,59; compressore: totale 837,42), elenco esatto degli articoli
+segnalati, soglia (20% non segnalato, 19,99% sì), controlli spenti con
+0, data del costo invariata se il costo non cambia e aggiornata se
+cambia o si conferma, avvisi in editor e assenti in stampa, impostazioni
+salvate e validate, migrazione v1.</li>
+<li>Prova di tutte le schermate con DOM simulato e tag bilanciati su
+base, 8 e 24.</li>
+</ul>
+<h3 id="limiti-in-più">Limiti in più</h3>
+<ul>
+<li>La data del costo è quella in cui qualcuno l’ha aggiornata nell’app,
+non quella del fornitore.</li>
+<li>Il controllo del ricarico guarda il ricarico della riga, non lo
+sconto: un preventivo con ricarichi giusti ma sconto forte resta
+visibile solo dal margine %.</li>
+</ul>
+<h2 id="versione-3-mese-9">Versione 3 (mese 9)</h2>
+<h3 id="cosa-è-cambiato-nel-prodotto-base-index.html-1">Cosa è cambiato
+nel prodotto base (<code>index.html</code>)</h3>
+<p>Lavoro veloce al banco accettazione, per chi fa più di 30 preventivi
+a settimana quasi tutti uguali (tagliandi e freni). Nessuna regola di
+calcolo cambiata.</p>
+<ul>
+<li><strong>Preventivo rapido</strong>: sopra l’elenco preventivi c’è un
+riquadro con i lavori standard segnati come “rapidi”, ciascuno con il
+totale IVA inclusa già visibile (si può dire il prezzo al cliente al
+banco). Un tocco apre un preventivo nuovo con ricambi e ore già
+inseriti. Si scelgono con la stella nella sezione Lavori o con la
+casella “Mostra tra i preventivi rapidi” nella modifica.</li>
+<li><strong>Storico della targa</strong>: scrivendo la targa nel
+preventivo (anche con spazi, trattini o minuscole) l’app mostra se è già
+in archivio: quanti preventivi, quanti accettati, l’ultimo con cliente,
+telefono, modello e km registrati. Il pulsante “Compila i campi vuoti
+con questi dati” riempie solo cliente, telefono e modello vuoti (non
+sovrascrive niente; i km vanno aggiornati a mano).</li>
+<li><strong>Da richiamare nell’elenco</strong>: filtro “Da richiamare
+(N)” accanto agli altri stati, con la stessa regola del riepilogo
+(inviati da almeno 3 giorni, senza risposta, non scaduti). Ora la regola
+sta in una sola funzione (<code>daRichiamare</code>) usata da entrambe
+le schermate.</li>
+<li>Chiave CONFIG nuova, facoltativa: <code>"rapido": true</code> sul
+singolo lavoro standard. Se nessun lavoro la indica, sono rapidi i primi
+4 lavori. <code>clienti/8.json</code> e <code>clienti/24.json</code>
+restano invariati.</li>
+<li>Archivi e backup già salvati (v1 e v2) si aprono senza perdite: i
+lavori ricevono l’indicazione “rapido” dalla configurazione (stesso
+codice) o, se nessun codice corrisponde, i primi 4. Una scelta “nessun
+rapido” già fatta viene rispettata. Il formato dei dati resta quello
+della v2.</li>
+<li>Copie 8 e 24 rigenerate: stessi conti (confronto riga per riga con
+la v2), con i rapidi predefiniti.</li>
+</ul>
+<h3 id="per-quale-cliente-2">Per quale cliente</h3>
+<p>Commessa 50 - <strong>Autofficina Serdalisca</strong> (Lombardia),
+arrivata tramite un segnalatore della rete. Problema: circa 33
+preventivi a settimana fatti a mano su carta (il volume più alto
+finora), ricarichi sui ricambi spesso sbagliati. Copia consegnata:
+<code>commessa-50.html</code>, da <code>clienti/50.json</code> (chiave
+archivio <code>nz-preventivi-50</code>).</p>
+<p>Profilo diverso dai precedenti: officina di due soci specializzata in
+tagliandi e freni, uno al banco accettazione che fa i preventivi mentre
+il cliente aspetta, molti lavori brevi e ripetitivi, pendolari che
+tornano e una piccola flotta a noleggio.</p>
+<ul>
+<li>tariffa 46 euro/h + IVA 22%, validità 15 giorni (lavori brevi,
+risposta rapida), ricarico minimo 25%, avviso costi oltre 60 giorni
+(prezzi di olio e dischi che cambiano spesso);</li>
+<li>7 categorie: filtri 45%, lubrificanti 50%, freni 38%, dischi 32%,
+elettrico 30%, accessori 50%, varie 40%;</li>
+<li>38 ricambi senza marchi, con filtri per benzina / diesel / ibrida,
+quattro oli, pastiglie e dischi in due misure (utilitaria e berlina /
+SUV), ganasce e tamburi, pinza rigenerata, tubi freno;</li>
+<li>dati che mostrano i controlli: pinza rigenerata con ricarico 18% (il
+tipico errore, sotto il 25%), costi vecchi su dischi berlina (95
+giorni), tamburi (140) e olio 0W20 (70);</li>
+<li>16 lavori standard, 6 rapidi: tagliando benzina (131,88 ivato),
+diesel, ibrida, pastiglie anteriori utilitaria, dischi e pastiglie
+utilitaria (231,36), liquido freni (43,92);</li>
+<li>33 preventivi negli ultimi 7 giorni (il ritmo reale), stati misti,
+flotta con sconto 6%, uno sconto di 10 euro, due targhe che tornano
+(storico visibile), 3 preventivi da richiamare.</li>
+</ul>
+<h3 id="controlli-fatti-versione-3">Controlli fatti (versione 3)</h3>
+<ul>
+<li><code>personalizza.py</code> su 8, 24 e 50 e
+<code>--controlla</code> su <code>index.html</code>: OK.</li>
+<li>Test esistenti ripassati: v1 su <code>commessa-8.html</code> 29 su
+29, v2 (8 e 24) 38 su 38.</li>
+<li>Test nuovi con node, 55 su 55. Conti della 50 fatti a mano:
+<ul>
+<li>tagliando benzina: ricambi 8,99 + 12,91 (8,90 +45% = 12,905) + 9,86
++ 4 x 9,15 + 2,94 = 71,30; manodopera 0,8 h x 46 = 36,80; imponibile
+108,10, IVA 23,78, totale 131,88, margine 59,70;</li>
+<li>flotta, tagliando diesel + pastiglie berlina, sconto 6%: ricambi
+179,32, manodopera 110,40, lordo 289,72, sconto 17,38, imponibile
+272,34, IVA 59,91, totale 332,25, margine 147,54;</li>
+<li>pinza rigenerata (62,00 +18% = 73,16) + mezzo litro liquido freni
+4,20 + 1 h, sconto 10 euro: imponibile 113,36, IVA 24,94, totale 138,30,
+margine 48,56, riga segnalata sotto il minimo;</li>
+<li>dischi e pastiglie utilitaria: ricambi 116,04, manodopera 73,60,
+totale 231,36.</li>
+</ul></li>
+<li>Novità: rapidi da configurazione e predefiniti, pulsanti con totali,
+filtro e riepilogo con gli stessi 3 da richiamare, storico targa (targa
+scritta male, corta, sconosciuta, esclusione del preventivo aperto),
+compilazione dei soli campi vuoti, stella e casella salvate, modifica di
+un lavoro che non perde la stella, migrazione (dalla configurazione,
+codici propri, scelta “nessuno”).</li>
+<li>8 e 24: totali, IVA e margini di tutti i preventivi d’esempio
+identici alla v2; archivio v2 aperto con la v3 senza cambiare i totali.
+Tutte le schermate provate con DOM simulato su base, 8, 24 e 50.</li>
+</ul>
+<h3 id="limiti-in-più-1">Limiti in più</h3>
+<ul>
+<li>Lo storico targa guarda solo i preventivi in questo archivio, sul
+dispositivo in uso.</li>
+<li>I preventivi rapidi partono da un solo lavoro: per un pacchetto (es.
+tagliando + liquido freni) conviene creare un lavoro standard apposito e
+segnarlo con la stella.</li>
+</ul>
+
+<hr><p class="back">Materiale dell'esperimento raccontato nel libro <i>L'azienda che non esiste</i> di Alessandro Pezzali.</p></div></body></html>

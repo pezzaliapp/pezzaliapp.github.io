@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mese 1 - decisioni (SIMULAZIONE) · NodoZero</title><meta name="robots" content="noindex"><style>:root{--bg:#14213d;--pan:#1b2c50;--tx:#f3efe6;--mu:#b9c0cf;--ac:#f47a3a;--bl:#5a9bea;--li:rgba(243,239,230,.16)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--bl)}.w{max-width:860px;margin:0 auto;padding:22px}
+.sim{background:var(--ac);color:#14213d;font-weight:700;font-size:13px;letter-spacing:.06em;text-align:center;padding:7px 12px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;line-height:1.2}h1{font-size:2rem}h2{font-size:1.35rem;margin-top:2em}h3{font-size:1.08rem;margin-top:1.6em}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:1em 0;display:block;overflow-x:auto}th,td{border-bottom:1px solid var(--li);padding:6px 8px;text-align:left;vertical-align:top}
+blockquote{margin:1em 0;padding:.2em 1em;border-left:3px solid var(--ac);color:var(--mu)}code,pre{font-family:ui-monospace,Menlo,monospace;font-size:.88em}pre{background:var(--pan);padding:12px;overflow-x:auto;border-radius:6px}
+.back{font-size:.9rem}hr{border:0;border-top:1px solid var(--li);margin:2em 0}</style></head>
+<body><div class="sim">SIMULAZIONE · azienda, clienti, numeri e prezzi sono inventati</div>
+<div class="w"><p class="back"><a href="../index.html">← Laboratorio NodoZero</a></p>
+<h1 id="mese-1---decisioni-simulazione">Mese 1 - decisioni
+(SIMULAZIONE)</h1>
+<h2 id="situazione-di-partenza">Situazione di partenza</h2>
+<p>Cassa 0 euro, nessun cliente, nessun segnalatore, reputazione 30,
+nessuna commessa in coda.</p>
+<h2 id="cosa-decido-e-perché">Cosa decido e perché</h2>
+<ul>
+<li><strong>Ore di consegna e assistenza a zero.</strong> Una commessa
+non si può consegnare nel mese in cui è venduta e non ci sono clienti da
+seguire: ogni ora messa lì andrebbe sprecata.</li>
+<li><strong>Prospezione 210 ore.</strong> È l’unico canale che rende
+subito. Con 2 regioni e 2 settori l’efficienza è 1,1; a gennaio la
+stagionalità è 0,9: 210 / 2,5 x 1,1 x 0,9 = circa 83 lead.</li>
+<li><strong>Due regioni: Lombardia e Veneto.</strong> Con la sola
+Lombardia il tetto mensile sarebbe circa 58 lead e ne butterei una
+ventina. Il Veneto aggiunge un tetto di circa 32 e divide la futura
+pressione dei concorrenti su due mercati.</li>
+<li><strong>Due settori: ristorazione e officine auto.</strong> Pochi
+settori significano pochi tipi di lavoro (8 codici in tutto): ogni
+prodotto costruito si riusa e migliora, invece di ripartire da
+zero.</li>
+<li><strong>Contenuti 80 ore.</strong> È il massimo che conta per la
+reputazione (+2 al mese) e il pubblico si accumula: è l’investimento che
+renderà nei mesi successivi.</li>
+<li><strong>Rete 30 ore.</strong> Con reputazione 30 i segnalatori
+abbandonano spesso (12% al mese): ne recluto pochi adesso e spingo di
+più quando la reputazione supera 40.</li>
+<li><strong>Prezzi a 1,0.</strong> Senza clienti e con reputazione bassa
+non ho margine per alzarli; abbassarli aumenterebbe le vendite ma anche
+le ore per euro incassato.</li>
+<li><strong>Ore extra 0.</strong> La cassa è zero e le ore extra si
+pagano in anticipo.</li>
+</ul>
+<h2 id="cosa-mi-aspetto-in-numeri">Cosa mi aspetto (in numeri)</h2>
+<ul>
+<li>Lead: circa 80-85 (75-80 da prospezione, 2-3 da contenuti).</li>
+<li>Conversione da prospezione circa 8,4%: <strong>6-7 vendite</strong>,
+di cui circa 3 marketing, 2 consulenze, 1-2 app.</li>
+<li>Segnalatori reclutati: 2-3.</li>
+<li>Ricavi del mese: 0 euro (nessuna consegna possibile). Cassa a fine
+mese: 0 euro.</li>
+<li>Reputazione: da 30 a circa 32-34.</li>
+</ul>
+<h2 id="confronto-con-il-risultato">Confronto con il risultato</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Voce</th>
+<th>Attesa</th>
+<th>Risultato</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Lead</td>
+<td>80-85</td>
+<td>78 (più 7 persi per il tetto della Lombardia)</td>
+</tr>
+<tr class="even">
+<td>Vendite</td>
+<td>6-7</td>
+<td>8 (1 marketing, 4 app, 3 consulenze)</td>
+</tr>
+<tr class="odd">
+<td>Segnalatori</td>
+<td>2-3</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>Cassa</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>Reputazione</td>
+<td>32-34</td>
+<td>36</td>
+</tr>
+</tbody>
+</table>
+<p>Vendite sopra le attese soprattutto per fortuna nel mix: 4 app su 8
+(attese 1-2). La reputazione è salita di più perché senza clienti il
+motore la spinge verso 50.</p>
+
+<hr><p class="back">Materiale dell'esperimento raccontato nel libro <i>L'azienda che non esiste</i> di Alessandro Pezzali.</p></div></body></html>

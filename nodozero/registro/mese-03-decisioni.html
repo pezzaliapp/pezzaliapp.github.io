@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mese 3 - decisioni (SIMULAZIONE) · NodoZero</title><meta name="robots" content="noindex"><style>:root{--bg:#14213d;--pan:#1b2c50;--tx:#f3efe6;--mu:#b9c0cf;--ac:#f47a3a;--bl:#5a9bea;--li:rgba(243,239,230,.16)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--bl)}.w{max-width:860px;margin:0 auto;padding:22px}
+.sim{background:var(--ac);color:#14213d;font-weight:700;font-size:13px;letter-spacing:.06em;text-align:center;padding:7px 12px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;line-height:1.2}h1{font-size:2rem}h2{font-size:1.35rem;margin-top:2em}h3{font-size:1.08rem;margin-top:1.6em}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:1em 0;display:block;overflow-x:auto}th,td{border-bottom:1px solid var(--li);padding:6px 8px;text-align:left;vertical-align:top}
+blockquote{margin:1em 0;padding:.2em 1em;border-left:3px solid var(--ac);color:var(--mu)}code,pre{font-family:ui-monospace,Menlo,monospace;font-size:.88em}pre{background:var(--pan);padding:12px;overflow-x:auto;border-radius:6px}
+.back{font-size:.9rem}hr{border:0;border-top:1px solid var(--li);margin:2em 0}</style></head>
+<body><div class="sim">SIMULAZIONE · azienda, clienti, numeri e prezzi sono inventati</div>
+<div class="w"><p class="back"><a href="../index.html">← Laboratorio NodoZero</a></p>
+<h1 id="mese-3---decisioni-simulazione">Mese 3 - decisioni
+(SIMULAZIONE)</h1>
+<h2 id="situazione">Situazione</h2>
+<p>Cassa 6.048 euro, reputazione 44,5, 5 clienti attivi (1 marketing, 4
+app, 370 euro di canoni), 2 segnalatori. In coda 3 commesse, tutte di
+tipi già prodotti: 2 piani marketing (10 ore ciascuno) e 1 consulenza (8
+ore).</p>
+<h2 id="cosa-decido-e-perché">Cosa decido e perché</h2>
+<ul>
+<li><strong>Ore extra 50 (1.100 euro al mese).</strong> Il collo di
+bottiglia adesso sono le vendite, non la consegna. Un’ora di prospezione
+porta circa 0,41 lead e 0,04 vendite: un cliente costa circa 540 euro di
+ore extra, mentre un cliente marketing vale 250 euro al mese per molti
+mesi e un’app 1.800 euro. Il primo mese le 50 ore rendono la metà (25),
+poi tutte. Capacità di marzo: 345 ore.</li>
+<li><strong>Consegna 38 ore:</strong> 28 per le 3 commesse in coda + 10
+di lavoro ricorrente (6 per il cliente marketing, 1 per ogni app).</li>
+<li><strong>Assistenza 8 ore:</strong> servono 1,5 ore per cliente
+(7,5). Sotto la copertura piena la soddisfazione scende.</li>
+<li><strong>Prospezione 209 ore.</strong> Circa 90 lead (58 Lombardia,
+32 Veneto): sotto i tetti di marzo (67 e 38). Non aggiungo una terza
+regione: costerebbe il 9% di efficienza a tutta la prospezione senza
+bisogno.</li>
+<li><strong>Contenuti 60, rete 30.</strong> Con reputazione sopra 40 i
+segnalatori abbandonano molto meno (4% al mese invece di 12%): adesso
+conviene reclutarli. 28 ore libere dopo la cura = circa 2-3 nuovi
+segnalatori.</li>
+<li><strong>Prezzi a 1,1.</strong> Ogni ora in più ormai costa 22 euro:
+conviene meno clienti con più margine. Con +10% di prezzo la conversione
+scende del 13% circa, ma il margine per cliente marketing sale da circa
+85 a circa 110 euro al mese (al netto delle ore a 22 euro) e meno
+clienti significano meno costi di struttura e meno pressione dei
+concorrenti. Costo: soddisfazione iniziale -1 punto. È una prova, la
+verifico nei prossimi due mesi.</li>
+</ul>
+<h2 id="il-lavoro-prodotto">Il lavoro prodotto</h2>
+<p>Commesse 9 e 11 (piani marketing per le sere infrasettimanali) e 10
+(costo dei piatti): riuso dei prodotti esistenti, adattati ai numeri di
+ogni cliente. Note di riuso in
+<code>prodotti/&lt;codice&gt;/NOTE.md</code>.</p>
+<h2 id="cosa-mi-aspetto-in-numeri">Cosa mi aspetto (in numeri)</h2>
+<ul>
+<li>Lead circa 95 (88 prospezione, 6 contenuti, 1 rete). Vendite circa
+<strong>8</strong> (9,5 a prezzo pieno, -13% per il prezzo).</li>
+<li>Consegne 3: ricavi 400 (la consulenza è stata venduta al prezzo
+vecchio) + 370 di canoni = circa 770 euro. Costi: 1.100 ore extra.
+<strong>Netto circa -330 euro, cassa circa 5.720.</strong></li>
+<li>Clienti attivi a fine mese: 7. Canoni attivi circa 870 euro (i due
+nuovi piani marketing sono stati venduti a 250).</li>
+<li>Segnalatori: 4-5. Reputazione circa 50.</li>
+</ul>
+<h2 id="confronto-con-il-risultato">Confronto con il risultato</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Voce</th>
+<th>Attesa</th>
+<th>Risultato</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Lead</td>
+<td>circa 95</td>
+<td>98 (89 prospezione, 6 contenuti, 3 rete)</td>
+</tr>
+<tr class="even">
+<td>Vendite</td>
+<td>circa 8</td>
+<td>8 (6 marketing, 2 app)</td>
+</tr>
+<tr class="odd">
+<td>Netto / cassa</td>
+<td>-330 / 5.720</td>
+<td>-330 / 5.718</td>
+</tr>
+<tr class="even">
+<td>Clienti attivi, canoni</td>
+<td>7, 870</td>
+<td>7, 870</td>
+</tr>
+<tr class="odd">
+<td>Segnalatori</td>
+<td>4-5</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>Reputazione</td>
+<td>circa 50</td>
+<td>52,6</td>
+</tr>
+</tbody>
+</table>
+<p>Previsioni rispettate. Il prezzo a 1,1 non ha fatto crollare le
+vendite. Da notare: 6 vendite su 8 sono marketing, che non hanno una
+parte una tantum: il mese prossimo incasso subito solo le 2 app, il
+resto arriva come canone nei mesi dopo.</p>
+
+<hr><p class="back">Materiale dell'esperimento raccontato nel libro <i>L'azienda che non esiste</i> di Alessandro Pezzali.</p></div></body></html>

@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Relazione di consulenza: quanto guadagni su ogni piatto · NodoZero</title><meta name="robots" content="noindex"><style>:root{--bg:#14213d;--pan:#1b2c50;--tx:#f3efe6;--mu:#b9c0cf;--ac:#f47a3a;--bl:#5a9bea;--li:rgba(243,239,230,.16)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--bl)}.w{max-width:860px;margin:0 auto;padding:22px}
+.sim{background:var(--ac);color:#14213d;font-weight:700;font-size:13px;letter-spacing:.06em;text-align:center;padding:7px 12px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;line-height:1.2}h1{font-size:2rem}h2{font-size:1.35rem;margin-top:2em}h3{font-size:1.08rem;margin-top:1.6em}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:1em 0;display:block;overflow-x:auto}th,td{border-bottom:1px solid var(--li);padding:6px 8px;text-align:left;vertical-align:top}
+blockquote{margin:1em 0;padding:.2em 1em;border-left:3px solid var(--ac);color:var(--mu)}code,pre{font-family:ui-monospace,Menlo,monospace;font-size:.88em}pre{background:var(--pan);padding:12px;overflow-x:auto;border-radius:6px}
+.back{font-size:.9rem}hr{border:0;border-top:1px solid var(--li);margin:2em 0}</style></head>
+<body><div class="sim">SIMULAZIONE · azienda, clienti, numeri e prezzi sono inventati</div>
+<div class="w"><p class="back"><a href="../../index.html">← Laboratorio NodoZero</a></p>
+<h1
+id="simulazione---relazione-di-consulenza-quanto-guadagni-su-ogni-piatto">SIMULAZIONE
+- Relazione di consulenza: quanto guadagni su ogni piatto</h1>
+<p><strong>Cliente:</strong> Osteria Cassopiano (Lombardia) - commessa
+33. Nome e dati inventati. <strong>Problema:</strong> il costo delle
+materie prime è salito del 12% e i prezzi sono fermi; non sai quanto
+guadagni su ogni piatto. <strong>Domanda a cui rispondiamo:</strong> in
+un’osteria piccola, con la lavagna che cambia ogni settimana e tanto
+vino al calice, quanto rende davvero ogni piatto della settimana e ogni
+calice, e come fissare i prezzi perché una settimana “cara” non si mangi
+il margine.</p>
+<blockquote>
+<p>Nota di metodo: i numeri sono un esempio costruito su un’osteria
+lombarda tipo da 30 posti, aperta solo la sera dal martedì al sabato
+(circa 700 coperti al mese). In carta pochi piatti fissi; sulla lavagna
+un antipasto, un primo e un secondo che cambiano ogni settimana, sempre
+allo stesso prezzo (10, 13 e 19 euro); circa 940 calici al mese, tutti a
+6 euro. Le righe “sett. 1-4” sono le ultime quattro settimane: ogni
+piatto ha le porzioni vendute nella sua settimana. Ricette, grammature,
+prezzi d’acquisto e porzioni sono d’esempio: vanno sostituiti con i tuoi
+seguendo il foglio di calcolo in fondo. Tutti i conti sono fatti con il
+nostro modello di calcolo per trattorie e osterie e ricontrollati riga
+per riga con un controllo separato.</p>
+</blockquote>
+<hr />
+<h2 id="cosa-abbiamo-analizzato">1. Cosa abbiamo analizzato</h2>
+<ul>
+<li><strong>Prezzo netto</strong> = prezzo in menu / 1,10 (IVA 10%,
+anche sul vino).</li>
+<li><strong>Costo porzione</strong> = per ogni ingrediente, grammi nel
+piatto x prezzo al kg / resa. Nei secondi la resa è la cottura: la
+guancia brasata rende il 60%, il petto d’anatra rifilato e cotto il 70%,
+il girello del vitello tonnato il 70%. Il filetto di manzo, tenuto in
+frigo tutta la settimana per una decina di porzioni, tra rifilatura e
+avanzi rende il 75%.</li>
+<li><strong>Vino al calice</strong>: un calice è 0,15 l, un quinto di
+bottiglia. La resa è la parte che non finisce nel lavandino: con 12
+etichette aperte stimiamo l’85%. Abbiamo diviso i calici in tre gruppi
+secondo quanto costa la bottiglia: 6, 9 e 14 euro.</li>
+<li><strong>Piatti della settimana</strong>: ogni ricetta della lavagna
+ha il suo costo; l’antipasto e il dolce della settimana sono la media
+delle ricette delle ultime settimane.</li>
+<li><strong>Food cost</strong> = costo / prezzo netto.
+<strong>Margine</strong> = prezzo netto - costo: resta per personale,
+affitto, energia e utile.</li>
+</ul>
+<p>Prezzi d’acquisto usati (già aumentati del 12%, IVA esclusa): girello
+di vitello 19,04 euro/kg, guancia di manzo 13,44, filetto di maiale
+12,32, petto d’anatra 24,64, costolette d’agnello 29,12, filetto di
+manzo 47,04, filetti di persico 38,08, asparagi 6,72, grana 15,12, burro
+10,64; bottiglie per il calice da 6, 9 e 14 euro, carta dei vini 10 euro
+di costo medio. Le ricette complete sono al punto 7.</p>
+<h2 id="il-margine-piatto-per-piatto">2. Il margine piatto per
+piatto</h2>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Piatto</th>
+<th>Prezzo</th>
+<th>Netto IVA</th>
+<th>Costo porzione</th>
+<th>Food cost</th>
+<th>Margine/porz.</th>
+<th>Porzioni/mese</th>
+<th>Margine/mese</th>
+<th>Aumento costo/porz.</th>
+<th>Aumento/mese</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Vitello tonnato (fisso)</td>
+<td>12,00</td>
+<td>10,91</td>
+<td>3,79</td>
+<td>35%</td>
+<td>7,12</td>
+<td>190</td>
+<td>1.353</td>
+<td>0,41</td>
+<td>77</td>
+</tr>
+<tr class="even">
+<td>Antipasto della settimana (media di 4 settimane)</td>
+<td>10,00</td>
+<td>9,09</td>
+<td>1,78</td>
+<td>20%</td>
+<td>7,32</td>
+<td>200</td>
+<td>1.463</td>
+<td>0,19</td>
+<td>38</td>
+</tr>
+<tr class="odd">
+<td>Risotto alla milanese (fisso)</td>
+<td>14,00</td>
+<td>12,73</td>
+<td>2,06</td>
+<td>16%</td>
+<td>10,67</td>
+<td>160</td>
+<td>1.707</td>
+<td>0,22</td>
+<td>35</td>
+</tr>
+<tr class="even">
+<td>Primo sett. 1: tortelli di zucca</td>
+<td>13,00</td>
+<td>11,82</td>
+<td>1,80</td>
+<td>15%</td>
+<td>10,01</td>
+<td>85</td>
+<td>851</td>
+<td>0,19</td>
+<td>16</td>
+</tr>
+<tr class="odd">
+<td>Primo sett. 2: risotto agli asparagi</td>
+<td>13,00</td>
+<td>11,82</td>
+<td>2,91</td>
+<td>25%</td>
+<td>8,91</td>
+<td>85</td>
+<td>757</td>
+<td>0,31</td>
+<td>27</td>
+</tr>
+<tr class="even">
+<td>Primo sett. 3: pizzoccheri</td>
+<td>13,00</td>
+<td>11,82</td>
+<td>2,11</td>
+<td>18%</td>
+<td>9,71</td>
+<td>85</td>
+<td>826</td>
+<td>0,23</td>
+<td>19</td>
+</tr>
+<tr class="odd">
+<td>Primo sett. 4: risotto con filetti di persico</td>
+<td>13,00</td>
+<td>11,82</td>
+<td>5,84</td>
+<td>49%</td>
+<td>5,98</td>
+<td>85</td>
+<td>508</td>
+<td>0,63</td>
+<td>53</td>
+</tr>
+<tr class="even">
+<td>Filetto di manzo al pepe verde (fisso)</td>
+<td>26,00</td>
+<td>23,64</td>
+<td>13,32</td>
+<td>56%</td>
+<td>10,32</td>
+<td>45</td>
+<td>464</td>
+<td>1,43</td>
+<td>64</td>
+</tr>
+<tr class="odd">
+<td>Secondo sett. 1: guancia brasata con polenta</td>
+<td>19,00</td>
+<td>17,27</td>
+<td>5,99</td>
+<td>35%</td>
+<td>11,29</td>
+<td>95</td>
+<td>1.072</td>
+<td>0,64</td>
+<td>61</td>
+</tr>
+<tr class="even">
+<td>Secondo sett. 2: filetto di maiale alle mele</td>
+<td>19,00</td>
+<td>17,27</td>
+<td>3,51</td>
+<td>20%</td>
+<td>13,76</td>
+<td>95</td>
+<td>1.307</td>
+<td>0,38</td>
+<td>36</td>
+</tr>
+<tr class="odd">
+<td>Secondo sett. 3: petto d’anatra al radicchio</td>
+<td>19,00</td>
+<td>17,27</td>
+<td>8,12</td>
+<td>47%</td>
+<td>9,15</td>
+<td>95</td>
+<td>869</td>
+<td>0,87</td>
+<td>83</td>
+</tr>
+<tr class="even">
+<td>Secondo sett. 4: costolette d’agnello con patate</td>
+<td>19,00</td>
+<td>17,27</td>
+<td>9,09</td>
+<td>53%</td>
+<td>8,18</td>
+<td>95</td>
+<td>777</td>
+<td>0,97</td>
+<td>93</td>
+</tr>
+<tr class="odd">
+<td>Dolce della settimana (media)</td>
+<td>6,00</td>
+<td>5,45</td>
+<td>0,93</td>
+<td>17%</td>
+<td>4,52</td>
+<td>330</td>
+<td>1.493</td>
+<td>0,10</td>
+<td>33</td>
+</tr>
+<tr class="even">
+<td>Calice, etichette base (bottiglia 6 euro)</td>
+<td>6,00</td>
+<td>5,45</td>
+<td>1,41</td>
+<td>26%</td>
+<td>4,04</td>
+<td>420</td>
+<td>1.698</td>
+<td>0,15</td>
+<td>64</td>
+</tr>
+<tr class="odd">
+<td>Calice, etichette medie (bottiglia 9 euro)</td>
+<td>6,00</td>
+<td>5,45</td>
+<td>2,12</td>
+<td>39%</td>
+<td>3,34</td>
+<td>330</td>
+<td>1.101</td>
+<td>0,23</td>
+<td>75</td>
+</tr>
+<tr class="even">
+<td>Calice, etichette importanti (bottiglia 14 euro)</td>
+<td>6,00</td>
+<td>5,45</td>
+<td>3,29</td>
+<td>60%</td>
+<td>2,16</td>
+<td>190</td>
+<td>410</td>
+<td>0,35</td>
+<td>67</td>
+</tr>
+<tr class="odd">
+<td>Vino in bottiglia (costo medio 10 euro)</td>
+<td>26,00</td>
+<td>23,64</td>
+<td>10,00</td>
+<td>42%</td>
+<td>13,64</td>
+<td>60</td>
+<td>818</td>
+<td>1,07</td>
+<td>64</td>
+</tr>
+<tr class="even">
+<td>Acqua 0,75 l</td>
+<td>3,00</td>
+<td>2,73</td>
+<td>0,36</td>
+<td>13%</td>
+<td>2,37</td>
+<td>380</td>
+<td>900</td>
+<td>0,04</td>
+<td>15</td>
+</tr>
+<tr class="odd">
+<td>Caffè</td>
+<td>1,50</td>
+<td>1,36</td>
+<td>0,15</td>
+<td>11%</td>
+<td>1,22</td>
+<td>350</td>
+<td>426</td>
+<td>0,02</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>Coperto (pane fatto in casa)</td>
+<td>2,50</td>
+<td>2,27</td>
+<td>0,40</td>
+<td>18%</td>
+<td>1,87</td>
+<td>700</td>
+<td>1.311</td>
+<td>0,04</td>
+<td>30</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Totale del mese:</strong> ricavi netti circa 29.020 euro,
+costo delle materie 8.910 euro (30,7%), margine sulle materie circa
+20.115 euro.</p>
+<h2 id="quanto-ti-costa-laumento">3. Quanto ti costa l’aumento</h2>
+<p><strong>Circa 955 euro al mese, 11.455 euro l’anno: il 3,3% dei
+ricavi.</strong> In un locale piccolo sembra poco, ma sono circa tre
+quarti dell’incasso netto di una sera, ogni mese.</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Gruppo di piatti</th>
+<th>Ricavi netti/mese</th>
+<th>Quota ricavi</th>
+<th>Food cost</th>
+<th>Margine/mese</th>
+<th>Aumento/mese</th>
+<th>Quota aumento</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>antipasti</td>
+<td>3.891</td>
+<td>13%</td>
+<td>28%</td>
+<td>2.817</td>
+<td>115</td>
+<td>12%</td>
+</tr>
+<tr class="even">
+<td>primi</td>
+<td>6.055</td>
+<td>21%</td>
+<td>23%</td>
+<td>4.649</td>
+<td>151</td>
+<td>16%</td>
+</tr>
+<tr class="odd">
+<td>secondi</td>
+<td>7.627</td>
+<td>26%</td>
+<td>41%</td>
+<td>4.490</td>
+<td>336</td>
+<td>35%</td>
+</tr>
+<tr class="even">
+<td>dolci, caffè, acqua e coperto</td>
+<td>4.905</td>
+<td>17%</td>
+<td>16%</td>
+<td>4.130</td>
+<td>83</td>
+<td>9%</td>
+</tr>
+<tr class="odd">
+<td>vino</td>
+<td>6.545</td>
+<td>23%</td>
+<td>38%</td>
+<td>4.028</td>
+<td>270</td>
+<td>28%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Quasi due terzi dell’aumento (circa 605 euro, il 63%) cadono
+su secondi e vino</strong>, che fanno metà dei ricavi. Il resto è sparso
+su antipasti e primi, che reggono bene.</p>
+<h2 id="cosa-dicono-i-numeri">4. Cosa dicono i numeri</h2>
+<ol type="1">
+<li><strong>Il prezzo fisso della lavagna nasconde settimane molto
+diverse.</strong> Tutti i secondi sono a 19 euro, ma il filetto di
+maiale costa 3,51 euro di materie (20% di food cost) e le costolette
+d’agnello 9,09 (53%); il petto d’anatra 8,12 (47%). La settimana
+dell’agnello ti lascia 5,58 euro in meno a piatto della settimana del
+maiale, con lo stesso lavoro.</li>
+<li><strong>Lo stesso succede con i primi:</strong> il risotto con il
+persico costa 5,84 euro e sta al 49%, i tortelli di zucca 1,80 e stanno
+al 15%, allo stesso prezzo di 13 euro.</li>
+<li><strong>Il calice è a prezzo unico, la bottiglia no.</strong> Un
+calice da una bottiglia da 6 euro è al 26% di food cost e ti lascia 4,04
+euro; uno da una bottiglia da 14 euro è al 60% e ti lascia 2,16 euro,
+quasi la metà. Più il cliente sceglie bene, meno guadagni.</li>
+<li><strong>Con 12 etichette aperte butti vino.</strong> Vendi circa 43
+calici a sera: con 12 bottiglie aperte ognuna ne versa 3-4 a sera e
+resta aperta più giorni. Stimiamo circa 33 bottiglie al mese che
+finiscono nel lavandino, circa 290 euro.</li>
+<li><strong>Il filetto di manzo è al 56% di food cost, ma non va
+toccato:</strong> ti lascia 10,32 euro a piatto, in linea con gli altri
+secondi. Toglierlo costerebbe circa 170 euro al mese (anche ipotizzando
+che 6 clienti su 10 prendano il secondo della lavagna); farlo solo il
+venerdì e il sabato per sprecarne meno vale circa 7 euro al mese. Non è
+lì che si recupera.</li>
+</ol>
+<h2 id="raccomandazioni-in-ordine-di-priorità">5. Raccomandazioni, in
+ordine di priorità</h2>
+<p>I valori sono calcolati con il modello applicando le azioni una dopo
+l’altra, così lo stesso euro non si conta due volte. Dove cambia un
+prezzo abbiamo ipotizzato un calo delle porzioni vendute (indicato tra
+parentesi).</p>
+<p><strong>1. Secondi della lavagna a due prezzi: 19 euro di regola, 22
+euro quando il piatto costa più di 7 euro di materie: circa 380 euro al
+mese</strong> (calo ipotizzato 6% nelle settimane a 22 euro). Nelle
+ultime quattro settimane vuol dire anatra e agnello a 22 euro: l’anatra
+scende dal 47% al 41% di food cost, l’agnello dal 53% al 45%. Sulla
+lavagna basta scriverlo accanto al piatto, senza spiegazioni: chi
+sceglie l’agnello se lo aspetta. Abbiamo valutato anche l’alternativa di
+portare tutti i secondi a 20 euro: vale meno della metà (circa 160 euro)
+e la pagherebbero anche le settimane che non ne hanno bisogno.</p>
+<p><strong>2. Calice a tre prezzi secondo la bottiglia: circa 325 euro
+al mese.</strong> Etichette base (bottiglia fino a 7 euro) ferme a 6,00
+euro; medie (7-11 euro) a 6,50 (calo ipotizzato 5%); importanti (oltre
+11 euro) a 8,00 (calo ipotizzato 15%). Per prudenza non abbiamo contato
+chi, invece di rinunciare, passa a un calice base: i calici persi sono
+persi. Il calice importante passa dal 60% al 45% di food cost e lascia
+3,98 euro invece di 2,16.</p>
+<p><strong>3. Etichette aperte al calice da 12 a 8: circa 135 euro al
+mese.</strong> Con 8 etichette ogni bottiglia versa 5 calici a sera e si
+chiude in giornata: lo spreco scende dal 15% a circa l’8%, da circa 33 a
+circa 16 bottiglie al mese. Le 4 etichette tolte dal calice restano in
+carta a bottiglia; le 8 al calice cambiano con la lavagna, così ogni
+settimana c’è un vino giusto per il secondo.</p>
+<p><strong>4. Risotto con il persico a 15 euro nella sua settimana:
+circa 115 euro al mese</strong> (calo ipotizzato 6%). Scende dal 49% al
+43% di food cost. È la stessa regola dei secondi applicata ai primi: un
+primo che costa più di 3,50 euro di materie non va in lavagna a 13
+euro.</p>
+<p><strong>Con le quattro azioni recuperi circa 955 euro al mese: tutto
+l’aumento (100%).</strong> Il margine sulle materie sale da 20.115 a
+circa 21.070 euro e il food cost complessivo scende dal 30,7% al 28,8%.
+Le azioni 1 e 4 sono una regola che vale ogni settimana: il valore
+dipende da quante settimane “care” metti in lavagna, e con questa regola
+non tornano a pesare sul margine.</p>
+<h2 id="il-primo-passo-da-fare-lunedì">6. Il primo passo da fare
+lunedì</h2>
+<p>Lunedì, quando scrivi la lavagna della settimana, <strong>calcola il
+costo del secondo e del primo prima di scrivere il prezzo</strong>:
+cinque minuti con il foglio ricette (punto 8). Se il secondo supera 7
+euro di materie va a 22 euro, se il primo supera 3,50 euro va a 15.
+Nello stesso lunedì <strong>scegli le 8 etichette al calice</strong>
+della settimana e riscrivi la lista dei vini con i tre prezzi (6,00 -
+6,50 - 8,00); le bottiglie aperte delle etichette che escono dal calice
+usale per la cucina o per il personale, non tenerle aperte.</p>
+<h2 id="le-ricette-per-porzione-usate-nel-calcolo">7. Le ricette per
+porzione usate nel calcolo</h2>
+<p>Grammi nel piatto x prezzo d’acquisto di oggi; dove c’è la resa il
+prezzo è diviso per la resa. “Varie” e pane sono forfait in euro a
+porzione (aromi, sale, brodo, capperi, mele, panna). Le voci in corsivo
+sono le ricette della media dell’antipasto e del dolce della settimana,
+e il caffè.</p>
+<ul>
+<li><strong>Vitello tonnato (fisso)</strong> - 3,79 euro: girello di
+vitello 110 g a 19,04 euro/kg (resa 70%) = 2,99; tonno sott’olio 25 g a
+15,68 euro/kg = 0,39; maionese 40 g a 5,04 euro/kg = 0,20; varie: aromi,
+sale, brodo, guarnizioni 0,20.</li>
+<li><strong>Antipasto della settimana (media di 4 settimane)</strong> -
+1,78 euro: antipasto della settimana (media della rotazione) 1,78.</li>
+<li><strong>Risotto alla milanese (fisso)</strong> - 2,06 euro: riso
+carnaroli 90 g a 3,58 euro/kg = 0,32; zafferano in pistilli 0,08 g a
+10.080,00 euro/kg = 0,81; burro 25 g a 10,64 euro/kg = 0,27; grana
+padano 18 g a 15,12 euro/kg (resa 95%) = 0,29; cipolle 20 g a 1,12
+euro/kg (resa 90%) = 0,02; varie: aromi, sale, brodo, guarnizioni
+0,35.</li>
+<li><strong>Primo sett. 1: tortelli di zucca</strong> - 1,80 euro:
+farina 00 70 g a 1,01 euro/kg = 0,07; uova 0,7 x 0,28 = 0,20; zucca 120
+g a 1,68 euro/kg (resa 70%) = 0,29; amaretti 15 g a 10,08 euro/kg =
+0,15; mostarda 15 g a 13,44 euro/kg = 0,20; grana padano 30 g a 15,12
+euro/kg (resa 95%) = 0,48; burro 30 g a 10,64 euro/kg = 0,32; varie:
+aromi, sale, brodo, guarnizioni 0,10.</li>
+<li><strong>Primo sett. 2: risotto agli asparagi</strong> - 2,91 euro:
+riso carnaroli 90 g a 3,58 euro/kg = 0,32; asparagi 150 g a 6,72 euro/kg
+(resa 60%) = 1,68; burro 25 g a 10,64 euro/kg = 0,27; grana padano 20 g
+a 15,12 euro/kg (resa 95%) = 0,32; cipolle 20 g a 1,12 euro/kg (resa
+90%) = 0,02; varie: aromi, sale, brodo, guarnizioni 0,30.</li>
+<li><strong>Primo sett. 3: pizzoccheri</strong> - 2,11 euro: farina di
+grano saraceno 90 g a 3,14 euro/kg = 0,28; farina 00 25 g a 1,01 euro/kg
+= 0,03; patate 90 g a 1,23 euro/kg (resa 85%) = 0,13; verza 90 g a 1,34
+euro/kg (resa 80%) = 0,15; formaggio latteria da fondere 70 g a 11,20
+euro/kg (resa 97%) = 0,81; grana padano 15 g a 15,12 euro/kg (resa 95%)
+= 0,24; burro 30 g a 10,64 euro/kg = 0,32; varie: aromi, sale, brodo,
+guarnizioni 0,15.</li>
+<li><strong>Primo sett. 4: risotto con filetti di persico</strong> -
+5,84 euro: riso carnaroli 90 g a 3,58 euro/kg = 0,32; filetti di pesce
+persico 120 g a 38,08 euro/kg = 4,57; burro 35 g a 10,64 euro/kg = 0,37;
+grana padano 10 g a 15,12 euro/kg (resa 95%) = 0,16; cipolle 15 g a 1,12
+euro/kg (resa 90%) = 0,02; varie: aromi, sale, brodo, guarnizioni
+0,40.</li>
+<li><strong>Filetto di manzo al pepe verde (fisso)</strong> - 13,32
+euro: filetto di manzo 200 g a 47,04 euro/kg (resa 75%) = 12,54; patate
+150 g a 1,23 euro/kg (resa 85%) = 0,22; burro 15 g a 10,64 euro/kg =
+0,16; varie: aromi, sale, brodo, guarnizioni 0,40.</li>
+<li><strong>Secondo sett. 1: guancia brasata con polenta</strong> - 5,99
+euro: guancia di manzo 220 g a 13,44 euro/kg (resa 60%) = 4,93; verdure
+miste 80 g a 2,02 euro/kg (resa 85%) = 0,19; vino della casa sfuso 150
+ml a 2,69 euro/l = 0,40; farina di mais per polenta 70 g a 1,57 euro/kg
+= 0,11; burro 10 g a 10,64 euro/kg = 0,11; varie: aromi, sale, brodo,
+guarnizioni 0,25.</li>
+<li><strong>Secondo sett. 2: filetto di maiale alle mele</strong> - 3,51
+euro: filetto di maiale 200 g a 12,32 euro/kg (resa 90%) = 2,74; burro
+15 g a 10,64 euro/kg = 0,16; patate 150 g a 1,23 euro/kg (resa 85%) =
+0,22; varie: aromi, sale, brodo, guarnizioni 0,40.</li>
+<li><strong>Secondo sett. 3: petto d’anatra al radicchio</strong> - 8,12
+euro: petto d’anatra 200 g a 24,64 euro/kg (resa 70%) = 7,04; radicchio
+tardivo 80 g a 5,60 euro/kg (resa 70%) = 0,64; burro 10 g a 10,64
+euro/kg = 0,11; vino della casa sfuso 50 ml a 2,69 euro/l = 0,13; varie:
+aromi, sale, brodo, guarnizioni 0,20.</li>
+<li><strong>Secondo sett. 4: costolette d’agnello con patate</strong> -
+9,09 euro: costolette d’agnello 250 g a 29,12 euro/kg (resa 85%) = 8,56;
+patate 180 g a 1,23 euro/kg (resa 85%) = 0,26; olio extravergine 15 ml a
+7,84 euro/l = 0,12; varie: aromi, sale, brodo, guarnizioni 0,15.</li>
+<li><strong>Dolce della settimana (media)</strong> - 0,93 euro: dolce
+della settimana (media della rotazione) 0,93.</li>
+<li><strong>Calice, etichette base (bottiglia 6 euro)</strong> - 1,41
+euro: vino al calice, etichette base 150 ml a 8,00 euro/l (resa 85%) =
+1,41.</li>
+<li><strong>Calice, etichette medie (bottiglia 9 euro)</strong> - 2,12
+euro: vino al calice, etichette medie 150 ml a 12,00 euro/l (resa 85%) =
+2,12.</li>
+<li><strong>Calice, etichette importanti (bottiglia 14 euro)</strong> -
+3,29 euro: vino al calice, etichette importanti 150 ml a 18,67 euro/l
+(resa 85%) = 3,29.</li>
+<li><strong>Vino in bottiglia (costo medio 10 euro)</strong> - 10,00
+euro: vino in bottiglia della carta 1 x 10,00 = 10,00.</li>
+<li><strong>Acqua 0,75 l</strong> - 0,36 euro: acqua minerale 0,75 l 1 x
+0,36 = 0,36.</li>
+<li><strong>Caffè</strong> - 0,15 euro: caffè (ricetta a parte)
+0,15.</li>
+<li><strong>Coperto (pane fatto in casa)</strong> - 0,40 euro: pane,
+grissini e burro del coperto 0,40.</li>
+<li><em>polenta, gorgonzola e noci</em> - 1,20 euro: farina di mais per
+polenta 50 g a 1,57 euro/kg = 0,08; gorgonzola 70 g a 11,76 euro/kg
+(resa 95%) = 0,87; gherigli di noce 10 g a 15,68 euro/kg = 0,16; varie:
+aromi, sale, brodo, guarnizioni 0,10.</li>
+<li><em>insalata di nervetti</em> - 1,41 euro: nervetti bolliti pronti
+130 g a 8,96 euro/kg = 1,16; cipolle 50 g a 1,12 euro/kg (resa 90%) =
+0,06; olio extravergine 10 ml a 7,84 euro/l = 0,08; aceto di vino 5 ml a
+1,34 euro/l = 0,01; varie: aromi, sale, brodo, guarnizioni 0,10.</li>
+<li><em>flan di zucca e grana</em> - 1,23 euro: zucca 150 g a 1,68
+euro/kg (resa 70%) = 0,36; uova 1 x 0,28 = 0,28; grana padano 20 g a
+15,12 euro/kg (resa 95%) = 0,32; latte intero 50 ml a 1,23 euro/l =
+0,06; burro 10 g a 10,64 euro/kg = 0,11; varie: aromi, sale, brodo,
+guarnizioni 0,10.</li>
+<li><em>bresaola, rucola e grana</em> - 3,26 euro: bresaola 70 g a 35,84
+euro/kg (resa 97%) = 2,59; insalata e rucola 30 g a 5,04 euro/kg (resa
+85%) = 0,18; grana padano 20 g a 15,12 euro/kg (resa 95%) = 0,32; olio
+extravergine 10 ml a 7,84 euro/l = 0,08; varie: aromi, sale, brodo,
+guarnizioni 0,10.</li>
+<li><em>antipasto della settimana</em> = media di polenta, gorgonzola e
+noci, insalata di nervetti, flan di zucca e grana, bresaola, rucola e
+grana: 1,78 euro.</li>
+<li><em>tiramisù</em> - 1,54 euro: mascarpone 80 g a 8,96 euro/kg =
+0,72; uova 1 x 0,28 = 0,28; zucchero 25 g a 1,23 euro/kg = 0,03;
+savoiardi 40 g a 7,84 euro/kg = 0,31; caffè in grani 6 g a 20,16 euro/kg
+= 0,12; varie: aromi, sale, brodo, guarnizioni 0,08.</li>
+<li><em>sbrisolona</em> - 0,63 euro: farina 00 25 g a 1,01 euro/kg =
+0,03; farina di mais per polenta 20 g a 1,57 euro/kg = 0,03; mandorle 20
+g a 13,44 euro/kg = 0,27; burro 22 g a 10,64 euro/kg = 0,23; zucchero 20
+g a 1,23 euro/kg = 0,02; uova 0,15 x 0,28 = 0,04.</li>
+<li><em>panna cotta</em> - 0,62 euro: latte intero 120 ml a 1,23 euro/l
+= 0,15; zucchero 20 g a 1,23 euro/kg = 0,02; varie: aromi, sale, brodo,
+guarnizioni 0,45.</li>
+<li><em>dolce della settimana</em> = media di tiramisù, sbrisolona,
+panna cotta: 0,93 euro.</li>
+<li><em>caffè</em> - 0,15 euro: caffè in grani 7 g a 20,16 euro/kg =
+0,14; zucchero 5 g a 1,23 euro/kg = 0,01.</li>
+</ul>
+<h2 id="foglio-di-calcolo-da-tenere-aggiornato">8. Foglio di calcolo da
+tenere aggiornato</h2>
+<p>Due fogli.</p>
+<p><strong>Foglio ricette</strong> (uno per ogni piatto che va in
+lavagna; quelli già fatti si riusano quando il piatto torna):</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Ingrediente</th>
+<th>Grammi nel piatto</th>
+<th>Prezzo d’acquisto al kg</th>
+<th>Resa</th>
+<th>Costo = grammi / 1000 x prezzo / resa</th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+<p>Sotto: costo porzione e <strong>prezzo di lavagna secondo la
+fascia</strong>: antipasti fino a 2,50 euro di materie 10 euro, oltre
+12; primi fino a 3,50 euro 13, oltre 15; secondi fino a 7 euro 19, oltre
+22. Se un secondo supera 10 euro di materie non va in lavagna nemmeno a
+22: si cambia taglio o porzione. Con questa regola la settimana della
+bresaola (3,26 euro di materie) andrebbe a 12 euro: non l’abbiamo
+contata nel recupero.</p>
+<p><strong>Foglio vini al calice</strong>: etichetta, costo della
+bottiglia, fascia di prezzo del calice (fino a 7 euro: 6,00; da 7 a 11:
+6,50; oltre 11: 8,00), bottiglie aperte e bottiglie buttate della
+settimana. Soglie per il tuo locale: <strong>food cost del mese sotto il
+29%</strong> (oggi 30,7%), <strong>nessun piatto della lavagna sopra il
+46%, calice sotto il 45%, bottiglie almeno 2,5 volte il costo, spreco
+del calice sotto il 10%</strong>. Rifai il conto a ogni nuovo listino
+del macellaio e del fornitore di vino.</p>
+<hr />
+<p><em>Documento prodotto nella simulazione NodoZero. Numeri d’esempio,
+non dati reali.</em></p>
+
+<hr><p class="back">Materiale dell'esperimento raccontato nel libro <i>L'azienda che non esiste</i> di Alessandro Pezzali.</p></div></body></html>

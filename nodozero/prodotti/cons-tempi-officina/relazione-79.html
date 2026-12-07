@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Relazione di consulenza: perché le auto restano 5 giorni in un'officina che lavora anche su auto d'importazione e d'epoca · NodoZero</title><meta name="robots" content="noindex"><style>:root{--bg:#14213d;--pan:#1b2c50;--tx:#f3efe6;--mu:#b9c0cf;--ac:#f47a3a;--bl:#5a9bea;--li:rgba(243,239,230,.16)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--bl)}.w{max-width:860px;margin:0 auto;padding:22px}
+.sim{background:var(--ac);color:#14213d;font-weight:700;font-size:13px;letter-spacing:.06em;text-align:center;padding:7px 12px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;line-height:1.2}h1{font-size:2rem}h2{font-size:1.35rem;margin-top:2em}h3{font-size:1.08rem;margin-top:1.6em}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:1em 0;display:block;overflow-x:auto}th,td{border-bottom:1px solid var(--li);padding:6px 8px;text-align:left;vertical-align:top}
+blockquote{margin:1em 0;padding:.2em 1em;border-left:3px solid var(--ac);color:var(--mu)}code,pre{font-family:ui-monospace,Menlo,monospace;font-size:.88em}pre{background:var(--pan);padding:12px;overflow-x:auto;border-radius:6px}
+.back{font-size:.9rem}hr{border:0;border-top:1px solid var(--li);margin:2em 0}</style></head>
+<body><div class="sim">SIMULAZIONE · azienda, clienti, numeri e prezzi sono inventati</div>
+<div class="w"><p class="back"><a href="../../index.html">← Laboratorio NodoZero</a></p>
+<h1
+id="simulazione---relazione-di-consulenza-perché-le-auto-restano-5-giorni-in-unofficina-che-lavora-anche-su-auto-dimportazione-e-depoca">SIMULAZIONE
+- Relazione di consulenza: perché le auto restano 5 giorni in
+un’officina che lavora anche su auto d’importazione e d’epoca</h1>
+<p><strong>Cliente:</strong> Autofficina Fontezano (Toscana) - commessa
+79. Nome e dati inventati. <strong>Problema:</strong> le auto restano in
+officina in media 5 giorni perché i ricambi vengono ordinati tardi.
+<strong>Domanda a cui rispondiamo:</strong> dove si perde tempo tra
+accettazione, ordine ricambi e riconsegna, in un’officina dove un’auto
+su tre è d’importazione o d’epoca e il pezzo, prima di ordinarlo,
+bisogna trovarlo.</p>
+<blockquote>
+<p>Nota di metodo: esempio per un’officina con il titolare
+all’accettazione e alla ricerca dei pezzi, 2 meccanici, 3 ponti, un
+cortile coperto da 6 posti e circa <strong>30 auto al mese</strong> (22
+giorni lavorativi). <strong>10 auto su 30 sono d’importazione o
+d’epoca</strong>: modelli mai venduti in Italia, auto storiche degli
+anni ’60-’80, versioni con ricambi fuori catalogo. Le altre 20 sono auto
+di tutti i giorni, con il codice del pezzo a catalogo dal ricambista.
+Usiamo il metodo delle nostre relazioni (percorso dell’auto fase per
+fase, legge di Little) e, come per le officine con un gruppo nascosto,
+calcoliamo il percorso <strong>separato per i due gruppi</strong> e poi
+lo rimettiamo in media ponderata.</p>
+<p>È il primo caso con questo profilo, e la differenza con le altre
+officine è una sola ma pesa: <strong>per un’auto d’epoca il pezzo non ha
+un codice da chiedere, ha un fornitore da trovare</strong> (a volte
+all’estero, a volte usato, a volte da rifare). Per questo il percorso ha
+una fase in più, la ricerca del pezzo, che nelle altre relazioni non
+esisteva. 5 giorni è un caso medio tra quelli che abbiamo seguito (da 4
+a 9 giorni): l’obiettivo è circa la metà, non di più, perché una parte
+dei pezzi arriva comunque da lontano.</p>
+</blockquote>
+<hr />
+<h2 id="il-percorso-di-unauto-fase-per-fase">1. Il percorso di un’auto,
+fase per fase</h2>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Fase</th>
+<th>Cosa succede</th>
+<th>Importazione ed epoca (10)</th>
+<th>Auto di tutti i giorni (20)</th>
+<th>Media di tutte</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. Accettazione</td>
+<td>chiavi, chilometri, difetto; per le auto d’epoca anche documenti e
+foto dello stato</td>
+<td>0,1 giorni</td>
+<td>0,1 giorni</td>
+<td>0,1 giorni</td>
+</tr>
+<tr class="even">
+<td>2. Attesa diagnosi</td>
+<td>le auto d’epoca le guarda il titolare, che è al telefono o al banco;
+le altre il primo meccanico libero</td>
+<td>0,5</td>
+<td>0,2</td>
+<td>0,3</td>
+</tr>
+<tr class="odd">
+<td>3. Diagnosi</td>
+<td>per le auto d’epoca spesso serve smontare per capire quale pezzo e
+quale versione</td>
+<td>0,6</td>
+<td>0,3</td>
+<td>0,4</td>
+</tr>
+<tr class="even">
+<td>4. Ricerca del pezzo</td>
+<td>il pezzo non è a catalogo: il titolare cerca la sera, a memoria, tra
+rivenditori specializzati, conoscenti dei club, fornitori esteri</td>
+<td>1,8</td>
+<td>0,0</td>
+<td>0,6</td>
+</tr>
+<tr class="odd">
+<td>5. Preventivo e attesa ok</td>
+<td>il cliente appassionato vuole scegliere tra originale, riproduzione
+o usato, e sapere quanto costa la spedizione</td>
+<td>0,6</td>
+<td>0,3</td>
+<td>0,4</td>
+</tr>
+<tr class="even">
+<td>6. Ordine e pagamento</td>
+<td>i fornitori esteri e molti specializzati spediscono solo a pagamento
+ricevuto; i bonifici si fanno il venerdì</td>
+<td>0,5</td>
+<td>0,2</td>
+<td>0,3</td>
+</tr>
+<tr class="odd">
+<td>7. Arrivo ricambi</td>
+<td>tabella qui sotto</td>
+<td>4,0</td>
+<td>0,7</td>
+<td>1,8</td>
+</tr>
+<tr class="even">
+<td>8. Attesa ponte</td>
+<td>le auto di tutti i giorni aspettano un ponte libero, perché sui
+ponti restano le auto d’epoca smontate</td>
+<td>0,2</td>
+<td>0,5</td>
+<td>0,4</td>
+</tr>
+<tr class="odd">
+<td>9. Lavorazione e collaudo</td>
+<td>lavori di precisione e prova su strada più lunga per le auto
+d’epoca</td>
+<td>0,9</td>
+<td>0,3</td>
+<td>0,5</td>
+</tr>
+<tr class="even">
+<td>10. Riconsegna</td>
+<td></td>
+<td>0,2</td>
+<td>0,2</td>
+<td>0,2</td>
+</tr>
+<tr class="odd">
+<td><strong>Totale</strong></td>
+<td></td>
+<td><strong>9,4 giorni</strong></td>
+<td><strong>2,8 giorni</strong></td>
+<td><strong>5,0 giorni</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Controllo delle somme: importazione ed epoca 0,1 + 0,5 + 0,6 + 1,8 +
+0,6 + 0,5 + 4,0 + 0,2 + 0,9 + 0,2 = <strong>9,4</strong>; tutti i giorni
+0,1 + 0,2 + 0,3 + 0,0 + 0,3 + 0,2 + 0,7 + 0,5 + 0,3 + 0,2 =
+<strong>2,8</strong>. Controllo della media: (10 auto x 9,4 giorni + 20
+auto x 2,8 giorni) / 30 auto = (94 + 56) / 30 = 150 / 30 = <strong>5,0
+giorni</strong> (ogni riga della colonna “Media di tutte” è calcolata
+allo stesso modo, e la colonna somma a 5,0).</p>
+<p><strong>Un’auto di tutti i giorni resta 2,8 giorni, un’auto
+d’importazione o d’epoca 9,4.</strong> Il lavoro vero è circa 1,6 giorni
+per un’auto d’epoca (fasi 1, 3, 9) e 0,7 per le altre. Per le auto
+d’epoca, prima che parta l’ordine passano le fasi 1-6: <strong>4,1
+giorni su 9,4</strong>, di cui 1,8 solo per capire dove si compra il
+pezzo. È qui che “i ricambi vengono ordinati tardi”: non perché ci si
+dimentica, ma perché la ricerca comincia solo dopo la diagnosi, la fa
+una persona sola la sera, e il pagamento aspetta il giorno dei
+bonifici.</p>
+<h3 id="da-dove-viene-la-fase-7-delle-auto-dimportazione-e-depoca">Da
+dove viene la fase 7 delle auto d’importazione e d’epoca</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Caso</th>
+<th>Quanto spesso</th>
+<th>Giorni di attesa</th>
+<th>Peso sulla media</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>pezzo comune con un equivalente moderno (filtri, cinghie, pastiglie)
+dal ricambista: arriva il mattino dopo</td>
+<td>4 auto su 10</td>
+<td>1,0</td>
+<td>0,4 giorni</td>
+</tr>
+<tr class="even">
+<td>pezzo specifico da un rivenditore specializzato in Italia</td>
+<td>3 auto su 10</td>
+<td>3,0</td>
+<td>0,9 giorni</td>
+</tr>
+<tr class="odd">
+<td>pezzo dall’estero, con spedizione ordinaria (e dogana se arriva da
+fuori Europa)</td>
+<td>3 auto su 10</td>
+<td>8,0</td>
+<td>2,4 giorni</td>
+</tr>
+<tr class="even">
+<td>pezzo sbagliato (versione o anno diverso da quello montato), da
+rifare</td>
+<td>1 ordine su 10</td>
+<td>3,0</td>
+<td>0,3 giorni</td>
+</tr>
+<tr class="odd">
+<td><strong>Fase 7, arrivo ricambi</strong></td>
+<td></td>
+<td></td>
+<td><strong>4,0 giorni</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="le-alternative-per-lo-stesso-pezzo">Le alternative per lo stesso
+pezzo</h3>
+<p>Per un’auto d’epoca lo stesso pezzo si può avere in quattro modi.
+Oggi la scelta si fa dopo la diagnosi, al telefono con il cliente; è una
+delle ragioni della fase 5. Esempio per una pompa dell’acqua di un’auto
+degli anni ’70 (numeri d’esempio):</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Alternativa</th>
+<th>Tempo</th>
+<th>Costo</th>
+<th>Quando va bene</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>originale nuovo di vecchio magazzino, dall’estero</td>
+<td>6-10 giorni</td>
+<td>180 euro</td>
+<td>quando conta l’originalità (certificazione come auto storica,
+concorsi d’eleganza)</td>
+</tr>
+<tr class="even">
+<td>riproduzione di qualità da un rivenditore specializzato
+italiano</td>
+<td>2-3 giorni</td>
+<td>110 euro</td>
+<td>uso normale, la maggior parte dei casi</td>
+</tr>
+<tr class="odd">
+<td>usato revisionato, dalla rete dei club e dei collezionisti</td>
+<td>4-7 giorni, qualità da verificare</td>
+<td>70 euro</td>
+<td>parti di carrozzeria e finiture</td>
+</tr>
+<tr class="even">
+<td>ripristinato o rifatto da un’officina di precisione in zona</td>
+<td>2-4 giorni</td>
+<td>140 euro</td>
+<td>perni, boccole, pezzi semplici che non si trovano più</td>
+</tr>
+</tbody>
+</table>
+<p>Se il cliente dice <strong>all’accettazione</strong> quale
+alternativa accetta, la ricerca parte subito sulla strada giusta e non
+serve richiamarlo (azioni 1 e 4).</p>
+<h2 id="quanto-costa-tenere-le-auto-ferme">2. Quanto costa tenere le
+auto ferme</h2>
+<p>Regola semplice (legge di Little): auto presenti in officina = auto
+che entrano al giorno x giorni di permanenza.</p>
+<ul>
+<li>Oggi: 30 auto / 22 giorni = 1,36 auto al giorno x 5,0 giorni =
+<strong>circa 7 auto sempre presenti</strong> (6,8), per 3 ponti e 6
+posti coperti.</li>
+<li>Per gruppo: importazione ed epoca 10 / 22 = 0,45 al giorno x 9,4 =
+<strong>4,3 auto</strong>; tutti i giorni 20 / 22 = 0,91 al giorno x 2,8
+= <strong>2,5 auto</strong>. Totale 6,8. <strong>Le auto d’epoca sono un
+terzo delle auto ma occupano quasi due terzi dei posti
+(63%).</strong></li>
+<li><strong>I ponti bloccati.</strong> Circa 4 auto d’epoca al mese
+restano smontate su un ponte dalla ricerca del pezzo all’arrivo (fasi
+4-7: 1,8 + 0,6 + 0,5 + 4,0 = 6,9 giorni): 4 x 6,9 = <strong>circa 28
+giorni-ponte al mese su 66</strong> (3 ponti x 22 giorni), il 42%. Per
+questo un’auto di tutti i giorni aspetta un ponte mezza giornata.</li>
+<li>Obiettivo 2,7 giorni (paragrafo 4): 1,36 x 2,7 = <strong>circa 3,7
+auto presenti</strong>.</li>
+</ul>
+<p><strong>Scenario della primavera.</strong> Le auto d’epoca entrano
+soprattutto tra febbraio e marzo, quando i proprietari le vogliono
+pronte per la bella stagione e per i raduni. Con 15 auto d’epoca invece
+di 10 e le stesse 20 di tutti i giorni, e senza cambiare nulla: media
+(15 x 9,4 + 20 x 2,8) / 35 = (141 + 56) / 35 = <strong>5,6
+giorni</strong>, e auto presenti 15 / 22 x 9,4 + 20 / 22 x 2,8 = 6,4 +
+2,5 = <strong>circa 9 auto</strong> per 3 ponti e 6 posti: il cortile
+non basta. Con le azioni del paragrafo 4 lo stesso afflusso darebbe (15
+x 4,5 + 20 x 1,8) / 35 = 103,5 / 35 = <strong>3,0 giorni</strong> e
+<strong>circa 4,7 auto</strong> presenti. Le azioni vanno avviate
+<strong>entro fine gennaio</strong>.</p>
+<p>In soldi, con numeri d’esempio:</p>
+<ul>
+<li><strong>Lavori di tutti i giorni mandati via.</strong> Con i ponti
+occupati, circa 4 lavori al mese da 300 euro vengono rinviati di una
+settimana o il cliente va altrove: con un margine del 40%, <strong>circa
+480 euro al mese</strong>.</li>
+<li><strong>Il tempo del titolare.</strong> Oggi ogni pezzo da trovare
+costa circa 2,5 ore di telefonate e ricerche serali: 10 auto x 2,5 =
+<strong>25 ore al mese</strong>. Con la rubrica dei fornitori
+dell’azione 1 si scende a circa 1 ora per auto: <strong>15 ore al
+mese</strong> restituite al banco e alle diagnosi.</li>
+<li><strong>I clienti d’epoca parlano tra loro.</strong> Un appassionato
+che aspetta tre settimane lo racconta al club; uno che riceve la sua
+auto in una settimana porta la seconda. Se anche solo un lavoro da 1.200
+euro ogni due mesi va altrove, con il 35% di margine sono <strong>210
+euro al mese</strong>.</li>
+</ul>
+<h2 id="le-cause-principali">3. Le cause principali</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Causa</th>
+<th>Fase</th>
+<th>Chi deve muoversi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. La ricerca del pezzo comincia dopo la diagnosi, la fa solo il
+titolare, la sera, senza un elenco di fornitori per marca</td>
+<td>4</td>
+<td>officina</td>
+</tr>
+<tr class="even">
+<td>2. Le auto d’epoca restano smontate sul ponte per tutta l’attesa del
+pezzo</td>
+<td>7, 8</td>
+<td>officina</td>
+</tr>
+<tr class="odd">
+<td>3. I pezzi dall’estero viaggiano con la spedizione più lenta, e non
+c’è una scorta dei pezzi che tornano sempre</td>
+<td>7</td>
+<td>officina e fornitori</td>
+</tr>
+<tr class="even">
+<td>4. La scelta tra originale, riproduzione e usato si fa al telefono
+dopo la diagnosi</td>
+<td>5</td>
+<td>officina e cliente</td>
+</tr>
+<tr class="odd">
+<td>5. Il titolare fa le diagnosi d’epoca “quando si libera”; gli ordini
+comuni partono una volta al giorno</td>
+<td>2, 6</td>
+<td>officina</td>
+</tr>
+<tr class="even">
+<td>6. I fornitori esteri spediscono a pagamento ricevuto, e i bonifici
+si fanno il venerdì</td>
+<td>6, 7</td>
+<td>officina</td>
+</tr>
+</tbody>
+</table>
+<p>Tutte le cause dipendono prima di tutto dall’officina: nessuna
+richiede di cambiare fornitori o clienti.</p>
+<h2 id="raccomandazioni-in-ordine-di-priorità">4. Raccomandazioni, in
+ordine di priorità</h2>
+<p><strong>1. La ricerca del pezzo parte alla diagnosi, con la scheda
+dell’auto e la rubrica dei fornitori per marca.</strong> Per ogni auto
+d’epoca o d’importazione si apre una scheda: telaio, anno, versione,
+motore, foto delle targhette, misure dei pezzi già sostituiti. Accanto,
+una rubrica per marca: per ognuna delle 6-8 marche che entrano più
+spesso, 2 rivenditori specializzati in Italia, 1-2 fornitori esteri, i
+contatti del club, un’officina di precisione per i pezzi da rifare. La
+ricerca si fa <strong>subito dopo la diagnosi, in orario di
+lavoro</strong>, partendo dalla rubrica. Al fornitore si manda sempre
+foto e misure del pezzo smontato, non solo il nome. Testo pronto:</p>
+<blockquote>
+<p>Buongiorno, sono l’Autofficina Fontezano. Cerco per [marca, modello,
+anno, telaio] il pezzo nelle foto (misure: [..]). Ci serve sapere entro
+oggi se l’avete, in quale versione (originale o riproduzione), il
+prezzo, il costo della spedizione più veloce e in quanti giorni
+arriva.</p>
+</blockquote>
+<p><em>Effetto: ricerca del pezzo da 1,8 a 0,6 giorni (-1,2) e niente
+più pezzi sbagliati da rifare (fase 7, -0,3). Per le auto d’epoca -1,5;
+sulla media (10 x 1,5) / 30 = -0,50.</em></p>
+<p><strong>2. Il ponte non aspetta il pezzo: l’auto si rimonta, e se può
+circolare aspetta a casa.</strong> Quando il pezzo arriva tra più di 3
+giorni, l’auto d’epoca si rimonta (o si sposta sul cavalletto nel posto
+coperto in fondo) e il ponte torna libero. Se l’auto può circolare in
+sicurezza (pezzo estetico, guarnizione che trasuda, revisione
+programmata), torna al proprietario e rientra su appuntamento il giorno
+dopo l’arrivo del pezzo: circa 3 auto su 10, che aspettano a casa circa
+3,3 giorni ciascuna. <em>Effetto: arrivo ricambi delle auto d’epoca -1,0
+(3 / 10 x 3,3); le auto di tutti i giorni trovano un ponte libero,
+attesa ponte da 0,5 a 0,1 (-0,4). Sulla media (10 x 1,0 + 20 x 0,4) / 30
+= -0,60.</em></p>
+<p><strong>3. Spedizione veloce per l’estero quando conviene, e una
+piccola scorta dei pezzi che tornano sempre.</strong> Per i pezzi
+dall’estero si paga il corriere espresso, con i documenti per la dogana
+preparati insieme all’ordine: da 8 a 5 giorni. Costa circa 40 euro in
+più a spedizione, 3 al mese = <strong>120 euro al mese</strong> per
+togliere 3 x 3 = 9 giorni-auto: <strong>13 euro per
+giorno-auto</strong>, meno di un lavoro di tutti i giorni perso. In più
+si tiene una scorta dei pezzi che tornano sempre (guarnizioni, filtri,
+cinghie, kit freni delle 3-4 marche d’epoca più frequenti e i pezzi di
+consumo delle auto di tutti i giorni): circa 800 euro di merce, scelta
+dalle fatture degli ultimi 6 mesi. <em>Effetto: auto d’epoca -1,2
+(estero 3 / 10 x 3 = -0,9; un pezzo specializzato su tre già in casa,
+-0,3); auto di tutti i giorni da 0,7 a 0,4 (-0,3). Sulla media (10 x 1,2
++ 20 x 0,3) / 30 = -0,60.</em></p>
+<p><strong>4. La scelta del pezzo e il tetto di spesa si decidono
+all’accettazione.</strong> Sul foglio di accettazione delle auto d’epoca
+si aggiunge:</p>
+<blockquote>
+<p>Se serve un pezzo fuori catalogo, accetto: [ ] solo originale [ ]
+anche riproduzione di qualità [ ] anche usato revisionato [ ] anche
+pezzo ripristinato in officina di precisione. Fino a ____ euro procedete
+senza richiamarmi. Per i pezzi da ordinare all’estero lascio un acconto
+del 50% del prezzo del pezzo.</p>
+</blockquote>
+<p>Per le auto di tutti i giorni basta la soglia di spesa e il
+preventivo per messaggio con la foto del pezzo. <em>Effetto: attesa ok
+delle auto d’epoca da 0,6 a 0,2 (-0,4), delle altre da 0,3 a 0,2 (-0,1).
+Sulla media (10 x 0,4 + 20 x 0,1) / 30 = -0,20.</em></p>
+<p><strong>5. Fascia di diagnosi del titolare e due finestre
+d’ordine.</strong> Dalle 8 alle 9:30 il titolare non risponde al banco:
+fa le diagnosi delle auto d’epoca entrate (al telefono risponde un
+meccanico e richiama lui dopo). Gli ordini dal ricambista partono alle
+11 e alle 16, non una volta a fine giornata. <em>Effetto: attesa
+diagnosi delle auto d’epoca da 0,5 a 0,3 (-0,2); per le altre attesa
+diagnosi da 0,2 a 0,1 e ordine da 0,2 a 0,1 (-0,2). Sulla media (10 x
+0,2 + 20 x 0,2) / 30 = -0,20.</em></p>
+<p><strong>6. Il pagamento parte il giorno dell’ordine.</strong> Una
+carta aziendale o il bonifico istantaneo per i fornitori esteri e
+specializzati, usati il giorno stesso dell’ordine invece del venerdì.
+L’acconto dell’azione 4 copre la cassa. <em>Effetto: ordine e pagamento
+delle auto d’epoca da 0,5 a 0,1 (-0,4) e il pezzo parte prima (fase 7,
+-0,2): -0,6 per le auto d’epoca, (10 x 0,6) / 30 = -0,20 sulla
+media.</em></p>
+<p>Fase per fase, prima e dopo:</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Fase</th>
+<th>Epoca oggi</th>
+<th>Epoca dopo</th>
+<th>Tutti i giorni oggi</th>
+<th>Tutti i giorni dopo</th>
+<th>Azione</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. Accettazione</td>
+<td>0,1</td>
+<td>0,1</td>
+<td>0,1</td>
+<td>0,1</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>2. Attesa diagnosi</td>
+<td>0,5</td>
+<td>0,3</td>
+<td>0,2</td>
+<td>0,1</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>3. Diagnosi</td>
+<td>0,6</td>
+<td>0,6</td>
+<td>0,3</td>
+<td>0,3</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>4. Ricerca del pezzo</td>
+<td>1,8</td>
+<td>0,6</td>
+<td>0,0</td>
+<td>0,0</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>5. Preventivo e attesa ok</td>
+<td>0,6</td>
+<td>0,2</td>
+<td>0,3</td>
+<td>0,2</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>6. Ordine e pagamento</td>
+<td>0,5</td>
+<td>0,1</td>
+<td>0,2</td>
+<td>0,1</td>
+<td>6 (epoca), 5 (altre)</td>
+</tr>
+<tr class="odd">
+<td>7. Arrivo ricambi</td>
+<td>4,0</td>
+<td>1,3</td>
+<td>0,7</td>
+<td>0,4</td>
+<td>1 (-0,3), 2 (-1,0), 3 (-1,2 epoca, -0,3 altre), 6 (-0,2)</td>
+</tr>
+<tr class="even">
+<td>8. Attesa ponte</td>
+<td>0,2</td>
+<td>0,2</td>
+<td>0,5</td>
+<td>0,1</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>9. Lavorazione e collaudo</td>
+<td>0,9</td>
+<td>0,9</td>
+<td>0,3</td>
+<td>0,3</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>10. Riconsegna</td>
+<td>0,2</td>
+<td>0,2</td>
+<td>0,2</td>
+<td>0,2</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><strong>Totale</strong></td>
+<td><strong>9,4</strong></td>
+<td><strong>4,5</strong></td>
+<td><strong>2,8</strong></td>
+<td><strong>1,8</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Controllo delle colonne “dopo”: epoca 0,1 + 0,3 + 0,6 + 0,6 + 0,2 +
+0,1 + 1,3 + 0,2 + 0,9 + 0,2 = <strong>4,5</strong>; tutti i giorni 0,1 +
+0,1 + 0,3 + 0,0 + 0,2 + 0,1 + 0,4 + 0,1 + 0,3 + 0,2 =
+<strong>1,8</strong>. La fase 7 delle auto d’epoca dopo: pezzi comuni
+0,4 + specializzati 2 / 10 x 3,0 = 0,6 + estero 3 / 10 x 5,0 = 1,5 +
+errori 0 = 2,5; meno 0,2 (pagamento il giorno stesso) e 1,0 (auto che
+aspettano a casa) = <strong>1,3</strong>.</p>
+<p>Riepilogo, con l’effetto di ogni azione per gruppo:</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Azione</th>
+<th>Importazione ed epoca</th>
+<th>Tutti i giorni</th>
+<th>Media di tutte</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. Ricerca alla diagnosi, scheda e rubrica</td>
+<td>-1,5</td>
+<td>0</td>
+<td>-0,50</td>
+</tr>
+<tr class="even">
+<td>2. Ponte libero, l’auto aspetta rimontata o a casa</td>
+<td>-1,0</td>
+<td>-0,4</td>
+<td>-0,60</td>
+</tr>
+<tr class="odd">
+<td>3. Espresso per l’estero e scorta</td>
+<td>-1,2</td>
+<td>-0,3</td>
+<td>-0,60</td>
+</tr>
+<tr class="even">
+<td>4. Scelta del pezzo e tetto di spesa all’accettazione</td>
+<td>-0,4</td>
+<td>-0,1</td>
+<td>-0,20</td>
+</tr>
+<tr class="odd">
+<td>5. Fascia di diagnosi e due finestre d’ordine</td>
+<td>-0,2</td>
+<td>-0,2</td>
+<td>-0,20</td>
+</tr>
+<tr class="even">
+<td>6. Pagamento il giorno dell’ordine</td>
+<td>-0,6</td>
+<td>0</td>
+<td>-0,20</td>
+</tr>
+<tr class="odd">
+<td><strong>Totale</strong></td>
+<td><strong>-4,9</strong></td>
+<td><strong>-1,0</strong></td>
+<td><strong>-2,30</strong></td>
+</tr>
+<tr class="even">
+<td><strong>Permanenza dopo</strong></td>
+<td><strong>9,4 - 4,9 = 4,5 giorni</strong></td>
+<td><strong>2,8 - 1,0 = 1,8 giorni</strong></td>
+<td><strong>5,0 - 2,30 = 2,7 giorni</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Controllo: (10 x 4,5 + 20 x 1,8) / 30 = (45 + 36) / 30 = 81 / 30 =
+<strong>2,7 giorni</strong>. Con Little: 1,36 x 2,7 = <strong>circa 3,7
+auto presenti</strong> invece di 6,8 (epoca 0,45 x 4,5 = 2,05; tutti i
+giorni 0,91 x 1,8 = 1,64).</p>
+<p><strong>Obiettivo realistico: circa 2,7 giorni entro marzo</strong>,
+poco più della metà di oggi, con le auto d’epoca che passano da 9,4 a
+4,5 giorni. Le azioni 1, 2, 4 e 5 dipendono solo dall’officina e non
+costano nulla (la rubrica chiede un paio di sere di lavoro); la 3 costa
+circa 120 euro al mese di spedizioni e 800 euro di scorta che gira; la 6
+solo l’apertura di una carta aziendale. Sotto i 4 giorni per le auto
+d’epoca non conviene spingere: restano il lavoro vero (1,6 giorni) e i
+pezzi che arrivano comunque da fuori Italia.</p>
+<h2 id="il-primo-passo-da-fare-lunedì">5. Il primo passo da fare
+lunedì</h2>
+<p>Lunedì mattina, prima di aprire i cofani, fai tre cose:</p>
+<ol type="1">
+<li><strong>Giro dei ponti e del cortile (mezz’ora).</strong> Per ogni
+auto d’epoca o d’importazione presente scrivi: cosa manca, chi lo sta
+cercando, da quando. Ogni auto smontata su un ponte che aspetta un pezzo
+per più di 3 giorni si rimonta o si sposta sul cavalletto in fondo; se
+può circolare, chiama il proprietario e fissa il rientro per il giorno
+dopo l’arrivo del pezzo.</li>
+<li><strong>Comincia la rubrica dei fornitori.</strong> Dalle fatture
+degli ultimi 6 mesi elenca le marche d’epoca entrate più spesso e, per
+ognuna, chi ti ha venduto i pezzi, in quanti giorni e con quale
+spedizione. Per le prime tre marche basta un’ora.</li>
+<li><strong>Attacca vicino al banco questo foglio</strong> e compila una
+riga per ogni auto d’epoca che entra da lunedì:</li>
+</ol>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Targa / telaio</th>
+<th>Ingresso</th>
+<th>Diagnosi</th>
+<th>Ricerca iniziata</th>
+<th>Fornitore trovato</th>
+<th>Alternativa scelta</th>
+<th>Pagato</th>
+<th>Pezzo arrivato</th>
+<th>Sul ponte o a casa?</th>
+<th>Riconsegna</th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+<p>Da martedì il foglio di accettazione con la scelta del pezzo (azione
+4) si usa per ogni auto d’epoca nuova. A fine gennaio il foglio ti dirà
+quanto si è accorciata la ricerca e quanti giorni-ponte hai liberato, in
+tempo per le auto della primavera.</p>
+<hr />
+<p><em>Documento prodotto nella simulazione NodoZero. Numeri d’esempio,
+non dati reali.</em></p>
+
+<hr><p class="back">Materiale dell'esperimento raccontato nel libro <i>L'azienda che non esiste</i> di Alessandro Pezzali.</p></div></body></html>

@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>note di prodotto cons-costo-piatti · NodoZero</title><meta name="robots" content="noindex"><style>:root{--bg:#14213d;--pan:#1b2c50;--tx:#f3efe6;--mu:#b9c0cf;--ac:#f47a3a;--bl:#5a9bea;--li:rgba(243,239,230,.16)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--bl)}.w{max-width:860px;margin:0 auto;padding:22px}
+.sim{background:var(--ac);color:#14213d;font-weight:700;font-size:13px;letter-spacing:.06em;text-align:center;padding:7px 12px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;line-height:1.2}h1{font-size:2rem}h2{font-size:1.35rem;margin-top:2em}h3{font-size:1.08rem;margin-top:1.6em}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:1em 0;display:block;overflow-x:auto}th,td{border-bottom:1px solid var(--li);padding:6px 8px;text-align:left;vertical-align:top}
+blockquote{margin:1em 0;padding:.2em 1em;border-left:3px solid var(--ac);color:var(--mu)}code,pre{font-family:ui-monospace,Menlo,monospace;font-size:.88em}pre{background:var(--pan);padding:12px;overflow-x:auto;border-radius:6px}
+.back{font-size:.9rem}hr{border:0;border-top:1px solid var(--li);margin:2em 0}</style></head>
+<body><div class="sim">SIMULAZIONE · azienda, clienti, numeri e prezzi sono inventati</div>
+<div class="w"><p class="back"><a href="../../index.html">← Laboratorio NodoZero</a></p>
+<h1 id="simulazione---note-di-prodotto-cons-costo-piatti">SIMULAZIONE -
+note di prodotto cons-costo-piatti</h1>
+<p>Relazione di consulenza sul margine piatto per piatto. Un file per
+cliente: <code>relazione-&lt;commessa&gt;.md</code>.</p>
+<h2 id="versione-1-mese-2">Versione 1 (mese 2)</h2>
+<ul>
+<li>Metodo: prezzo netto IVA, costo materie da grammature x prezzo al
+kg, food cost, margine per pezzo e mensile, costo dell’aumento delle
+materie prime, scenario di ritocco prezzi con calo volumi
+ipotizzato.</li>
+<li>Modello di calcolo riusabile per le pizzerie (stessi ingredienti
+base, cambiano prezzi, volumi, asporto e aumento).</li>
+<li>Commessa 4, Pizzeria Tortenia (aumento 12%, 30% asporto): Margherita
+lasciata ferma come pizza di riferimento, +0,50 su sei farcite,
+porzionatura del fiordilatte.</li>
+<li>Commessa 7, Pizzeria Nersozano (aumento 19%, 55% asporto, prezzi
+bassi): ritocco diffuso Margherita compresa, costo dei cartoni, offerta
+asporto. Stesso metodo, raccomandazioni diverse perché il caso è più
+grave.</li>
+</ul>
+<h2 id="da-migliorare">Da migliorare</h2>
+<ul>
+<li>Per ristoranti non pizzerie serve un modello con ricette a più
+ingredienti e porzioni variabili.</li>
+</ul>
+<h2 id="versione-2-mese-3---riuso-per-commessa-10">Versione 2 (mese 3) -
+riuso per commessa 10</h2>
+<ul>
+<li>Commessa 10, Pizzeria Galtezano (Veneto, aumento 13%, pizzeria da
+sala di fascia medio-alta, 15% asporto).</li>
+<li>Novità nel metodo: quando i prezzi sono già sani (food cost sotto il
+27%) si lavora sullo scontrino invece che sul listino: variante “con
+bufala” a +2 euro proposta al tavolo, abbinamento pizza + birra a prezzo
+tondo, ritocco solo sulle 4 pizze di fascia alta.</li>
+</ul>
+<h2 id="versione-3-mese-5---modello-per-trattorie-e-osterie">Versione 3
+(mese 5) - modello per trattorie e osterie</h2>
+<p>Risolve il punto “Da migliorare”: per i ristoranti non pizzerie ora
+c’è un modello vero, <code>modello_trattoria.py</code> (solo libreria
+standard; <code>python3 modello_trattoria.py 21</code> stampa analisi,
+ricette, consumi e valore delle azioni; con <code>--md</code> stampa
+tabella e ricette pronte da incollare nella relazione).</p>
+<p>Cosa è nuovo nel metodo: - <strong>Ricette a più ingredienti</strong>
+per porzione (grammi, ml o pezzi x prezzo d’acquisto di oggi), invece
+dell’impasto fisso più farcitura. - <strong>Rese</strong>: ogni
+ingrediente ha la parte che arriva nel piatto (pulizia, cottura,
+rifilatura, spreco). Il costo vero è prezzo / resa. Vale anche al
+contrario per lo stoccafisso (1 kg secco = circa 2,1 kg ammollato) e per
+il vino al calice (resa = bottiglie non buttate). -
+<strong>Sotto-ricette e medie</strong>: il menu del giorno a prezzo
+fisso è calcolato come media della rotazione settimanale di primi e
+secondi. - <strong>Listino unico prima dell’aumento</strong>
+moltiplicato per l’aumento del cliente; i forfait (varie, giardiniera,
+pane del coperto) sono già in euro di oggi. - <strong>Raccomandazioni
+come modifiche del modello</strong> (prezzo con calo volumi, grammi,
+ricetta, resa, piatto nuovo con cannibalizzazione, volumi): il valore è
+la differenza di margine mensile, e il totale si calcola applicando le
+azioni in sequenza per non contare due volte lo stesso euro. Nelle
+relazioni riportiamo i valori in sequenza, così sommano al totale. -
+Controllo indipendente fatto prima della consegna: aritmetica di ogni
+riga di tabella e somma delle voci di ogni ricetta. - Lezione: in
+osterie e trattorie l’aumento pesa il 4-6% dei ricavi (nelle pizzerie il
+2-4%), perché le materie care sono i piatti più venduti. Non sempre si
+recupera tutto: lo diciamo e indichiamo dove cercare il resto, senza
+gonfiare le ipotesi.</p>
+<p>Cosa è adattato per ciascuna commessa: - <strong>Commessa 21, Osteria
+Rivcinia (Lombardia, +20%)</strong> - osteria serale di taglieri e vino.
+Aumento 2.760 euro/mese, 57% su taglieri e vino. Azioni: taglieri pesati
+con scheda di composizione, vino al calice con sottovuoto e prezzo a 6
+euro, ricarico minimo 2,5x sulla carta, ossobuco e brasato ritoccati,
+taglieri a prezzo pieno. Recupero 2.100 euro/mese (76%); il resto
+indicato negli acquisti di salumi e formaggi. - <strong>Commessa 22,
+Trattoria Casmerasco (Lombardia, +18%)</strong> - trattoria di famiglia
+con menu del giorno a 13 euro (51% di food cost). Aumento 2.050
+euro/mese, 61% sui menu del pranzo. Azioni: rotazione dei secondi
+ricalcolata (vitello 2 giorni su 5, polpette e pollo), menu a 13,50,
+cotoletta e bollito della carta, quartino, menu ridotto a 10. Recupero
+1.740 euro/mese (85%). Nuovo: foglio settimanale del menu. -
+<strong>Commessa 27, Osteria Prarighera (Lombardia, +14%)</strong> -
+fascia più alta, costoletta con l’osso al 47%, pesce di lago, carta dei
+vini. Aumento 1.875 euro/mese. Azioni: rifilature del carrè (14 kg/mese
+buttati) in un antipasto nuovo di mondeghili con cannibalizzazione
+stimata, persico ritoccato, costoletta a 36 euro senza toccare il peso,
+calice consigliato, brasato a bassa temperatura per la resa. Recupero
+1.600 euro/mese (86%). Nuovo: foglio rese della carne. -
+<strong>Commessa 28, Trattoria Casripiano (Veneto, +19%)</strong> -
+cucina di laguna e baccalà con banco. Aumento 1.880 euro/mese, 66% sul
+pesce. Azioni: fritto misto ricomposto (metà mazzancolle, più calamari,
+latterini e verdure) e a 21 euro, cicchetto di baccalà mantecato al
+banco, vongole e seppie +1 euro, spritz a 5 euro, ammollo dello
+stoccafisso pesato. Recupero 1.970 euro/mese (105%; 81% se il cicchetto
+vende la metà). Nuovo: colonna “prezzo dell’ultima bolla” per il
+pesce.</p>
+<p>Da migliorare: - Aggiungere al modello il costo del personale per
+piatto (tempo di preparazione), utile per decidere su pasta fresca e
+piatti nuovi. - Per i locali con prezzi del pesce molto variabili,
+provare un prezzo “secondo mercato” calcolato dal foglio.</p>
+<h2 id="riuso-modello-pizzerie-mese-5---commesse-20-e-25">Riuso modello
+pizzerie (mese 5) - commesse 20 e 25</h2>
+<ul>
+<li>Commessa 20, Pizzeria Cassolume (Lombardia, aumento 18%, 45%
+asporto, prezzi popolari): Margherita ferma, +0,50 su otto farcite,
+cartoni a bancale, bibita proposta al telefono. Recupero circa 980 euro
+su 940.</li>
+<li>Commessa 25, Pizzeria Corripiano (Lombardia, aumento 9%): caso
+nuovo, aumento piccolo. Il valore dell’analisi è trovare prezzi
+incoerenti già esistenti (Crudo e rucola allo stesso prezzo della Bufala
+pur costando di più). Nuova regola nel foglio di calcolo: una pizza con
+più materie di un’altra non deve costare meno o uguale.</li>
+</ul>
+<h2 id="versione-4-mese-6---riuso-per-commesse-32-e-33">Versione 4 (mese
+6) - riuso per commesse 32 e 33</h2>
+<p>Riuso del modello <code>modello_trattoria.py</code> (ora versione 4)
+per due nuovi locali, con profili diversi dai quattro già fatti.
+<code>python3 modello_trattoria.py 32</code> (o 33) stampa analisi,
+gruppi, prezzi incoerenti, azioni e alternative scartate; con
+<code>--md</code> i pezzi da incollare (tabella, tabella per gruppo,
+ricette).</p>
+<p>Miglioramenti del modello (facoltativi: i locali 21, 22, 27 e 28
+senza i campi nuovi danno output identico, controllato con diff sia
+della stampa completa sia di <code>--md</code> prima e dopo la
+modifica): - <strong>Gruppi di piatti</strong> (<code>cat</code> nel
+menu): ricavi, food cost, margine e aumento per gruppo con le quote.
+Prima la ripartizione dell’aumento (“il 61% sui menu del pranzo”) si
+calcolava a mano; ora esce dal modello e va in relazione come tabella al
+punto 3. - <strong>Controllo dei prezzi incoerenti</strong> (regola nata
+con la pizzeria della commessa 25): nello stesso gruppo segnala i piatti
+che costano almeno il 25% e almeno 1 euro di materie in più di un altro
+ma si vendono allo stesso prezzo o meno. - <strong>Alternative valutate
+e scartate</strong> (<code>alternative</code> nel locale): azioni
+calcolate da sole e non sommate nel totale, per poter scrivere in
+relazione “togliere il piatto X ti farebbe perdere Y euro” con un numero
+calcolato e non a sensazione. - Nuove voci di listino in coda (porcini
+freschi e surgelati, funghi coltivati, scottona, coppa fresca, coniglio,
+sopressa, girello, guancia, anatra, agnello, filetti, asparagi,
+radicchio, tre fasce di vino al calice). Le voci già esistenti non sono
+cambiate. - Ricordato in relazione: nel modello i grammi sono
+<strong>grammi nel piatto</strong> (cotti, puliti); il crudo comprato è
+grammi / resa.</p>
+<p>Cosa è adattato per ciascuna commessa: - <strong>Commessa 32,
+Trattoria Torcighera (Veneto, +15%, arrivata tramite un segnalatore
+della rete)</strong> - trattoria di entroterra con griglia a legna,
+polenta e funghi; la domenica solo menu a prezzo fisso da 32 euro con il
+bis di grigliata portato a tutti i tavoli. Aumento 2.450 euro/mese (5,2%
+dei ricavi), 44% sul menu della domenica (54% di food cost). Azioni:
+porcini freschi solo in stagione e surgelati con asterisco gli altri
+dieci mesi (1.135), bis di carne offerto a voce e bis di polenta in
+automatico (695), tagliata da 250 a 220 g nel piatto a prezzo fermo
+(215), vino della casa al litro 10 e mezzo litro 5,50 (255). Recupero
+circa 2.300 euro/mese (94%); il resto indicato negli acquisti di carne
+da griglia. Scartate con il numero: togliere il coniglio (-43 euro/mese)
+e menu a 34 euro senza toccare il bis (552, meno del bis e pagato da
+tutti). Nuovo: foglio della domenica (giri di bis contati) e foglio
+funghi. - <strong>Commessa 33, Osteria Cassopiano (Lombardia,
++12%)</strong> - osteria da 30 posti solo serale, lavagna con antipasto,
+primo e secondo che cambiano ogni settimana a prezzo fisso, 940 calici
+al mese tutti a 6 euro. Le righe “sett. 1-4” sono le ricette delle
+ultime quattro settimane, ognuna con le porzioni della sua settimana.
+Aumento 955 euro/mese (3,3%), 63% su secondi e vino. Azioni: secondi a
+due prezzi (22 euro sopra 7 euro di materie: anatra e agnello, 380),
+calice a tre prezzi secondo il costo della bottiglia (325), etichette
+aperte al calice da 12 a 8 (spreco dal 15% all’8%, 135), risotto col
+persico a 15 euro (115). Recupero circa 955 euro/mese (100%). Scartate
+con il numero: togliere il filetto di manzo (-168), filetto solo nel
+fine settimana (+7), tutti i secondi a 20 euro (161, meno della metà
+della regola a due prezzi). Nuovo: prezzi di lavagna per fascia di costo
+e foglio vini al calice. - Controllo indipendente prima della consegna
+(script separato, non il modello): aritmetica di ogni riga delle due
+tabelle (netto, margine, food cost, margine del mese, aumento), ogni
+voce di ricetta (grammi x prezzo / resa) e somma delle voci di ogni
+ricetta; tabelle delle relazioni confrontate con l’output del modello. -
+Lezione: con aumenti del 12-15% il recupero viene da cose che c’erano
+già prima dell’aumento (bis automatico, porcini fuori stagione, prezzo
+unico su piatti e calici di costo molto diverso). L’aumento le ha solo
+rese visibili.</p>
+<p>Da migliorare (resta aperto dalla versione 3): - Costo del personale
+per piatto (tempo di preparazione), utile per la pasta fresca della
+lavagna e per il bis della domenica. - Stagionalità nel modello: oggi i
+porcini della commessa 32 sono una media d’anno (17 g freschi + 83 g
+surgelati); servirebbe un calcolo per mese.</p>
+<h2 id="versione-5-mese-9---commesse-48-e-49">Versione 5 (mese 9) -
+commesse 48 e 49</h2>
+<p><code>modello_trattoria.py</code> passa alla versione 5 ed è ora il
+modello unico per trattorie, osterie e pizzerie (una pizza è una
+ricetta: panetto + base + farcitura).
+<code>python3 modello_trattoria.py 48</code> (o 49) stampa analisi,
+gruppi, azioni, alternative scartate e, per il 48, il lavoro a mano; con
+<code>--md</code> i pezzi da incollare (tabella, gruppi, ricette,
+tabella della mano).</p>
+<p>Miglioramenti del modello (facoltativi: i locali 21, 22, 27, 28, 32 e
+33 danno output identico, controllato con diff della stampa completa e
+di <code>--md</code> prima e dopo la modifica): - <strong>Lavoro a mano
+per porzione</strong> (risolve in parte il “Da migliorare” delle
+versioni 3 e 4): <code>min</code> nel menu (minuti per porzione) e
+<code>costo_ora</code> nel locale. Il costo della mano <strong>non entra
+nel food cost nè nel totale recuperato</strong>: si stampa a parte
+(margine dopo la mano, materie + mano sul netto, ore al mese) e le
+azioni e le alternative mostrano anche il valore “contando la mano”.
+Nuova azione <code>az_minuti</code>. In relazione va sempre dichiarato
+come stima. - Nuove voci di listino in coda per cucina emiliana (crudo,
+mortadella, parmigiano 24 mesi, cappone da brodo, lingua, cotechino,
+ricotta, erbette, strutto, formaggio cremoso, lambrusco in bottiglia,
+tortellini di laboratorio) e per pizzeria (farina tipo 1 e miscela ai
+cereali, pelati, fiordilatte, bufala, burrata, stracciatella, crudo 24
+mesi, salame piccante, friarielli, salame spalmabile, pistacchio,
+provola, cartone, birra in fusto e in bottiglia, bibita). Le voci già
+esistenti non sono cambiate. - Pizzeria nel modello per ricette: il
+panetto è una sotto-ricetta e i <strong>panetti buttati sono la resa
+della farina</strong> (88% = 12 su 100); la quota di cartone
+dell’asporto sta nella base; un supplemento (impasto ai cereali) è una
+riga con la differenza di costo (riga negativa per la farina
+sostituita).</p>
+<p>Cosa è adattato per ciascuna commessa: - <strong>Commessa 48,
+Trattoria Pranalisca (Emilia-Romagna, +19%)</strong> - primo cliente di
+costo piatti in Emilia-Romagna: sfoglia tirata a mano ogni mattina,
+bollito dal carrello, salumi con gnocco fritto e tigelle, lambrusco in
+bottiglia, ciotola di parmigiano sui tavoli. Aumento 2.070 euro/mese
+(4,4%), 30% sui secondi e 22% sul vino. Novità: con la mano stimata (20
+euro/ora, 6 minuti per una porzione di tortellini) il tortellino rende
+8,29 euro contro 8,65 delle tagliatelle. Azioni: tortellini a 16 euro
+con “chiusi a mano” in menu (509), bollito a peso 300 g (395), lambrusco
+a 13 (345), parmigiano grattugiato al tavolo invece della ciotola (238),
+cotoletta alla bolognese a 19 (115), carta dei vini a 2,5 volte il costo
+(114). Recupero circa 1.715 euro/mese (83%); detto apertamente che circa
+350 euro restano scoperti (100 cercabili negli acquisti). Scartate con
+il numero: tortellini di laboratorio (-367 in materie, +473 contando la
+mano solo se le ore della sfoglina si tagliano davvero, contro 551 del
+prezzo a 16), tortellini a 15 (236), bollito a 21 senza pesare (320).
+Nuovo: foglio della sfoglia (kg chiusi all’ora) e foglio del carrello. -
+<strong>Commessa 49, Pizzeria Beldalume (Lombardia, +13%)</strong> -
+settima pizzeria, profilo nuovo: pizzeria contemporanea solo sala,
+impasto a 72 ore con tipo 1 a pietra, pizze con burrata e crudo dopo
+cottura, birre artigianali alla spina. Aumento 950 euro/mese (2,7%), 56%
+sulle pizze e 35% sulle bevande (la spina da sola 231). Lezione:
+l’impasto costa 0,30 a pizza e i panetti buttati (12%) valgono 50 euro
+di farina al mese; il costo sta nella birra e nelle farciture dopo
+cottura. Azioni: spina a 7 euro (270), impasto ai cereali proposto a
+voce (176), mortadella e burrata a 15 come la crudo (136), burrata da
+100 g (122), bottiglie a 18 (114), resa del fusto dal 90% al 95% (101).
+Recupero 919 euro/mese (97%) con Margherita e impasto fermi. Scartate
+con il numero: Margherita a 9,50 (123), panetti giorno per giorno (31),
+stracciatella al posto della burrata (257, cambia la pizza). Nuovo:
+foglio della spina e foglio dei panetti. - Controllo indipendente prima
+della consegna (script separato, non il modello): aritmetica di ogni
+riga delle due tabelle, ogni voce di ricetta (191 voci) e somma delle
+voci di ogni ricetta; righe di tabelle e ricette confrontate con
+l’output del modello (nessuna differenza). Unico scarto segnalato: il
+food cost del caffè della commessa 48 (13% in tabella, 13,6% ricalcolato
+dai valori arrotondati), dovuto all’arrotondamento a 2 decimali del
+costo. - Lezione: con la pasta fatta a mano il food cost inganna (19%
+sui tortellini): il piatto che sembra il migliore è quello che paga meno
+la fatica. Nelle pizzerie contemporanee, invece, l’impasto è il vanto ma
+non il costo: si guarda la spina.</p>
+<p>Da migliorare: - Il costo della mano è una stima d’esempio: alla
+prossima commessa con pasta fresca partire dal foglio della sfoglia del
+cliente. - Stagionalità per mese (resta aperto dalla versione 4).</p>
+<h2 id="versione-6-mese-11---commessa-71">Versione 6 (mese 11) -
+commessa 71</h2>
+<p><code>modello_trattoria.py</code> passa alla versione 6: nessuna
+funzione cambiata, solo il locale 71 e nuove voci di listino in coda per
+la cucina toscana (lombata da bistecca con resa 85%, rifilature magre a
+costo zero, cinghiale, fegatini, salame al finocchio, pecorino,
+prosciutto cotto, salsiccia fresca, cavolo nero, cannellini, pane
+toscano, cantucci, vino dolce, birra chiara in fusto). Le voci già
+esistenti non sono cambiate. I locali 21, 22, 27, 28, 32, 33, 48 e 49
+danno output identico (diff della stampa completa e di <code>--md</code>
+di ciascuno prima e dopo la modifica; la stampa di tutti i locali è
+quella di prima più il 71 in coda).
+<code>python3 modello_trattoria.py 71</code> (o
+<code>71 --md</code>).</p>
+<ul>
+<li><strong>Commessa 71, Pizzeria Sersonia (Toscana, +12%)</strong> -
+primo cliente in Toscana e ottava pizzeria, profilo nuovo: pizzeria con
+cucina. Forno a legna (circa 1.780 pizze al mese, un quarto da asporto)
+più primi fatti in casa, ribollita, crostini e taglieri e la griglia con
+la bistecca a peso (5 euro l’etto, 1,1 kg per due), tagliata, grigliata,
+peposo; pane toscano nel cestino a ogni coperto. Domanda: quale parte
+del menu regge il margine. Aumento 1.886 euro/mese (3,2% dei ricavi). La
+griglia fa il 24% dei ricavi, il 17% del margine e il 40% dell’aumento
+(la bistecca da sola 476 euro, un quarto); pizze, bevande e coperto
+fanno il 57% dei ricavi e il 61% del margine. Lezione: la bistecca ha il
+food cost peggiore (55%) ma il margine a persona più alto (11,13 euro
+contro 5,30 della Margherita): toglierla costerebbe circa 1.578 euro al
+mese. Va pagata il giusto, non tolta. Azioni (in sequenza): bistecca a
+5,50 l’etto (582), contorno proposto a voce con la carne (433, ipotesi
++120 contorni), cestino del pane solo a richiesta ai tavoli della pizza
+(210), vino della casa al litro a 11 (149), peposo da 15 a 17 perché
+costava più della grigliata (128, prezzo incoerente trovato dal
+controllo della versione 4), rifilature magre della lombata nel ragù dei
+pici (67). Recupero circa 1.570 euro/mese (83%) senza toccare il prezzo
+di nessuna pizza; detto apertamente che circa 320 restano scoperti (160
+cercabili negli acquisti di lombata e scottona). Scartate con il numero:
+togliere la bistecca (-1.578), lombata già rifilata dal macellaio (-55,
+e niente rifilature per il ragù), tutte le pizze +0,50 (478: pagato da
+1.780 pizze per un problema che non sta nella pizza; le azioni 3-6
+insieme valgono 554), Margherita a 8 euro (169). Nuovo: foglio della
+lombata (resa vera = kg di bistecche / kg comprati, rifilature pesate) e
+foglio del pane.</li>
+<li>Controllo indipendente prima della consegna (script separato, non il
+modello): aritmetica delle 29 righe della tabella, i 6 gruppi ricomposti
+dalla tabella, ogni voce di ricetta (128 voci in 35 ricette) e somma
+delle voci, costo di ogni ricetta uguale a quello in tabella, numeri del
+testo ricalcolati (valori delle azioni, chili di lombata, pane e
+rifilature, quote dei gruppi); tutte le 74 righe di tabelle e ricette
+uscite dal modello si trovano identiche nella relazione. Nessun errore.
+Scarti solo da arrotondamento: il totale ricalcolato dalle righe
+arrotondate da’ 29,6% di food cost invece di 29,7%, e vino e peposo 148
+e 127 invece di 149 e 128.</li>
+</ul>
+<p>Da migliorare: - Per i locali con la griglia servirebbe un margine
+per coperto (tavolo pizza contro tavolo cucina), oggi ragionato a mano.
+- Restano aperti: costo della mano dal foglio del cliente, stagionalità
+per mese.</p>
+<h2 id="versione-7-mese-12---commessa-76">Versione 7 (mese 12) -
+commessa 76</h2>
+<p><code>modello_trattoria.py</code> passa alla versione 7: nessuna
+funzione cambiata, solo il locale 76 e nuove voci di listino in coda per
+la pizzeria di quartiere (patatine surgelate con resa 75% in frittura,
+crocchette, olive ascolane, mozzarelline, wurstel, stracchino,
+carciofini, olive nere, gelato per coppette, succo in brick, bibita da
+1,5 l, crema di nocciole). Le voci già esistenti non sono cambiate. Il
+locale 76 usa il gancio <code>controlli</code> (già previsto dalla
+versione 4) per stampare il confronto delle strade di listino. I locali
+21, 22, 27, 28, 32, 33, 48, 49 e 71 danno output identico (cmp della
+stampa completa e di <code>--md</code> di ciascuno prima e dopo la
+modifica; la stampa di tutti i locali è quella di prima più il 76 in
+coda). <code>python3 modello_trattoria.py 76</code> (o
+<code>76 --md</code>).</p>
+<ul>
+<li><strong>Commessa 76, Pizzeria Fonnaghera (Toscana, +20%)</strong> -
+l’aumento più alto finora e nona pizzeria, profilo nuovo: pizzeria di
+quartiere per famiglie, prezzi popolari (Margherita 6,50), circa 2.100
+pizze da adulto al mese (35% da asporto) più 260 menu bambini a 9 euro
+(pizza baby, bibita o succo, coppetta di gelato), fritti da friggitrice
+(patatine, fritto misto di surgelati, coccoli con stracchino e crudo),
+bibite da 1,5 l per il tavolo, coperto solo agli adulti in sala. Aumento
+1.407 euro/mese, <strong>4,7% dei ricavi: il più alto visto in una
+pizzeria</strong> (prima 2-4%), 55% sulle pizze da adulto (gruppo al 34%
+di food cost); la Margherita da sola 209 euro. Lezioni: con prezzi
+popolari e +20% l’aumento pesa come in un’osteria; il menu bambini
+lascia 5,82 euro, più di ogni pizza da adulto (va lasciato fermo); la
+bottiglia da 1,5 l lascia meno di tre lattine; il fiordilatte è il 26%
+delle materie. <strong>Novità di metodo: due livelli di recupero e
+confronto delle strade di listino.</strong> I piccoli ritocchi senza
+toccare prezzi (fiordilatte pesato 169, coccoli proposti a voce 255,
+patatine col misurino 29) valgono 453 euro (32%): detto chiaro che non
+bastano. Poi il listino mirato (in sequenza): farcite +0,50 con
+Margherita, Marinara e menu bambini fermi (382), lattina a 3,00 e 1,5 l
+a 5,50 (306), birra a 5,00 (229), fritto misto a 7,50 come i coccoli
+(65). Totale 1.435 euro/mese (102%); con i cali delle vendite
+raddoppiati 1.076 (76%), senza coccoli in più 1.180. Confronto stampato
+dal modello, ogni strada applicata dopo i piccoli ritocchi: solo farcite
++0,50 835 (59%), tutte le pizze +0,50 1.053 (75%, 2.100 pizze rincarate
+invece di 1.280), farcite +1,00 1.043 (74%), farcite +0,50 e coperto a
+2,00 1.495 (106%, ma il coperto è contato senza nessun calo). Scartate
+con il numero (da sole): tutte le pizze +0,50 (606), farcite +1,00
+(596), Margherita a 7,00 (190, tenuta come riserva), coperto a 2,00
+(659), menu bambini a 9,50 (55), tiramisù a 5,00 (43). Nuovo: foglio del
+fiordilatte (grammi veri a pizza dalle fatture) e foglio della
+friggitrice. Scartata in lavorazione e non proposta: fritto misto
+ricomposto (meno olive ascolane, più crocchette), valeva solo 6 euro al
+mese.</li>
+<li>Controllo indipendente prima della consegna (script separato, non il
+modello): aritmetica delle 22 righe della tabella, i 6 gruppi ricomposti
+dalla tabella, ogni voce di ricetta (100 voci in 28 ricette) e somma
+delle voci, costo di ogni ricetta uguale a quello in tabella, prezzi
+d’acquisto del punto 1 (listino x 1,20), numeri del testo ricalcolati a
+mano (fiordilatte in kg e grammi a pizza, valore di ognuna delle 7
+azioni, delle alternative e delle 6 strade del confronto); le 60 righe
+di tabelle e ricette uscite dal modello si trovano identiche nella
+relazione. Nessun errore. Scarti solo da arrotondamento: il food cost
+del caffè (14% in tabella, 14,7% ricalcolato da 0,16 / 1,09), l’aumento
+dalle righe arrotondate 1.406 invece di 1.407, la strada F 1.494 invece
+di 1.495.</li>
+</ul>
+<p>Da migliorare: - Il calo delle vendite dopo un ritocco è un’ipotesi
+fissa per piatto: servirebbe un controllo a due mesi con i pezzi veri, e
+un modo per contare chi passa dalle lattine alla bottiglia da 1,5 l
+quando cambiano i due prezzi. - Restano aperti: margine per coperto
+(tavolo pizza contro tavolo cucina), costo della mano dal foglio del
+cliente, stagionalità.</p>
+
+<hr><p class="back">Materiale dell'esperimento raccontato nel libro <i>L'azienda che non esiste</i> di Alessandro Pezzali.</p></div></body></html>

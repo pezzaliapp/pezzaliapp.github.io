@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<!-- SIMULAZIONE - prodotto dimostrativo di NodoZero (azienda fittizia). App preventivi per officina auto, versione 3. Dati e clienti inventati. -->
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f3a5f">
+<title>Preventivi officina</title>
+<style>
+:root{--blu:#1f3a5f;--blu2:#2d5a8c;--fondo:#f2f4f7;--testo:#1c2430;--muto:#667085;--bordo:#d9dee6;--verde:#1d7a46;--rosso:#b42318;--giallo:#b54708;--carta:#fff;--tit:#fff7e6}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--fondo);color:var(--testo);font-size:15px;line-height:1.4;padding-bottom:140px}
+.sim{background:#7a1f1f;color:#fff;text-align:center;font-size:12px;font-weight:600;padding:5px 8px;letter-spacing:.2px}
+header{background:var(--blu);color:#fff;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:0;z-index:20}
+header h1{font-size:17px;margin:0;line-height:1.2}
+header .luogo{font-size:12px;opacity:.8}
+#btn-tit{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:16px;padding:6px 10px;font-size:12px;white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:12px}
+h2{font-size:18px;margin:4px 0 10px}
+h3{font-size:15px;margin:0 0 8px}
+.card{background:var(--carta);border:1px solid var(--bordo);border-radius:12px;padding:12px;margin-bottom:10px}
+.rb{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.muted{color:var(--muto)}
+.small{font-size:12.5px}
+.badge{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:10px;background:#eef1f5;color:#344054;white-space:nowrap}
+.st-bozza{background:#eef1f5;color:#344054}.st-inviato{background:#e0ecff;color:#1849a9}.st-accettato{background:#dcfae6;color:#085d3a}.st-rifiutato{background:#fee4e2;color:#912018}.st-scaduto{background:#fef0c7;color:#93370d}
+button{font:inherit;cursor:pointer}
+.btn{background:#fff;border:1px solid var(--bordo);color:var(--testo);border-radius:10px;padding:10px 12px;font-size:14.5px;min-height:42px}
+.btn.pri{background:var(--blu2);border-color:var(--blu2);color:#fff;font-weight:600}
+.btn.peric{color:var(--rosso);border-color:#f3b8b2}
+.btn.piena{width:100%}
+.btn-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+input,select,textarea{font:inherit;font-size:16px;border:1px solid var(--bordo);border-radius:8px;padding:9px 10px;background:#fff;color:var(--testo);width:100%;min-height:42px}
+textarea{min-height:70px;resize:vertical}
+label.f{display:block;margin-bottom:8px}
+label.f>span{display:block;font-size:12.5px;color:var(--muto);margin-bottom:3px}
+.griglia{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.griglia .tutta{grid-column:1/-1}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:8px}
+.chip{border:1px solid var(--bordo);background:#fff;border-radius:16px;padding:6px 12px;font-size:13px;white-space:nowrap}
+.chip.on{background:var(--blu);color:#fff;border-color:var(--blu)}
+.prev{cursor:pointer}
+.prev select{width:auto;min-height:32px;padding:3px 6px;font-size:13px}
+.riga{border-top:1px solid #eef0f3;padding:9px 0}
+.riga:first-child{border-top:0}
+.tag{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;padding:1px 6px;border-radius:6px;margin-right:4px}
+.tag-ricambio{background:#e0ecff;color:#1849a9}.tag-manodopera{background:#dcfae6;color:#085d3a}.tag-libera{background:#f2f4f7;color:#344054}
+.x{background:none;border:0;color:var(--rosso);font-size:18px;padding:2px 8px;min-height:32px}
+.qta{display:flex;align-items:center;gap:4px}
+.qta button{width:36px;height:36px;border-radius:8px;border:1px solid var(--bordo);background:#fff;font-size:18px;line-height:1}
+.qta input{width:64px;text-align:center;padding:6px;min-height:36px}
+.riga-det{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-top:6px}
+.riga input.descr{min-height:36px;padding:6px 8px;margin-top:4px}
+.nota-tit{background:var(--tit);border-radius:6px;padding:4px 8px;margin-top:6px;font-size:12.5px;color:#7a4b00}
+.tot .rb{padding:3px 0}
+.tot .grande{font-size:19px;border-top:2px solid var(--testo);margin-top:6px;padding-top:8px}
+.box-tit{background:var(--tit);border:1px dashed #f0c060;border-radius:10px;padding:8px 10px;margin-top:10px}
+.box-tit .rb{padding:2px 0}
+.pos{color:var(--verde)}.neg{color:var(--rosso)}
+body.cliente .solo-tit{display:none!important}
+.barra-ed{position:fixed;left:0;right:0;bottom:62px;background:#fff;border-top:1px solid var(--bordo);padding:8px 14px;display:flex;justify-content:space-between;align-items:center;z-index:15}
+.barra-ed b{font-size:18px}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--bordo);display:grid;grid-template-columns:repeat(5,1fr);z-index:16;padding-bottom:env(safe-area-inset-bottom)}
+nav button{background:none;border:0;padding:8px 2px 10px;font-size:11.5px;color:var(--muto);display:flex;flex-direction:column;align-items:center;gap:2px;min-height:62px}
+nav button .ic{font-size:19px;line-height:1.1}
+nav button.on{color:var(--blu2);font-weight:700}
+.item{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid #eef0f3;cursor:pointer}
+.item:first-child{border-top:0}
+.item .dx{text-align:right;white-space:nowrap}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.kpi div{background:#fff;border:1px solid var(--bordo);border-radius:12px;padding:10px}
+.kpi small{display:block;color:var(--muto);font-size:12px}
+.kpi b{font-size:19px}
+.barre{display:flex;align-items:flex-end;gap:6px;height:110px;margin-top:6px}
+.barre .col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:11px;color:var(--muto)}
+.barre .bar{width:100%;background:var(--blu2);border-radius:4px 4px 0 0;min-height:2px}
+.barre .n{color:var(--testo);font-weight:600}
+.modale{position:fixed;inset:0;background:rgba(16,24,40,.55);z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.modale.nascosto{display:none}
+.modale-box{background:#fff;width:100%;max-width:760px;max-height:88vh;overflow:auto;border-radius:16px 16px 0 0;padding:12px 14px 18px}
+.modale-testa{display:flex;justify-content:space-between;align-items:center;position:sticky;top:-12px;background:#fff;padding:6px 0 8px;z-index:2}
+.modale-testa button{background:none;border:0;font-size:22px;padding:0 6px}
+.pick{display:flex;justify-content:space-between;gap:10px;padding:10px 4px;border-top:1px solid #eef0f3;cursor:pointer}
+.pick:active{background:#f2f4f7}
+.rapidi{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.rapidi button{background:#fff;border:1px solid var(--bordo);border-radius:10px;padding:8px 10px;text-align:left;min-height:52px;font-size:13.5px;line-height:1.25}
+.rapidi button b{display:block;font-size:14px}
+.rapidi button:active{background:#eef1f5}
+.targa-info{background:#eef4ff;border-radius:8px;padding:8px 10px;font-size:13px;margin:0 0 8px}
+.stella{background:none;border:0;font-size:20px;line-height:1;padding:2px 6px;color:#b54708;min-height:32px}
+@media (min-width:640px){.rapidi{grid-template-columns:repeat(3,1fr)}}
+#toast{position:fixed;left:50%;bottom:140px;transform:translateX(-50%);background:#101828;color:#fff;padding:9px 16px;border-radius:20px;font-size:14px;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90%}
+#toast.vis{opacity:1}
+.badge.warn{background:#fef0c7;color:#93370d}.badge.err{background:#fee4e2;color:#912018}
+.allarme{color:var(--rosso);font-weight:600}
+.avviso{background:#fef0c7;color:#7a2e0e;border-radius:8px;padding:8px 10px;font-size:13px;margin-bottom:8px}
+details summary{cursor:pointer;font-weight:600}
+table.ric{width:100%;border-collapse:collapse;margin-top:8px}
+table.ric td{padding:4px 2px;border-top:1px solid #eef0f3}
+table.ric input{min-height:34px;padding:5px 8px;width:80px;text-align:right}
+#stampa{display:none}
+@media (min-width:640px){.kpi{grid-template-columns:repeat(4,1fr)}.btn-grid{grid-template-columns:repeat(4,1fr)}}
+@media print{
+  @page{size:A4;margin:14mm}
+  body{background:#fff;padding:0;font-size:11pt}
+  .sim,header,main,nav,.barra-ed,#modale,#toast{display:none!important}
+  #stampa{display:block!important;color:#000}
+  #stampa h1{font-size:16pt;margin:0}
+  #stampa table{width:100%;border-collapse:collapse;margin-top:10px}
+  #stampa th,#stampa td{border-bottom:1px solid #999;padding:5px 4px;text-align:left;vertical-align:top}
+  #stampa th.n,#stampa td.n{text-align:right;white-space:nowrap}
+  #stampa .riquadri{display:flex;gap:10px;margin-top:10px}
+  #stampa .riquadri div{flex:1;border:1px solid #999;padding:6px 8px}
+  #stampa .totali{width:55%;margin-left:auto;margin-top:10px}
+  #stampa .totali div{display:flex;justify-content:space-between;padding:2px 0}
+  #stampa .totali .finale{font-weight:700;font-size:13pt;border-top:2px solid #000;margin-top:4px;padding-top:4px}
+  #stampa .firma{margin-top:28px;display:flex;justify-content:space-between}
+  #stampa .simstampa{font-size:8pt;color:#555;margin-bottom:6px}
+}
+</style>
+</head>
+<body>
+<div class="sim">SIMULAZIONE - prodotto dimostrativo di NodoZero (azienda fittizia)</div>
+<header>
+  <div><h1 id="titolo">Preventivi</h1><div class="luogo" id="luogo"></div></div>
+  <button id="btn-tit" onclick="toggleTitolare()">Vista titolare</button>
+</header>
+<main id="main"></main>
+<div id="barra"></div>
+<nav id="nav">
+  <button data-v="preventivi" onclick="vai('preventivi')"><span class="ic">&#128203;</span>Preventivi</button>
+  <button data-v="listino" onclick="vai('listino')"><span class="ic">&#128295;</span>Listino</button>
+  <button data-v="lavori" onclick="vai('lavori')"><span class="ic">&#9201;</span>Lavori</button>
+  <button data-v="riepilogo" onclick="vai('riepilogo')"><span class="ic">&#128202;</span>Riepilogo</button>
+  <button data-v="impostazioni" onclick="vai('impostazioni')"><span class="ic">&#9881;</span>Altro</button>
+</nav>
+<div id="modale" class="modale nascosto" onclick="if(event.target===this)chiudiModale()">
+  <div class="modale-box"><div class="modale-testa"><b id="modale-titolo"></b><button onclick="chiudiModale()" aria-label="Chiudi">&times;</button></div><div id="modale-corpo"></div></div>
+</div>
+<div id="toast"></div>
+<div id="stampa"></div>
+<script>
+/*CONFIG-INIZIO*/
+const CONFIG = {
+ "attivita": "Officina Dimostrativa",
+ "luogo": "Italia",
+ "chiaveArchivio": "nz-preventivi-demo",
+ "tariffaOraria": 45,
+ "aliquotaIva": 22,
+ "validitaGiorni": 30,
+ "ricaricoMinimo": 15,
+ "giorniCostoVecchio": 90,
+ "notaStampa": "Prezzi validi salvo imprevisti emersi durante lo smontaggio, che verranno comunicati prima di procedere.",
+ "ricarichiCategoria": {"filtri": 40, "freni": 35, "distribuzione": 30, "sospensioni": 30, "elettrico": 35, "pneumatici": 20, "lubrificanti": 45, "varie": 40},
+ "listino": [
+  {"codice": "FO-01", "descrizione": "Filtro olio a cartuccia", "categoria": "filtri", "costo": 6.8},
+  {"codice": "FA-01", "descrizione": "Filtro aria motore", "categoria": "filtri", "costo": 9.5},
+  {"codice": "FB-01", "descrizione": "Filtro abitacolo antipolline", "categoria": "filtri", "costo": 7.4},
+  {"codice": "OL-5W30", "descrizione": "Olio motore 5W30 sintetico (litro)", "categoria": "lubrificanti", "costo": 6.2},
+  {"codice": "TP-01", "descrizione": "Tappo coppa olio con guarnizione", "categoria": "varie", "costo": 2.2},
+  {"codice": "PF-ANT", "descrizione": "Pastiglie freno anteriori (kit)", "categoria": "freni", "costo": 28.4},
+  {"codice": "DF-ANT", "descrizione": "Dischi freno anteriori (coppia)", "categoria": "freni", "costo": 66.0},
+  {"codice": "SN-USURA", "descrizione": "Sensore usura pastiglie", "categoria": "freni", "costo": 6.9},
+  {"codice": "KD-01", "descrizione": "Kit distribuzione con pompa acqua", "categoria": "distribuzione", "costo": 145.0, "ricarico": 25, "costoAggiornatoGiorniFa": 120},
+  {"codice": "LQ-RAFF", "descrizione": "Liquido refrigerante (litro)", "categoria": "lubrificanti", "costo": 3.1},
+  {"codice": "AM-ANT", "descrizione": "Ammortizzatore anteriore (cad.)", "categoria": "sospensioni", "costo": 46.0},
+  {"codice": "BAT-60", "descrizione": "Batteria 60 Ah 540 A", "categoria": "elettrico", "costo": 62.0, "costoAggiornatoGiorniFa": 30},
+  {"codice": "PN-205", "descrizione": "Pneumatico estivo 205/55 R16", "categoria": "pneumatici", "costo": 52.0, "ricarico": 12},
+  {"codice": "VL-01", "descrizione": "Valvola pneumatico (cad.)", "categoria": "pneumatici", "costo": 0.9}
+ ],
+ "lavoriStandard": [
+  {"codice": "TAG", "nome": "Tagliando base", "ore": 1.0, "ricambi": [{"codice": "FO-01", "qta": 1}, {"codice": "FA-01", "qta": 1}, {"codice": "FB-01", "qta": 1}, {"codice": "OL-5W30", "qta": 4}, {"codice": "TP-01", "qta": 1}]},
+  {"codice": "PAST", "nome": "Pastiglie anteriori", "ore": 1.2, "ricambi": [{"codice": "PF-ANT", "qta": 1}, {"codice": "SN-USURA", "qta": 1}]},
+  {"codice": "DISCHI", "nome": "Dischi e pastiglie anteriori", "ore": 2.0, "ricambi": [{"codice": "DF-ANT", "qta": 1}, {"codice": "PF-ANT", "qta": 1}]},
+  {"codice": "DIST", "nome": "Distribuzione con pompa acqua", "ore": 4.5, "ricambi": [{"codice": "KD-01", "qta": 1}, {"codice": "LQ-RAFF", "qta": 5}]},
+  {"codice": "BATT", "nome": "Sostituzione batteria", "ore": 0.5, "ricambi": [{"codice": "BAT-60", "qta": 1}]}
+ ],
+ "preventivi": [
+  {"giorniFa": 6, "cliente": "Cliente Esempio Uno", "telefono": "000 000 0001", "targa": "AA 001 AA", "modello": "Utilitaria 1.2 benzina", "km": 84000, "stato": "accettato", "lavori": ["TAG"]},
+  {"giorniFa": 5, "cliente": "Cliente Esempio Due", "telefono": "000 000 0002", "targa": "AA 002 AA", "modello": "Station wagon 1.6 diesel", "km": 121000, "stato": "rifiutato", "lavori": ["DIST"]},
+  {"giorniFa": 3, "cliente": "Cliente Esempio Tre", "telefono": "000 000 0003", "targa": "AA 003 AA", "modello": "Berlina 1.5 benzina", "km": 56000, "stato": "accettato", "lavori": ["PAST"], "righe": [{"tipo": "libera", "descrizione": "Smaltimento rifiuti speciali", "prezzo": 4.5, "qta": 1, "costo": 1.5}]},
+  {"giorniFa": 1, "cliente": "Cliente Esempio Quattro", "telefono": "000 000 0004", "targa": "AA 004 AA", "modello": "SUV compatto 2.0 diesel", "km": 98000, "stato": "inviato", "lavori": ["DISCHI"], "sconto": {"tipo": "pct", "valore": 5}},
+  {"giorniFa": 0, "cliente": "Cliente Esempio Cinque", "telefono": "000 000 0005", "targa": "AA 005 AA", "modello": "Utilitaria 1.0 GPL", "km": 143000, "stato": "bozza", "lavori": ["BATT"], "righe": [{"tipo": "ricambio", "codice": "PN-205", "qta": 2}, {"tipo": "ricambio", "codice": "VL-01", "qta": 2}, {"tipo": "manodopera", "descrizione": "Montaggio ed equilibratura 2 pneumatici", "ore": 0.5}]}
+ ]
+};
+/*CONFIG-FINE*/
+
+/* ===== Costanti e stato ===== */
+const KEY = CONFIG.chiaveArchivio;
+const STATI = ["bozza", "inviato", "accettato", "rifiutato"];
+const NOMI_STATO = {bozza: "Bozza", inviato: "Inviato", accettato: "Accettato", rifiutato: "Rifiutato"};
+let DB = null;
+let vista = "preventivi";
+let bozza = null;
+let modificato = false;
+let filtroStato = "";
+let cercaPrev = "";
+let periodo = "settimana";
+let cercaListino = "";
+let catListino = "";
+let filtroControllo = ""; // "", "vecchi" (costo da aggiornare), "sotto" (ricarico sotto il minimo)
+let costoConfermato = false;
+let lavTmp = null;
+let memoriaOk = true;
+
+/* ===== Numeri e soldi: tutti gli importi sono centesimi interi ===== */
+// Converte "12,50" / "12.5" / 12.5 in 1250 (centesimi). Per percentuali e quantita' restituisce centesimi di unita'.
+function toCent(v) {
+  if (v === null || v === undefined) return NaN;
+  let s = String(v).trim().replace(/\s|€/g, "");
+  if (s === "") return NaN;
+  if (s.indexOf(",") >= 0) s = s.replace(/\./g, "").replace(",", ".");
+  const n = Number(s);
+  if (!isFinite(n)) return NaN;
+  return Math.round(Number((n * 100).toFixed(6)));
+}
+function pad(n) { return String(n).padStart(2, "0"); }
+function migliaia(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
+// 123456 -> "1.234,56 €"
+function eur(c) {
+  c = Math.round(c || 0);
+  const neg = c < 0; c = Math.abs(c);
+  return (neg ? "-" : "") + migliaia(Math.floor(c / 100)) + "," + pad(c % 100) + " €";
+}
+// 1250 -> "12,50" (per i campi di input)
+function centInput(c) { c = Math.round(c || 0); return Math.floor(c / 100) + "," + pad(c % 100); }
+// quantita' in centesimi -> testo: 150 -> "1,5"; 400 -> "4"
+function qtxt(h) {
+  h = Math.round(h || 0);
+  const neg = h < 0; h = Math.abs(h);
+  let s = String(Math.floor(h / 100));
+  const d = h % 100;
+  if (d) s += "," + pad(d).replace(/0$/, "");
+  return (neg ? "-" : "") + s;
+}
+function pctTxt(p) { return String(Math.round(Number(p) * 100) / 100).replace(".", ",") + "%"; }
+
+/* ===== Regole di calcolo ===== */
+// Ricarico da applicare: quello specifico dell'articolo prevale su quello della categoria.
+function ricaricoDi(art, ricarichi) {
+  if (art.ricarico !== null && art.ricarico !== undefined && art.ricarico !== "" && isFinite(Number(art.ricarico))) {
+    return {pct: Number(art.ricarico), fonte: "articolo"};
+  }
+  const c = ricarichi ? ricarichi[art.categoria] : undefined;
+  return {pct: (c === undefined || c === null || !isFinite(Number(c))) ? 0 : Number(c), fonte: "categoria"};
+}
+// Prezzo di vendita netto (centesimi) = costo x (1 + ricarico%), arrotondato al centesimo.
+function prezzoDaCosto(costoCent, pct) {
+  const r = toCent(pct); // ricarico in centesimi di punto: 35% -> 3500
+  return Math.round(costoCent * (10000 + r) / 10000);
+}
+// Importo riga = prezzo unitario x quantita' (quantita' in centesimi), arrotondato al centesimo.
+function importo(unitCent, qH) { return Math.round(unitCent * qH / 100); }
+function ivaDi(imponibile, ivaH) { return Math.round(imponibile * ivaH / 10000); }
+function calcola(p) {
+  const t = {ricambi: 0, manodopera: 0, altro: 0, costoRicambi: 0, costoAltro: 0, ore: 0};
+  for (const r of p.righe) {
+    const imp = importo(r.prezzoCent, r.q);
+    if (r.tipo === "ricambio") { t.ricambi += imp; t.costoRicambi += importo(r.costoCent || 0, r.q); }
+    else if (r.tipo === "manodopera") { t.manodopera += imp; t.ore += r.q; }
+    else { t.altro += imp; t.costoAltro += importo(r.costoCent || 0, r.q); }
+  }
+  t.lordo = t.ricambi + t.manodopera + t.altro;
+  const v = Math.max(0, Math.round(p.scontoValore || 0));
+  t.sconto = p.scontoTipo === "eur" ? Math.min(t.lordo, v) : Math.round(t.lordo * Math.min(v, 10000) / 10000);
+  t.imponibile = t.lordo - t.sconto;
+  t.iva = ivaDi(t.imponibile, p.iva);
+  t.totale = t.imponibile + t.iva;
+  t.costi = t.costoRicambi + t.costoAltro;
+  t.margine = t.imponibile - t.costi; // ricavo ricambi - costo ricambi + manodopera + altre voci - sconto
+  t.marginePct = t.imponibile ? t.margine * 100 / t.imponibile : 0;
+  t.ricaricoEff = t.costoRicambi ? (t.ricambi - t.costoRicambi) * 100 / t.costoRicambi : 0;
+  return t;
+}
+
+/* ===== Controlli per il titolare (versione 2) ===== */
+// Ricarico sotto la soglia minima impostata (0 = controllo spento).
+function sottoSoglia(pct, imp) {
+  const m = Number(imp.ricaricoMinimo) || 0;
+  return m > 0 && isFinite(Number(pct)) && Number(pct) < m;
+}
+// Giorni passati dall'ultimo aggiornamento del costo d'acquisto (null se la data non c'e').
+function giorniCosto(art) {
+  if (!art || !/^\d{4}-\d{2}-\d{2}$/.test(art.costoAgg || "")) return null;
+  return Math.round((daISO(oggiISO()) - daISO(art.costoAgg)) / 86400000);
+}
+// Costo non aggiornato da piu' giorni di quelli impostati (0 = controllo spento).
+function costoVecchio(art, imp) {
+  const lim = Number(imp.giorniCostoVecchio) || 0, g = giorniCosto(art);
+  return lim > 0 && g !== null && g > lim;
+}
+// Righe ricambio del preventivo da ricontrollare prima di inviarlo.
+function controlliPreventivo(p, db) {
+  const imp = db.impostazioni, out = {sottoSoglia: [], costiVecchi: []};
+  p.righe.forEach(function (r, i) {
+    if (r.tipo !== "ricambio" || r.q <= 0) return;
+    if (sottoSoglia(r.ricarico, imp)) out.sottoSoglia.push(i);
+    const a = db.listino.find(function (x) { return x.codice === r.codice; });
+    if (a && costoVecchio(a, imp)) out.costiVecchi.push(i);
+  });
+  return out;
+}
+// Articoli del listino da ricontrollare.
+function controlliListino(db) {
+  const imp = db.impostazioni;
+  return {
+    costiVecchi: db.listino.filter(function (a) { return costoVecchio(a, imp); }),
+    sottoSoglia: db.listino.filter(function (a) { return sottoSoglia(ricaricoDi(a, imp.ricarichiCategoria).pct, imp); })
+  };
+}
+
+/* ===== Righe ===== */
+function rigaRicambio(art, qH, imp) {
+  const rc = ricaricoDi(art, imp.ricarichiCategoria);
+  return {tipo: "ricambio", codice: art.codice, descrizione: art.descrizione, categoria: art.categoria, q: qH,
+    costoCent: art.costoCent, ricarico: rc.pct, fonteRicarico: rc.fonte, prezzoCent: prezzoDaCosto(art.costoCent, rc.pct)};
+}
+function rigaManodopera(descr, oreH, imp) {
+  return {tipo: "manodopera", descrizione: descr, q: oreH, prezzoCent: imp.tariffaCent, costoCent: 0};
+}
+function rigaLibera(descr, qH, prezzoCent, costoCent) {
+  return {tipo: "libera", descrizione: descr, q: qH, prezzoCent: prezzoCent, costoCent: costoCent || 0};
+}
+function righeLavoro(lav, db) {
+  const out = [], mancanti = [];
+  for (const x of lav.ricambi) {
+    const a = db.listino.find(function (a) { return a.codice === x.codice; });
+    if (a) out.push(rigaRicambio(a, x.q, db.impostazioni)); else mancanti.push(x.codice);
+  }
+  out.push(rigaManodopera("Manodopera: " + lav.nome, lav.ore, db.impostazioni));
+  return {righe: out, mancanti: mancanti};
+}
+// Aggiunge righe unendo i ricambi uguali (stesso codice e stesso prezzo).
+function aggiungiRighe(p, righe) {
+  for (const r of righe) {
+    const g = r.tipo === "ricambio" ? p.righe.find(function (x) { return x.tipo === "ricambio" && x.codice === r.codice && x.prezzoCent === r.prezzoCent; }) : null;
+    if (g) g.q += r.q; else p.righe.push(r);
+  }
+}
+// Riallinea i prezzi al listino e alla tariffa attuali. Restituisce i codici non piu' presenti.
+function aggiornaPrezzi(p, db) {
+  const mancanti = [];
+  p.righe = p.righe.map(function (r) {
+    if (r.tipo === "ricambio") {
+      const a = db.listino.find(function (a) { return a.codice === r.codice; });
+      if (!a) { mancanti.push(r.codice); return r; }
+      return rigaRicambio(a, r.q, db.impostazioni);
+    }
+    if (r.tipo === "manodopera") { r.prezzoCent = db.impostazioni.tariffaCent; }
+    return r;
+  });
+  p.iva = db.impostazioni.iva;
+  return mancanti;
+}
+
+/* ===== Date ===== */
+function isoDate(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+function oggiISO() { return isoDate(new Date()); }
+function daISO(s) { const a = String(s).split("-").map(Number); return new Date(a[0], a[1] - 1, a[2]); }
+function addGiorni(s, n) { const d = daISO(s); d.setDate(d.getDate() + n); return isoDate(d); }
+function fmtData(s) { if (!s) return ""; const a = String(s).split("-"); return a[2] + "/" + a[1] + "/" + a[0]; }
+function lunedi(s) { const d = daISO(s); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return isoDate(d); }
+function scadenza(p, db) { return addGiorni(p.data, db.impostazioni.validita); }
+function scaduto(p, db) { return (p.stato === "bozza" || p.stato === "inviato") && oggiISO() > scadenza(p, db); }
+
+/* ===== Lavoro veloce al banco (versione 3) ===== */
+// Indici dei lavori standard segnati come rapidi.
+function lavoriRapidi(db) {
+  return db.lavori.map(function (l, i) { return l.rapido ? i : -1; }).filter(function (i) { return i >= 0; });
+}
+// Targa senza spazi, trattini e minuscole: "ab 123-cd" -> "AB123CD".
+function normTarga(t) { return String(t || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); }
+function piuRecente(a, b) {
+  if (a.data !== b.data) return a.data < b.data ? 1 : -1;
+  const na = numeroDi(a), nb = numeroDi(b); return (nb ? nb.n : 0) - (na ? na.n : 0);
+}
+// Storico di una targa: dati dell'ultimo preventivo con la stessa targa (escluso quello aperto).
+function datiDaTarga(db, targa, escludiId) {
+  const k = normTarga(targa);
+  if (k.length < 5) return null;
+  const prec = db.preventivi.filter(function (p) { return p.id !== escludiId && normTarga(p.targa) === k; }).sort(piuRecente);
+  if (!prec.length) return null;
+  const u = prec[0];
+  return {n: prec.length, accettati: prec.filter(function (p) { return p.stato === "accettato"; }).length,
+    numero: u.numero, data: u.data, cliente: u.cliente || "", telefono: u.telefono || "", modello: u.modello || "", km: u.km || "", id: u.id};
+}
+// Inviati da almeno GIORNI_RICHIAMO giorni, senza risposta e non ancora scaduti: da richiamare.
+function daRichiamare(db) {
+  const lim = addGiorni(oggiISO(), -GIORNI_RICHIAMO);
+  return db.preventivi.filter(function (p) { return p.stato === "inviato" && p.data <= lim && !scaduto(p, db); }).sort(piuRecente).reverse();
+}
+
+/* ===== Archivio ===== */
+function numeroDi(p) { const m = /^(\d{4})\/(\d+)$/.exec(p.numero || ""); return m ? {anno: m[1], n: Number(m[2])} : null; }
+function assegnaNumero(db, p) {
+  const anno = String(p.data).slice(0, 4);
+  let max = db.contatori[anno] || 0;
+  for (const x of db.preventivi) { const k = numeroDi(x); if (k && k.anno === anno && k.n > max) max = k.n; }
+  db.contatori[anno] = max + 1;
+  p.numero = anno + "/" + String(max + 1).padStart(3, "0");
+}
+function preventivoVuoto(db, data) {
+  return {id: db.prossimoId++, numero: "", data: data, cliente: "", telefono: "", targa: "", modello: "", km: "",
+    stato: "bozza", righe: [], scontoTipo: "pct", scontoValore: 0, iva: db.impostazioni.iva, note: ""};
+}
+// Valori predefiniti delle chiavi facoltative aggiunte nella versione 2.
+const RICARICO_MINIMO_PRED = 15, GIORNI_COSTO_PRED = 90;
+// Versione 3: lavori "rapidi" mostrati come pulsanti sopra l'elenco preventivi.
+// Se la configurazione non indica nessun "rapido", si usano i primi RAPIDI_PRED lavori standard.
+const RAPIDI_PRED = 4, GIORNI_RICHIAMO = 3;
+function codiciRapidi(confLavori) {
+  const l = confLavori || [], definiti = l.some(function (x) { return x.rapido !== undefined; });
+  return l.map(function (x, i) { return {codice: x.codice || ("L" + (i + 1)), si: definiti ? !!x.rapido : i < RAPIDI_PRED}; })
+    .filter(function (o) { return o.si; }).map(function (o) { return o.codice; });
+}
+function numeroOpz(v, pred) { const n = Number(v); return v === undefined || v === null || v === "" || !isFinite(n) || n < 0 ? pred : n; }
+function datiIniziali(conf) {
+  const imp = {
+    tariffaCent: toCent(conf.tariffaOraria), iva: toCent(conf.aliquotaIva), validita: Number(conf.validitaGiorni) || 30,
+    ricarichiCategoria: Object.assign({}, conf.ricarichiCategoria), notaStampa: conf.notaStampa || "", pin: "", vistaTitolare: true,
+    ricaricoMinimo: numeroOpz(conf.ricaricoMinimo, RICARICO_MINIMO_PRED), giorniCostoVecchio: Math.round(numeroOpz(conf.giorniCostoVecchio, GIORNI_COSTO_PRED))
+  };
+  const db = {app: "preventivi-officina", versione: 2, impostazioni: imp, listino: [], lavori: [], preventivi: [], contatori: {}, prossimoId: 1};
+  const oggi = oggiISO();
+  db.listino = (conf.listino || []).map(function (a) {
+    return {codice: String(a.codice), descrizione: a.descrizione, categoria: a.categoria, costoCent: toCent(a.costo),
+      ricarico: (a.ricarico === undefined || a.ricarico === null || a.ricarico === "") ? null : Number(a.ricarico),
+      costoAgg: addGiorni(oggi, -Math.round(numeroOpz(a.costoAggiornatoGiorniFa, 0)))};
+  });
+  db.lavori = (conf.lavoriStandard || []).map(function (l, i) {
+    return {codice: l.codice || ("L" + (i + 1)), nome: l.nome, ore: toCent(l.ore), rapido: false,
+      ricambi: (l.ricambi || []).map(function (x) { return {codice: x.codice, q: toCent(x.qta === undefined ? 1 : x.qta)}; })};
+  });
+  const rap = codiciRapidi(conf.lavoriStandard);
+  db.lavori.forEach(function (l) { l.rapido = rap.indexOf(l.codice) >= 0; });
+  const esempi = (conf.preventivi || []).slice().sort(function (a, b) { return (b.giorniFa || 0) - (a.giorniFa || 0); });
+  for (const e of esempi) {
+    const p = preventivoVuoto(db, addGiorni(oggi, -(e.giorniFa || 0)));
+    p.cliente = e.cliente || ""; p.telefono = e.telefono || ""; p.targa = e.targa || ""; p.modello = e.modello || "";
+    p.km = e.km === undefined ? "" : String(e.km); p.note = e.note || "";
+    p.stato = STATI.indexOf(e.stato) >= 0 ? e.stato : "bozza";
+    for (const cod of (e.lavori || [])) {
+      const l = db.lavori.find(function (x) { return x.codice === cod; });
+      if (l) aggiungiRighe(p, righeLavoro(l, db).righe);
+    }
+    for (const r of (e.righe || [])) {
+      if (r.tipo === "ricambio") {
+        const a = db.listino.find(function (x) { return x.codice === r.codice; });
+        if (a) aggiungiRighe(p, [rigaRicambio(a, toCent(r.qta === undefined ? 1 : r.qta), imp)]);
+      } else if (r.tipo === "manodopera") {
+        p.righe.push(rigaManodopera(r.descrizione || "Manodopera", toCent(r.ore), imp));
+      } else {
+        p.righe.push(rigaLibera(r.descrizione || "Voce", toCent(r.qta === undefined ? 1 : r.qta), toCent(r.prezzo), r.costo ? toCent(r.costo) : 0));
+      }
+    }
+    if (e.sconto) { p.scontoTipo = e.sconto.tipo === "eur" ? "eur" : "pct"; p.scontoValore = toCent(e.sconto.valore) || 0; }
+    assegnaNumero(db, p);
+    db.preventivi.push(p);
+  }
+  return db;
+}
+// Porta al formato attuale un archivio o un backup delle versioni 1 e 2 (soglie, date dei costi, lavori rapidi).
+function migra(d) {
+  const imp = d.impostazioni;
+  imp.ricaricoMinimo = numeroOpz(imp.ricaricoMinimo, numeroOpz(CONFIG.ricaricoMinimo, RICARICO_MINIMO_PRED));
+  imp.giorniCostoVecchio = Math.round(numeroOpz(imp.giorniCostoVecchio, numeroOpz(CONFIG.giorniCostoVecchio, GIORNI_COSTO_PRED)));
+  const oggi = oggiISO();
+  d.listino.forEach(function (a) { if (!/^\d{4}-\d{2}-\d{2}$/.test(a.costoAgg || "")) a.costoAgg = oggi; });
+  d.contatori = d.contatori || {};
+  // Versione 3: archivi senza l'indicazione dei lavori rapidi la ricevono dalla configurazione
+  // (stesso codice) o, se nessun codice corrisponde, dai primi lavori dell'archivio. Totali invariati.
+  if (!d.lavori.some(function (l) { return typeof l.rapido === "boolean"; })) {
+    const rap = codiciRapidi(CONFIG.lavoriStandard);
+    d.lavori.forEach(function (l) { l.rapido = rap.indexOf(l.codice) >= 0; });
+    if (rap.length && !d.lavori.some(function (l) { return l.rapido; })) d.lavori.forEach(function (l, i) { l.rapido = i < RAPIDI_PRED; });
+  }
+  d.versione = 2; // formato dati invariato: la chiave "rapido" e' facoltativa
+  return d;
+}
+function valido(d) {
+  return d && typeof d === "object" && d.impostazioni && Array.isArray(d.listino) && Array.isArray(d.lavori) && Array.isArray(d.preventivi);
+}
+function carica() {
+  try {
+    const s = localStorage.getItem(KEY);
+    if (s) { const d = JSON.parse(s); if (valido(d)) { migra(d); d.prossimoId = d.prossimoId || 1; return d; } }
+  } catch (e) { memoriaOk = false; }
+  const d = datiIniziali(CONFIG);
+  salvaDb(d);
+  return d;
+}
+function salvaDb(d) {
+  try { localStorage.setItem(KEY, JSON.stringify(d)); memoriaOk = true; return true; }
+  catch (e) { memoriaOk = false; return false; }
+}
+function salva() { if (!salvaDb(DB)) toast("Attenzione: salvataggio sul dispositivo non riuscito"); }
+
+/* ===== Utilita' interfaccia ===== */
+function esc(s) {
+  return String(s === undefined || s === null ? "" : s).replace(/[&<>"']/g, function (c) {
+    return {"&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"}[c];
+  });
+}
+function $(id) { return document.getElementById(id); }
+let toastTimer = null;
+function toast(msg) {
+  const t = $("toast"); t.textContent = msg; t.classList.add("vis");
+  clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove("vis"); }, 2200);
+}
+function apriModale(titolo, html) {
+  $("modale-titolo").textContent = titolo; $("modale-corpo").innerHTML = html;
+  $("modale").classList.remove("nascosto");
+}
+function chiudiModale() { $("modale").classList.add("nascosto"); $("modale-corpo").innerHTML = ""; lavTmp = null; }
+function categorie() {
+  const s = Object.keys(DB.impostazioni.ricarichiCategoria);
+  for (const a of DB.listino) if (s.indexOf(a.categoria) < 0) s.push(a.categoria);
+  return s;
+}
+function kmTxt(km) { const n = Number(String(km).replace(/\D/g, "")); return km === "" || !isFinite(n) || !n ? "" : migliaia(n) + " km"; }
+
+/* ===== Navigazione ===== */
+function vai(v) {
+  if (vista === "editor" && v !== "editor" && modificato && !confirm("Ci sono modifiche non salvate. Uscire senza salvare?")) return;
+  if (v !== "editor") { bozza = null; modificato = false; }
+  vista = v; render(); window.scrollTo(0, 0);
+}
+function render() {
+  const nv = vista === "editor" ? "preventivi" : vista;
+  document.querySelectorAll("#nav button").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-v") === nv); });
+  $("barra").innerHTML = "";
+  if (vista === "preventivi") renderPreventivi();
+  else if (vista === "editor") renderEditor();
+  else if (vista === "listino") renderListino();
+  else if (vista === "lavori") renderLavori();
+  else if (vista === "riepilogo") renderRiepilogo();
+  else renderImpostazioni();
+}
+function applicaTitolare() {
+  const on = !!DB.impostazioni.vistaTitolare;
+  document.body.classList.toggle("cliente", !on);
+  $("btn-tit").textContent = on ? "Titolare: costi visibili" : "Costi nascosti";
+}
+function toggleTitolare() {
+  const imp = DB.impostazioni;
+  if (!imp.vistaTitolare && imp.pin) {
+    const x = prompt("PIN del titolare per vedere costi e margini");
+    if (x === null) return;
+    if (x !== imp.pin) { toast("PIN errato"); return; }
+  }
+  imp.vistaTitolare = !imp.vistaTitolare; salva(); applicaTitolare();
+  toast(imp.vistaTitolare ? "Costi e margini visibili" : "Costi e margini nascosti: puoi mostrare lo schermo al cliente");
+}
+
+/* ===== Vista: elenco preventivi ===== */
+function renderPreventivi() {
+  const oggi = oggiISO(), lun = lunedi(oggi);
+  const settimana = DB.preventivi.filter(function (p) { return p.data >= lun && p.data <= oggi; }).length;
+  const q = cercaPrev.toLowerCase().trim(), richiamo = daRichiamare(DB);
+  let lista = DB.preventivi.filter(function (p) {
+    if (filtroStato === "scaduti" && !scaduto(p, DB)) return false;
+    if (filtroStato === "richiamare" && richiamo.indexOf(p) < 0) return false;
+    if (filtroStato && filtroStato !== "scaduti" && filtroStato !== "richiamare" && p.stato !== filtroStato) return false;
+    if (!q) return true;
+    return [p.numero, p.cliente, p.targa, p.modello, p.telefono].join(" ").toLowerCase().indexOf(q) >= 0;
+  });
+  lista.sort(function (a, b) {
+    if (a.data !== b.data) return a.data < b.data ? 1 : -1;
+    const na = numeroDi(a), nb = numeroDi(b); return (nb ? nb.n : 0) - (na ? na.n : 0);
+  });
+  const chip = function (v, t) { return '<button class="chip' + (filtroStato === v ? " on" : "") + '" onclick="filtroStato=\'' + v + '\';renderPreventivi()">' + t + "</button>"; };
+  let h = '<button class="btn pri piena" onclick="nuovoPreventivo()">+ Nuovo preventivo</button>' + htmlRapidi() +
+    '<p class="muted small">Questa settimana: <b>' + settimana + "</b> preventivi · in archivio: " + DB.preventivi.length + "</p>";
+  if (!memoriaOk) h += '<div class="avviso">Il browser non permette di salvare sul dispositivo: i dati andranno persi alla chiusura. Usa Altro &gt; Esporta backup.</div>';
+  h += '<input type="search" placeholder="Cerca cliente, targa, numero..." value="' + esc(cercaPrev) + '" oninput="cercaPrev=this.value;aggiornaListaPrev()" style="margin-bottom:8px">';
+  h += '<div class="chips">' + chip("", "Tutti") + chip("bozza", "Bozze") + chip("inviato", "Inviati") + chip("accettato", "Accettati") + chip("rifiutato", "Rifiutati") + chip("scaduti", "Scaduti") + chip("richiamare", "Da richiamare (" + richiamo.length + ")") + "</div>";
+  h += '<div id="lista-prev">' + htmlListaPrev(lista) + "</div>";
+  $("main").innerHTML = h;
+}
+// Pulsanti "preventivo rapido": un tocco apre un preventivo con il lavoro gia' inserito.
+function htmlRapidi() {
+  const idx = lavoriRapidi(DB), imp = DB.impostazioni;
+  if (!idx.length) return "";
+  return '<div class="card" style="margin-top:8px"><div class="rb"><h3 style="margin:0">Preventivo rapido</h3><span class="muted small">totale IVA inclusa</span></div><div class="rapidi">' +
+    idx.map(function (i) {
+      const l = DB.lavori[i], tmp = {righe: [], scontoTipo: "pct", scontoValore: 0, iva: imp.iva};
+      aggiungiRighe(tmp, righeLavoro(l, DB).righe);
+      return '<button onclick="nuovoPreventivo(' + i + ')"><b>' + esc(l.nome) + "</b>" + eur(calcola(tmp).totale) + "</button>";
+    }).join("") + '</div><p class="muted small" style="margin:6px 0 0">Scegli quali lavori compaiono qui dalla sezione Lavori (stella).</p></div>';
+}
+function aggiornaListaPrev() {
+  const v = cercaPrev; renderPreventivi();
+  const i = document.querySelector('#main input[type="search"]'); if (i) { i.focus(); i.setSelectionRange(v.length, v.length); }
+}
+function htmlListaPrev(lista) {
+  if (!lista.length) return '<div class="card muted">Nessun preventivo trovato.</div>';
+  return lista.map(function (p) {
+    const t = calcola(p), sc = scaduto(p, DB);
+    const opts = STATI.map(function (s) { return '<option value="' + s + '"' + (p.stato === s ? " selected" : "") + ">" + NOMI_STATO[s] + "</option>"; }).join("");
+    return '<div class="card prev" onclick="apri(' + p.id + ')">' +
+      '<div class="rb"><b>' + esc(p.numero) + '</b><span><span class="badge st-' + p.stato + '">' + NOMI_STATO[p.stato] + "</span>" + (sc ? ' <span class="badge st-scaduto">Scaduto</span>' : "") + "</span></div>" +
+      "<div>" + esc(p.cliente || "(senza nome)") + (p.targa ? " · <b>" + esc(p.targa) + "</b>" : "") + "</div>" +
+      '<div class="muted small">' + fmtData(p.data) + (p.modello ? " · " + esc(p.modello) : "") + " · valido fino al " + fmtData(scadenza(p, DB)) + "</div>" +
+      '<div class="rb" style="margin-top:6px"><select onclick="event.stopPropagation()" onchange="cambiaStato(' + p.id + ',this.value)">' + opts + "</select><b>" + eur(t.totale) + "</b></div>" +
+      '<div class="solo-tit small muted" style="text-align:right">Margine ' + eur(t.margine) + " (" + pctTxt(t.marginePct.toFixed(1)) + ")</div>" +
+      "</div>";
+  }).join("");
+}
+function cambiaStato(id, s) {
+  const p = DB.preventivi.find(function (x) { return x.id === id; });
+  if (!p) return;
+  p.stato = s; salva(); toast(p.numero + ": " + NOMI_STATO[s]); renderPreventivi();
+}
+
+/* ===== Vista: editor preventivo ===== */
+function nuovoPreventivo(lavIdx) {
+  bozza = preventivoVuoto(DB, oggiISO());
+  modificato = false;
+  if (lavIdx !== undefined && DB.lavori[lavIdx]) { aggiungiRighe(bozza, righeLavoro(DB.lavori[lavIdx], DB).righe); modificato = true; }
+  vista = "editor"; render(); window.scrollTo(0, 0);
+}
+function apri(id) {
+  const p = DB.preventivi.find(function (x) { return x.id === id; });
+  if (!p) return;
+  bozza = JSON.parse(JSON.stringify(p)); modificato = false;
+  vista = "editor"; render(); window.scrollTo(0, 0);
+}
+function campo(label, key, tipo, extra) {
+  return '<label class="f"><span>' + label + '</span><input type="' + tipo + '" value="' + esc(bozza[key]) + '" oninput="setCampo(\'' + key + '\',this.value)" ' + (extra || "") + "></label>";
+}
+function renderEditor() {
+  const p = bozza;
+  const opts = STATI.map(function (s) { return '<option value="' + s + '"' + (p.stato === s ? " selected" : "") + ">" + NOMI_STATO[s] + "</option>"; }).join("");
+  let h = '<div class="rb" style="margin-bottom:8px"><button class="btn" onclick="vai(\'preventivi\')">&larr; Elenco</button><h2 style="margin:0">' + (p.numero ? "Preventivo " + esc(p.numero) : "Nuovo preventivo") + "</h2></div>";
+  h += '<div class="card"><div class="griglia">' +
+    '<label class="f"><span>Data</span><input type="date" value="' + esc(p.data) + '" onchange="setCampo(\'data\',this.value);aggiornaValidita()"></label>' +
+    '<label class="f"><span>Stato</span><select onchange="setCampo(\'stato\',this.value)">' + opts + "</select></label>" +
+    '<div class="tutta muted small" id="validita" style="margin:-4px 0 8px"></div>' +
+    '<div class="tutta">' + campo("Cliente", "cliente", "text", 'autocomplete="off"') + "</div>" +
+    campo("Telefono", "telefono", "tel", "") +
+    '<label class="f"><span>Targa</span><input type="text" value="' + esc(p.targa) + '" oninput="setCampo(\'targa\',this.value);mostraTarga()" style="text-transform:uppercase" autocomplete="off"></label>' +
+    campo("Modello / motore", "modello", "text", "") +
+    campo("Km", "km", "text", 'inputmode="numeric"') +
+    '<div class="tutta" id="da-targa"></div>' +
+    "</div></div>";
+  h += '<div class="card"><h3>Lavori e ricambi</h3><div id="righe"></div>' +
+    '<div class="btn-grid"><button class="btn" onclick="pickRicambio()">+ Ricambio</button><button class="btn" onclick="pickLavoro()">+ Lavoro standard</button>' +
+    '<button class="btn" onclick="modManodopera()">+ Ore manodopera</button><button class="btn" onclick="modLibera()">+ Voce libera</button></div>' +
+    '<button class="btn piena" style="margin-top:8px" onclick="riallinea()">Aggiorna prezzi da listino e tariffa attuali</button></div>';
+  h += '<div class="card"><h3>Sconto e note</h3><div class="griglia">' +
+    '<label class="f"><span>Tipo di sconto</span><select onchange="setSconto(this.value,null)"><option value="pct"' + (p.scontoTipo !== "eur" ? " selected" : "") + '>Percentuale (%)</option><option value="eur"' + (p.scontoTipo === "eur" ? " selected" : "") + ">Importo (€)</option></select></label>" +
+    '<label class="f"><span>Valore sconto</span><input inputmode="decimal" value="' + (p.scontoValore ? centInput(p.scontoValore) : "") + '" placeholder="0" onchange="setSconto(null,this.value)"></label>' +
+    '<label class="f tutta"><span>Note per il cliente</span><textarea oninput="setCampo(\'note\',this.value)">' + esc(p.note) + "</textarea></label></div></div>";
+  h += '<div class="card" id="totali"></div>';
+  h += '<div class="card"><div class="btn-grid">' +
+    '<button class="btn pri" onclick="salvaBozza()">Salva</button>' +
+    '<button class="btn" onclick="stampa()">Stampa / PDF</button>' +
+    '<button class="btn" onclick="messaggio()">Testo messaggio</button>' +
+    '<button class="btn" onclick="duplica()">Duplica</button>' +
+    (p.numero ? '<button class="btn peric" onclick="elimina()">Elimina</button>' : "") +
+    "</div></div>";
+  $("main").innerHTML = h;
+  $("barra").innerHTML = '<div class="barra-ed"><div><small class="muted">Totale IVA inclusa</small><br><b id="tot-barra"></b></div><button class="btn pri" onclick="salvaBozza()">Salva</button></div>';
+  aggiornaValidita(); mostraTarga(); refreshRighe();
+}
+// Storico della targa nell'editor: chi era il cliente l'ultima volta e con quanti km.
+function mostraTarga() {
+  const el = $("da-targa"); if (!el || !bozza) return;
+  const d = datiDaTarga(DB, bozza.targa, bozza.id);
+  if (!d) { el.innerHTML = ""; return; }
+  const vuoto = function (k) { return !String(bozza[k] || "").trim() && d[k]; };
+  const manca = vuoto("cliente") || vuoto("telefono") || vuoto("modello");
+  el.innerHTML = '<div class="targa-info"><b>Targa gia\' in archivio</b>: ' + d.n + (d.n === 1 ? " preventivo" : " preventivi") + " (" + d.accettati + (d.accettati === 1 ? " accettato" : " accettati") + "), l'ultimo " +
+    esc(d.numero) + " del " + fmtData(d.data) + '<div class="small">' + [esc(d.cliente), esc(d.telefono), esc(d.modello), kmTxt(d.km) ? "ultimi km registrati " + kmTxt(d.km) : ""].filter(Boolean).join(" · ") + "</div>" +
+    (manca ? '<button class="btn" style="margin-top:6px;min-height:36px;padding:6px 10px" onclick="usaDatiTarga()">Compila i campi vuoti con questi dati</button>' : "") + "</div>";
+}
+function usaDatiTarga() {
+  const d = datiDaTarga(DB, bozza.targa, bozza.id); if (!d) return;
+  let n = 0;
+  ["cliente", "telefono", "modello"].forEach(function (k) { if (!String(bozza[k] || "").trim() && d[k]) { bozza[k] = d[k]; n++; } });
+  if (n) { modificato = true; renderEditor(); toast("Dati del cliente ripresi dal preventivo " + d.numero + ". Aggiorna i km."); }
+  else toast("I campi sono gia' compilati");
+}
+function aggiornaValidita() {
+  const el = $("validita"); if (!el || !bozza) return;
+  el.innerHTML = "Validita' " + DB.impostazioni.validita + " giorni: fino al <b>" + fmtData(scadenza(bozza, DB)) + "</b>" + (scaduto(bozza, DB) ? ' <span class="badge st-scaduto">Scaduto</span>' : "");
+}
+function setCampo(k, v) { bozza[k] = v; modificato = true; }
+function setSconto(tipo, val) {
+  if (tipo !== null) bozza.scontoTipo = tipo;
+  if (val !== null) {
+    const c = String(val).trim() === "" ? 0 : toCent(val);
+    if (!isFinite(c) || c < 0) { toast("Sconto non valido"); return; }
+    if (bozza.scontoTipo === "pct" && c > 10000) { toast("Lo sconto non puo' superare il 100%"); return; }
+    bozza.scontoValore = c;
+  }
+  modificato = true; renderTotali();
+}
+function htmlRiga(r, i) {
+  const imp = importo(r.prezzoCent, r.q);
+  const unita = r.tipo === "manodopera" ? "h" : "pz";
+  let h = '<div class="riga"><div class="rb" style="align-items:flex-start"><div style="flex:1">';
+  if (r.tipo === "ricambio") {
+    h += '<span class="tag tag-ricambio">Ricambio</span><b>' + esc(r.descrizione) + '</b><div class="muted small">' + esc(r.codice) + " · " + esc(r.categoria) + "</div>";
+  } else {
+    h += '<span class="tag tag-' + r.tipo + '">' + (r.tipo === "manodopera" ? "Manodopera" : "Voce libera") + "</span>" +
+      '<input class="descr" value="' + esc(r.descrizione) + '" oninput="setDescr(' + i + ',this.value)">';
+  }
+  h += '</div><button class="x" onclick="delRiga(' + i + ')" aria-label="Elimina riga">&times;</button></div>';
+  h += '<div class="riga-det"><div class="qta"><button onclick="passoQ(' + i + ',-1)">&minus;</button><input inputmode="decimal" value="' + qtxt(r.q) + '" onchange="setQ(' + i + ',this.value)"><button onclick="passoQ(' + i + ',1)">+</button><span class="muted small">' + unita + "</span></div>";
+  if (r.tipo === "libera") {
+    h += '<div class="small">&times; <input inputmode="decimal" style="width:90px;min-height:36px;padding:6px;text-align:right" value="' + centInput(r.prezzoCent) + '" onchange="setPrezzoLibera(' + i + ',this.value)"> € = <b>' + eur(imp) + "</b></div>";
+  } else {
+    h += '<div class="small">&times; ' + eur(r.prezzoCent) + (r.tipo === "manodopera" ? "/h" : "") + " = <b>" + eur(imp) + "</b></div>";
+  }
+  h += "</div>";
+  if (r.tipo === "ricambio") {
+    const art = DB.listino.find(function (a) { return a.codice === r.codice; }), dati = DB.impostazioni;
+    h += '<div class="nota-tit solo-tit">Costo ' + eur(r.costoCent) + " + ricarico " + pctTxt(r.ricarico) + " (" + (r.fonteRicarico === "articolo" ? "specifico dell'articolo" : "categoria " + esc(r.categoria)) + ") = " + eur(r.prezzoCent) + " cad. · utile riga " + eur(imp - importo(r.costoCent, r.q)) +
+      (sottoSoglia(r.ricarico, dati) ? '<div class="allarme">&#9888; Ricarico sotto il minimo del ' + pctTxt(dati.ricaricoMinimo) + ": controlla il listino prima di inviare.</div>" : "") +
+      (art && costoVecchio(art, dati) ? '<div class="allarme">&#9888; Costo d\'acquisto non aggiornato da ' + giorniCosto(art) + " giorni (ultimo aggiornamento " + fmtData(art.costoAgg) + "): verifica il prezzo del fornitore.</div>" : "") + "</div>";
+  } else if (r.tipo === "libera") {
+    h += '<div class="nota-tit solo-tit">Costo unitario sostenuto (facoltativo): <input inputmode="decimal" style="width:90px;min-height:32px;padding:4px 6px;text-align:right" value="' + centInput(r.costoCent) + '" onchange="setCostoLibera(' + i + ',this.value)"> €</div>';
+  }
+  return h + "</div>";
+}
+function refreshRighe() {
+  const el = $("righe"); if (!el) return;
+  el.innerHTML = bozza.righe.length ? bozza.righe.map(htmlRiga).join("") : '<p class="muted small">Nessuna riga: aggiungi un lavoro standard, un ricambio o delle ore.</p>';
+  renderTotali();
+}
+function renderTotali() {
+  const t = calcola(bozza), el = $("totali");
+  if (!el) return;
+  const riga = function (a, b, cl) { return '<div class="rb' + (cl ? " " + cl : "") + '"><span>' + a + "</span><span>" + b + "</span></div>"; };
+  let h = '<div class="tot"><h3>Totale preventivo</h3>' +
+    riga("Ricambi", eur(t.ricambi)) +
+    riga("Manodopera (" + qtxt(t.ore) + " h)", eur(t.manodopera)) +
+    (t.altro ? riga("Altre voci", eur(t.altro)) : "") +
+    (t.sconto ? riga("Sconto" + (bozza.scontoTipo === "pct" ? " " + pctTxt(bozza.scontoValore / 100) : ""), "-" + eur(t.sconto)) : "") +
+    riga("<b>Imponibile</b>", "<b>" + eur(t.imponibile) + "</b>") +
+    riga("IVA " + pctTxt(bozza.iva / 100), eur(t.iva)) +
+    riga("<b>Totale</b>", "<b>" + eur(t.totale) + "</b>", "grande") + "</div>";
+  h += '<div class="box-tit solo-tit"><b>Solo per il titolare</b>' +
+    riga("Costo ricambi e voci", eur(t.costi)) +
+    riga("Margine (imponibile - costi)", '<b class="' + (t.margine >= 0 ? "pos" : "neg") + '">' + eur(t.margine) + "</b>") +
+    riga("Margine sull'imponibile", pctTxt(t.marginePct.toFixed(1))) +
+    (t.costoRicambi ? riga("Ricarico medio effettivo ricambi", pctTxt(t.ricaricoEff.toFixed(1))) : "") + htmlControlli(bozza) + "</div>";
+  el.innerHTML = h;
+  const b = $("tot-barra"); if (b) b.textContent = eur(t.totale);
+}
+function htmlControlli(p) {
+  const k = controlliPreventivo(p, DB), imp = DB.impostazioni;
+  if (!p.righe.some(function (r) { return r.tipo === "ricambio"; })) return "";
+  if (!k.sottoSoglia.length && !k.costiVecchi.length) return '<div class="small pos" style="margin-top:6px">&#10003; Ricarichi e costi dei ricambi controllati</div>';
+  const nomi = function (idx) { return idx.map(function (i) { return esc(p.righe[i].descrizione); }).join(", "); };
+  return '<div class="avviso" style="margin:8px 0 0"><b>Da controllare prima di inviare</b>' +
+    (k.sottoSoglia.length ? "<div>" + k.sottoSoglia.length + (k.sottoSoglia.length === 1 ? " riga" : " righe") + " con ricarico sotto il minimo del " + pctTxt(imp.ricaricoMinimo) + ": " + nomi(k.sottoSoglia) + "</div>" : "") +
+    (k.costiVecchi.length ? "<div>" + k.costiVecchi.length + (k.costiVecchi.length === 1 ? " ricambio" : " ricambi") + " con costo non aggiornato da oltre " + imp.giorniCostoVecchio + " giorni: " + nomi(k.costiVecchi) + "</div>" : "") + "</div>";
+}
+function setDescr(i, v) { bozza.righe[i].descrizione = v; modificato = true; }
+function setQ(i, v) {
+  const q = toCent(v);
+  if (!isFinite(q) || q < 0) { toast("Quantita' non valida"); refreshRighe(); return; }
+  bozza.righe[i].q = q; modificato = true; refreshRighe();
+}
+function passoQ(i, d) {
+  const r = bozza.righe[i], passo = r.tipo === "manodopera" ? 10 : 100;
+  r.q = Math.max(0, r.q + d * passo); modificato = true; refreshRighe();
+}
+function setPrezzoLibera(i, v) {
+  const c = toCent(v);
+  if (!isFinite(c) || c < 0) { toast("Prezzo non valido"); refreshRighe(); return; }
+  bozza.righe[i].prezzoCent = c; modificato = true; refreshRighe();
+}
+function setCostoLibera(i, v) {
+  const c = String(v).trim() === "" ? 0 : toCent(v);
+  if (!isFinite(c) || c < 0) { toast("Costo non valido"); refreshRighe(); return; }
+  bozza.righe[i].costoCent = c; modificato = true; refreshRighe();
+}
+function delRiga(i) { bozza.righe.splice(i, 1); modificato = true; refreshRighe(); }
+function riallinea() {
+  const m = aggiornaPrezzi(bozza, DB); modificato = true; refreshRighe();
+  toast(m.length ? "Prezzi aggiornati. Non piu' in listino: " + m.join(", ") : "Prezzi aggiornati a listino e tariffa attuali");
+}
+// Selettore ricambi dal listino
+function pickRicambio() {
+  const chips = categorie().map(function (c) { return '<button class="chip" onclick="$(\'pick-cerca\').value=\'' + esc(c) + '\';filtraPick()">' + esc(c) + "</button>"; }).join("");
+  apriModale("Aggiungi ricambio", '<input id="pick-cerca" type="search" placeholder="Cerca codice, descrizione o categoria" oninput="filtraPick()">' +
+    '<div class="chips" style="margin-top:8px">' + chips + '</div><div id="pick-lista"></div><button class="btn pri piena" style="margin-top:10px" onclick="chiudiModale()">Fatto</button>');
+  filtraPick();
+}
+function filtraPick() {
+  const termini = ($("pick-cerca").value || "").toLowerCase().split(/\s+/).filter(Boolean);
+  const imp = DB.impostazioni;
+  const h = DB.listino.map(function (a, i) { return {a: a, i: i}; }).filter(function (o) {
+    const s = (o.a.codice + " " + o.a.descrizione + " " + o.a.categoria).toLowerCase();
+    return termini.every(function (t) { return s.indexOf(t) >= 0; });
+  }).map(function (o) {
+    const rc = ricaricoDi(o.a, imp.ricarichiCategoria), pr = prezzoDaCosto(o.a.costoCent, rc.pct);
+    return '<div class="pick" onclick="aggiungiRicambio(' + o.i + ')"><div><b>' + esc(o.a.descrizione) + '</b><div class="muted small">' + esc(o.a.codice) + " · " + esc(o.a.categoria) + '</div></div><div style="text-align:right;white-space:nowrap"><b>' + eur(pr) + '</b><div class="solo-tit muted small">costo ' + eur(o.a.costoCent) + " +" + pctTxt(rc.pct) + "</div></div></div>";
+  }).join("");
+  $("pick-lista").innerHTML = h || '<p class="muted">Nessun ricambio trovato. Puoi aggiungerlo dal Listino.</p>';
+}
+function aggiungiRicambio(i) {
+  const a = DB.listino[i];
+  aggiungiRighe(bozza, [rigaRicambio(a, 100, DB.impostazioni)]); modificato = true; refreshRighe();
+  toast("Aggiunto: " + a.descrizione);
+}
+function pickLavoro() {
+  const imp = DB.impostazioni;
+  const h = DB.lavori.map(function (l, i) {
+    const tmp = {righe: [], scontoTipo: "pct", scontoValore: 0, iva: imp.iva};
+    aggiungiRighe(tmp, righeLavoro(l, DB).righe);
+    return '<div class="pick" onclick="aggiungiLavoro(' + i + ')"><div><b>' + esc(l.nome) + '</b><div class="muted small">' + qtxt(l.ore) + " h + " + l.ricambi.length + ' ricambi</div></div><div style="text-align:right"><b>' + eur(calcola(tmp).imponibile) + '</b><div class="muted small">+ IVA</div></div></div>';
+  }).join("");
+  apriModale("Aggiungi lavoro standard", (h || '<p class="muted">Nessun lavoro standard. Creali nella sezione Lavori.</p>'));
+}
+function aggiungiLavoro(i) {
+  const r = righeLavoro(DB.lavori[i], DB);
+  aggiungiRighe(bozza, r.righe); modificato = true; chiudiModale(); refreshRighe();
+  toast(r.mancanti.length ? "Aggiunto. Ricambi non trovati in listino: " + r.mancanti.join(", ") : "Aggiunto: " + DB.lavori[i].nome);
+}
+function modManodopera() {
+  apriModale("Ore di manodopera", '<label class="f"><span>Descrizione</span><input id="md-d" value="Manodopera"></label>' +
+    '<label class="f"><span>Ore (es. 1,5)</span><input id="md-o" inputmode="decimal" value="1"></label>' +
+    '<p class="muted small">Tariffa attuale: ' + eur(DB.impostazioni.tariffaCent) + "/h + IVA</p>" +
+    '<button class="btn pri piena" onclick="confManodopera()">Aggiungi</button>');
+}
+function confManodopera() {
+  const o = toCent($("md-o").value);
+  if (!isFinite(o) || o <= 0) { toast("Ore non valide"); return; }
+  bozza.righe.push(rigaManodopera($("md-d").value.trim() || "Manodopera", o, DB.impostazioni));
+  modificato = true; chiudiModale(); refreshRighe();
+}
+function modLibera() {
+  apriModale("Voce libera", '<label class="f"><span>Descrizione</span><input id="lb-d" placeholder="es. Smaltimento rifiuti, lavorazione esterna"></label>' +
+    '<div class="griglia"><label class="f"><span>Quantita\'</span><input id="lb-q" inputmode="decimal" value="1"></label>' +
+    '<label class="f"><span>Prezzo unitario € (IVA esclusa)</span><input id="lb-p" inputmode="decimal" placeholder="0,00"></label></div>' +
+    '<label class="f solo-tit"><span>Costo unitario sostenuto € (facoltativo, per il margine)</span><input id="lb-c" inputmode="decimal" placeholder="0,00"></label>' +
+    '<button class="btn pri piena" onclick="confLibera()">Aggiungi</button>');
+}
+function confLibera() {
+  const d = $("lb-d").value.trim(), q = toCent($("lb-q").value), p = toCent($("lb-p").value);
+  const cv = $("lb-c").value.trim(), c = cv === "" ? 0 : toCent(cv);
+  if (!d) { toast("Scrivi una descrizione"); return; }
+  if (!isFinite(q) || q <= 0 || !isFinite(p) || p < 0 || !isFinite(c) || c < 0) { toast("Controlla quantita', prezzo e costo"); return; }
+  bozza.righe.push(rigaLibera(d, q, p, c)); modificato = true; chiudiModale(); refreshRighe();
+}
+function salvaBozza(silenzioso) {
+  const p = bozza;
+  if (!p.cliente.trim() && !p.targa.trim()) { toast("Inserisci almeno il cliente o la targa"); return false; }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(p.data)) { toast("Data non valida"); return false; }
+  p.targa = p.targa.toUpperCase().trim(); p.cliente = p.cliente.trim();
+  if (!p.numero) assegnaNumero(DB, p);
+  p.aggiornato = new Date().toISOString();
+  const i = DB.preventivi.findIndex(function (x) { return x.id === p.id; });
+  const copia = JSON.parse(JSON.stringify(p));
+  if (i >= 0) DB.preventivi[i] = copia; else DB.preventivi.push(copia);
+  if (DB.prossimoId <= p.id) DB.prossimoId = p.id + 1;
+  salva(); modificato = false;
+  if (!silenzioso) toast("Preventivo " + p.numero + " salvato");
+  renderEditor();
+  return true;
+}
+function duplica() {
+  if (modificato && !confirm("Il preventivo ha modifiche non salvate: la copia le includera', l'originale resta com'era. Continuare?")) return;
+  const c = JSON.parse(JSON.stringify(bozza));
+  c.id = DB.prossimoId++; c.numero = ""; c.data = oggiISO(); c.stato = "bozza"; delete c.aggiornato;
+  const m = aggiornaPrezzi(c, DB);
+  bozza = c; modificato = true; renderEditor(); window.scrollTo(0, 0);
+  toast("Copia creata con prezzi aggiornati" + (m.length ? " (non in listino: " + m.join(", ") + ")" : "") + ". Ricorda di salvarla.");
+}
+function elimina() {
+  if (!confirm("Eliminare il preventivo " + bozza.numero + "? L'operazione non si annulla.")) return;
+  DB.preventivi = DB.preventivi.filter(function (x) { return x.id !== bozza.id; });
+  salva(); modificato = false; toast("Preventivo eliminato"); vai("preventivi");
+}
+
+/* ===== Uscita: stampa e messaggio (senza costi ne' margini) ===== */
+function stampa() {
+  if ((modificato || !bozza.numero) && !salvaBozza(true)) return;
+  const p = bozza, t = calcola(p), imp = DB.impostazioni;
+  const righe = p.righe.filter(function (r) { return r.q > 0; }).map(function (r) {
+    return "<tr><td>" + esc(r.descrizione) + (r.tipo === "ricambio" ? ' <span style="color:#555">(' + esc(r.codice) + ")</span>" : "") + '</td><td class="n">' + qtxt(r.q) + (r.tipo === "manodopera" ? " h" : "") + '</td><td class="n">' + eur(r.prezzoCent) + '</td><td class="n">' + eur(importo(r.prezzoCent, r.q)) + "</td></tr>";
+  }).join("");
+  const tr = function (a, b, cl) { return "<div" + (cl ? ' class="' + cl + '"' : "") + "><span>" + a + "</span><span>" + b + "</span></div>"; };
+  $("stampa").innerHTML =
+    '<div class="simstampa">SIMULAZIONE - documento dimostrativo generato con un\'app di NodoZero (azienda fittizia)</div>' +
+    '<div style="display:flex;justify-content:space-between;align-items:flex-start"><div><h1>' + esc(CONFIG.attivita) + "</h1><div>" + esc(CONFIG.luogo) + "</div></div>" +
+    '<div style="text-align:right"><b style="font-size:13pt">PREVENTIVO N. ' + esc(p.numero) + "</b><div>Data " + fmtData(p.data) + "</div><div>Valido fino al " + fmtData(scadenza(p, DB)) + "</div></div></div>" +
+    '<div class="riquadri"><div><b>Cliente</b><br>' + esc(p.cliente) + (p.telefono ? "<br>Tel. " + esc(p.telefono) : "") + "</div>" +
+    "<div><b>Veicolo</b><br>" + esc(p.modello) + (p.targa ? "<br>Targa " + esc(p.targa) : "") + (kmTxt(p.km) ? "<br>" + kmTxt(p.km) : "") + "</div></div>" +
+    '<table><thead><tr><th>Descrizione</th><th class="n">Q.ta\'</th><th class="n">Prezzo unit.</th><th class="n">Importo</th></tr></thead><tbody>' + righe + "</tbody></table>" +
+    '<div class="totali">' + tr("Ricambi", eur(t.ricambi)) + tr("Manodopera (" + qtxt(t.ore) + " h)", eur(t.manodopera)) + (t.altro ? tr("Altre voci", eur(t.altro)) : "") +
+    (t.sconto ? tr("Sconto", "-" + eur(t.sconto)) : "") + tr("Imponibile", eur(t.imponibile)) + tr("IVA " + pctTxt(p.iva / 100), eur(t.iva)) + tr("TOTALE", eur(t.totale), "finale") + "</div>" +
+    (p.note ? '<p style="margin-top:12px"><b>Note:</b> ' + esc(p.note) + "</p>" : "") +
+    (imp.notaStampa ? '<p style="font-size:9pt;color:#333">' + esc(imp.notaStampa) + "</p>" : "") +
+    '<div class="firma"><span>Data ____________</span><span>Firma per accettazione ______________________</span></div>';
+  setTimeout(function () { window.print(); }, 50);
+}
+function testoMessaggio(p) {
+  const t = calcola(p);
+  const r = [CONFIG.attivita + " - Preventivo " + p.numero + " del " + fmtData(p.data)];
+  if (p.cliente) r.push("Gentile " + p.cliente + ",");
+  const v = [p.modello, p.targa ? "targa " + p.targa : "", kmTxt(p.km)].filter(Boolean).join(", ");
+  if (v) r.push("veicolo: " + v);
+  r.push("");
+  for (const x of p.righe) {
+    if (x.q <= 0) continue;
+    r.push("- " + x.descrizione + (x.tipo === "manodopera" ? " (" + qtxt(x.q) + " h)" : (x.q !== 100 ? " x" + qtxt(x.q) : "")) + ": " + eur(importo(x.prezzoCent, x.q)));
+  }
+  r.push("");
+  if (t.sconto) r.push("Sconto: -" + eur(t.sconto));
+  r.push("Imponibile: " + eur(t.imponibile));
+  r.push("IVA " + pctTxt(p.iva / 100) + ": " + eur(t.iva));
+  r.push("TOTALE: " + eur(t.totale) + " IVA inclusa");
+  r.push("Preventivo valido fino al " + fmtData(scadenza(p, DB)) + ".");
+  if (p.note) r.push(p.note);
+  r.push("Per confermare basta rispondere a questo messaggio.");
+  return r.join("\n");
+}
+function messaggio() {
+  if ((modificato || !bozza.numero) && !salvaBozza(true)) return;
+  apriModale("Testo da copiare", '<textarea id="msg" style="min-height:260px;font-size:14px" readonly>' + esc(testoMessaggio(bozza)) + "</textarea>" +
+    '<div class="btn-grid"><button class="btn pri" onclick="copia()">Copia testo</button>' + (bozza.stato === "bozza" ? '<button class="btn" onclick="segnaInviato()">Segna come inviato</button>' : "") + "</div>");
+}
+function copia() {
+  const ta = $("msg"); ta.focus(); ta.select();
+  const fatto = function () { toast("Testo copiato"); };
+  const ripiego = function () { try { document.execCommand("copy"); fatto(); } catch (e) { toast("Seleziona il testo e copialo a mano"); } };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ta.value).then(fatto, ripiego); else ripiego();
+}
+function segnaInviato() { bozza.stato = "inviato"; salvaBozza(true); chiudiModale(); toast("Segnato come inviato"); }
+
+/* ===== Vista: listino ===== */
+function renderListino() {
+  const imp = DB.impostazioni, cats = categorie();
+  let h = '<h2>Listino ricambi</h2><div class="card solo-tit"><details><summary>Ricarichi per categoria</summary>' +
+    '<p class="muted small">Il prezzo di vendita si calcola sempre dal costo d\'acquisto netto con questi ricarichi. Un ricarico scritto sul singolo articolo prevale.</p>' +
+    '<table class="ric">' + cats.map(function (c) {
+      const v = imp.ricarichiCategoria[c];
+      return "<tr><td>" + esc(c) + '</td><td style="text-align:right"><input inputmode="decimal" value="' + (v === undefined ? "" : String(v).replace(".", ",")) + '" onchange="setRicaricoCat(\'' + esc(c) + '\',this.value)"> %</td></tr>';
+    }).join("") + "</table>" +
+    '<div class="griglia" style="margin-top:8px"><input id="nuova-cat" placeholder="Nuova categoria"><input id="nuova-cat-r" inputmode="decimal" placeholder="Ricarico %"></div><button class="btn piena" onclick="nuovaCategoria()">Aggiungi categoria</button></details></div>';
+  const k = controlliListino(DB);
+  if (k.costiVecchi.length || k.sottoSoglia.length || filtroControllo) {
+    const ch = function (v, t) { return '<button class="chip' + (filtroControllo === v ? " on" : "") + '" onclick="filtroControllo=\'' + v + '\';renderListino()">' + t + "</button>"; };
+    h += '<div class="avviso solo-tit"><b>Controlli del listino</b><div>' +
+      (imp.giorniCostoVecchio > 0 ? k.costiVecchi.length + " articoli con costo non aggiornato da oltre " + imp.giorniCostoVecchio + " giorni" : "Controllo dei costi vecchi spento") + "</div><div>" +
+      (imp.ricaricoMinimo > 0 ? k.sottoSoglia.length + " articoli con ricarico sotto il minimo del " + pctTxt(imp.ricaricoMinimo) : "Controllo del ricarico minimo spento") + "</div>" +
+      '<div class="chips" style="margin:6px 0 0">' + ch("", "Tutti") + ch("vecchi", "Costi da aggiornare (" + k.costiVecchi.length + ")") + ch("sotto", "Ricarico basso (" + k.sottoSoglia.length + ")") + "</div></div>";
+  }
+  h += '<div class="griglia"><input type="search" placeholder="Cerca ricambio" value="' + esc(cercaListino) + '" oninput="cercaListino=this.value;listaListino()">' +
+    '<select onchange="catListino=this.value;listaListino()"><option value="">Tutte le categorie</option>' + cats.map(function (c) { return "<option" + (catListino === c ? " selected" : "") + ">" + esc(c) + "</option>"; }).join("") + "</select></div>";
+  h += '<button class="btn pri piena" style="margin:8px 0" onclick="modArticolo(-1)">+ Nuovo articolo</button><div class="card" id="lista-listino"></div>';
+  $("main").innerHTML = h; listaListino();
+}
+function listaListino() {
+  const imp = DB.impostazioni, q = cercaListino.toLowerCase().split(/\s+/).filter(Boolean);
+  const h = DB.listino.map(function (a, i) { return {a: a, i: i}; }).filter(function (o) {
+    if (catListino && o.a.categoria !== catListino) return false;
+    if (filtroControllo === "vecchi" && !costoVecchio(o.a, imp)) return false;
+    if (filtroControllo === "sotto" && !sottoSoglia(ricaricoDi(o.a, imp.ricarichiCategoria).pct, imp)) return false;
+    const s = (o.a.codice + " " + o.a.descrizione + " " + o.a.categoria).toLowerCase();
+    return q.every(function (t) { return s.indexOf(t) >= 0; });
+  }).map(function (o) {
+    const rc = ricaricoDi(o.a, imp.ricarichiCategoria), pr = prezzoDaCosto(o.a.costoCent, rc.pct);
+    return '<div class="item" onclick="modArticolo(' + o.i + ')"><div><b>' + esc(o.a.descrizione) + '</b><div class="muted small">' + esc(o.a.codice) + " · " + esc(o.a.categoria) + "</div>" +
+      '<div class="solo-tit small">Costo ' + eur(o.a.costoCent) + " · ricarico " + pctTxt(rc.pct) + (rc.fonte === "articolo" ? " <b>(articolo)</b>" : " (categoria)") +
+      (sottoSoglia(rc.pct, imp) ? ' <span class="badge err">ricarico sotto ' + pctTxt(imp.ricaricoMinimo) + "</span>" : "") + "</div>" +
+      '<div class="solo-tit small muted">Costo aggiornato il ' + fmtData(o.a.costoAgg) + (costoVecchio(o.a, imp) ? ' <span class="badge warn">da aggiornare: ' + giorniCosto(o.a) + " giorni</span>" : "") + "</div></div>" +
+      '<div class="dx"><b>' + eur(pr) + '</b><div class="muted small">+ IVA</div><div class="muted small">' + eur(pr + ivaDi(pr, imp.iva)) + " ivato</div></div></div>";
+  }).join("");
+  $("lista-listino").innerHTML = h || '<p class="muted">Nessun articolo.</p>';
+}
+function setRicaricoCat(c, v) {
+  const n = toCent(v);
+  if (!isFinite(n) || n < 0 || n > 100000) { toast("Ricarico non valido"); renderListino(); return; }
+  DB.impostazioni.ricarichiCategoria[c] = n / 100; salva(); listaListino();
+  toast("Ricarico " + c + ": " + pctTxt(n / 100) + (sottoSoglia(n / 100, DB.impostazioni) ? " - attenzione, sotto il minimo del " + pctTxt(DB.impostazioni.ricaricoMinimo) : ""));
+}
+function nuovaCategoria() {
+  const c = $("nuova-cat").value.replace(/['"\\<>&]/g, "").trim().toLowerCase(), n = toCent($("nuova-cat-r").value);
+  if (!c) { toast("Scrivi il nome della categoria"); return; }
+  if (!isFinite(n) || n < 0) { toast("Ricarico non valido"); return; }
+  DB.impostazioni.ricarichiCategoria[c] = n / 100; salva(); renderListino();
+}
+function modArticolo(i) {
+  const a = i >= 0 ? DB.listino[i] : {codice: "", descrizione: "", categoria: categorie()[0] || "varie", costoCent: 0, ricarico: null, costoAgg: ""};
+  costoConfermato = false;
+  const cats = categorie().map(function (c) { return "<option" + (a.categoria === c ? " selected" : "") + ">" + esc(c) + "</option>"; }).join("");
+  apriModale(i >= 0 ? "Modifica articolo" : "Nuovo articolo",
+    '<label class="f"><span>Codice interno</span><input id="ar-c" value="' + esc(a.codice) + '"></label>' +
+    '<label class="f"><span>Descrizione</span><input id="ar-d" value="' + esc(a.descrizione) + '"></label>' +
+    '<label class="f"><span>Categoria</span><select id="ar-k" onchange="anteprimaArt()">' + cats + "</select></label>" +
+    '<div class="solo-tit"><div class="griglia"><label class="f"><span>Costo d\'acquisto netto €</span><input id="ar-p" inputmode="decimal" value="' + (i >= 0 ? centInput(a.costoCent) : "") + '" oninput="anteprimaArt()"></label>' +
+    '<label class="f"><span>Ricarico specifico % (vuoto = categoria)</span><input id="ar-r" inputmode="decimal" value="' + (a.ricarico === null || a.ricarico === undefined ? "" : String(a.ricarico).replace(".", ",")) + '" oninput="anteprimaArt()"></label></div>' +
+    '<div class="nota-tit" id="ar-prev"></div>' +
+    (i >= 0 ? '<div class="small" style="margin-top:6px" id="ar-agg">Costo aggiornato il <b>' + fmtData(a.costoAgg) + "</b>" + (costoVecchio(a, DB.impostazioni) ? ' <span class="badge warn">' + giorniCosto(a) + " giorni fa</span>" : "") +
+      ' <button class="btn" style="min-height:34px;padding:4px 10px;margin-top:4px" onclick="confermaCosto()">Costo controllato oggi</button></div>' : "") + "</div>" +
+    '<div class="btn-grid"><button class="btn pri" onclick="salvaArticolo(' + i + ')">Salva</button>' + (i >= 0 ? '<button class="btn peric" onclick="eliminaArticolo(' + i + ')">Elimina</button>' : "") + "</div>");
+  anteprimaArt();
+}
+function confermaCosto() {
+  costoConfermato = true;
+  const el = $("ar-agg"); if (el) el.innerHTML = "Costo confermato oggi: premi Salva per registrarlo.";
+}
+function leggiArticolo() {
+  const rv = $("ar-r").value.trim();
+  return {codice: $("ar-c").value.trim(), descrizione: $("ar-d").value.trim(), categoria: $("ar-k").value,
+    costoCent: toCent($("ar-p").value), ricarico: rv === "" ? null : toCent(rv) / 100};
+}
+function anteprimaArt() {
+  const a = leggiArticolo(), el = $("ar-prev"); if (!el) return;
+  if (!isFinite(a.costoCent) || (a.ricarico !== null && !isFinite(a.ricarico))) { el.textContent = "Inserisci costo e (se serve) ricarico validi."; return; }
+  const rc = ricaricoDi(a, DB.impostazioni.ricarichiCategoria), pr = prezzoDaCosto(a.costoCent, rc.pct);
+  el.innerHTML = "Costo " + eur(a.costoCent) + " + " + pctTxt(rc.pct) + " (" + (rc.fonte === "articolo" ? "articolo" : "categoria") + ") = <b>" + eur(pr) + "</b> + IVA = " + eur(pr + ivaDi(pr, DB.impostazioni.iva)) +
+    (sottoSoglia(rc.pct, DB.impostazioni) ? '<div class="allarme">&#9888; Ricarico sotto il minimo del ' + pctTxt(DB.impostazioni.ricaricoMinimo) + "</div>" : "");
+}
+function salvaArticolo(i) {
+  const a = leggiArticolo();
+  if (!a.codice || !a.descrizione) { toast("Codice e descrizione sono obbligatori"); return; }
+  if (!isFinite(a.costoCent) || a.costoCent < 0) { toast("Costo non valido"); return; }
+  if (a.ricarico !== null && (!isFinite(a.ricarico) || a.ricarico < 0)) { toast("Ricarico non valido"); return; }
+  const dup = DB.listino.findIndex(function (x) { return x.codice.toLowerCase() === a.codice.toLowerCase(); });
+  if (dup >= 0 && dup !== i) { toast("Codice gia' usato da un altro articolo"); return; }
+  // Data del costo: si aggiorna se l'articolo e' nuovo, se il costo cambia o se si conferma "costo controllato oggi".
+  a.costoAgg = (i < 0 || costoConfermato || a.costoCent !== DB.listino[i].costoCent || !DB.listino[i].costoAgg) ? oggiISO() : DB.listino[i].costoAgg;
+  costoConfermato = false;
+  if (i >= 0) {
+    const vecchio = DB.listino[i].codice;
+    if (vecchio !== a.codice) DB.lavori.forEach(function (l) { l.ricambi.forEach(function (x) { if (x.codice === vecchio) x.codice = a.codice; }); });
+    DB.listino[i] = a;
+  } else DB.listino.push(a);
+  salva(); chiudiModale(); listaListino();
+  toast(sottoSoglia(ricaricoDi(a, DB.impostazioni.ricarichiCategoria).pct, DB.impostazioni) ? "Articolo salvato, ma il ricarico e' sotto il minimo del " + pctTxt(DB.impostazioni.ricaricoMinimo) : "Articolo salvato");
+}
+function eliminaArticolo(i) {
+  const a = DB.listino[i];
+  const usato = DB.lavori.filter(function (l) { return l.ricambi.some(function (x) { return x.codice === a.codice; }); }).map(function (l) { return l.nome; });
+  if (!confirm("Eliminare " + a.descrizione + "?" + (usato.length ? "\nE' usato nei lavori: " + usato.join(", ") + " (verra' tolto)." : ""))) return;
+  DB.lavori.forEach(function (l) { l.ricambi = l.ricambi.filter(function (x) { return x.codice !== a.codice; }); });
+  DB.listino.splice(i, 1); salva(); chiudiModale(); listaListino();
+}
+
+/* ===== Vista: lavori standard ===== */
+function renderLavori() {
+  const imp = DB.impostazioni;
+  let h = '<h2>Lavori standard</h2><p class="muted small">Un tocco aggiunge al preventivo ricambi e ore insieme. Tariffa attuale ' + eur(imp.tariffaCent) + "/h + IVA.</p>" +
+    '<button class="btn pri piena" style="margin-bottom:8px" onclick="modLavoro(-1)">+ Nuovo lavoro standard</button>';
+  h += DB.lavori.map(function (l, i) {
+    const tmp = {righe: [], scontoTipo: "pct", scontoValore: 0, iva: imp.iva}, r = righeLavoro(l, DB);
+    aggiungiRighe(tmp, r.righe);
+    const t = calcola(tmp);
+    return '<div class="card"><div class="rb"><b>' + esc(l.nome) + '</b><span><span class="badge">' + qtxt(l.ore) + ' h</span><button class="stella" onclick="toggleRapido(' + i + ')" aria-label="Preventivo rapido" title="' + (l.rapido ? "Nei preventivi rapidi: tocca per togliere" : "Aggiungi ai preventivi rapidi") + '">' + (l.rapido ? "&#9733;" : "&#9734;") + "</button></span></div>" +
+      '<div class="muted small" style="margin:4px 0">' + (l.ricambi.map(function (x) {
+        const a = DB.listino.find(function (a) { return a.codice === x.codice; });
+        return (a ? esc(a.descrizione) : '<span class="neg">' + esc(x.codice) + " (non in listino)</span>") + " x" + qtxt(x.q);
+      }).join(" · ") || "Solo manodopera") + "</div>" +
+      '<div class="rb small"><span>Ricambi ' + eur(t.ricambi) + " · Manodopera " + eur(t.manodopera) + "</span><b>" + eur(t.imponibile) + " + IVA</b></div>" +
+      '<div class="rb small"><span class="solo-tit">Margine ' + eur(t.margine) + " (" + pctTxt(t.marginePct.toFixed(1)) + ")</span><span>" + eur(t.totale) + " ivato</span></div>" +
+      '<div class="btn-grid"><button class="btn" onclick="nuovoPreventivo(' + i + ')">Nuovo preventivo</button><button class="btn" onclick="modLavoro(' + i + ')">Modifica</button></div></div>';
+  }).join("");
+  $("main").innerHTML = h;
+}
+function toggleRapido(i) {
+  const l = DB.lavori[i]; if (!l) return;
+  l.rapido = !l.rapido; salva(); renderLavori();
+  toast(l.rapido ? "Aggiunto ai preventivi rapidi" : "Tolto dai preventivi rapidi");
+}
+function modLavoro(i) {
+  const l = i >= 0 ? DB.lavori[i] : {codice: "", nome: "", ore: 100, ricambi: [], rapido: false};
+  lavTmp = {i: i, codice: l.codice, nome: l.nome, ore: l.ore, rapido: !!l.rapido, ricambi: l.ricambi.map(function (x) { return {codice: x.codice, q: x.q}; })};
+  apriModale(i >= 0 ? "Modifica lavoro" : "Nuovo lavoro", '<div id="lav-corpo"></div>');
+  disegnaLavoro();
+}
+function disegnaLavoro() {
+  const L = lavTmp;
+  const opz = function (sel) { return DB.listino.map(function (a) { return '<option value="' + esc(a.codice) + '"' + (a.codice === sel ? " selected" : "") + ">" + esc(a.codice + " - " + a.descrizione) + "</option>"; }).join(""); };
+  $("lav-corpo").innerHTML =
+    '<label class="f"><span>Nome del lavoro</span><input value="' + esc(L.nome) + '" oninput="lavTmp.nome=this.value"></label>' +
+    '<label class="f"><span>Tempo standard (ore, es. 1,2)</span><input inputmode="decimal" value="' + qtxt(L.ore) + '" onchange="lavTmp.ore=toCent(this.value)"></label>' +
+    "<h3>Ricambi inclusi</h3>" + L.ricambi.map(function (x, k) {
+      return '<div class="rb" style="margin-bottom:6px"><select style="flex:1" onchange="lavTmp.ricambi[' + k + '].codice=this.value">' + opz(x.codice) + "</select>" +
+        '<input style="width:70px" inputmode="decimal" value="' + qtxt(x.q) + '" onchange="lavTmp.ricambi[' + k + '].q=toCent(this.value)">' +
+        '<button class="x" onclick="lavTmp.ricambi.splice(' + k + ',1);disegnaLavoro()">&times;</button></div>';
+    }).join("") +
+    '<label class="f" style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" style="width:auto;min-height:0" ' + (L.rapido ? "checked " : "") + 'onchange="lavTmp.rapido=this.checked"> Mostra tra i preventivi rapidi</label>' +
+    '<button class="btn piena" onclick="lavTmp.ricambi.push({codice:(DB.listino[0]||{}).codice||\'\',q:100});disegnaLavoro()">+ Ricambio</button>' +
+    '<div class="btn-grid"><button class="btn pri" onclick="salvaLavoro()">Salva</button>' + (L.i >= 0 ? '<button class="btn peric" onclick="eliminaLavoro()">Elimina</button>' : "") + "</div>";
+}
+function salvaLavoro() {
+  const L = lavTmp;
+  if (!L.nome.trim()) { toast("Scrivi il nome del lavoro"); return; }
+  if (!isFinite(L.ore) || L.ore < 0) { toast("Ore non valide"); return; }
+  if (L.ricambi.some(function (x) { return !isFinite(x.q) || x.q <= 0; })) { toast("Controlla le quantita' dei ricambi"); return; }
+  const l = {codice: L.codice || ("L" + Date.now()), nome: L.nome.trim(), ore: L.ore, rapido: !!L.rapido, ricambi: L.ricambi};
+  if (L.i >= 0) DB.lavori[L.i] = l; else DB.lavori.push(l);
+  salva(); chiudiModale(); renderLavori(); toast("Lavoro salvato");
+}
+function eliminaLavoro() {
+  if (!confirm("Eliminare il lavoro standard?")) return;
+  DB.lavori.splice(lavTmp.i, 1); salva(); chiudiModale(); renderLavori();
+}
+
+/* ===== Vista: riepilogo ===== */
+function intervallo(per) {
+  const oggi = oggiISO();
+  if (per === "settimana") { const l = lunedi(oggi); return [l, addGiorni(l, 6)]; }
+  if (per === "7") return [addGiorni(oggi, -6), oggi];
+  if (per === "30") return [addGiorni(oggi, -29), oggi];
+  return ["0000-00-00", "9999-12-31"];
+}
+function statistiche(lista) {
+  const s = {n: lista.length, bozza: 0, inviato: 0, accettato: 0, rifiutato: 0, valoreAcc: 0, imponibileAcc: 0, margineAcc: 0, valoreTot: 0};
+  for (const p of lista) {
+    const t = calcola(p); s[p.stato]++; s.valoreTot += t.totale;
+    if (p.stato === "accettato") { s.valoreAcc += t.totale; s.imponibileAcc += t.imponibile; s.margineAcc += t.margine; }
+  }
+  const risposte = s.accettato + s.rifiutato;
+  s.tasso = risposte ? s.accettato * 100 / risposte : null;
+  s.margineMedio = s.accettato ? Math.round(s.margineAcc / s.accettato) : 0;
+  s.marginePct = s.imponibileAcc ? s.margineAcc * 100 / s.imponibileAcc : 0;
+  return s;
+}
+function renderRiepilogo() {
+  const iv = intervallo(periodo);
+  const lista = DB.preventivi.filter(function (p) { return p.data >= iv[0] && p.data <= iv[1]; });
+  const s = statistiche(lista);
+  const chip = function (v, t) { return '<button class="chip' + (periodo === v ? " on" : "") + '" onclick="periodo=\'' + v + '\';renderRiepilogo()">' + t + "</button>"; };
+  let h = "<h2>Riepilogo</h2><div class=\"chips\">" + chip("settimana", "Questa settimana") + chip("7", "Ultimi 7 giorni") + chip("30", "Ultimi 30 giorni") + chip("tutto", "Tutto") + "</div>";
+  h += '<div class="kpi"><div><small>Preventivi fatti</small><b>' + s.n + "</b></div>" +
+    "<div><small>Tasso di accettazione</small><b>" + (s.tasso === null ? "-" : pctTxt(s.tasso.toFixed(0))) + '</b><small>' + s.accettato + " su " + (s.accettato + s.rifiutato) + " con risposta</small></div>" +
+    "<div><small>Valore accettato (IVA incl.)</small><b>" + eur(s.valoreAcc) + "</b></div>" +
+    '<div class="solo-tit"><small>Margine medio accettati</small><b>' + eur(s.margineMedio) + "</b><small>" + pctTxt(s.marginePct.toFixed(1)) + " dell'imponibile</small></div></div>";
+  h += '<div class="card"><h3>Per stato</h3>' + STATI.map(function (st) { return '<div class="rb"><span class="badge st-' + st + '">' + NOMI_STATO[st] + "</span><b>" + s[st] + "</b></div>"; }).join("") +
+    '<div class="rb muted small" style="margin-top:6px"><span>Valore di tutti i preventivi</span><span>' + eur(s.valoreTot) + "</span></div></div>";
+  if (periodo === "settimana" || periodo === "7") {
+    const giorni = [], nomi = ["dom", "lun", "mar", "mer", "gio", "ven", "sab"];
+    for (let d = iv[0]; d <= iv[1]; d = addGiorni(d, 1)) giorni.push(d);
+    const cnt = giorni.map(function (d) { return lista.filter(function (p) { return p.data === d; }).length; });
+    const mx = Math.max.apply(null, cnt.concat([1]));
+    h += '<div class="card"><h3>Preventivi per giorno</h3><div class="barre">' + giorni.map(function (d, k) {
+      return '<div class="col"><span class="n">' + cnt[k] + '</span><div class="bar" style="height:' + Math.round(cnt[k] * 80 / mx) + '%"></div><span>' + nomi[daISO(d).getDay()] + " " + d.slice(8) + "</span></div>";
+    }).join("") + "</div></div>";
+  }
+  // Ritmo nelle ultime 4 settimane
+  const da4 = addGiorni(oggiISO(), -27);
+  const ultimi = DB.preventivi.filter(function (p) { return p.data >= da4 && p.data <= oggiISO(); }).length;
+  const primo = DB.preventivi.reduce(function (m, p) { return p.data < m ? p.data : m; }, oggiISO());
+  const giorniAtt = Math.min(28, Math.round((daISO(oggiISO()) - daISO(primo < da4 ? da4 : primo)) / 86400000) + 1);
+  h += '<div class="card"><h3>Ritmo</h3><p class="small">' + ultimi + " preventivi negli ultimi " + giorniAtt + " giorni: circa <b>" + (giorniAtt ? (ultimi * 7 / giorniAtt).toFixed(1).replace(".", ",") : "0") + "</b> a settimana.</p></div>";
+  const richiama = daRichiamare(DB);
+  h += '<div class="card"><h3>Da richiamare</h3><p class="muted small">Inviati da almeno 3 giorni senza risposta.</p>' +
+    (richiama.length ? richiama.map(function (p) { return '<div class="item" onclick="apri(' + p.id + ')"><div><b>' + esc(p.numero) + "</b> " + esc(p.cliente) + '<div class="muted small">' + esc(p.telefono) + " · " + fmtData(p.data) + '</div></div><div class="dx"><b>' + eur(calcola(p).totale) + "</b></div></div>"; }).join("") : '<p class="small">Nessuno.</p>') + "</div>";
+  $("main").innerHTML = h;
+}
+
+/* ===== Vista: impostazioni e backup ===== */
+function renderImpostazioni() {
+  const imp = DB.impostazioni;
+  let h = "<h2>Impostazioni</h2><div class=\"card\"><div class=\"griglia\">" +
+    '<label class="f"><span>Tariffa oraria € (IVA esclusa)</span><input id="im-t" inputmode="decimal" value="' + centInput(imp.tariffaCent) + '"></label>' +
+    '<label class="f"><span>Aliquota IVA %</span><input id="im-i" inputmode="decimal" value="' + qtxt(imp.iva) + '"></label>' +
+    '<label class="f"><span>Validita\' preventivi (giorni)</span><input id="im-v" inputmode="numeric" value="' + imp.validita + '"></label>' +
+    '<label class="f"><span>Ricarico minimo % (0 = nessun controllo)</span><input id="im-rm" inputmode="decimal" value="' + String(imp.ricaricoMinimo).replace(".", ",") + '"></label>' +
+    '<label class="f"><span>Avvisa se il costo ha piu\' di (giorni, 0 = mai)</span><input id="im-gc" inputmode="numeric" value="' + imp.giorniCostoVecchio + '"></label>' +
+    '<label class="f"><span>PIN titolare (facoltativo)</span><input id="im-pin" inputmode="numeric" value="' + esc(imp.pin) + '" placeholder="nessuno"></label>' +
+    '<label class="f tutta"><span>Nota in fondo al preventivo stampato</span><textarea id="im-n">' + esc(imp.notaStampa) + "</textarea></label></div>" +
+    '<p class="muted small">Le nuove tariffe valgono per i nuovi preventivi; quelli gia\' fatti restano com\'erano (usa "Aggiorna prezzi" per riallinearli).</p>' +
+    '<button class="btn pri piena" onclick="salvaImpostazioni()">Salva impostazioni</button></div>';
+  h += '<div class="card"><h3>Backup</h3><p class="muted small">I dati restano solo su questo dispositivo. Esporta un backup ogni tanto e conservalo.</p>' +
+    '<div class="btn-grid"><button class="btn" onclick="esporta()">Esporta backup</button><button class="btn" onclick="$(\'file-imp\').click()">Importa backup</button></div>' +
+    '<input type="file" id="file-imp" accept=".json,application/json" style="display:none" onchange="importa(this)">' +
+    '<button class="btn peric piena" style="margin-top:8px" onclick="ripristina()">Ripristina dati d\'esempio</button></div>';
+  h += '<div class="card small muted"><b>' + esc(CONFIG.attivita) + "</b> · " + esc(CONFIG.luogo) + "<br>Archivio: " + esc(KEY) + " · " + DB.preventivi.length + " preventivi, " + DB.listino.length + " articoli, " + DB.lavori.length + " lavori standard<br>" +
+    "SIMULAZIONE - prodotto dimostrativo di NodoZero (azienda fittizia), versione 3. Non e' un software di fatturazione.</div>";
+  $("main").innerHTML = h;
+}
+function salvaImpostazioni() {
+  const t = toCent($("im-t").value), i = toCent($("im-i").value), v = parseInt($("im-v").value, 10), pin = $("im-pin").value.trim();
+  if (!isFinite(t) || t < 0) { toast("Tariffa non valida"); return; }
+  if (!isFinite(i) || i < 0 || i > 10000) { toast("Aliquota IVA non valida"); return; }
+  if (!isFinite(v) || v < 1 || v > 365) { toast("Validita' non valida"); return; }
+  const rm = String($("im-rm").value).trim() === "" ? 0 : toCent($("im-rm").value), gcTxt = String($("im-gc").value).trim(), gc = gcTxt === "" ? 0 : Number(gcTxt);
+  if (!isFinite(rm) || rm < 0 || rm > 100000) { toast("Ricarico minimo non valido"); return; }
+  if (!/^\d*$/.test(gcTxt) || gc > 3650) { toast("Giorni per il costo non validi"); return; }
+  const imp = DB.impostazioni;
+  imp.tariffaCent = t; imp.iva = i; imp.validita = v; imp.pin = pin; imp.notaStampa = $("im-n").value;
+  imp.ricaricoMinimo = rm / 100; imp.giorniCostoVecchio = gc;
+  salva(); toast("Impostazioni salvate");
+}
+function esporta() {
+  const blob = new Blob([JSON.stringify(DB, null, 1)], {type: "application/json"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "backup-" + KEY + "-" + oggiISO() + ".json";
+  document.body.appendChild(a); a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  toast("Backup esportato");
+}
+function importa(inp) {
+  const f = inp.files && inp.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = function () {
+    try {
+      const d = JSON.parse(r.result);
+      if (!valido(d)) throw new Error("formato");
+      if (!confirm("Sostituire i dati attuali con il backup (" + d.preventivi.length + " preventivi, " + d.listino.length + " articoli)?")) return;
+      migra(d); d.prossimoId = d.prossimoId || (d.preventivi.reduce(function (m, p) { return Math.max(m, p.id || 0); }, 0) + 1);
+      DB = d; salva(); applicaTitolare(); toast("Backup importato"); vai("preventivi");
+    } catch (e) { toast("File non valido: non e' un backup di questa app"); }
+    inp.value = "";
+  };
+  r.readAsText(f);
+}
+function ripristina() {
+  if (!confirm("Cancellare tutti i dati e ricaricare quelli d'esempio? Esporta prima un backup se ti serve.")) return;
+  DB = datiIniziali(CONFIG); salva(); applicaTitolare(); toast("Dati d'esempio ripristinati"); vai("preventivi");
+}
+
+/* ===== Avvio ===== */
+function avvia() {
+  DB = carica();
+  document.title = CONFIG.attivita + " - Preventivi";
+  $("titolo").textContent = CONFIG.attivita;
+  $("luogo").textContent = "Preventivi · " + CONFIG.luogo;
+  applicaTitolare();
+  render();
+}
+if (typeof document !== "undefined" && document.getElementById && document.getElementById("main")) avvia();
+</script>
+</body>
+</html>

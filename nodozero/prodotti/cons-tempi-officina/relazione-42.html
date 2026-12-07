@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Relazione di consulenza: perché le auto restano 5 giorni in un'officina di paese · NodoZero</title><meta name="robots" content="noindex"><style>:root{--bg:#14213d;--pan:#1b2c50;--tx:#f3efe6;--mu:#b9c0cf;--ac:#f47a3a;--bl:#5a9bea;--li:rgba(243,239,230,.16)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--bl)}.w{max-width:860px;margin:0 auto;padding:22px}
+.sim{background:var(--ac);color:#14213d;font-weight:700;font-size:13px;letter-spacing:.06em;text-align:center;padding:7px 12px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;line-height:1.2}h1{font-size:2rem}h2{font-size:1.35rem;margin-top:2em}h3{font-size:1.08rem;margin-top:1.6em}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:1em 0;display:block;overflow-x:auto}th,td{border-bottom:1px solid var(--li);padding:6px 8px;text-align:left;vertical-align:top}
+blockquote{margin:1em 0;padding:.2em 1em;border-left:3px solid var(--ac);color:var(--mu)}code,pre{font-family:ui-monospace,Menlo,monospace;font-size:.88em}pre{background:var(--pan);padding:12px;overflow-x:auto;border-radius:6px}
+.back{font-size:.9rem}hr{border:0;border-top:1px solid var(--li);margin:2em 0}</style></head>
+<body><div class="sim">SIMULAZIONE · azienda, clienti, numeri e prezzi sono inventati</div>
+<div class="w"><p class="back"><a href="../../index.html">← Laboratorio NodoZero</a></p>
+<h1
+id="simulazione---relazione-di-consulenza-perché-le-auto-restano-5-giorni-in-unofficina-di-paese">SIMULAZIONE
+- Relazione di consulenza: perché le auto restano 5 giorni in
+un’officina di paese</h1>
+<p><strong>Cliente:</strong> Officina Nerrilume (Lombardia) - commessa
+42. Nome e dati inventati. <strong>Problema:</strong> le auto restano in
+officina in media 5 giorni perché i ricambi vengono ordinati tardi.
+<strong>Domanda a cui rispondiamo:</strong> dove si perde tempo tra
+accettazione, ordine ricambi e riconsegna, quando il ricambista è
+lontano e in officina tutto passa per le mani del titolare.</p>
+<blockquote>
+<p>Nota di metodo: esempio per un’officina di paese in una valle: il
+titolare meccanico, 1 apprendista, 2 ponti e circa 26 auto al mese (22
+giorni lavorativi). Tutti i ricambi arrivano da <strong>un solo
+fornitore storico a 35 km</strong>, con <strong>un solo giro di consegna
+al mattino</strong> e <strong>ora limite per l’ordine alle
+17:00</strong>: ordinato prima delle 17, il pezzo arriva il mattino
+dopo; ordinato dopo, arriva un giorno più tardi. Nel capoluogo della
+valle, a 12 km, c’è un banco ricambi che vende al banco. Usiamo il
+metodo delle nostre relazioni (percorso dell’auto fase per fase, legge
+di Little) con un calcolo in più: <strong>quanto costa mancare l’ora
+limite</strong>. Il cliente ci è arrivato tramite un segnalatore della
+nostra rete.</p>
+</blockquote>
+<hr />
+<h2 id="il-percorso-di-unauto-fase-per-fase">1. Il percorso di un’auto,
+fase per fase</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Fase</th>
+<th>Cosa succede</th>
+<th>Tempo medio di esempio</th>
+<th>Di cui lavoro vero</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. Accettazione</td>
+<td>l’auto viene lasciata con le chiavi nella cassetta, il difetto
+scritto su un biglietto</td>
+<td>0,1 giorni</td>
+<td>0,1</td>
+</tr>
+<tr class="even">
+<td>2. Attesa diagnosi</td>
+<td>il titolare la guarda quando finisce l’auto che ha sul ponte</td>
+<td>0,8 giorni</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>3. Diagnosi e preventivo</td>
+<td>prova, elenco ricambi, prezzo</td>
+<td>0,3 giorni</td>
+<td>0,2</td>
+</tr>
+<tr class="even">
+<td>4. Attesa ok del cliente</td>
+<td>in paese l’ok arriva in fretta (“fai tu”), ma qualcuno va cercato al
+lavoro</td>
+<td>0,4 giorni</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>5. Ordine ricambi</td>
+<td>il titolare ordina la sera, dopo la chiusura, quando l’ora limite
+delle 17 è passata</td>
+<td>1,0 giorni</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>6. Arrivo ricambi</td>
+<td>un solo giro al mattino; 1 pezzo su 5 non è nel magazzino del
+fornitore (+2 giorni), 1 su 10 è sbagliato (+2 giorni)</td>
+<td>1,2 giorni</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>7. Attesa ponte</td>
+<td>i 2 ponti sono spesso occupati da auto aperte che aspettano un
+pezzo</td>
+<td>0,6 giorni</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>8. Lavorazione e collaudo</td>
+<td></td>
+<td>0,5 giorni</td>
+<td>0,5</td>
+</tr>
+<tr class="odd">
+<td>9. Riconsegna</td>
+<td>il cliente abita vicino e passa in giornata</td>
+<td>0,1 giorni</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td><strong>Totale</strong></td>
+<td></td>
+<td><strong>5,0 giorni</strong></td>
+<td><strong>0,8 giorni</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>L’auto è lavorata meno di un giorno su cinque</strong>, e i
+giorni persi non nascono dai clienti (che in paese rispondono presto) nè
+dalla riconsegna: nascono dall’orario in cui si ordina e dall’avere
+<strong>un solo canale</strong> per i ricambi. Le fasi 5 e 6 da sole
+fanno 2,2 giorni.</p>
+<h3 id="quanto-costa-mancare-lora-limite">Quanto costa mancare l’ora
+limite</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Caso</th>
+<th>Quanto spesso</th>
+<th>Giorni in più</th>
+<th>Peso sulla media</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ordine fatto dopo le 17 (il pezzo parte un giorno dopo)</td>
+<td>7 ordini su 10</td>
+<td>1,0</td>
+<td>0,7 giorni</td>
+</tr>
+<tr class="even">
+<td>ordine rimandato in attesa di “fare un ordine unico”</td>
+<td>3 ordini su 10</td>
+<td>1,0</td>
+<td>0,3 giorni</td>
+</tr>
+<tr class="odd">
+<td><strong>Fase 5, ordine ricambi</strong></td>
+<td></td>
+<td></td>
+<td><strong>1,0 giorni</strong></td>
+</tr>
+<tr class="even">
+<td>consegna normale del mattino dopo</td>
+<td>sempre</td>
+<td>0,6</td>
+<td>0,6 giorni</td>
+</tr>
+<tr class="odd">
+<td>pezzo non disponibile dal fornitore</td>
+<td>1 su 5</td>
+<td>2,0</td>
+<td>0,4 giorni</td>
+</tr>
+<tr class="even">
+<td>pezzo sbagliato da rifare</td>
+<td>1 su 10</td>
+<td>2,0</td>
+<td>0,2 giorni</td>
+</tr>
+<tr class="odd">
+<td><strong>Fase 6, arrivo ricambi</strong></td>
+<td></td>
+<td></td>
+<td><strong>1,2 giorni</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Il fornitore non è lento: consegna sempre il mattino dopo. <strong>Un
+ordine fatto alle 16:50 invece che alle 19:00 vale un giorno intero di
+auto ferma.</strong></p>
+<h2 id="quanto-costa-tenere-le-auto-ferme">2. Quanto costa tenere le
+auto ferme</h2>
+<p>Regola semplice (legge di Little): auto presenti in officina = auto
+che entrano al giorno x giorni di permanenza.</p>
+<ul>
+<li>Oggi: 26 auto / 22 giorni = 1,2 auto al giorno x 5 giorni =
+<strong>circa 6 auto sempre presenti</strong>, per 2 ponti e un cortile
+da 5 posti.</li>
+<li>Obiettivo 2,5 giorni (paragrafo 4): 1,2 x 2,5 = <strong>circa 3
+auto</strong>. Il cortile torna libero e i ponti lavorano.</li>
+</ul>
+<p>In soldi, con numeri d’esempio:</p>
+<ul>
+<li><strong>L’auto di cortesia che non basta.</strong> Ne hai una sola,
+cioè 22 giorni-auto disponibili al mese. Se la chiede 1 cliente su 3
+(circa 9 al mese), oggi servono 9 x 5 = 45 giorni-auto: più di metà dei
+clienti resta a piedi, e in valle senza auto non si va al lavoro. Con
+2,5 giorni servono 9 x 2,5 = 22,5 giorni-auto: <strong>la tua unica auto
+basta</strong>.</li>
+<li><strong>Lavori che scendono in città.</strong> Chi ha fretta porta
+l’auto in un’officina del capoluogo. Se succede 3 volte al mese con
+lavori da 240 euro, sono <strong>720 euro di fatturato al mese</strong>,
+circa <strong>300 euro di margine</strong>, e un cliente che forse non
+torna.</li>
+<li><strong>Le sere del titolare.</strong> Mezz’ora ogni sera per
+ordinare a officina chiusa sono <strong>circa 11 ore al mese</strong>
+fuori orario, che oggi non portano nemmeno il vantaggio di arrivare
+prima dell’ora limite.</li>
+</ul>
+<h2 id="le-cause-principali">3. Le cause principali</h2>
+<ol type="1">
+<li><strong>Si ordina dopo l’ora limite.</strong> Il titolare è sotto le
+auto fino alla chiusura e ordina la sera, quando il giro del mattino
+dopo è già chiuso.</li>
+<li><strong>Un solo fornitore, un solo giro.</strong> Quando il pezzo
+manca nel suo magazzino non c’è un piano B: si aspetta il
+riassortimento.</li>
+<li><strong>Tutto passa dal titolare.</strong> Accettazione, diagnosi,
+telefono e ordini sono suoi: l’apprendista aspetta istruzioni e le
+diagnosi slittano.</li>
+<li><strong>Le auto che camminano restano in cortile.</strong> Molti
+clienti lasciano l’auto “quando hai tempo” anche se può circolare finché
+non arriva il pezzo, e la tengono ferma in officina per tutta
+l’attesa.</li>
+<li><strong>Nessun pezzo di consumo in casa</strong>: il fornitore è
+lontano, ma ogni filtro e ogni lampada fanno lo stesso viaggio di un
+pezzo raro.</li>
+</ol>
+<h2 id="raccomandazioni-in-ordine-di-priorità">4. Raccomandazioni, in
+ordine di priorità</h2>
+<p><strong>1. Ordine entro le 17, sempre, nel momento della
+diagnosi.</strong> La lista dei ricambi si manda al fornitore per
+messaggio subito dopo la diagnosi, con la foto del libretto (numero di
+telaio) allegata. Sveglia sul telefono alle 16:30: “ordini partiti?”. Se
+il titolare è sotto un’auto, detta la lista e l’apprendista la manda.
+Niente “ordine unico” di fine giornata. <em>Effetto atteso: fase 5 da
+1,0 a 0,2 giorni, -0,8.</em></p>
+<p><strong>2. L’apprendista fa accettazione e pre-controllo.</strong>
+Una scheda di 10 voci (luci, livelli, spessore pastiglie, gomme, lettura
+dei codici di errore, foto del difetto) compilata appena l’auto entra.
+Il titolare la legge in 5 minuti e sa già cosa ordinare. <em>Effetto:
+attesa diagnosi da 0,8 a 0,3 giorni, -0,5.</em></p>
+<p><strong>3. Conto deposito dal fornitore storico.</strong> Chiedi al
+fornitore di lasciare in officina, a sua spesa, i 30-40 pezzi di consumo
+che usi di più (filtri dei modelli frequenti in valle, pastiglie,
+lampade, spazzole, cinghie servizi): li paghi solo quando li monti e lui
+li reintegra con il giro del mattino. A te non costa magazzino, a lui
+garantisce che continui a ordinare da lui. Testo pronto:</p>
+<blockquote>
+<p>Buongiorno, sono l’Officina Nerrilume. Vorremmo continuare a lavorare
+con voi e ridurre i giorni di attesa delle auto. Vi proponiamo un conto
+deposito di circa 35 articoli di consumo, scelti dai nostri ordini degli
+ultimi 6 mesi, pagati a fine mese solo quelli usati e reintegrati con il
+vostro giro del mattino. Possiamo vederci per scegliere insieme la
+lista?</p>
+</blockquote>
+<p><em>Effetto: per i lavori coperti dal deposito l’auto si fa in
+giornata; in media -0,5 giorni.</em></p>
+<p><strong>4. Un piano B per i pezzi che mancano.</strong> Quando
+ordini, chiedi sempre “ce l’avete in magazzino?”. Se la risposta è no,
+il pezzo si compra al banco ricambi del capoluogo a 12 km e
+l’apprendista va a ritirarlo nel primo momento libero: circa 40 minuti e
+10 euro di carburante, meno di due giorni di ponte occupato.
+<em>Effetto: i 2 giorni di attesa dei pezzi mancanti diventano mezza
+giornata, -0,4.</em></p>
+<p><strong>5. L’auto che cammina aspetta a casa.</strong> Se dopo la
+diagnosi l’auto può circolare in sicurezza, si ordina il pezzo e il
+cliente se la riporta via; torna il mattino in cui il pezzo arriva e la
+riprende la sera. In officina resta solo l’auto che non può muoversi.
+<em>Effetto: meno auto in attesa nel cortile e sui ponti, -0,3 giorni di
+media.</em></p>
+<p>Con le azioni 1-5 la permanenza scende da 5 a circa <strong>2,5
+giorni</strong> (5,0 - 0,8 - 0,5 - 0,5 - 0,4 - 0,3 = 2,5) in due mesi.
+Le azioni 1, 2 e 5 si fanno da domani e non costano nulla; la 3 e la 4
+richiedono un accordo con i due fornitori.</p>
+<h2 id="il-primo-passo-da-fare-lunedì">5. Il primo passo da fare
+lunedì</h2>
+<p>Lunedì mattina punta la sveglia del telefono alle 16:30 per tutti i
+giorni lavorativi e attacca vicino al telefono dell’officina questo
+foglio. Per due settimane, a ogni ordine, scrivi una riga:</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Targa</th>
+<th>Diagnosi finita alle</th>
+<th>Ordine mandato alle</th>
+<th>Prima delle 17?</th>
+<th>Pezzo disponibile dal fornitore?</th>
+<th>Arrivato il</th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+<p>Dopo due settimane conta i “no” nella colonna “Prima delle 17?”:
+ognuno è un giorno di auto ferma che potevi risparmiare.</p>
+<p>Nello stesso lunedì chiama il fornitore storico e chiedi due cose:
+“Potete lasciarci un conto deposito dei pezzi di consumo?” e “Entro che
+ora posso ordinare per il giro di domani, e c’è modo di spostarla più
+tardi?”. Poi passa dal banco ricambi del capoluogo e apri un conto: ti
+servirà il giorno in cui un pezzo manca.</p>
+<hr />
+<p><em>Documento prodotto nella simulazione NodoZero. Numeri d’esempio,
+non dati reali.</em></p>
+
+<hr><p class="back">Materiale dell'esperimento raccontato nel libro <i>L'azienda che non esiste</i> di Alessandro Pezzali.</p></div></body></html>
