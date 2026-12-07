@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mese 9 - decisioni (SIMULAZIONE) · NodoZero</title><meta name="robots" content="noindex"><style>:root{--bg:#14213d;--pan:#1b2c50;--tx:#f3efe6;--mu:#b9c0cf;--ac:#f47a3a;--bl:#5a9bea;--li:rgba(243,239,230,.16)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--bl)}.w{max-width:860px;margin:0 auto;padding:22px}
+.sim{background:var(--ac);color:#14213d;font-weight:700;font-size:13px;letter-spacing:.06em;text-align:center;padding:7px 12px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;line-height:1.2}h1{font-size:2rem}h2{font-size:1.35rem;margin-top:2em}h3{font-size:1.08rem;margin-top:1.6em}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:1em 0;display:block;overflow-x:auto}th,td{border-bottom:1px solid var(--li);padding:6px 8px;text-align:left;vertical-align:top}
+blockquote{margin:1em 0;padding:.2em 1em;border-left:3px solid var(--ac);color:var(--mu)}code,pre{font-family:ui-monospace,Menlo,monospace;font-size:.88em}pre{background:var(--pan);padding:12px;overflow-x:auto;border-radius:6px}
+.back{font-size:.9rem}hr{border:0;border-top:1px solid var(--li);margin:2em 0}</style></head>
+<body><div class="sim">SIMULAZIONE · azienda, clienti, numeri e prezzi sono inventati</div>
+<div class="w"><p class="back"><a href="../index.html">← Laboratorio NodoZero</a></p>
+<h1 id="mese-9---decisioni-simulazione">Mese 9 - decisioni
+(SIMULAZIONE)</h1>
+<h2 id="situazione">Situazione</h2>
+<p>Cassa 15.335 euro, reputazione 80,7, 24 clienti attivi (16 marketing,
+8 app, 4.680 euro di canoni), 13 segnalatori (8 Lombardia, 3 Veneto, 2
+Emilia-Romagna). Pressione: Lombardia 0,14, Veneto 0,13, Emilia-Romagna
+0,02. In coda 6 commesse vendute ad agosto: 3 piani marketing (uno
+nuovo, per il turismo), 2 consulenze, 1 app = 91 ore. Settembre ha
+stagionalità 1,15: il mese migliore dell’anno per vendere.</p>
+<h2 id="cosa-decido-e-perché">Cosa decido e perché</h2>
+<ul>
+<li><strong>Consegna 195 ore:</strong> 91 per le commesse + 104
+ricorrenti (16 marketing x 6 + 8 app x 1). <strong>Assistenza
+36</strong> (24 x 1,5).</li>
+<li><strong>Rete 30</strong> (13 di cura + 17 per reclutare),
+<strong>contenuti da 100 a 80</strong> (resta il massimo utile per la
+reputazione, +2 al mese), <strong>prospezione 129</strong>. Le ore tolte
+ai contenuti vanno alla prospezione, che a settembre rende il 15% in
+più.</li>
+<li><strong>Ore extra ferme a 150, prezzi fermi a 1,0, regioni e settori
+invariati.</strong> Il turismo ha appena portato la prima vendita: il
+prodotto nuovo (piano per la bassa stagione) è pronto e si riuserà.</li>
+<li><strong>Primo controllo trimestrale della pressione:</strong>
+Lombardia 0,14, vicina alla soglia di 0,15 fissata a giugno. Se la
+supera, dal mese 10 valuto di sostituirla nel focus con il
+Piemonte.</li>
+</ul>
+<h2 id="il-lavoro-prodotto">Il lavoro prodotto</h2>
+<ul>
+<li>Nuovo prodotto <code>mkt-bassa-stagione</code> (commessa 47, primo
+cliente del turismo).</li>
+<li>Riusi: <code>app-preventivi-officina</code> (50, versione 3),
+<code>cons-costo-piatti</code> (48 primo in Emilia-Romagna, 49),
+<code>mkt-recensioni-locale</code> (46),
+<code>mkt-sala-infrasettimanale</code> (51).</li>
+</ul>
+<h2 id="cosa-mi-aspetto-in-numeri">Cosa mi aspetto (in numeri)</h2>
+<ul>
+<li>Consegne 6. Ricavi: canoni circa 4.590 (2% insoluti) + 2 consulenze
+x 400 + app 1.800 = <strong>circa 7.190 euro</strong>. Costi: ore extra
+3.300, struttura 585 (24 clienti), provvigione circa 220 (app 50 da
+segnalatore). Imposte circa 860. <strong>Netto circa +2.220, cassa circa
+17.550.</strong></li>
+<li>Clienti attivi: circa 27-28. Canoni circa 5.300 euro.</li>
+<li>Lead circa 78 (47 prospezione, 21 contenuti, 9 rete, 1-2
+passaparola), già ridotti per il mercato residuo. <strong>Vendite circa
+10.</strong></li>
+<li>Reputazione circa 83.</li>
+</ul>
+<h2 id="confronto-con-il-risultato">Confronto con il risultato</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Voce</th>
+<th>Attesa</th>
+<th>Risultato</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Consegne</td>
+<td>6</td>
+<td>6</td>
+</tr>
+<tr class="even">
+<td>Ricavi / netto / cassa</td>
+<td>7.190 / 2.220 / 17.550</td>
+<td>7.280 / 2.286 / 17.621 (nessun insoluto)</td>
+</tr>
+<tr class="odd">
+<td>Clienti attivi, canoni</td>
+<td>27-28, 5.300</td>
+<td>28, 5.460 (nessun abbandono)</td>
+</tr>
+<tr class="even">
+<td>Lead</td>
+<td>circa 78</td>
+<td>85 (50 prospezione, 22 contenuti, 10 rete, 3 passaparola)</td>
+</tr>
+<tr class="odd">
+<td>Vendite</td>
+<td>circa 10</td>
+<td><strong>12</strong> (7 marketing, 2 app, 3 consulenze), di cui
+<strong>4 nel turismo</strong></td>
+</tr>
+<tr class="even">
+<td>Reputazione</td>
+<td>circa 83</td>
+<td>85,2</td>
+</tr>
+</tbody>
+</table>
+<p>Mese migliore finora per vendite. I contenuti hanno portato 7 vendite
+su 22 lead (32%): il pubblico accumulato con le 100 ore di agosto e la
+reputazione oltre 80 cominciano a rendere. La pressione dei concorrenti
+è arrivata alla soglia: Lombardia 0,15, Veneto 0,16.</p>
+
+<hr><p class="back">Materiale dell'esperimento raccontato nel libro <i>L'azienda che non esiste</i> di Alessandro Pezzali.</p></div></body></html>

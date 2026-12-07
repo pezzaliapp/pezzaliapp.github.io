@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>note di prodotto app-prenotazioni-tavoli · NodoZero</title><meta name="robots" content="noindex"><style>:root{--bg:#14213d;--pan:#1b2c50;--tx:#f3efe6;--mu:#b9c0cf;--ac:#f47a3a;--bl:#5a9bea;--li:rgba(243,239,230,.16)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--bl)}.w{max-width:860px;margin:0 auto;padding:22px}
+.sim{background:var(--ac);color:#14213d;font-weight:700;font-size:13px;letter-spacing:.06em;text-align:center;padding:7px 12px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;line-height:1.2}h1{font-size:2rem}h2{font-size:1.35rem;margin-top:2em}h3{font-size:1.08rem;margin-top:1.6em}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:1em 0;display:block;overflow-x:auto}th,td{border-bottom:1px solid var(--li);padding:6px 8px;text-align:left;vertical-align:top}
+blockquote{margin:1em 0;padding:.2em 1em;border-left:3px solid var(--ac);color:var(--mu)}code,pre{font-family:ui-monospace,Menlo,monospace;font-size:.88em}pre{background:var(--pan);padding:12px;overflow-x:auto;border-radius:6px}
+.back{font-size:.9rem}hr{border:0;border-top:1px solid var(--li);margin:2em 0}</style></head>
+<body><div class="sim">SIMULAZIONE · azienda, clienti, numeri e prezzi sono inventati</div>
+<div class="w"><p class="back"><a href="../../index.html">← Laboratorio NodoZero</a></p>
+<h1
+id="simulazione---note-di-prodotto-app-prenotazioni-tavoli">SIMULAZIONE
+- note di prodotto app-prenotazioni-tavoli</h1>
+<p>NodoZero è un’azienda fittizia; clienti, nomi e numeri di telefono
+nei dati d’esempio sono inventati.</p>
+<h2 id="versione-1">Versione 1</h2>
+<h3 id="cosa-fa-lapp">Cosa fa l’app</h3>
+<p>App in un solo file (<code>index.html</code>) per il personale di
+sala: registra una prenotazione al telefono in pochi tocchi e non ne
+perde nessuna. Funziona offline, aperta dal browser del telefono.</p>
+<ul>
+<li><strong>Sala configurabile</strong> (pulsante “Sala”): tavoli con
+numero, posti e zona; orari della serata (prima e ultima prenotazione,
+intervallo in minuti); durata media del tavolo; telefono del
+locale.</li>
+<li><strong>Nuova prenotazione</strong>: nome, telefono, persone
+(pulsanti +/- e scelte rapide), giorno, ora, note con scelte rapide
+(seggiolone, celiaco, allergia…). Gli orari senza tavolo libero sono
+barrati. L’app propone il tavolo libero più piccolo che basta,
+controllando che non si sovrapponga ad altre prenotazioni
+nell’intervallo [ora, ora + durata). Se non c’è posto lo dice e propone
+i 3 orari liberi più vicini, oppure la lista d’attesa. Tavolo scelto a
+mano possibile (con avviso se piccolo). Avviso se lo stesso numero ha
+già prenotato quel giorno.</li>
+<li><strong>Serata</strong>: prenotazioni ordinate per ora, stato
+(confermata, arrivata, non presentata, cancellata), prenotazioni e
+coperti previsti, picco di persone sedute rispetto ai posti, arrivati e
+no-show; mappa dei tavoli a un orario scelto (libero / prenotato / al
+tavolo, “libero fino alle…”), tocco su un tavolo libero per prenotarlo;
+ricerca per nome o telefono su tutte le date; avviso di sovrapposizioni
+e prenotazioni senza tavolo, con “Assegna tavolo”.</li>
+<li><strong>Lista d’attesa</strong> per serata: per ognuno mostra se si
+è liberato un tavolo all’ora chiesta o gli orari liberi più vicini, con
+pulsante “Assegna Tn alle hh:mm”.</li>
+<li><strong>Telefonata persa</strong>: pulsante sempre visibile in alto
+per annotare un numero in pochi secondi; elenco “Richiami” con Chiama
+(link <code>tel:</code>), Prenota (apre il modulo già compilato e chiude
+il richiamo), Fatto, Riapri.</li>
+<li><strong>Messaggio di conferma</strong> pronto da copiare (nome del
+locale, giorno, ora, persone, tavolo, note, telefono per disdette) e
+link per chiamare o aprire l’SMS già scritto.</li>
+<li><strong>Riepilogo</strong>: prenotazioni, coperti, no-show e
+cancellate giorno per giorno dagli ultimi 7 ai prossimi 7 giorni; tasso
+di no-show; telefonate perse annotate, richiamate e diventate
+prenotazione.</li>
+<li><strong>Dati</strong>: salvataggio automatico in localStorage (solo
+la chiave <code>CONFIG.chiaveArchivio</code>), esporta e importa backup
+JSON, ripristino dei dati d’esempio.</li>
+</ul>
+<h3 id="struttura-per-il-riuso">Struttura per il riuso</h3>
+<p>Il blocco <code>/*CONFIG-INIZIO*/ ... /*CONFIG-FINE*/</code> contiene
+in JSON puro nome del locale, luogo, telefono, chiave di archivio, sala,
+orari, durata, note rapide, firma del messaggio e dati d’esempio (con
+<code>giorno</code> relativo a oggi: 0 = oggi, 1 = domani, -1 = ieri,
+convertito in data vera al primo avvio). La copia per un cliente si
+genera con:</p>
+<pre><code>python3 prodotti/strumenti/personalizza.py app-prenotazioni-tavoli &lt;id_commessa&gt;</code></pre>
+<h3 id="commessa-2---osteria-rivlumora-lombardia-ristorazione">Commessa
+2 - Osteria Rivlumora (Lombardia, ristorazione)</h3>
+<p>Problema: 33 telefonate a sera per prenotare, una parte persa durante
+il servizio. Richiesta: un sistema semplice e senza commissioni. File
+consegnato: <code>commessa-2.html</code> (configurazione in
+<code>clienti/2.json</code>).</p>
+<p>Personalizzato: - nome del locale, luogo, telefono, archivio separato
+<code>nz-prenotazioni-2</code>; - sala di 15 tavoli e 56 posti: 5 da 2 e
+3 da 4 in “Sala camino”, 4 da 4 e 3 da 6 in “Sala volte”; - orari
+19:00-22:00 ogni 30 minuti, durata del tavolo 120 minuti (due turni:
+19-20 e 21-22); - serata di oggi già piena: 25 prenotazioni, 90 coperti,
+picco di 54 persone su 56 posti alle 21:00; la lista d’attesa (3
+richieste a 20:00-20:30) mostra che l’app trova gli unici orari ancora
+liberi; - 3 telefonate perse da richiamare (più 2 già gestite ieri),
+così si vede il flusso che oggi si perde; - storico degli ultimi 7
+giorni con arrivati, no-show e cancellate, prossimi giorni già in parte
+prenotati; - note rapide da osteria (celiaco, vegetariani, cane, tavolo
+tranquillo…) e firma del messaggio che chiede di avvisare in caso di
+disdetta, per liberare il tavolo a chi è in attesa.</p>
+<h3 id="controlli-fatti">Controlli fatti</h3>
+<ul>
+<li><code>personalizza.py --controlla</code> su <code>index.html</code>
+e generazione di <code>commessa-2.html</code>: OK (sintassi con
+node).</li>
+<li>Test in node della logica (sovrapposizioni ai bordi dell’intervallo,
+scelta del tavolo più piccolo, no-show e cancellate che liberano il
+tavolo, orari alternativi, picco ricalcolato minuto per minuto, conteggi
+del riepilogo, date a cavallo di mese/anno e ora legale, pulizia di
+backup sporchi) e prova di tutte le viste con un DOM finto (salvataggio,
+lista d’attesa, richiami, impostazioni, ricarica dall’archivio): tutti
+superati sui dati di esempio e su quelli della commessa 2.</li>
+</ul>
+<h3 id="limiti-noti">Limiti noti</h3>
+<ul>
+<li>I dati restano solo sul telefono (o computer) dove si usa l’app:
+niente sincronizzazione tra più dispositivi. Se si cancella la
+cronologia del browser si perdono: serve esportare un backup ogni
+tanto.</li>
+<li>Nessun invio automatico di SMS, WhatsApp o email: il messaggio si
+copia o si apre nell’app SMS e lo invia la persona.</li>
+<li>Niente prenotazione online da parte dei clienti: l’app è per chi
+risponde al telefono.</li>
+<li>Tavoli uniti non gestiti in automatico: per gruppi più grandi del
+tavolo maggiore si sceglie un tavolo a mano (con avviso) e si ricorda di
+unirlo.</li>
+<li>Durata unica per tutti i tavoli; serate che passano la mezzanotte
+non gestite.</li>
+<li>Non è stata provata su un telefono vero: solo controlli di sintassi
+e test della logica in node.</li>
+</ul>
+<h2 id="versione-2-mese-7">Versione 2 (mese 7)</h2>
+<h3 id="cosa-è-cambiato-nel-prodotto-base">Cosa è cambiato nel prodotto
+base</h3>
+<p>Due aggiunte pensate per chi risponde al telefono durante il servizio
+e non ha tempo di fare conti a mente. Entrambe usano chiavi facoltative
+di CONFIG: senza quelle chiavi l’app si comporta come la versione 1
+(<code>clienti/2.json</code> resta valido senza modifiche).</p>
+<ul>
+<li><strong>Tavoli unibili per le tavolate</strong> (chiave facoltativa
+<code>unioni</code>, es. <code>[["5","6"],["12","13"]]</code>, per
+numero di tavolo; predefinito: nessuna). Se nessun tavolo singolo basta,
+l’app propone la coppia unibile libera più piccola che basta (es.
+“T12+13 · 10 posti · Tavolata: unire T12 e T13 prima dell’arrivo”). La
+prenotazione occupa i due tavoli (<code>tavolo</code> +
+<code>unito</code>): nessuno dei due può essere preso da un’altra
+prenotazione nell’intervallo [ora, ora + durata), e un tavolo occupato
+blocca tutte le coppie che lo contengono. Il singolo vince sempre se
+basta. Le coppie compaiono anche nella scelta a mano, negli orari
+alternativi, nella lista d’attesa, nella mappa (“unito a T13”), negli
+avvisi di sovrapposizione e nel messaggio di conferma (“tavoli 12 e 13
+uniti per voi”). Le coppie si cambiano da “Sala” scrivendo
+<code>5+6, 7+8</code>. Le coppie sbagliate vengono rifiutate con un
+messaggio. Se si toglie un tavolo, spariscono anche le sue coppie.</li>
+<li><strong>Zona chiudibile per una data</strong> (chiave facoltativa
+<code>zoneChiudibili</code>, es. <code>["Dehors"]</code>; predefinito:
+nessuna). Nella vista Serata compare “Dehors: aperto · Chiudi
+(maltempo)”. Quando si chiude, i tavoli di quella zona escono da tutte
+le proposte per quella data e l’app sposta subito le prenotazioni sui
+tavoli aperti (prima i gruppi più grandi, anche su tavoli uniti). Chi
+non trova posto resta segnato “DA SPOSTARE” sulla mappa e nella scheda,
+e il messaggio finale ne elenca nome e ora da richiamare. “Riapri”
+toglie la chiusura e lascia dove sono le prenotazioni già spostate.
+Esempi facoltativi: <code>esempio.chiusure</code> (<code>giorno</code>
+relativo, <code>zona</code>).</li>
+<li>Archivio: <code>versione: 2</code>, nuovi campi <code>unioni</code>,
+<code>chiusure</code> e <code>unito</code> nelle prenotazioni. Un
+archivio della versione 1 si legge senza perdite: le coppie vengono
+prese da CONFIG. Il “+” è riservato agli id dei tavoli uniti: un vecchio
+tavolo con “+” nell’id interno viene rinominato e le sue prenotazioni lo
+seguono.</li>
+<li>Copia della commessa 2 rigenerata: stato iniziale, viste
+Serata/Nuova/Attesa/Richiami/Riepilogo e scelte automatiche identiche
+alla versione 1 (confronto automatico). Cambia solo la vista “Sala”, con
+il nuovo campo “Tavoli unibili”, vuoto.</li>
+</ul>
+<h3
+id="commessa-39---trattoria-fonvopiano-lombardia-ristorazione">Commessa
+39 - Trattoria Fonvopiano (Lombardia, ristorazione)</h3>
+<p>Problema: 36 telefonate a sera per prenotare, una parte persa durante
+il servizio. Richiesta: un sistema di prenotazione semplice, senza
+commissioni. File consegnato: <code>commessa-39.html</code>
+(configurazione in <code>clienti/39.json</code>, archivio separato
+<code>nz-prenotazioni-39</code>).</p>
+<p>Personalizzato: - sala diversa dalla commessa 2: 17 tavoli e 58
+posti. “Sala” con 13 tavoli e 46 posti (T1-T4 da 2, T5-T12 da 4, T13 da
+6) e “Dehors” (veranda coperta e riscaldata) con 4 tavoli e 12 posti
+(T21-T22 da 2, T23-T24 da 4); - 6 coppie unibili per le tavolate: 5+6,
+7+8, 9+10, 11+12 (8 posti), 12+13 (10 posti), 23+24 (8 posti nel
+dehors); - dehors chiudibile per maltempo; - orari 19:00-21:30 ogni 15
+minuti, durata media del tavolo 105 minuti (cucina da trattoria, due
+turni: 19:00-20:00 e 20:45-21:30); - serata di oggi piena, coerente con
+36 telefonate (le altre sono spostamenti, disdette, informazioni e le
+chiamate perse): 28 prenotazioni, 98 coperti, picco di 53 persone su 58
+posti alle 21:00. Ci sono due tavolate: 8 persone alle 19:00 su T7+8 e
+10 persone alle 21:00 su T12+13. In lista d’attesa ci sono 3 richieste:
+2 e 4 persone, per cui l’app trova orari liberi, e un gruppo da 9 che
+stasera non entra; - domani il dehors risulta già chiuso per maltempo: 3
+prenotazioni prese giorni fa sono “da spostare” e il pulsante “Sposta
+sui tavoli aperti” le sistema tutte in sala. Se si prova a chiudere il
+dehors stasera, 5 prenotazioni non trovano posto in sala e l’app le
+elenca da richiamare; - richiami: 5 telefonate perse da richiamare (4 di
+stasera, 1 dimenticata 6 giorni fa) e 7 già gestite, di cui 4 diventate
+prenotazione. Il riepilogo mostra quante chiamate perse si recuperano; -
+storico di 7 giorni con arrivati, no-show e cancellate; prossimi 6
+giorni già in parte prenotati, con il fine settimana quasi pieno; - note
+rapide da trattoria (“Dehors se aperto”, “Tavolata”, celiaco, cane…) e
+firma del messaggio che chiede di avvisare per liberare il tavolo a chi
+è in lista d’attesa.</p>
+<p>Nota sui dati d’esempio: le due prenotazioni da 4 delle 19:30 e delle
+20:00 sono fissate nel dehors. Con l’assegnazione automatica in ordine
+di orario, infatti, andrebbero su T12 e la tavolata da 10 delle 21:00
+resterebbe senza posto. È un caso reale da ricordare al cliente: per le
+tavolate serali conviene prenotare presto, oppure scegliere a mano il
+tavolo dei gruppi del primo turno.</p>
+<h3 id="controlli-fatti-versione-2">Controlli fatti (versione 2)</h3>
+<ul>
+<li><code>personalizza.py --controlla</code> su <code>index.html</code>,
+<code>commessa-2.html</code> e <code>commessa-39.html</code>: OK.</li>
+<li>Test della versione 1 rieseguiti: superati su base, commessa 2 e
+commessa 39. Per la 39 il controllo “posti sufficienti” conta anche il
+tavolo unito.</li>
+<li>Confronto automatico tra versione 1 e versione 2 sulla commessa 2 e
+sulla base: 188 e 212 confronti identici.</li>
+<li>Nuovi test, 641 verifiche sulla commessa 39:
+<ul>
+<li>coppie unibili: il singolo vince se basta, si sceglie la coppia più
+piccola, una coppia con un tavolo occupato non viene proposta, bordi
+dell’intervallo, no-show che liberano entrambi i tavoli, modifica che
+mantiene la coppia;</li>
+<li>sovrapposizioni tra una tavolata e un tavolo singolo, nessuna
+sovrapposizione in tutti i giorni d’esempio;</li>
+<li>zona chiusa: nessuna proposta nella zona chiusa per ogni orario e
+gruppo, spostamento senza sovrapposizioni, chi resta senza posto resta
+segnalato;</li>
+<li>lettura delle coppie scritte a mano, pulizia degli archivi sporchi o
+della versione 1;</li>
+<li>pulsanti Chiudi, Sposta e Riapri, salvataggio della sala e ricarica
+dall’archivio, con un DOM finto.</li>
+</ul></li>
+</ul>
+<h3 id="limiti-noti-versione-2">Limiti noti (versione 2)</h3>
+<ul>
+<li>Solo coppie di due tavoli. Una tavolata su tre tavoli si gestisce
+ancora scegliendo un tavolo a mano.</li>
+<li>La zona chiudibile si riconosce dal nome: se in “Sala” si rinomina
+la zona “Dehors”, il pulsante sparisce finché non si aggiorna
+<code>zoneChiudibili</code>.</li>
+<li>Le prenotazioni senza posto dopo la chiusura del dehors non vengono
+avvisate in automatico: l’app le elenca, poi bisogna chiamare i
+clienti.</li>
+<li>Restano validi i limiti della versione 1 (un solo dispositivo,
+nessun invio automatico, non provata su un telefono vero).</li>
+</ul>
+<h2 id="versione-3-mese-10">Versione 3 (mese 10)</h2>
+<h3 id="cosa-è-cambiato-nel-prodotto-base-1">Cosa è cambiato nel
+prodotto base</h3>
+<p>Una aggiunta pensata per le pizzerie, dove buona parte delle
+telefonate della sera non è per un tavolo ma per pizze da ritirare, e il
+collo di bottiglia è il forno.</p>
+<ul>
+<li><strong>Asporto con ora di ritiro e pizze per fascia del
+forno</strong> (chiave facoltativa <code>asporto</code>, es.
+<code>{"inizio": "18:30", "fine": "22:00", "passo": 15, "pizzePerFascia": 10, "noteRapide": [...], "messaggioFirma": "..."}</code>;
+predefinito: nessuna, e l’app resta identica alla versione 2).
+<ul>
+<li>Nel modulo “Nuova” compare la scelta “Tavolo in sala / Asporto”.
+L’ordine d’asporto ha nome, telefono, numero di pizze, giorno, ora di
+ritiro e note. Ogni orario di ritiro mostra le pizze già ordinate in
+quella fascia rispetto al massimo (es. “19:30 · 10/10”); gli orari dove
+l’ordine non ci sta sono barrati e l’app propone i 3 ritiri più vicini
+con posto nel forno (a pari distanza prima il più tardi, mai orari già
+passati). Si può salvare oltre il limite solo confermando: la scheda
+resta segnata “Forno oltre il limite”.</li>
+<li>Nuova vista “Asporto” (sesto pulsante in basso, con il numero di
+ordini da preparare oggi): fascia per fascia una barra con le pizze e i
+nomi (tocco su una fascia = nuovo ordine a quell’ora), poi le schede con
+Ritirato, Non ritirato, Modifica, Messaggio, Chiama, Annulla ordine,
+Ripristina. Nella vista Serata un riquadro riassume ordini, pizze e
+fascia più carica.</li>
+<li>Contano per il forno tutti gli ordini tranne gli annullati (anche le
+pizze non ritirate sono state sfornate). Un ritiro fuori griglia (es.
+20:20) va nella fascia che lo contiene (20:15); le fasce partono da
+“inizio”.</li>
+<li>Messaggio di conferma d’asporto pronto da copiare o da aprire come
+SMS, con firma propria (<code>asporto.messaggioFirma</code>).</li>
+<li>Un richiamo può diventare un ordine d’asporto (esito “asporto”); il
+Riepilogo conta richiami diventati prenotazione o asporto, aggiunge
+ordini, pizze e non ritirati degli ultimi 7 giorni e la colonna “Pizze
+asp.”.</li>
+<li>In “Sala” si cambiano primo e ultimo ritiro, durata della fascia
+(5-60 min) e pizze per fascia (1-200).</li>
+</ul></li>
+<li>Archivio: <code>versione: 3</code>, nuova lista <code>ordini</code>,
+nuove impostazioni <code>impostazioni.asporto</code> (solo se c’è
+<code>CONFIG.asporto</code>). Un archivio della versione 1 o 2 si legge
+senza perdite: nessun ordine, impostazioni da CONFIG.</li>
+<li>Copie 2 e 39 rigenerate: senza <code>asporto</code> in CONFIG stato,
+viste e azioni sono identiche alla versione 2 (confronto
+automatico).</li>
+</ul>
+<h3
+id="commessa-61---pizzeria-casbrapiano-lombardia-ristorazione">Commessa
+61 - Pizzeria Casbrapiano (Lombardia, ristorazione)</h3>
+<p>Problema: 26 telefonate a sera per prenotare, una parte persa durante
+il servizio. Richiesta: un sistema di prenotazione tavoli semplice,
+senza commissioni. È la prima pizzeria per questa app. File consegnato:
+<code>commessa-61.html</code> (configurazione in
+<code>clienti/61.json</code>, archivio separato
+<code>nz-prenotazioni-61</code>).</p>
+<p>Personalizzato: - sala da pizzeria di 16 tavoli e 60 posti: “Sala”
+con T1-T4 da 2, T5-T10 da 4, T11-T12 da 6 (44 posti) e “Saletta” con
+T21-T24 da 4 (16 posti); coppie unibili 7+8, 9+10, 21+22, 23+24 (8
+posti) e 11+12 (12 posti); - rotazione più veloce di un’osteria: durata
+del tavolo 90 minuti, orari 19:00-21:30 ogni 15 minuti, doppio turno
+alle 19:30 e alle 21:15 (chi prenota alle 19:30 lascia il tavolo alle
+21:00, c’è un quarto d’ora per riapparecchiare); - serata di oggi: 27
+prenotazioni e 99 coperti. Primo turno pieno: 16 prenotazioni su tutti i
+16 tavoli, 54 coperti (picco 54/60 alle 19:45). Secondo turno: 11
+prenotazioni e 45 coperti, con la tavolata da 10 su T11+12 e un gruppo
+da 6 su T9+10 alle 21:15; - lista d’attesa che mostra il caso tipico
+della pizzeria: 4 persone e 2 persone alle 19:30 trovano il primo turno
+pieno e l’app propone il secondo (21:15 o 21:30; 21:00, 21:15 o 21:30);
+un gruppo da 8 alle 21:15 non entra; - asporto attivo: ritiri
+18:30-22:00, fasce di 15 minuti, massimo 10 pizze d’asporto per fascia.
+Stasera 10 ordini e 36 pizze; alle 19:30, in pieno primo turno, il forno
+è già a 10/10: chi chiede 3 pizze per le 19:30 si sente proporre 19:15,
+20:00 o 19:00; - richiami: 4 telefonate perse da richiamare (3 di
+stasera, una dimenticata 6 giorni fa) e 6 già gestite (2 diventate
+prenotazione, 2 asporto); - storico di 7 giorni con arrivati, no-show,
+cancellate e ordini ritirati, non ritirati e annullati; prossimi 6
+giorni in parte prenotati, con ordini d’asporto già presi per domani,
+dopodomani e fra 5 giorni; - note rapide da pizzeria (passeggino,
+celiaco, lattosio, “secondo turno ok”…) e per l’asporto (senza glutine,
+tagliata a spicchi, ben cotta, bibite, paga con carta); firma del
+messaggio che ricorda i due turni.</p>
+<p>Nota sui numeri: l’esempio rappresenta l’ordine di grandezza di una
+sera da 26 telefonate (tavoli per stasera e per i giorni dopo, ordini
+d’asporto, chiamate perse), non una sera ricostruita chiamata per
+chiamata.</p>
+<h3 id="controlli-fatti-versione-3">Controlli fatti (versione 3)</h3>
+<ul>
+<li><code>personalizza.py --controlla</code> su <code>index.html</code>;
+generazione di <code>commessa-2.html</code>,
+<code>commessa-39.html</code>, <code>commessa-61.html</code>: OK.</li>
+<li>Test della versione 1 e della versione 2 rieseguiti su base, 2, 39 e
+61: tutti superati (61: 486 verifiche v2, nessuna sovrapposizione,
+tavoli sufficienti, unioni solo se un tavolo non basta).</li>
+<li>Confronto automatico versione 2 / versione 3 su base, 2 e 39: 274,
+244 e 364 confronti identici (stato iniziale, tutte le viste per 4
+giorni, nuova prenotazione, stati, messaggio, richiamo, sala salvata,
+scelte automatiche).</li>
+<li>Nuovi test dell’asporto, 370 verifiche sulla 61 (36 sulle copie
+senza asporto, dove la funzione resta spenta): fasce e bordi del limite,
+ordini annullati che liberano il forno, ordine in modifica che non conta
+se stesso, alternative (ordine, orari passati, mai la stessa fascia,
+ordine più grande di una fascia), carico per fascia ricalcolato a parte
+per ogni orario e da 1 a 12 pizze, statistiche, pulizia di archivi
+sporchi e della versione 2, e con un DOM finto: pulsante e vista
+Asporto, modulo dalla fascia piena, conferma oltre il limite, passaggio
+tavolo/asporto da un richiamo, doppio ordine dallo stesso numero,
+modifica, stati, messaggio, riepilogo, impostazioni in “Sala” (valori
+sbagliati rifiutati), ricarica dall’archivio.</li>
+</ul>
+<h3 id="limiti-noti-versione-3">Limiti noti (versione 3)</h3>
+<ul>
+<li>Il limite del forno conta solo le pizze d’asporto: è la parte di
+forno che il locale riserva all’asporto, non tiene conto delle pizze dei
+tavoli (che dipendono da quando la sala ordina).</li>
+<li>Niente menu, prezzi o totale dell’ordine: i gusti si scrivono nelle
+note.</li>
+<li>La ricerca della vista Serata trova solo le prenotazioni dei tavoli,
+non gli ordini d’asporto.</li>
+<li>I turni non sono un oggetto a parte: si ottengono con orari e durata
+(es. 90 minuti, prenotazioni alle 19:30 e 21:15).</li>
+<li>Restano validi i limiti delle versioni precedenti (un solo
+dispositivo, nessun invio automatico, non provata su un telefono
+vero).</li>
+</ul>
+
+<hr><p class="back">Materiale dell'esperimento raccontato nel libro <i>L'azienda che non esiste</i> di Alessandro Pezzali.</p></div></body></html>

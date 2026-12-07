@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Relazione di consulenza: quanto guadagni su ogni pizza · NodoZero</title><meta name="robots" content="noindex"><style>:root{--bg:#14213d;--pan:#1b2c50;--tx:#f3efe6;--mu:#b9c0cf;--ac:#f47a3a;--bl:#5a9bea;--li:rgba(243,239,230,.16)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--bl)}.w{max-width:860px;margin:0 auto;padding:22px}
+.sim{background:var(--ac);color:#14213d;font-weight:700;font-size:13px;letter-spacing:.06em;text-align:center;padding:7px 12px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;line-height:1.2}h1{font-size:2rem}h2{font-size:1.35rem;margin-top:2em}h3{font-size:1.08rem;margin-top:1.6em}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:1em 0;display:block;overflow-x:auto}th,td{border-bottom:1px solid var(--li);padding:6px 8px;text-align:left;vertical-align:top}
+blockquote{margin:1em 0;padding:.2em 1em;border-left:3px solid var(--ac);color:var(--mu)}code,pre{font-family:ui-monospace,Menlo,monospace;font-size:.88em}pre{background:var(--pan);padding:12px;overflow-x:auto;border-radius:6px}
+.back{font-size:.9rem}hr{border:0;border-top:1px solid var(--li);margin:2em 0}</style></head>
+<body><div class="sim">SIMULAZIONE · azienda, clienti, numeri e prezzi sono inventati</div>
+<div class="w"><p class="back"><a href="../../index.html">← Laboratorio NodoZero</a></p>
+<h1
+id="simulazione---relazione-di-consulenza-quanto-guadagni-su-ogni-pizza">SIMULAZIONE
+- Relazione di consulenza: quanto guadagni su ogni pizza</h1>
+<p><strong>Cliente:</strong> Pizzeria Beldalume (Lombardia) - commessa
+49. Nome e dati inventati. <strong>Problema:</strong> il costo delle
+materie prime è salito del 13% e i prezzi sono fermi; non sai quanto
+guadagni su ogni piatto. <strong>Domanda a cui rispondiamo:</strong> in
+una pizzeria contemporanea che punta tutto sull’impasto a lunga
+lievitazione e sulle farciture messe dopo la cottura, dove sta davvero
+il costo e cosa cambiare senza toccare la Margherita e l’impasto.</p>
+<blockquote>
+<p>Nota di metodo: i numeri sono un esempio costruito su una pizzeria
+tipo da sala (solo 10% d’asporto), impasto a 72 ore con farina tipo 1
+macinata a pietra, panetti da circa 260 g, impasto ai cereali a 1,50
+euro in più, pizze con burrata, crudo 24 mesi e mortadella messi dopo il
+forno, birre artigianali alla spina; circa 1.850 pizze e 1.950 coperti
+al mese. Ricette, grammature, prezzi d’acquisto e porzioni vendute sono
+d’esempio: vanno sostituiti con i tuoi seguendo il foglio di calcolo in
+fondo. Rispetto alle pizzerie che abbiamo seguito finora, qui l’impasto
+non è un costo fisso: lo calcoliamo come una ricetta (il panetto), con
+dentro i panetti buttati. Tutti i conti sono fatti con il nostro modello
+di calcolo per ricette (lo stesso delle trattorie: una pizza è panetto +
+base + farcitura) e ricontrollati riga per riga con un controllo
+separato.</p>
+</blockquote>
+<hr />
+<h2 id="cosa-abbiamo-analizzato">1. Cosa abbiamo analizzato</h2>
+<ul>
+<li><strong>Prezzo netto</strong> = prezzo in menu / 1,10 (IVA 10%,
+anche sulla birra).</li>
+<li><strong>Costo pizza</strong> = panetto + base (pomodoro o olio, con
+la quota di cartone: 1 pizza su 10 va via) + farcitura, ingrediente per
+ingrediente: grammi x prezzo al kg / resa.</li>
+<li><strong>Il panetto</strong>: 150 g di farina tipo 1, acqua, sale,
+poco lievito e olio. Oggi circa <strong>12 panetti su 100</strong>
+arrivano al terzo giorno senza essere venduti e si buttano: per questo
+la farina ha resa 88% (1,47 euro al kg diventano 1,67 euro al kg di
+farina che arriva davvero in una pizza).</li>
+<li><strong>Supplemento impasto ai cereali</strong>: il costo è la
+differenza tra 150 g di miscela ai cereali e i 150 g di farina tipo 1
+che sostituisce (nella ricetta compare come riga negativa).</li>
+<li><strong>Birra alla spina</strong>: la resa del fusto (90%) conta
+schiuma, primo bicchiere buttato e fine fusto.</li>
+<li><strong>Food cost</strong> = costo / prezzo netto.
+<strong>Margine</strong> = prezzo netto - costo: resta per personale,
+affitto, forno, energia e utile.</li>
+</ul>
+<p>Prezzi d’acquisto usati (già aumentati del 13%, IVA esclusa): farina
+tipo 1 1,47 euro/kg, miscela ai cereali 2,94, pomodoro pelato 2,94,
+fiordilatte 7,68, mozzarella di bufala 13,56, burrata 12,99,
+stracciatella 11,86, crudo 24 mesi 27,12, mortadella 10,17, pesto di
+pistacchio 31,64, granella di pistacchio 40,68, birra artigianale in
+fusto 4,75 euro al litro, in bottiglia 5,88 euro. Le ricette complete
+sono al punto 7.</p>
+<h2 id="il-margine-piatto-per-piatto">2. Il margine piatto per
+piatto</h2>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Piatto</th>
+<th>Prezzo</th>
+<th>Netto IVA</th>
+<th>Costo porzione</th>
+<th>Food cost</th>
+<th>Margine/porz.</th>
+<th>Porzioni/mese</th>
+<th>Margine/mese</th>
+<th>Aumento costo/porz.</th>
+<th>Aumento/mese</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Marinara</td>
+<td>7,00</td>
+<td>6,36</td>
+<td>0,76</td>
+<td>12%</td>
+<td>5,60</td>
+<td>90</td>
+<td>504</td>
+<td>0,09</td>
+<td>8</td>
+</tr>
+<tr class="even">
+<td>Margherita</td>
+<td>9,00</td>
+<td>8,18</td>
+<td>1,57</td>
+<td>19%</td>
+<td>6,61</td>
+<td>520</td>
+<td>3.438</td>
+<td>0,18</td>
+<td>94</td>
+</tr>
+<tr class="odd">
+<td>Margherita con bufala</td>
+<td>11,00</td>
+<td>10,00</td>
+<td>2,46</td>
+<td>25%</td>
+<td>7,54</td>
+<td>230</td>
+<td>1.734</td>
+<td>0,28</td>
+<td>65</td>
+</tr>
+<tr class="even">
+<td>Diavola</td>
+<td>10,50</td>
+<td>9,55</td>
+<td>2,30</td>
+<td>24%</td>
+<td>7,24</td>
+<td>180</td>
+<td>1.304</td>
+<td>0,26</td>
+<td>48</td>
+</tr>
+<tr class="odd">
+<td>Salsiccia e friarielli</td>
+<td>12,00</td>
+<td>10,91</td>
+<td>2,97</td>
+<td>27%</td>
+<td>7,94</td>
+<td>150</td>
+<td>1.191</td>
+<td>0,34</td>
+<td>51</td>
+</tr>
+<tr class="even">
+<td>Provola e patate al rosmarino</td>
+<td>11,00</td>
+<td>10,00</td>
+<td>1,85</td>
+<td>19%</td>
+<td>8,15</td>
+<td>90</td>
+<td>733</td>
+<td>0,21</td>
+<td>19</td>
+</tr>
+<tr class="odd">
+<td>Nduja, stracciatella e cipolla</td>
+<td>13,00</td>
+<td>11,82</td>
+<td>2,83</td>
+<td>24%</td>
+<td>8,99</td>
+<td>110</td>
+<td>989</td>
+<td>0,33</td>
+<td>36</td>
+</tr>
+<tr class="even">
+<td>Crudo 24 mesi e burrata (dopo cottura)</td>
+<td>15,00</td>
+<td>13,64</td>
+<td>4,35</td>
+<td>32%</td>
+<td>9,29</td>
+<td>170</td>
+<td>1.579</td>
+<td>0,50</td>
+<td>85</td>
+</tr>
+<tr class="odd">
+<td>Mortadella, pistacchio e burrata (dopo cottura)</td>
+<td>14,00</td>
+<td>12,73</td>
+<td>4,50</td>
+<td>35%</td>
+<td>8,23</td>
+<td>210</td>
+<td>1.728</td>
+<td>0,52</td>
+<td>109</td>
+</tr>
+<tr class="even">
+<td>Verdure di stagione</td>
+<td>11,00</td>
+<td>10,00</td>
+<td>1,80</td>
+<td>18%</td>
+<td>8,20</td>
+<td>100</td>
+<td>820</td>
+<td>0,21</td>
+<td>21</td>
+</tr>
+<tr class="odd">
+<td>Supplemento impasto ai cereali (+1,50)</td>
+<td>1,50</td>
+<td>1,36</td>
+<td>0,19</td>
+<td>14%</td>
+<td>1,17</td>
+<td>300</td>
+<td>352</td>
+<td>0,02</td>
+<td>7</td>
+</tr>
+<tr class="even">
+<td>Montanarine fritte (3 pezzi, pomodoro e parmigiano)</td>
+<td>7,00</td>
+<td>6,36</td>
+<td>0,82</td>
+<td>13%</td>
+<td>5,54</td>
+<td>160</td>
+<td>887</td>
+<td>0,09</td>
+<td>15</td>
+</tr>
+<tr class="odd">
+<td>Tiramisù</td>
+<td>6,00</td>
+<td>5,45</td>
+<td>1,56</td>
+<td>29%</td>
+<td>3,90</td>
+<td>180</td>
+<td>702</td>
+<td>0,18</td>
+<td>32</td>
+</tr>
+<tr class="even">
+<td>Birra artigianale alla spina 0,4 l</td>
+<td>6,50</td>
+<td>5,91</td>
+<td>2,11</td>
+<td>36%</td>
+<td>3,80</td>
+<td>950</td>
+<td>3.610</td>
+<td>0,24</td>
+<td>231</td>
+</tr>
+<tr class="odd">
+<td>Birra artigianale in bottiglia 0,75 l</td>
+<td>16,00</td>
+<td>14,55</td>
+<td>5,88</td>
+<td>40%</td>
+<td>8,67</td>
+<td>80</td>
+<td>694</td>
+<td>0,68</td>
+<td>54</td>
+</tr>
+<tr class="even">
+<td>Bibita in lattina</td>
+<td>3,50</td>
+<td>3,18</td>
+<td>0,51</td>
+<td>16%</td>
+<td>2,67</td>
+<td>300</td>
+<td>802</td>
+<td>0,06</td>
+<td>18</td>
+</tr>
+<tr class="odd">
+<td>Acqua 0,75 l</td>
+<td>3,00</td>
+<td>2,73</td>
+<td>0,36</td>
+<td>13%</td>
+<td>2,37</td>
+<td>620</td>
+<td>1.467</td>
+<td>0,04</td>
+<td>26</td>
+</tr>
+<tr class="even">
+<td>Caffè</td>
+<td>1,50</td>
+<td>1,36</td>
+<td>0,15</td>
+<td>11%</td>
+<td>1,22</td>
+<td>500</td>
+<td>608</td>
+<td>0,02</td>
+<td>9</td>
+</tr>
+<tr class="odd">
+<td>Coperto</td>
+<td>2,00</td>
+<td>1,82</td>
+<td>0,10</td>
+<td>6%</td>
+<td>1,72</td>
+<td>1.950</td>
+<td>3.350</td>
+<td>0,01</td>
+<td>22</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Totale del mese:</strong> ricavi netti circa 34.730 euro,
+costo delle materie 8.240 euro (23,7%), margine sulle materie circa
+26.490 euro.</p>
+<h2 id="quanto-ti-costa-laumento">3. Quanto ti costa l’aumento</h2>
+<p><strong>Circa 950 euro al mese, 11.380 euro l’anno: il 2,7% dei
+ricavi.</strong></p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Gruppo di piatti</th>
+<th>Ricavi netti/mese</th>
+<th>Quota ricavi</th>
+<th>Food cost</th>
+<th>Margine/mese</th>
+<th>Aumento/mese</th>
+<th>Quota aumento</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>pizze</td>
+<td>18.673</td>
+<td>54%</td>
+<td>25%</td>
+<td>14.020</td>
+<td>535</td>
+<td>56%</td>
+</tr>
+<tr class="even">
+<td>supplementi</td>
+<td>409</td>
+<td>1%</td>
+<td>14%</td>
+<td>352</td>
+<td>7</td>
+<td>1%</td>
+</tr>
+<tr class="odd">
+<td>fritti e dolci</td>
+<td>2.000</td>
+<td>6%</td>
+<td>21%</td>
+<td>1.589</td>
+<td>47</td>
+<td>5%</td>
+</tr>
+<tr class="even">
+<td>bevande</td>
+<td>10.105</td>
+<td>29%</td>
+<td>29%</td>
+<td>7.180</td>
+<td>337</td>
+<td>35%</td>
+</tr>
+<tr class="odd">
+<td>coperto</td>
+<td>3.545</td>
+<td>10%</td>
+<td>6%</td>
+<td>3.350</td>
+<td>22</td>
+<td>2%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Le pizze prendono il 56% dell’aumento (535 euro)</strong>,
+quasi quanto pesano sui ricavi. La sorpresa sono le <strong>bevande: il
+29% dei ricavi ma il 35% dell’aumento (337 euro)</strong>, e dentro le
+bevande quasi tutto è la birra alla spina: 231 euro da sola, la riga più
+pesante di tutto il menu. Due pizze, la crudo e burrata e la mortadella,
+pistacchio e burrata, valgono insieme 194 euro.</p>
+<h2 id="cosa-dicono-i-numeri">4. Cosa dicono i numeri</h2>
+<ol type="1">
+<li><strong>L’impasto, di cui vai giustamente fiero, costa poco: 0,30
+euro a pizza.</strong> Sulla Margherita (1,57 euro di materie) è meno di
+un quinto. Anche i panetti buttati pesano poco: i 12 su 100 che
+finiscono nel bidone valgono circa 50 euro di farina al mese. Portarli
+al 5% con un foglio delle previsioni ti farebbe recuperare circa 31 euro
+al mese: vale la pena per ordine in laboratorio, non per il margine. Il
+problema dell’aumento non è nell’impasto.</li>
+<li><strong>La birra alla spina è il tuo acquisto più grande e il
+prodotto che rende meno in percentuale.</strong> Circa 380 litri serviti
+al mese (420 comprati), 2.000 euro: più di fiordilatte (910 euro) e
+farina (420 euro) messi insieme. A 6,50 euro la media è al 36% di food
+cost e ti lascia 3,80 euro a bicchiere. Il 10% del fusto (circa 42 litri
+al mese) va in schiuma, primo bicchiere e fine fusto.</li>
+<li><strong>Le pizze “dopo cottura” sono le più care e quella con la
+mortadella costa più di quella col crudo ma si vende a 1 euro in
+meno.</strong> Mortadella, pistacchio e burrata: 4,50 euro di materie,
+14 euro in menu, 35% di food cost, la più alta delle pizze. Crudo 24
+mesi e burrata: 4,35 euro, 15 euro in menu, 32%. In entrambe la voce più
+pesante è la burrata da 125 g (1,62 euro a pizza, 47,5 kg e circa 615
+euro al mese).</li>
+<li><strong>L’impasto ai cereali è la cosa che ti rende di più in
+proporzione:</strong> costa 0,19 euro in più della tipo 1 e lo fai
+pagare 1,50 euro (1,36 netti): 14% di food cost, 1,17 euro di margine.
+Oggi lo sceglie una pizza su sei (300 su 1.850), perché il cliente lo
+trova scritto in fondo al menu e nessuno glielo propone.</li>
+<li><strong>Margherita, Marinara, rosse classiche e bianche sono
+sane:</strong> tra il 12% e il 27%. La Margherita a 9 euro è al 19% e
+ogni pizza ti costa oggi 18 centesimi in più di prima: è il prezzo che i
+clienti confrontano, e non c’è bisogno di toccarlo. Le birre in
+bottiglia da 0,75 l invece sono al 40% (5,88 euro di costo, 16 euro in
+menu).</li>
+</ol>
+<h2 id="raccomandazioni-in-ordine-di-priorità">5. Raccomandazioni, in
+ordine di priorità</h2>
+<p>I valori sono calcolati con il modello applicando le azioni una dopo
+l’altra, così lo stesso euro non si conta due volte. Dove cambia un
+prezzo abbiamo ipotizzato un calo delle vendite (indicato tra
+parentesi).</p>
+<p><strong>1. Birra alla spina 0,4 l da 6,50 a 7,00 euro: circa 270 euro
+al mese</strong> (calo ipotizzato 4%, circa 38 birre al mese). Il food
+cost della spina scende dal 36% al 33%. È una birra artigianale e il
+cliente che la sceglie la sceglie per quello: mezzo euro su un bicchiere
+da 0,4 si nota meno di mezzo euro su una pizza.</p>
+<p><strong>2. Impasto ai cereali proposto a voce a ogni tavolo: circa
+176 euro al mese.</strong> Quando prende l’ordine, il cameriere chiede
+sempre: <em>“La vuole con il nostro impasto ai cereali? Sono 1,50 in
+più.”</em> Abbiamo ipotizzato che si passi da 300 a 450 impasti ai
+cereali al mese, cioè da una pizza su sei a circa una su quattro. Nessun
+prezzo cambia: cambia lo scontrino di chi dice sì.</p>
+<p><strong>3. Mortadella, pistacchio e burrata da 14 a 15 euro, come la
+crudo e burrata: circa 136 euro al mese</strong> (calo ipotizzato 3%).
+Le due pizze “dopo cottura” tornano allo stesso prezzo, coerente con
+quello che costano. Il food cost passa dal 35% al 33%.</p>
+<p><strong>4. Burrata da 125 a 100 g sulle due pizze dopo cottura,
+sempre intera al centro: circa 122 euro al mese.</strong> Si compra il
+formato da 100 g invece di quello da 125: la pizza si presenta allo
+stesso modo, con la burrata intera che si apre al tavolo. Sono circa 10
+kg di burrata in meno al mese. Insieme alle azioni 3 e 4 la mortadella,
+pistacchio e burrata passa dal 35% al 31% di food cost e la crudo e
+burrata dal 32% al 29%. Abbiamo valutato anche di sostituire la burrata
+con 80 g di stracciatella: varrebbe di più (circa 257 euro al mese), ma
+cambia la pizza che i clienti fotografano e vengono a cercare. Non la
+consigliamo.</p>
+<p><strong>5. Birre in bottiglia da 0,75 l da 16 a 18 euro: circa 114
+euro al mese</strong> (calo ipotizzato 4%). Dal 40% al 36% di food cost;
+restano bottiglie da dividere in due o tre al tavolo.</p>
+<p><strong>6. Spina in ordine: resa del fusto dal 90% al 95%: circa 101
+euro al mese.</strong> Linea pulita ogni 15 giorni, bicchieri sciacquati
+freddi prima di spillare, il primo bicchiere di un fusto nuovo non si
+butta se è solo schiuma ma si lascia riposare, il fusto si cambia quando
+è finito davvero (si pesa). Sono circa 21 litri in meno buttati al mese.
+Il valore arriva dopo l’azione 1, quindi è calcolato sulla birra già a 7
+euro.</p>
+<p><strong>Con le sei azioni recuperi circa 919 euro al mese: il 97%
+dell’aumento,</strong> senza toccare Margherita, impasto e pizze
+classiche. Il margine sulle materie sale da 26.490 a circa 27.410 euro e
+il food cost complessivo scende dal 23,7% al 22,4%. Il resto, circa 30
+euro, si trova negli acquisti: dopo le azioni compri circa 2.180 euro al
+mese di latticini (fiordilatte, bufala, burrata, stracciatella,
+provola); un preventivo al 3% in meno vale circa 65 euro al mese (non
+contato nel totale).</p>
+<p><strong>Valutate e scartate, con il numero:</strong> -
+<strong>Margherita da 9,00 a 9,50 euro</strong> (calo ipotizzato 3%):
+circa 123 euro al mese, quanto l’azione 4. La scartiamo perché la
+pagherebbero 520 clienti al mese ed è il prezzo con cui ti confrontano
+con le altre pizzerie, mentre la burrata da 100 g non la nota nessuno
+nel conto. - <strong>Panetti fatti giorno per giorno</strong>, buttati
+dal 12% al 5%: circa 31 euro al mese. Da fare per ordine, ma non è una
+leva sul margine. - <strong>Burrata sostituita da
+stracciatella</strong>: circa 257 euro al mese, scartata come detto
+all’azione 4.</p>
+<h2 id="il-primo-passo-da-fare-lunedì">6. Il primo passo da fare
+lunedì</h2>
+<p>Lunedì <strong>conta quanti fusti hai comprato nell’ultimo mese e
+quante birre alla spina hai battuto in cassa</strong> (lo trovi nel
+riepilogo del registratore): litri battuti / litri comprati è la resa
+vera della tua spina. Nell’esempio è 90%; se la tua è sotto l’85%,
+l’azione 6 vale più dei 101 euro calcolati e va fatta per prima. Lo
+stesso lunedì <strong>prova con i camerieri la domanda sull’impasto ai
+cereali</strong> e da martedì fagliela fare a ogni tavolo, segnando su
+un foglio quanti dicono sì: a fine mese sai se l’azione 2 vale 176 euro
+o di più. I nuovi prezzi della spina, delle bottiglie e della mortadella
+vanno sul menu dal primo del mese.</p>
+<h2 id="le-ricette-per-porzione-usate-nel-calcolo">7. Le ricette per
+porzione usate nel calcolo</h2>
+<p>Grammi x prezzo d’acquisto di oggi; dove c’è la resa il prezzo è
+diviso per la resa. “Varie” e pane sono forfait in euro a porzione (qui
+sale, lievito, basilico, origano, rosmarino). Le voci in corsivo sono le
+ricette a parte usate in ogni pizza (panetto, base rossa, base bianca) e
+nei dolci. La base contiene 0,1 cartoni: la quota media
+dell’asporto.</p>
+<ul>
+<li><strong>Marinara</strong> - 0,76 euro: panetto (ricetta a parte)
+0,30; base rossa (ricetta a parte) 0,35; pomodoro pelato di qualità 20 g
+a 2,94 euro/kg = 0,06; varie: aromi, sale, brodo, guarnizioni 0,05.</li>
+<li><strong>Margherita</strong> - 1,57 euro: panetto (ricetta a parte)
+0,30; base rossa (ricetta a parte) 0,35; fiordilatte 110 g a 7,68
+euro/kg (resa 92%) = 0,92.</li>
+<li><strong>Margherita con bufala</strong> - 2,46 euro: panetto (ricetta
+a parte) 0,30; base rossa (ricetta a parte) 0,35; mozzarella di bufala
+120 g a 13,56 euro/kg (resa 90%) = 1,81.</li>
+<li><strong>Diavola</strong> - 2,30 euro: panetto (ricetta a parte)
+0,30; base rossa (ricetta a parte) 0,35; fiordilatte 100 g a 7,68
+euro/kg (resa 92%) = 0,84; salame piccante 50 g a 15,82 euro/kg (resa
+97%) = 0,82.</li>
+<li><strong>Salsiccia e friarielli</strong> - 2,97 euro: panetto
+(ricetta a parte) 0,30; base bianca (ricetta a parte) 0,13; provola
+affumicata 100 g a 10,73 euro/kg (resa 95%) = 1,13; salsiccia luganega
+80 g a 10,17 euro/kg = 0,81; friarielli saltati sott’olio 70 g a 8,47
+euro/kg = 0,59.</li>
+<li><strong>Provola e patate al rosmarino</strong> - 1,85 euro: panetto
+(ricetta a parte) 0,30; base bianca (ricetta a parte) 0,13; provola
+affumicata 110 g a 10,73 euro/kg (resa 95%) = 1,24; patate 100 g a 1,24
+euro/kg (resa 85%) = 0,15; varie: aromi, sale, brodo, guarnizioni
+0,03.</li>
+<li><strong>Nduja, stracciatella e cipolla</strong> - 2,83 euro: panetto
+(ricetta a parte) 0,30; base rossa (ricetta a parte) 0,35; fiordilatte
+70 g a 7,68 euro/kg (resa 92%) = 0,58; salame spalmabile piccante 35 g a
+20,34 euro/kg = 0,71; stracciatella 70 g a 11,86 euro/kg = 0,83; cipolle
+40 g a 1,13 euro/kg (resa 90%) = 0,05.</li>
+<li><strong>Crudo 24 mesi e burrata (dopo cottura)</strong> - 4,35 euro:
+panetto (ricetta a parte) 0,30; base rossa (ricetta a parte) 0,35;
+pomodorini rossi e gialli in barattolo 60 g a 5,08 euro/kg = 0,31;
+prosciutto crudo stagionato 24 mesi disossato 60 g a 27,12 euro/kg (resa
+92%) = 1,77; burrata 125 g a 12,99 euro/kg = 1,62.</li>
+<li><strong>Mortadella, pistacchio e burrata (dopo cottura)</strong> -
+4,50 euro: panetto (ricetta a parte) 0,30; base bianca (ricetta a parte)
+0,13; fiordilatte 80 g a 7,68 euro/kg (resa 92%) = 0,67; mortadella 70 g
+a 10,17 euro/kg (resa 97%) = 0,73; pesto di pistacchio 20 g a 31,64
+euro/kg = 0,63; granella di pistacchio 10 g a 40,68 euro/kg = 0,41;
+burrata 125 g a 12,99 euro/kg = 1,62.</li>
+<li><strong>Verdure di stagione</strong> - 1,80 euro: panetto (ricetta a
+parte) 0,30; base rossa (ricetta a parte) 0,35; fiordilatte 90 g a 7,68
+euro/kg (resa 92%) = 0,75; verdure miste 150 g a 2,03 euro/kg (resa 85%)
+= 0,36; olio extravergine 5 ml a 7,91 euro/l = 0,04.</li>
+<li><strong>Supplemento impasto ai cereali (+1,50)</strong> - 0,19 euro:
+miscela di farine ai cereali e semi per l’impasto speciale 150 g a 2,94
+euro/kg = 0,44; farina tipo 1 macinata a pietra -150 g a 1,47 euro/kg
+(resa 88%) = -0,25.</li>
+<li><strong>Montanarine fritte (3 pezzi, pomodoro e parmigiano)</strong>
+- 0,82 euro: farina tipo 1 macinata a pietra 120 g a 1,47 euro/kg (resa
+88%) = 0,20; pomodoro pelato di qualità 60 g a 2,94 euro/kg = 0,18;
+parmigiano reggiano 24 mesi 15 g a 18,08 euro/kg (resa 92%) = 0,29; olio
+di semi per frittura 40 ml a 2,49 euro/l = 0,10; varie: aromi, sale,
+brodo, guarnizioni 0,05.</li>
+<li><strong>Tiramisù</strong> - 1,56 euro: tiramisù (ricetta a parte)
+1,56.</li>
+<li><strong>Birra artigianale alla spina 0,4 l</strong> - 2,11 euro:
+birra artigianale in fusto 400 ml a 4,75 euro/l (resa 90%) = 2,11.</li>
+<li><strong>Birra artigianale in bottiglia 0,75 l</strong> - 5,88 euro:
+birra artigianale in bottiglia 0,75 l 1 x 5,88 = 5,88.</li>
+<li><strong>Bibita in lattina</strong> - 0,51 euro: bibita in lattina 1
+x 0,51 = 0,51.</li>
+<li><strong>Acqua 0,75 l</strong> - 0,36 euro: acqua minerale 0,75 l 1 x
+0,36 = 0,36.</li>
+<li><strong>Caffè</strong> - 0,15 euro: caffè (ricetta a parte)
+0,15.</li>
+<li><strong>Coperto</strong> - 0,10 euro: pane, grissini e burro del
+coperto 0,10.</li>
+<li><em>panetto</em> - 0,30 euro: farina tipo 1 macinata a pietra 150 g
+a 1,47 euro/kg (resa 88%) = 0,25; olio extravergine 3 ml a 7,91 euro/l =
+0,02; varie: aromi, sale, brodo, guarnizioni 0,03.</li>
+<li><em>base rossa</em> - 0,35 euro: pomodoro pelato di qualità 80 g a
+2,94 euro/kg = 0,24; olio extravergine 6 ml a 7,91 euro/l = 0,05; varie:
+aromi, sale, brodo, guarnizioni 0,04; cartone per pizza da asporto 0,1 x
+0,25 = 0,02.</li>
+<li><em>base bianca</em> - 0,13 euro: olio extravergine 8 ml a 7,91
+euro/l = 0,06; varie: aromi, sale, brodo, guarnizioni 0,04; cartone per
+pizza da asporto 0,1 x 0,25 = 0,02.</li>
+<li><em>tiramisù</em> - 1,56 euro: mascarpone 80 g a 9,04 euro/kg =
+0,72; uova 1 x 0,28 = 0,28; zucchero 25 g a 1,24 euro/kg = 0,03;
+savoiardi 40 g a 7,91 euro/kg = 0,32; caffè in grani 6 g a 20,34 euro/kg
+= 0,12; varie: aromi, sale, brodo, guarnizioni 0,08.</li>
+<li><em>caffè</em> - 0,15 euro: caffè in grani 7 g a 20,34 euro/kg =
+0,14; zucchero 5 g a 1,24 euro/kg = 0,01.</li>
+</ul>
+<h2 id="foglio-di-calcolo-da-tenere-aggiornato">8. Foglio di calcolo da
+tenere aggiornato</h2>
+<p>Tre fogli.</p>
+<p><strong>Foglio pizze</strong> (una riga per pizza): costo del panetto
++ costo della base + farcitura, ingrediente per ingrediente:</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Ingrediente</th>
+<th>Grammi</th>
+<th>Prezzo d’acquisto al kg</th>
+<th>Resa</th>
+<th>Costo = grammi / 1000 x prezzo / resa</th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+<p>Il panetto si calcola una volta sola: grammi di farina x prezzo al kg
+/ (panetti venduti / panetti fatti), più olio, sale e lievito.</p>
+<p><strong>Foglio della spina</strong> (uno per fusto): data di attacco,
+litri del fusto, birre battute fino al cambio, litri battuti. Resa =
+litri battuti / litri del fusto. Regola: <strong>resa sopra il 93%,
+spina sotto il 33% di food cost</strong>.</p>
+<p><strong>Foglio dei panetti</strong> (uno per giorno): panetti fatti,
+venduti, buttati. Dopo un mese sai quanti panetti fare il lunedì e
+quanti il sabato. Soglie per il tuo locale: <strong>pizze sotto il 30%,
+pizze dopo cottura sotto il 32%, birra in bottiglia sotto il 37%, food
+cost del mese sotto il 23%</strong> (oggi 23,7%, dopo le azioni 22,4%).
+Regola utile, già usata con altre pizzerie: una pizza con più materie di
+un’altra non deve costare meno o uguale. Rifai il conto a ogni nuovo
+listino del caseificio, del salumiere e del birrificio.</p>
+<hr />
+<p><em>Documento prodotto nella simulazione NodoZero. Numeri d’esempio,
+non dati reali.</em></p>
+
+<hr><p class="back">Materiale dell'esperimento raccontato nel libro <i>L'azienda che non esiste</i> di Alessandro Pezzali.</p></div></body></html>

@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<!-- SIMULAZIONE - prodotto dimostrativo di NodoZero (azienda fittizia).
+     App "Menu digitale con allergeni" - versione 2 (varianti dei piatti, es. impasto senza glutine).
+     Un solo file, nessuna risorsa esterna: funziona aprendolo nel browser anche senza connessione.
+     I dati del menu restano sul dispositivo (localStorage, chiave CONFIG.chiaveArchivio). -->
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7a2e1f">
+<title>Menu e allergeni</title>
+<style>
+:root{
+  --carta:#faf6ef; --inchiostro:#2b2320; --vino:#7a2e1f; --vino-chiaro:#f4e4dd; --oro:#a8741c;
+  --verde:#2f6b3a; --verde-chiaro:#e3f1e5; --grigio:#6c635e; --bordo:#e2d6c7; --rosso:#b3261e;
+  --giallo:#fff3c4; --bianco:#fff;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--carta);color:var(--inchiostro);line-height:1.45;font-size:16px}
+button,input,select,textarea{font:inherit;color:inherit}
+.fascia-sim{background:repeating-linear-gradient(45deg,#ffd54a 0 14px,#ffe08a 14px 28px);color:#3a2a00;font-size:.78rem;font-weight:700;text-align:center;padding:.35rem .6rem;letter-spacing:.01em}
+.testata{background:var(--vino);color:#fff;padding:1rem 1rem .9rem;text-align:center}
+.testata h1{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:1.65rem;line-height:1.2}
+.testata p{margin:.25rem 0 0;opacity:.85;font-size:.9rem}
+.schede{display:flex;position:sticky;top:0;z-index:5;background:var(--bianco);border-bottom:1px solid var(--bordo);box-shadow:0 2px 6px rgba(0,0,0,.05)}
+.schede button{flex:1;border:0;background:none;padding:.8rem .3rem;font-weight:600;color:var(--grigio);border-bottom:3px solid transparent;cursor:pointer}
+.schede button[aria-current="page"]{color:var(--vino);border-bottom-color:var(--vino)}
+main{max-width:780px;margin:0 auto;padding:1rem .8rem 4rem}
+h2{font-family:Georgia,"Times New Roman",serif;color:var(--vino);font-size:1.3rem;margin:1.4rem 0 .6rem}
+h3{margin:0;font-size:1.02rem}
+.piccolo{font-size:.85rem;color:var(--grigio)}
+.aggiornato{margin:.2rem 0 .8rem;font-size:.88rem;color:var(--grigio);text-align:center}
+.avviso-allergie{background:var(--giallo);border:1px solid #e8d48a;border-left:5px solid var(--oro);border-radius:10px;padding:.7rem .8rem;font-size:.9rem;margin-bottom:.9rem}
+.filtri{background:var(--bianco);border:1px solid var(--bordo);border-radius:12px;padding:.7rem;margin-bottom:.8rem}
+.filtri input[type=search]{width:100%;padding:.65rem .75rem;border:1px solid var(--bordo);border-radius:10px;background:#fffdf9}
+details.escludi{margin-top:.6rem}
+details.escludi summary{cursor:pointer;font-weight:700;color:var(--vino);padding:.35rem 0}
+.conteggio{display:inline-block;background:var(--vino);color:#fff;border-radius:99px;font-size:.75rem;padding:0 .5rem;margin-left:.3rem;vertical-align:middle}
+.chip-lista{display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0}
+.chip{border:1px solid var(--bordo);background:#fffdf9;border-radius:99px;padding:.4rem .7rem;font-size:.86rem;cursor:pointer}
+.chip b{color:var(--vino)}
+.chip.attivo{background:var(--rosso);border-color:var(--rosso);color:#fff;text-decoration:line-through}
+.chip.attivo b{color:#fff}
+.riga{display:flex;align-items:center;gap:.5rem;margin-top:.6rem;font-size:.92rem}
+.riga input{width:1.15rem;height:1.15rem;flex:none}
+.link{background:none;border:0;color:var(--vino);text-decoration:underline;cursor:pointer;padding:.2rem 0;font-size:.88rem}
+.indice{display:flex;gap:.4rem;overflow-x:auto;padding:.2rem 0 .5rem;margin-bottom:.2rem;scrollbar-width:thin}
+.indice button{flex:none;border:1px solid var(--vino);color:var(--vino);background:var(--bianco);border-radius:99px;padding:.35rem .8rem;font-size:.86rem;cursor:pointer}
+.esito{background:var(--verde-chiaro);border:1px solid #b9d8be;border-radius:10px;padding:.6rem .8rem;font-size:.9rem;margin:.5rem 0}
+.esito.attenzione{background:#fdeceb;border-color:#efc1bd}
+.giorno{background:linear-gradient(180deg,#fff7e2,#fffdf7);border:2px solid #e9c46a;border-radius:14px;padding:.2rem .7rem .7rem;margin:.8rem 0}
+.giorno h2{margin-top:.6rem;color:var(--oro)}
+.categoria{scroll-margin-top:3.5rem}
+.piatto{background:var(--bianco);border:1px solid var(--bordo);border-radius:12px;padding:.75rem .8rem;margin-bottom:.6rem}
+.p-testa{display:flex;justify-content:space-between;gap:.8rem;align-items:baseline}
+.prezzo{font-weight:700;white-space:nowrap;color:var(--vino)}
+.descr{margin:.25rem 0 .4rem;color:#4b423d;font-size:.92rem}
+.badge{display:inline-block;font-size:.7rem;font-weight:700;border-radius:6px;padding:.05rem .4rem;vertical-align:middle;margin-left:.3rem}
+.badge.giorno-b{background:#e9c46a;color:#3d2c00}
+.badge.nd{background:#ddd;color:#444}
+.badge.ver{background:#fdeceb;color:var(--rosso)}
+.non-disp{opacity:.6}
+.non-disp h3{text-decoration:line-through}
+.allergeni{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.3rem}
+.al{display:inline-flex;align-items:center;gap:.25rem;font-size:.76rem;border:1px solid #d9b9ad;background:var(--vino-chiaro);color:#5a1f13;border-radius:6px;padding:.08rem .4rem}
+.al b{font-size:.7rem;background:var(--vino);color:#fff;border-radius:4px;padding:0 .25rem}
+.al.nessuno{border-color:#b9d8be;background:var(--verde-chiaro);color:var(--verde)}
+.varianti{margin:.4rem 0 0;font-size:.82rem;color:#3b4f2e}
+.varianti b{color:var(--verde)}
+.nota-variante{background:var(--verde-chiaro);border:1px solid #b9d8be;border-radius:8px;padding:.4rem .6rem;margin:.4rem 0 0;font-size:.82rem}
+.box-varianti{background:var(--bianco);border:1px solid #b9d8be;border-left:5px solid var(--verde);border-radius:10px;padding:.6rem .8rem;font-size:.88rem;margin-bottom:.9rem}
+.box-varianti p{margin:.2rem 0}
+.matrice tr.riga-var th{font-weight:400;font-style:italic;padding-left:1.2rem}
+.in-verifica{margin:.4rem 0 0;font-size:.8rem;color:var(--rosso);font-weight:600}
+.vuoto{text-align:center;color:var(--grigio);padding:1.5rem 0}
+.nota-legale{font-size:.78rem;color:var(--grigio);border-top:1px solid var(--bordo);margin-top:1.5rem;padding-top:.8rem}
+.nota-legale ol{columns:2;padding-left:1.3rem;margin:.4rem 0}
+/* pulsanti */
+.btn{border:1px solid var(--vino);background:var(--bianco);color:var(--vino);border-radius:10px;padding:.55rem .85rem;font-weight:600;cursor:pointer}
+.btn.primario{background:var(--vino);color:#fff}
+.btn.pericolo{border-color:var(--rosso);color:var(--rosso)}
+.btn.mini{padding:.3rem .55rem;font-size:.82rem;border-radius:8px}
+.btn:disabled{opacity:.4;cursor:default}
+.barra{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}
+/* gestione */
+.scheda{background:var(--bianco);border:1px solid var(--bordo);border-radius:12px;padding:.8rem;margin:.8rem 0}
+.scheda-pin{max-width:380px;margin:1.5rem auto;text-align:center}
+.scheda-pin input{font-size:1.4rem;letter-spacing:.4em;text-align:center;width:10rem;padding:.5rem;border:1px solid var(--bordo);border-radius:10px}
+.errore{color:var(--rosso);font-weight:600;min-height:1.2em}
+.controlli{border-left:5px solid var(--rosso)}
+.controlli.ok{border-left-color:var(--verde)}
+.controlli ul{margin:.4rem 0;padding-left:1.1rem}
+.controlli li{margin:.3rem 0}
+.riepilogo{font-size:.88rem;color:var(--grigio)}
+.g-cat h2{display:flex;justify-content:space-between;align-items:baseline}
+.g-piatto{background:var(--bianco);border:1px solid var(--bordo);border-radius:12px;padding:.65rem .75rem;margin-bottom:.55rem}
+.g-piatto.da-verificare{border-color:#e7a29c;background:#fffafa}
+.g-toggle{display:flex;flex-wrap:wrap;gap:.3rem .9rem;margin:.45rem 0;font-size:.86rem}
+.g-toggle label{display:flex;align-items:center;gap:.3rem;cursor:pointer}
+.g-toggle input{width:1.1rem;height:1.1rem}
+.g-azioni{display:flex;flex-wrap:wrap;gap:.35rem}
+.cat-riga{display:flex;align-items:center;gap:.35rem;padding:.35rem 0;border-bottom:1px solid var(--bordo)}
+.cat-riga span{flex:1}
+.campo{display:block;margin:.55rem 0}
+.campo>span{display:block;font-size:.84rem;font-weight:600;margin-bottom:.2rem}
+.campo input,.campo select,.campo textarea{width:100%;padding:.55rem .65rem;border:1px solid var(--bordo);border-radius:9px;background:#fffdf9}
+.in-linea{display:flex;gap:.5rem;flex-wrap:wrap;align-items:flex-end}
+.in-linea .campo{flex:1;min-width:8rem}
+/* finestra di modifica */
+.overlay{position:fixed;inset:0;background:rgba(30,20,15,.55);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.overlay[hidden]{display:none}
+.pannello{background:var(--carta);width:100%;max-width:640px;max-height:94vh;overflow-y:auto;border-radius:16px 16px 0 0;padding:1rem 1rem 1.4rem}
+.pannello h2{margin-top:0}
+fieldset{border:1px solid var(--bordo);border-radius:10px;margin:.7rem 0;padding:.4rem .7rem .7rem}
+legend{font-weight:700;font-size:.88rem;padding:0 .3rem}
+.griglia-al{display:grid;grid-template-columns:1fr 1fr;gap:.15rem .6rem}
+.griglia-al label{display:flex;align-items:center;gap:.4rem;font-size:.88rem;padding:.25rem 0}
+.griglia-al input{width:1.1rem;height:1.1rem;flex:none}
+.toast{position:fixed;left:50%;bottom:1rem;transform:translateX(-50%) translateY(150%);background:#2b2320;color:#fff;padding:.6rem 1rem;border-radius:10px;font-size:.9rem;transition:transform .25s;z-index:30;max-width:92vw}
+.toast.vis{transform:translateX(-50%) translateY(0)}
+/* registro */
+.reg-testa p{margin:.2rem 0;font-size:.9rem}
+.tabella-scorri{overflow-x:auto;background:var(--bianco);border:1px solid var(--bordo);border-radius:10px;margin:.7rem 0}
+table.matrice{border-collapse:collapse;width:100%;font-size:.82rem}
+.matrice th,.matrice td{border:1px solid #d8ccbd;padding:.25rem .3rem}
+.matrice thead th{background:#f3ebe0;vertical-align:bottom}
+.matrice .vert{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;display:inline-block;font-weight:600}
+.matrice td{text-align:center;font-weight:800;min-width:1.7rem}
+.matrice td.si{background:#f6d9d2;color:#6b1b0e}
+.matrice tbody th{text-align:left;font-weight:600;min-width:11rem;position:sticky;left:0;background:var(--bianco)}
+.matrice tr.riga-cat th{background:var(--vino);color:#fff;text-transform:uppercase;letter-spacing:.05em;font-size:.76rem;position:static}
+.matrice .segno{font-weight:400;font-size:.72rem;color:var(--grigio)}
+.legenda{columns:2;font-size:.8rem;padding-left:1.4rem}
+.firma{border:1px solid var(--bordo);background:var(--bianco);border-radius:10px;padding:.8rem;font-size:.86rem;margin-top:.8rem}
+.firma .linee{display:flex;flex-wrap:wrap;gap:1rem 2rem;margin-top:1.2rem}
+.firma .linee span{flex:1;min-width:12rem;border-top:1px solid #555;padding-top:.2rem;font-size:.8rem}
+.solo-stampa{display:none}
+@media (min-width:640px){
+  .overlay{align-items:center}
+  .pannello{border-radius:16px}
+  .griglia-al{grid-template-columns:1fr 1fr 1fr}
+}
+@page{size:A4 landscape;margin:10mm}
+@media print{
+  body{background:#fff;font-size:10pt}
+  .no-stampa,.schede,.toast,.overlay{display:none !important}
+  .solo-stampa{display:block}
+  .fascia-sim{background:none;border:1px solid #000;color:#000;padding:2px}
+  .testata{background:none;color:#000;padding:0 0 4px;border-bottom:2px solid #000;text-align:left}
+  .testata h1{font-size:16pt}
+  main{max-width:none;padding:6px 0 0}
+  h2{color:#000;margin:6px 0}
+  .tabella-scorri{overflow:visible;border:0}
+  table.matrice{font-size:8pt}
+  .matrice th,.matrice td{border:1px solid #000;padding:1px 3px}
+  .matrice thead th{background:#eee !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .matrice td.si{background:#ddd !important;color:#000;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .matrice tbody th{position:static;min-width:0}
+  .matrice tr.riga-cat th{background:#000 !important;color:#fff !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  thead{display:table-header-group}
+  tr{break-inside:avoid;page-break-inside:avoid}
+  .firma,.legenda{break-inside:avoid;page-break-inside:avoid}
+  .firma{border:1px solid #000}
+  .piatto,.giorno{break-inside:avoid;border-color:#999}
+}
+</style>
+</head>
+<body>
+<div class="fascia-sim">SIMULAZIONE - prodotto dimostrativo di NodoZero (azienda fittizia)</div>
+<header class="testata">
+  <h1 id="titolo">Menu</h1>
+  <p id="luogo"></p>
+</header>
+<nav class="schede" aria-label="Sezioni">
+  <button type="button" data-vista="menu">Menu</button>
+  <button type="button" data-vista="registro">Registro allergeni</button>
+  <button type="button" data-vista="gestione">Gestione</button>
+</nav>
+<main>
+  <section id="v-menu"></section>
+  <section id="v-registro" hidden></section>
+  <section id="v-gestione" hidden></section>
+  <noscript><p>Per usare il menu serve JavaScript attivo nel browser.</p></noscript>
+</main>
+<div id="finestra" class="overlay" hidden></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<input type="file" id="file-import" accept=".json,application/json" hidden>
+<script>
+/*CONFIG-INIZIO*/
+const CONFIG = {
+ "attivita": "Trattoria Dimostrativa",
+ "luogo": "Menu di esempio",
+ "chiaveArchivio": "nz-menu-demo",
+ "pin": "1234",
+ "mostraPinIniziale": true,
+ "avviso": "Se hai allergie o intolleranze alimentari chiedi sempre al personale prima di ordinare. In cucina usiamo tutti i 14 allergeni principali: non possiamo escludere tracce dovute a contaminazione.",
+ "categorie": ["Antipasti", "Primi", "Secondi", "Contorni", "Dolci", "Bevande"],
+ "varianti": [
+  {"id": "pasta-sg", "nome": "Pasta senza glutine", "supplemento": 1.5, "toglie": ["glutine"], "nota": "Pasta confezionata senza glutine, cotta in acqua e pentola separate. La cucina lavora farina di frumento: possibili tracce."}
+ ],
+ "piatti": [
+  {"nome": "Tagliere di salumi e formaggi", "categoria": "Antipasti", "descrizione": "Salumi misti, due formaggi stagionati, miele.", "prezzo": 12, "allergeni": ["latte"], "disponibile": true, "delGiorno": false, "verificato": true},
+  {"nome": "Lasagne al forno", "categoria": "Primi", "descrizione": "Pasta all'uovo, ragu' di carne, besciamella e parmigiano.", "prezzo": 12, "allergeni": ["glutine", "uova", "latte", "sedano"], "disponibile": true, "delGiorno": false, "verificato": true},
+  {"nome": "Risotto ai funghi", "categoria": "Primi", "descrizione": "Riso carnaroli, funghi misti, brodo vegetale, vino bianco, burro e grana.", "prezzo": 13, "allergeni": ["latte", "sedano", "solfiti"], "disponibile": true, "delGiorno": false, "verificato": true},
+  {"nome": "Spaghetti alle vongole", "categoria": "Primi", "descrizione": "Vongole veraci, aglio, prezzemolo, vino bianco.", "prezzo": 14, "allergeni": ["glutine", "molluschi", "solfiti"], "disponibile": false, "delGiorno": false, "verificato": true, "varianti": ["pasta-sg"]},
+  {"nome": "Cotoletta con patate", "categoria": "Secondi", "descrizione": "Lombata di vitello impanata e fritta nel burro, patate al forno.", "prezzo": 18, "allergeni": ["glutine", "uova", "latte"], "disponibile": true, "delGiorno": true, "verificato": true},
+  {"nome": "Filetto di branzino al forno", "categoria": "Secondi", "descrizione": "Con olive, pomodorini e capperi.", "prezzo": 19, "allergeni": ["pesce"], "disponibile": true, "delGiorno": false, "verificato": true},
+  {"nome": "Tagliata di manzo, rucola e grana", "categoria": "Secondi", "descrizione": "Controfiletto alla griglia.", "prezzo": 20, "allergeni": ["latte"], "disponibile": true, "delGiorno": false, "verificato": true},
+  {"nome": "Patate al forno", "categoria": "Contorni", "descrizione": "Con rosmarino e olio extravergine.", "prezzo": 5, "allergeni": [], "disponibile": true, "delGiorno": false, "verificato": true},
+  {"nome": "Tiramisu' della casa", "categoria": "Dolci", "descrizione": "Savoiardi, mascarpone, uova, caffe' e cacao.", "prezzo": 6, "allergeni": ["glutine", "uova", "latte"], "disponibile": true, "delGiorno": true, "verificato": true},
+  {"nome": "Torta di nocciole", "categoria": "Dolci", "descrizione": "Torta soffice con nocciole tostate.", "prezzo": 6, "allergeni": ["glutine", "uova", "latte", "frutta_guscio"], "disponibile": true, "delGiorno": false, "verificato": false},
+  {"nome": "Acqua minerale 0,75 l", "categoria": "Bevande", "descrizione": "Naturale o frizzante.", "prezzo": 2.5, "allergeni": [], "disponibile": true, "delGiorno": false, "verificato": true},
+  {"nome": "Vino rosso della casa 1/4 l", "categoria": "Bevande", "descrizione": "", "prezzo": 4.5, "allergeni": ["solfiti"], "disponibile": true, "delGiorno": false, "verificato": true}
+ ]
+};
+/*CONFIG-FINE*/
+
+/* ===== Allergeni dell'Allegato II del Reg. UE 1169/2011 (ordine e numerazione ufficiali) ===== */
+const ALLERGENI = [
+  {id: "glutine", n: 1, breve: "Glutine", nome: "Cereali contenenti glutine (grano, segale, orzo, avena, farro, kamut)"},
+  {id: "crostacei", n: 2, breve: "Crostacei", nome: "Crostacei e prodotti a base di crostacei"},
+  {id: "uova", n: 3, breve: "Uova", nome: "Uova e prodotti a base di uova"},
+  {id: "pesce", n: 4, breve: "Pesce", nome: "Pesce e prodotti a base di pesce"},
+  {id: "arachidi", n: 5, breve: "Arachidi", nome: "Arachidi e prodotti a base di arachidi"},
+  {id: "soia", n: 6, breve: "Soia", nome: "Soia e prodotti a base di soia"},
+  {id: "latte", n: 7, breve: "Latte", nome: "Latte e prodotti a base di latte (incluso il lattosio)"},
+  {id: "frutta_guscio", n: 8, breve: "Frutta a guscio", nome: "Frutta a guscio (mandorle, nocciole, noci, anacardi, noci pecan, noci del Brasile, pistacchi, noci macadamia)"},
+  {id: "sedano", n: 9, breve: "Sedano", nome: "Sedano e prodotti a base di sedano"},
+  {id: "senape", n: 10, breve: "Senape", nome: "Senape e prodotti a base di senape"},
+  {id: "sesamo", n: 11, breve: "Sesamo", nome: "Semi di sesamo e prodotti a base di sesamo"},
+  {id: "solfiti", n: 12, breve: "Solfiti", nome: "Anidride solforosa e solfiti (oltre 10 mg/kg o 10 mg/l)"},
+  {id: "lupini", n: 13, breve: "Lupini", nome: "Lupini e prodotti a base di lupini"},
+  {id: "molluschi", n: 14, breve: "Molluschi", nome: "Molluschi e prodotti a base di molluschi"}
+];
+/* Varianti possibili (facoltative in CONFIG, versione 2): es. impasto senza glutine.
+   "toglie" = allergeni che la variante elimina; "nota" = avvertenza (contaminazione, forno condiviso...). */
+const VARIANTI = (Array.isArray(CONFIG.varianti) ? CONFIG.varianti : []).map(v => ({
+  id: String(v && v.id || "").trim(),
+  nome: String(v && v.nome || "").trim(),
+  supplemento: isNaN(leggiPrezzo(v && v.supplemento)) ? 0 : leggiPrezzo(v.supplemento),
+  toglie: normalizzaAllergeni(v && v.toglie),
+  nota: String(v && v.nota || "").trim()
+})).filter((v, i, a) => v.id && v.nome && a.findIndex(x => x.id === v.id) === i);
+const AVVISO_PREDEFINITO = "Se hai allergie o intolleranze alimentari chiedi sempre al personale prima di ordinare: le informazioni di questo menu non escludono tracce dovute a contaminazione in cucina.";
+
+/* ===== Funzioni di base (senza pagina: si possono provare anche fuori dal browser) ===== */
+function nuovoId() {
+  return "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+}
+
+function normalizzaTesto(s) {
+  return String(s == null ? "" : s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
+}
+
+function trovaAllergene(v) {
+  if (typeof v === "number") return ALLERGENI.find(a => a.n === v) || null;
+  if (typeof v !== "string") return null;
+  const s = normalizzaTesto(v).replace(/[\s-]+/g, "_");
+  if (!s) return null;
+  return ALLERGENI.find(a => a.id === s || String(a.n) === s || normalizzaTesto(a.breve).replace(/\s+/g, "_") === s) || null;
+}
+
+/* Restituisce gli id degli allergeni validi, senza doppioni, nell'ordine ufficiale 1-14. */
+function normalizzaAllergeni(lista) {
+  if (!Array.isArray(lista)) return [];
+  const trovati = new Set();
+  for (const v of lista) {
+    const a = trovaAllergene(v);
+    if (a) trovati.add(a.id);
+  }
+  return ALLERGENI.filter(a => trovati.has(a.id)).map(a => a.id);
+}
+
+/* Converte "12,50", "12.5", "€ 9" in numero; restituisce NaN se non e' un prezzo valido. */
+function leggiPrezzo(v) {
+  if (typeof v === "number") return isFinite(v) && v >= 0 ? Math.round(v * 100) / 100 : NaN;
+  const t = String(v == null ? "" : v).replace(/[€\s]/g, "").replace(",", ".");
+  if (!/^\d+(\.\d{1,2})?$/.test(t)) return NaN;
+  return Math.round(parseFloat(t) * 100) / 100;
+}
+
+function euro(n) {
+  return (Number(n) || 0).toFixed(2).replace(".", ",") + " €";
+}
+
+function normalizzaPiatto(p, categorie, idUsati) {
+  if (!p || typeof p !== "object") return null;
+  const nome = String(p.nome == null ? "" : p.nome).trim();
+  if (!nome) return null;
+  let id = typeof p.id === "string" && p.id ? p.id : nuovoId();
+  while (idUsati.has(id)) id = nuovoId();
+  idUsati.add(id);
+  const cat = String(p.categoria == null ? "" : p.categoria).trim() || categorie[0] || "Altro";
+  const prezzo = leggiPrezzo(p.prezzo);
+  return {
+    id: id,
+    nome: nome.slice(0, 120),
+    categoria: cat.slice(0, 60),
+    descrizione: String(p.descrizione == null ? "" : p.descrizione).trim().slice(0, 400),
+    prezzo: isNaN(prezzo) ? 0 : prezzo,
+    allergeni: normalizzaAllergeni(p.allergeni),
+    disponibile: p.disponibile !== false,
+    delGiorno: p.delGiorno === true,
+    verificato: p.verificato !== false,
+    varianti: normalizzaVarianti(p.varianti)
+  };
+}
+
+/* Tiene solo gli id di varianti definite in CONFIG.varianti, senza doppioni. */
+function normalizzaVarianti(lista) {
+  if (!Array.isArray(lista)) return [];
+  const ids = new Set(lista.map(v => String(v)));
+  return VARIANTI.filter(v => ids.has(v.id)).map(v => v.id);
+}
+function variante(id) { return VARIANTI.find(v => v.id === id) || null; }
+/* Allergeni del piatto preparato nella variante indicata. */
+function allergeniInVariante(piatto, v) {
+  return piatto.allergeni.filter(a => !v.toglie.includes(a));
+}
+/* Varianti del piatto che lo rendono compatibile con gli allergeni esclusi (solo se gli allergeni sono verificati). */
+function variantiCompatibili(piatto, escludi) {
+  const es = escludi instanceof Set ? escludi : new Set(escludi || []);
+  if (!es.size || !piatto.verificato) return [];
+  return (piatto.varianti || []).map(variante).filter(v => v && v.toglie.length && !allergeniInVariante(piatto, v).some(a => es.has(a)));
+}
+
+/* Accetta lo stato salvato, un backup esportato ({stato: ...}) o un semplice {piatti: [...]}. */
+function normalizzaStato(grezzo, pinPredefinito) {
+  if (!grezzo || typeof grezzo !== "object") return null;
+  const fonte = grezzo.stato && typeof grezzo.stato === "object" ? grezzo.stato : grezzo;
+  if (!Array.isArray(fonte.piatti)) return null;
+  let categorie = Array.isArray(fonte.categorie) ? fonte.categorie.map(c => String(c).trim().slice(0, 60)).filter(Boolean) : [];
+  categorie = Array.from(new Set(categorie));
+  const idUsati = new Set();
+  const piatti = fonte.piatti.map(p => normalizzaPiatto(p, categorie, idUsati)).filter(Boolean);
+  for (const p of piatti) if (!categorie.includes(p.categoria)) categorie.push(p.categoria);
+  if (!categorie.length) categorie = ["Menu"];
+  const pin = typeof fonte.pin === "string" && /^\d{4,8}$/.test(fonte.pin) ? fonte.pin : String(pinPredefinito == null ? "0000" : pinPredefinito);
+  const aggiornato = typeof fonte.aggiornato === "string" && !isNaN(Date.parse(fonte.aggiornato)) ? fonte.aggiornato : new Date().toISOString();
+  return {versione: 2, categorie: categorie, piatti: piatti, pin: pin, aggiornato: aggiornato};
+}
+
+function statoIniziale() {
+  return normalizzaStato({categorie: CONFIG.categorie, piatti: CONFIG.piatti || []}, CONFIG.pin);
+}
+
+/* "si" = compatibile, "no" = contiene un allergene escluso, "verifica" = allergeni non ancora verificati.
+   Senza allergeni esclusi ogni piatto e' "si". */
+function compatibilita(piatto, escludi) {
+  const es = escludi instanceof Set ? escludi : new Set(escludi || []);
+  if (!es.size) return "si";
+  if (piatto.allergeni.some(a => es.has(a))) return "no";
+  if (!piatto.verificato) return "verifica";
+  return "si";
+}
+
+function filtraMenu(piatti, opz) {
+  const o = opz || {};
+  const es = o.escludi instanceof Set ? o.escludi : new Set(o.escludi || []);
+  const q = normalizzaTesto(o.cerca);
+  const ris = {visibili: [], esclusi: [], inVerifica: [], inVariante: [], nonDisponibiliNascosti: 0};
+  for (const p of piatti) {
+    if (q && !normalizzaTesto(p.nome + " " + p.descrizione + " " + p.categoria).includes(q)) continue;
+    const c = compatibilita(p, es);
+    if (c === "no") {
+      const vc = variantiCompatibili(p, es);
+      if (!vc.length) { ris.esclusi.push(p); continue; }
+      if (o.nascondiNonDisponibili && !p.disponibile) { ris.nonDisponibiliNascosti++; continue; }
+      ris.inVariante.push({piatto: p, varianti: vc});
+      continue;
+    }
+    if (c === "verifica") { ris.inVerifica.push(p); continue; }
+    if (o.nascondiNonDisponibili && !p.disponibile) { ris.nonDisponibiliNascosti++; continue; }
+    ris.visibili.push(p);
+  }
+  return ris;
+}
+
+/* Sposta un piatto prima/dopo il piatto precedente/successivo della stessa categoria. */
+function spostaPiatto(piatti, id, direzione) {
+  const i = piatti.findIndex(p => p.id === id);
+  if (i < 0) return false;
+  const cat = piatti[i].categoria;
+  let j = i + (direzione < 0 ? -1 : 1);
+  while (j >= 0 && j < piatti.length && piatti[j].categoria !== cat) j += direzione < 0 ? -1 : 1;
+  if (j < 0 || j >= piatti.length) return false;
+  const t = piatti[i]; piatti[i] = piatti[j]; piatti[j] = t;
+  return true;
+}
+
+function controlliMenu(st) {
+  const daVerificare = st.piatti.filter(p => !p.verificato);
+  const giornoNonDisp = st.piatti.filter(p => p.delGiorno && !p.disponibile);
+  const senzaPrezzo = st.piatti.filter(p => !(p.prezzo > 0));
+  return {daVerificare: daVerificare, giornoNonDisp: giornoNonDisp, senzaPrezzo: senzaPrezzo};
+}
+
+/* ===== Interfaccia ===== */
+let stato = null;
+let sbloccato = false;
+let vista = "menu";
+let salvataggioOk = true;
+const filtro = {escludi: new Set(), cerca: "", mostraNonDisp: false};
+
+function $(s) { return document.querySelector(s); }
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"})[c]);
+}
+function nPiatti(n) { return n + (n === 1 ? " piatto" : " piatti"); }
+function allergene(id) { return ALLERGENI.find(a => a.id === id); }
+function formatoData(iso, conOra) {
+  const d = new Date(iso);
+  if (isNaN(d)) return "-";
+  const g = d.toLocaleDateString("it-IT", {day: "numeric", month: "long", year: "numeric"});
+  return conOra ? g + " alle " + d.toLocaleTimeString("it-IT", {hour: "2-digit", minute: "2-digit"}) : g;
+}
+
+function carica() {
+  try {
+    const t = localStorage.getItem(CONFIG.chiaveArchivio);
+    if (t) {
+      const s = normalizzaStato(JSON.parse(t), CONFIG.pin);
+      if (s) return s;
+    }
+  } catch (e) { /* archivio illeggibile: si riparte dai dati d'esempio */ }
+  return statoIniziale();
+}
+
+function salva(aggiornaData) {
+  if (aggiornaData !== false) stato.aggiornato = new Date().toISOString();
+  try {
+    localStorage.setItem(CONFIG.chiaveArchivio, JSON.stringify(stato));
+    salvataggioOk = true;
+  } catch (e) {
+    salvataggioOk = false;
+  }
+  return salvataggioOk;
+}
+
+let timerToast = null;
+function avvisa(testo) {
+  const t = $("#toast");
+  t.textContent = testo;
+  t.classList.add("vis");
+  clearTimeout(timerToast);
+  timerToast = setTimeout(() => t.classList.remove("vis"), 2600);
+}
+
+function vai(v) {
+  vista = v;
+  document.querySelectorAll(".schede button").forEach(b => {
+    if (b.dataset.vista === v) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+  });
+  ["menu", "registro", "gestione"].forEach(n => { $("#v-" + n).hidden = n !== v; });
+  disegna();
+  window.scrollTo(0, 0);
+}
+
+function disegna() {
+  if (vista === "menu") disegnaMenu();
+  else if (vista === "registro") disegnaRegistro();
+  else disegnaGestione();
+}
+
+function badgeAllergeni(p) {
+  if (!p.allergeni.length) return "<span class=\"al nessuno\">Nessuno dei 14 allergeni</span>";
+  return p.allergeni.map(id => {
+    const a = allergene(id);
+    return "<span class=\"al\" title=\"" + esc(a.nome) + "\"><b>" + a.n + "</b>" + esc(a.breve) + "</span>";
+  }).join("");
+}
+
+function testoVariante(v) {
+  return "<b>" + esc(v.nome) + "</b>" + (v.supplemento ? " (+" + euro(v.supplemento) + ")" : "") +
+    (v.toglie.length ? " &middot; senza " + esc(v.toglie.map(id => allergene(id).breve.toLowerCase()).join(", ")) : " &middot; allergeni invariati");
+}
+function righeVarianti(p) {
+  const vs = (p.varianti || []).map(variante).filter(Boolean);
+  if (!vs.length) return "";
+  return "<p class=\"varianti\">Su richiesta: " + vs.map(testoVariante).join("; ") + "</p>";
+}
+function schedaPiatto(p, varianteNota) {
+  return "<article class=\"piatto" + (p.disponibile ? "" : " non-disp") + "\">" +
+    "<div class=\"p-testa\"><h3>" + esc(p.nome) +
+    (p.delGiorno && p.disponibile ? "<span class=\"badge giorno-b\">Del giorno</span>" : "") +
+    (p.disponibile ? "" : "<span class=\"badge nd\">Non disponibile oggi</span>") +
+    "</h3><span class=\"prezzo\">" + euro(p.prezzo) + "</span></div>" +
+    (p.descrizione ? "<p class=\"descr\">" + esc(p.descrizione) + "</p>" : "") +
+    "<div class=\"allergeni\" aria-label=\"Allergeni\">" + badgeAllergeni(p) + "</div>" +
+    righeVarianti(p) +
+    (varianteNota || "") +
+    (p.verificato ? "" : "<p class=\"in-verifica\">Allergeni in verifica: chiedere al personale</p>") +
+    "</article>";
+}
+
+function disegnaMenu() {
+  const el = $("#v-menu");
+  const nEsc = filtro.escludi.size;
+  el.innerHTML =
+    "<p class=\"aggiornato\">Menu aggiornato il <strong>" + esc(formatoData(stato.aggiornato, true)) + "</strong></p>" +
+    "<div class=\"avviso-allergie\" role=\"note\"><strong>Allergie o intolleranze?</strong> " + esc(CONFIG.avviso || AVVISO_PREDEFINITO) + "</div>" +
+    (VARIANTI.length ? "<div class=\"box-varianti\"><strong>Varianti su richiesta</strong>" + VARIANTI.map(v =>
+      "<p>" + testoVariante(v) + (v.nota ? ": " + esc(v.nota) : "") + "</p>").join("") + "<p class=\"piccolo\">Sotto ogni piatto e' indicato se la variante e' possibile.</p></div>" : "") +
+    "<div class=\"filtri no-stampa\">" +
+      "<input id=\"cerca\" type=\"search\" placeholder=\"Cerca un piatto o un ingrediente\" aria-label=\"Cerca\" value=\"" + esc(filtro.cerca) + "\">" +
+      "<details class=\"escludi\"" + (nEsc ? " open" : "") + "><summary>Escludi allergeni<span class=\"conteggio\" id=\"n-escludi\"" + (nEsc ? "" : " hidden") + ">" + nEsc + "</span></summary>" +
+        "<p class=\"piccolo\">Tocca gli allergeni da evitare: vedrai solo i piatti che non li contengono.</p>" +
+        "<div class=\"chip-lista\">" + ALLERGENI.map(a =>
+          "<button type=\"button\" class=\"chip" + (filtro.escludi.has(a.id) ? " attivo" : "") + "\" aria-pressed=\"" + filtro.escludi.has(a.id) + "\" data-azione=\"escludi\" data-allergene=\"" + a.id + "\" title=\"" + esc(a.nome) + "\"><b>" + a.n + "</b> " + esc(a.breve) + "</button>").join("") + "</div>" +
+        "<button type=\"button\" class=\"link\" data-azione=\"azzera-filtro\">Azzera filtro</button>" +
+      "</details>" +
+      "<label class=\"riga\"><input type=\"checkbox\" id=\"mostra-nondisp\"" + (filtro.mostraNonDisp ? " checked" : "") + "> Mostra anche i piatti non disponibili oggi</label>" +
+    "</div>" +
+    "<div class=\"indice no-stampa\" role=\"navigation\" aria-label=\"Categorie\">" + stato.categorie.map((c, i) =>
+      "<button type=\"button\" data-azione=\"vai-cat\" data-indice=\"" + i + "\">" + esc(c) + "</button>").join("") + "</div>" +
+    "<div id=\"risultati\"></div>" +
+    "<div class=\"nota-legale\">Allergeni indicati secondo l'Allegato II del Reg. UE 1169/2011:<ol>" +
+      ALLERGENI.map(a => "<li>" + esc(a.nome) + "</li>").join("") + "</ol></div>";
+  disegnaRisultati();
+}
+
+function disegnaRisultati() {
+  const el = $("#risultati");
+  if (!el) return;
+  const r = filtraMenu(stato.piatti, {escludi: filtro.escludi, cerca: filtro.cerca, nascondiNonDisponibili: !filtro.mostraNonDisp});
+  let h = "";
+  if (filtro.escludi.size) {
+    const nomi = ALLERGENI.filter(a => filtro.escludi.has(a.id)).map(a => a.breve.toLowerCase()).join(", ");
+    h += "<div class=\"esito\">Senza <strong>" + esc(nomi) + "</strong>: " + nPiatti(r.visibili.length) + (r.visibili.length === 1 ? " compatibile" : " compatibili") +
+      (r.esclusi.length ? "; " + r.esclusi.length + (r.esclusi.length === 1 ? " nascosto perche' contiene" : " nascosti perche' contengono") + " gli allergeni scelti" : "") +
+      (r.inVariante.length ? "; " + nPiatti(r.inVariante.length) + " si possono preparare in versione adatta (in fondo all'elenco, leggere la nota)." : ".") + "</div>";
+    if (r.inVerifica.length) {
+      h += "<div class=\"esito attenzione\">Non mostriamo come compatibili " + nPiatti(r.inVerifica.length) + " con allergeni ancora in verifica (" +
+        esc(r.inVerifica.map(p => p.nome).join(", ")) + "): chiedere al personale.</div>";
+    }
+  }
+  const delGiorno = r.visibili.filter(p => p.delGiorno && p.disponibile);
+  if (delGiorno.length) {
+    h += "<section class=\"giorno\"><h2>&#9733; Piatti del giorno</h2>" + delGiorno.map(schedaPiatto).join("") + "</section>";
+  }
+  stato.categorie.forEach((c, i) => {
+    const lista = r.visibili.filter(p => p.categoria === c);
+    const ordinati = lista.filter(p => p.disponibile).concat(lista.filter(p => !p.disponibile));
+    if (!ordinati.length) return;
+    h += "<section class=\"categoria\" id=\"cat-" + i + "\"><h2>" + esc(c) + "</h2>" + ordinati.map(schedaPiatto).join("") + "</section>";
+  });
+  if (r.inVariante.length) {
+    h += "<section class=\"categoria\"><h2>Possibili in versione adatta</h2><p class=\"piccolo\">Questi piatti contengono gli allergeni scelti nella ricetta normale, ma si possono preparare in variante. Leggi la nota e avvisa chi prende l'ordinazione.</p>" +
+      r.inVariante.map(x => schedaPiatto(x.piatto, x.varianti.map(v => "<div class=\"nota-variante\">Ordinare con " + testoVariante(v) +
+        ". Allergeni in questa versione: " + esc(allergeniInVariante(x.piatto, v).map(id => allergene(id).breve).join(", ") || "nessuno dei 14") + (v.nota ? ". " + esc(v.nota) : "") + "</div>").join(""))).join("") + "</section>";
+  }
+  if (!r.visibili.length && !r.inVariante.length) h += "<p class=\"vuoto\">Nessun piatto corrisponde alla ricerca o al filtro. Chiedi al personale: spesso un piatto si puo' preparare in versione adatta.</p>";
+  if (r.nonDisponibiliNascosti) {
+    h += "<p class=\"piccolo no-stampa\">" + r.nonDisponibiliNascosti + (r.nonDisponibiliNascosti === 1 ? " piatto non disponibile oggi e' nascosto." : " piatti non disponibili oggi sono nascosti.") + "</p>";
+  }
+  el.innerHTML = h;
+}
+
+function disegnaRegistro() {
+  const el = $("#v-registro");
+  const adesso = formatoData(new Date().toISOString(), true);
+  let righe = "";
+  stato.categorie.forEach(c => {
+    const lista = stato.piatti.filter(p => p.categoria === c);
+    if (!lista.length) return;
+    righe += "<tr class=\"riga-cat\"><th colspan=\"" + (ALLERGENI.length + 1) + "\">" + esc(c) + "</th></tr>";
+    lista.forEach(p => {
+      righe += "<tr><th scope=\"row\">" + esc(p.nome) +
+        (p.disponibile ? "" : " <span class=\"segno\">(non disp. oggi)</span>") +
+        (p.verificato ? "" : " <span class=\"segno\" style=\"color:#b3261e\">(DA VERIFICARE)</span>") + "</th>" +
+        ALLERGENI.map(a => p.allergeni.includes(a.id) ? "<td class=\"si\" title=\"" + esc(a.breve) + "\">X</td>" : "<td></td>").join("") + "</tr>";
+      (p.varianti || []).map(variante).filter(v => v && v.toglie.length).forEach(v => {
+        const al = allergeniInVariante(p, v);
+        righe += "<tr class=\"riga-var\"><th scope=\"row\">&rarr; variante: " + esc(v.nome) + "</th>" +
+          ALLERGENI.map(a => al.includes(a.id) ? "<td class=\"si\" title=\"" + esc(a.breve) + "\">X</td>" : "<td></td>").join("") + "</tr>";
+      });
+    });
+  });
+  const nDaVer = stato.piatti.filter(p => !p.verificato).length;
+  el.innerHTML =
+    "<div class=\"reg-testa\"><h2>Registro allergeni - " + esc(CONFIG.attivita) + "</h2>" +
+    "<p>" + esc(CONFIG.luogo || "") + "</p>" +
+    "<p>Piatti in elenco: <strong>" + stato.piatti.length + "</strong> &middot; Menu aggiornato il <strong>" + esc(formatoData(stato.aggiornato, true)) + "</strong> &middot; Stampato il <strong id=\"data-stampa\">" + esc(adesso) + "</strong></p>" +
+    (nDaVer ? "<p style=\"color:#b3261e;font-weight:600\">Attenzione: allergeni ancora da verificare per " + nPiatti(nDaVer) + ".</p>" : "") +
+    "</div>" +
+    "<div class=\"barra no-stampa\"><button type=\"button\" class=\"btn primario\" data-azione=\"stampa\">Stampa registro</button></div>" +
+    "<p class=\"piccolo no-stampa\">Scorri la tabella di lato sul telefono. In stampa esce su un foglio A4 orizzontale; X = allergene presente come ingrediente.</p>" +
+    "<div class=\"tabella-scorri\"><table class=\"matrice\"><thead><tr><th>Piatto</th>" +
+    ALLERGENI.map(a => "<th title=\"" + esc(a.nome) + "\"><span class=\"vert\">" + a.n + ". " + esc(a.breve) + "</span></th>").join("") +
+    "</tr></thead><tbody>" + righe + "</tbody></table></div>" +
+    (VARIANTI.length ? "<p><strong>Varianti</strong> (righe \"&rarr; variante\" sotto il piatto):</p><ul class=\"piccolo\">" + VARIANTI.map(v => "<li>" + testoVariante(v) + (v.nota ? ": " + esc(v.nota) : "") + "</li>").join("") + "</ul>" : "") +
+    "<p><strong>Legenda (Allegato II, Reg. UE 1169/2011)</strong></p><ol class=\"legenda\">" + ALLERGENI.map(a => "<li>" + esc(a.nome) + "</li>").join("") + "</ol>" +
+    "<div class=\"firma\"><p>Il presente registro elenca gli allergeni presenti come ingredienti nei piatti del menu, ricavati dalle ricette e dalle etichette dei prodotti utilizzati. " +
+    "Non esclude la presenza di tracce per contaminazione crociata in cucina. Va aggiornato a ogni modifica di ricetta o fornitore e tenuto a disposizione dei clienti e degli organi di controllo.</p>" +
+    "<div class=\"linee\"><span>Responsabile (nome e cognome)</span><span>Data</span><span>Firma</span></div></div>" +
+    "<p class=\"piccolo solo-stampa\">SIMULAZIONE - documento generato da un prodotto dimostrativo di NodoZero (azienda fittizia).</p>";
+}
+
+function disegnaGestione() {
+  const el = $("#v-gestione");
+  if (!sbloccato) {
+    const mostraPin = CONFIG.mostraPinIniziale && stato.pin === String(CONFIG.pin);
+    el.innerHTML = "<div class=\"scheda scheda-pin\"><h2>Area del titolare</h2><p>Inserisci il PIN per modificare il menu.</p>" +
+      "<form id=\"form-pin\" autocomplete=\"off\"><input type=\"password\" name=\"pin\" inputmode=\"numeric\" maxlength=\"8\" aria-label=\"PIN\" required> " +
+      "<div class=\"barra\" style=\"justify-content:center\"><button class=\"btn primario\" type=\"submit\">Entra</button></div></form>" +
+      "<p class=\"errore\" id=\"errore-pin\"></p>" +
+      (mostraPin ? "<p class=\"piccolo\">PIN iniziale: <strong>" + esc(stato.pin) + "</strong>. Cambialo dalla gestione.</p>" : "") +
+      "<p class=\"piccolo\">Il PIN serve solo a evitare modifiche per sbaglio da parte di chi consulta il menu. Non e' una protezione di sicurezza: chi ha il file o il dispositivo puo' leggerlo.</p></div>";
+    const inp = el.querySelector("input[name=pin]");
+    if (inp) setTimeout(() => inp.focus(), 50);
+    return;
+  }
+  const k = controlliMenu(stato);
+  const problemi = [];
+  if (k.daVerificare.length) problemi.push("<li><strong>" + nPiatti(k.daVerificare.length) + " con allergeni da verificare</strong> (nel menu compaiono con la scritta \"Allergeni in verifica\" e il filtro non li propone come compatibili):<br>" +
+    k.daVerificare.map(p => esc(p.nome) + " <button type=\"button\" class=\"btn mini\" data-azione=\"modifica\" data-id=\"" + esc(p.id) + "\">Controlla</button>").join("<br>") + "</li>");
+  if (k.giornoNonDisp.length) problemi.push("<li>Segnati come piatto del giorno ma non disponibili (non compaiono tra i piatti del giorno): " + esc(k.giornoNonDisp.map(p => p.nome).join(", ")) + "</li>");
+  if (k.senzaPrezzo.length) problemi.push("<li>Senza prezzo: " + esc(k.senzaPrezzo.map(p => p.nome).join(", ")) + "</li>");
+  if (!salvataggioOk) problemi.push("<li><strong>Il salvataggio sul dispositivo non funziona</strong> (memoria piena o navigazione privata): esporta un backup per non perdere le modifiche.</li>");
+  const nDisp = stato.piatti.filter(p => p.disponibile).length;
+  const nGiorno = stato.piatti.filter(p => p.delGiorno && p.disponibile).length;
+
+  let h = "<div class=\"barra\"><button type=\"button\" class=\"btn primario\" data-azione=\"nuovo\">+ Nuovo piatto</button>" +
+    "<button type=\"button\" class=\"btn\" data-azione=\"esci\">Esci dalla gestione</button></div>" +
+    "<p class=\"riepilogo\">" + stato.piatti.length + " piatti &middot; " + nDisp + " disponibili oggi &middot; " + nGiorno + " del giorno &middot; ultimo aggiornamento " + esc(formatoData(stato.aggiornato, true)) + "</p>" +
+    "<div class=\"scheda controlli" + (problemi.length ? "" : " ok") + "\"><h3>Controlli</h3>" +
+    (problemi.length ? "<ul>" + problemi.join("") + "</ul>" : "<p>Tutti i piatti hanno allergeni verificati e prezzo. Ricorda di ricontrollare quando cambi ricetta o fornitore.</p>") + "</div>";
+
+  stato.categorie.forEach(c => {
+    const lista = stato.piatti.filter(p => p.categoria === c);
+    h += "<section class=\"g-cat\"><h2>" + esc(c) + " <span class=\"piccolo\">" + lista.length + "</span></h2>";
+    if (!lista.length) h += "<p class=\"piccolo\">Nessun piatto in questa categoria.</p>";
+    lista.forEach((p, i) => {
+      const id = esc(p.id);
+      h += "<div class=\"g-piatto" + (p.verificato ? "" : " da-verificare") + "\">" +
+        "<div class=\"p-testa\"><h3>" + esc(p.nome) + (p.verificato ? "" : "<span class=\"badge ver\">da verificare</span>") + "</h3><span class=\"prezzo\">" + euro(p.prezzo) + "</span></div>" +
+        "<div class=\"allergeni\">" + badgeAllergeni(p) + "</div>" + righeVarianti(p) +
+        "<div class=\"g-toggle\">" +
+          "<label><input type=\"checkbox\" data-toggle=\"disponibile\" data-id=\"" + id + "\"" + (p.disponibile ? " checked" : "") + "> Disponibile oggi</label>" +
+          "<label><input type=\"checkbox\" data-toggle=\"delGiorno\" data-id=\"" + id + "\"" + (p.delGiorno ? " checked" : "") + "> Del giorno</label>" +
+          "<label><input type=\"checkbox\" data-toggle=\"verificato\" data-id=\"" + id + "\"" + (p.verificato ? " checked" : "") + "> Allergeni verificati</label>" +
+        "</div><div class=\"g-azioni\">" +
+          "<button type=\"button\" class=\"btn mini\" data-azione=\"su\" data-id=\"" + id + "\" aria-label=\"Sposta su\"" + (i === 0 ? " disabled" : "") + ">&uarr;</button>" +
+          "<button type=\"button\" class=\"btn mini\" data-azione=\"giu\" data-id=\"" + id + "\" aria-label=\"Sposta giu'\"" + (i === lista.length - 1 ? " disabled" : "") + ">&darr;</button>" +
+          "<button type=\"button\" class=\"btn mini\" data-azione=\"modifica\" data-id=\"" + id + "\">Modifica</button>" +
+          "<button type=\"button\" class=\"btn mini\" data-azione=\"duplica\" data-id=\"" + id + "\">Duplica</button>" +
+          "<button type=\"button\" class=\"btn mini pericolo\" data-azione=\"elimina\" data-id=\"" + id + "\">Elimina</button>" +
+        "</div></div>";
+    });
+    h += "</section>";
+  });
+
+  h += "<div class=\"scheda\"><h3>Categorie</h3>" + stato.categorie.map((c, i) =>
+      "<div class=\"cat-riga\"><span>" + esc(c) + "</span>" +
+      "<button type=\"button\" class=\"btn mini\" data-azione=\"cat-su\" data-indice=\"" + i + "\"" + (i === 0 ? " disabled" : "") + " aria-label=\"Sposta su\">&uarr;</button>" +
+      "<button type=\"button\" class=\"btn mini\" data-azione=\"cat-giu\" data-indice=\"" + i + "\"" + (i === stato.categorie.length - 1 ? " disabled" : "") + " aria-label=\"Sposta giu'\">&darr;</button>" +
+      "<button type=\"button\" class=\"btn mini\" data-azione=\"cat-rinomina\" data-indice=\"" + i + "\">Rinomina</button>" +
+      "<button type=\"button\" class=\"btn mini pericolo\" data-azione=\"cat-elimina\" data-indice=\"" + i + "\">Elimina</button></div>").join("") +
+    "<form id=\"form-categoria\" class=\"in-linea\"><label class=\"campo\"><span>Nuova categoria</span><input name=\"nome\" maxlength=\"60\" required></label>" +
+    "<button class=\"btn\" type=\"submit\" style=\"margin-bottom:.55rem\">Aggiungi</button></form></div>";
+
+  h += "<div class=\"scheda\"><h3>Cambia PIN</h3><form id=\"form-nuovo-pin\" class=\"in-linea\" autocomplete=\"off\">" +
+    "<label class=\"campo\"><span>Nuovo PIN (4-8 cifre)</span><input name=\"pin1\" type=\"password\" inputmode=\"numeric\" maxlength=\"8\" required></label>" +
+    "<label class=\"campo\"><span>Ripeti</span><input name=\"pin2\" type=\"password\" inputmode=\"numeric\" maxlength=\"8\" required></label>" +
+    "<button class=\"btn\" type=\"submit\" style=\"margin-bottom:.55rem\">Salva PIN</button></form>" +
+    "<p class=\"piccolo\">Promemoria: il PIN evita solo le modifiche per sbaglio, non e' una protezione di sicurezza.</p></div>";
+
+  h += "<div class=\"scheda\"><h3>Backup</h3><p class=\"piccolo\">Il menu e' salvato solo su questo dispositivo e in questo browser. Esporta un backup ogni tanto e quando cambi telefono o tablet.</p>" +
+    "<div class=\"barra\"><button type=\"button\" class=\"btn\" data-azione=\"esporta\">Esporta backup (JSON)</button>" +
+    "<button type=\"button\" class=\"btn\" data-azione=\"importa\">Importa backup</button>" +
+    "<button type=\"button\" class=\"btn pericolo\" data-azione=\"ripristina\">Ripristina dati d'esempio</button></div></div>";
+  el.innerHTML = h;
+}
+
+function apriForm(id) {
+  const p = id ? stato.piatti.find(x => x.id === id) : null;
+  if (id && !p) return;
+  const d = p || {nome: "", categoria: stato.categorie[0], descrizione: "", prezzo: "", allergeni: [], disponibile: true, delGiorno: false, verificato: false, varianti: []};
+  const f = $("#finestra");
+  f.innerHTML = "<div class=\"pannello\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"titolo-form\">" +
+    "<h2 id=\"titolo-form\">" + (p ? "Modifica piatto" : "Nuovo piatto") + "</h2>" +
+    "<form id=\"form-piatto\" data-id=\"" + esc(p ? p.id : "") + "\" autocomplete=\"off\">" +
+    "<label class=\"campo\"><span>Nome del piatto</span><input name=\"nome\" maxlength=\"120\" required value=\"" + esc(d.nome) + "\"></label>" +
+    "<div class=\"in-linea\"><label class=\"campo\"><span>Categoria</span><select name=\"categoria\">" +
+      stato.categorie.map(c => "<option" + (c === d.categoria ? " selected" : "") + ">" + esc(c) + "</option>").join("") + "</select></label>" +
+    "<label class=\"campo\"><span>Prezzo (euro)</span><input name=\"prezzo\" inputmode=\"decimal\" placeholder=\"es. 12,50\" value=\"" + esc(d.prezzo === "" ? "" : String(d.prezzo).replace(".", ",")) + "\"></label></div>" +
+    "<label class=\"campo\"><span>Descrizione (ingredienti principali)</span><textarea name=\"descrizione\" rows=\"3\" maxlength=\"400\">" + esc(d.descrizione) + "</textarea></label>" +
+    "<fieldset><legend>Allergeni presenti (Reg. UE 1169/2011)</legend><div class=\"griglia-al\">" +
+      ALLERGENI.map(a => "<label title=\"" + esc(a.nome) + "\"><input type=\"checkbox\" name=\"allergene\" value=\"" + a.id + "\"" + (d.allergeni.includes(a.id) ? " checked" : "") + "> " + a.n + ". " + esc(a.breve) + "</label>").join("") +
+    "</div><p class=\"piccolo\">Controlla ricetta ed etichette di tutti gli ingredienti, compresi brodi, salse, vino e prodotti pronti.</p></fieldset>" +
+    (VARIANTI.length ? "<fieldset><legend>Varianti possibili per questo piatto</legend>" + VARIANTI.map(v =>
+      "<label class=\"riga\"><input type=\"checkbox\" name=\"variante\" value=\"" + esc(v.id) + "\"" + ((d.varianti || []).includes(v.id) ? " checked" : "") + "> " + testoVariante(v) + "</label>").join("") +
+      "<p class=\"piccolo\">Spunta una variante solo se gli allergeni che toglie sono presenti esclusivamente negli ingredienti sostituiti.</p></fieldset>" : "") +
+    "<label class=\"riga\"><input type=\"checkbox\" name=\"disponibile\"" + (d.disponibile ? " checked" : "") + "> Disponibile oggi</label>" +
+    "<label class=\"riga\"><input type=\"checkbox\" name=\"delGiorno\"" + (d.delGiorno ? " checked" : "") + "> Piatto del giorno</label>" +
+    "<label class=\"riga\"><input type=\"checkbox\" name=\"verificato\"" + (d.verificato ? " checked" : "") + "> Allergeni verificati con ricetta ed etichette</label>" +
+    "<p class=\"errore\" id=\"errore-form\"></p>" +
+    "<div class=\"barra\"><button type=\"submit\" class=\"btn primario\">Salva</button><button type=\"button\" class=\"btn\" data-azione=\"chiudi-form\">Annulla</button></div>" +
+    "</form></div>";
+  f.hidden = false;
+  setTimeout(() => { const n = f.querySelector("input[name=nome]"); if (n) n.focus(); }, 50);
+}
+
+function chiudiForm() {
+  const f = $("#finestra");
+  f.hidden = true;
+  f.innerHTML = "";
+}
+
+function salvaForm(form) {
+  const fd = new FormData(form);
+  const err = $("#errore-form");
+  const nome = String(fd.get("nome") || "").trim();
+  const prezzo = leggiPrezzo(fd.get("prezzo"));
+  if (!nome) { err.textContent = "Scrivi il nome del piatto."; return; }
+  if (isNaN(prezzo)) { err.textContent = "Prezzo non valido: scrivi ad esempio 12 oppure 12,50."; return; }
+  const dati = {
+    nome: nome.slice(0, 120),
+    categoria: String(fd.get("categoria") || stato.categorie[0]),
+    descrizione: String(fd.get("descrizione") || "").trim().slice(0, 400),
+    prezzo: prezzo,
+    allergeni: normalizzaAllergeni(fd.getAll("allergene")),
+    disponibile: form.elements.disponibile.checked,
+    delGiorno: form.elements.delGiorno.checked,
+    verificato: form.elements.verificato.checked,
+    varianti: normalizzaVarianti(fd.getAll("variante"))
+  };
+  const id = form.dataset.id;
+  if (id) {
+    const p = stato.piatti.find(x => x.id === id);
+    if (!p) return;
+    Object.assign(p, dati);
+  } else {
+    stato.piatti.push(Object.assign({id: nuovoId()}, dati));
+  }
+  salva();
+  chiudiForm();
+  disegna();
+  avvisa(dati.verificato ? "Piatto salvato" : "Piatto salvato: ricorda di verificare gli allergeni");
+}
+
+function esporta() {
+  const oggi = new Date().toISOString().slice(0, 10);
+  const dati = {formato: "nodozero-menu-allergeni", versione: 2, attivita: CONFIG.attivita, esportato: new Date().toISOString(), stato: stato};
+  const blob = new Blob([JSON.stringify(dati, null, 2)], {type: "application/json"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "backup-menu-" + CONFIG.chiaveArchivio + "-" + oggi + ".json";
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  avvisa("Backup esportato");
+}
+
+function importa(file) {
+  const r = new FileReader();
+  r.onload = () => {
+    let s = null;
+    try { s = normalizzaStato(JSON.parse(String(r.result)), stato.pin); } catch (e) { s = null; }
+    if (!s || !s.piatti.length) { alert("Il file non e' un backup valido del menu."); return; }
+    if (!confirm("Sostituire il menu attuale (" + nPiatti(stato.piatti.length) + ") con il backup (" + nPiatti(s.piatti.length) + ")?")) return;
+    stato = s;
+    salva();
+    disegna();
+    avvisa("Backup importato");
+  };
+  r.onerror = () => alert("Impossibile leggere il file.");
+  r.readAsText(file);
+}
+
+function azione(nome, ds) {
+  const id = ds.id;
+  const trova = () => stato.piatti.find(p => p.id === id);
+  switch (nome) {
+    case "escludi": {
+      const a = ds.allergene;
+      if (filtro.escludi.has(a)) filtro.escludi.delete(a); else filtro.escludi.add(a);
+      document.querySelectorAll(".chip[data-allergene=\"" + a + "\"]").forEach(b => {
+        b.classList.toggle("attivo", filtro.escludi.has(a));
+        b.setAttribute("aria-pressed", String(filtro.escludi.has(a)));
+      });
+      const n = $("#n-escludi");
+      if (n) { n.textContent = filtro.escludi.size; n.hidden = !filtro.escludi.size; }
+      disegnaRisultati();
+      break;
+    }
+    case "azzera-filtro":
+      filtro.escludi.clear();
+      filtro.cerca = "";
+      disegnaMenu();
+      break;
+    case "vai-cat": {
+      const s = document.getElementById("cat-" + ds.indice);
+      if (s) s.scrollIntoView({behavior: "smooth", block: "start"});
+      else avvisa("Nessun piatto visibile in questa categoria");
+      break;
+    }
+    case "stampa":
+      disegnaRegistro();
+      window.print();
+      break;
+    case "nuovo": apriForm(null); break;
+    case "modifica": apriForm(id); break;
+    case "chiudi-form": chiudiForm(); break;
+    case "duplica": {
+      const p = trova();
+      if (!p) break;
+      const copia = Object.assign({}, p, {id: nuovoId(), nome: (p.nome + " (copia)").slice(0, 120), allergeni: p.allergeni.slice(), varianti: (p.varianti || []).slice(), delGiorno: false, verificato: false});
+      stato.piatti.splice(stato.piatti.indexOf(p) + 1, 0, copia);
+      salva();
+      disegnaGestione();
+      apriForm(copia.id);
+      avvisa("Copia creata: correggi nome e allergeni");
+      break;
+    }
+    case "elimina": {
+      const p = trova();
+      if (!p || !confirm("Eliminare \"" + p.nome + "\" dal menu?")) break;
+      stato.piatti.splice(stato.piatti.indexOf(p), 1);
+      salva();
+      disegnaGestione();
+      avvisa("Piatto eliminato");
+      break;
+    }
+    case "su":
+    case "giu":
+      if (spostaPiatto(stato.piatti, id, nome === "su" ? -1 : 1)) { salva(); disegnaGestione(); }
+      break;
+    case "esci":
+      sbloccato = false;
+      vai("menu");
+      break;
+    case "cat-su":
+    case "cat-giu": {
+      const i = Number(ds.indice), j = i + (nome === "cat-su" ? -1 : 1);
+      if (j < 0 || j >= stato.categorie.length) break;
+      const t = stato.categorie[i]; stato.categorie[i] = stato.categorie[j]; stato.categorie[j] = t;
+      salva();
+      disegnaGestione();
+      break;
+    }
+    case "cat-rinomina": {
+      const i = Number(ds.indice), vecchio = stato.categorie[i];
+      const nuovo = (prompt("Nuovo nome per la categoria \"" + vecchio + "\":", vecchio) || "").trim().slice(0, 60);
+      if (!nuovo || nuovo === vecchio) break;
+      if (stato.categorie.includes(nuovo)) { alert("Esiste gia' una categoria con questo nome."); break; }
+      stato.categorie[i] = nuovo;
+      stato.piatti.forEach(p => { if (p.categoria === vecchio) p.categoria = nuovo; });
+      salva();
+      disegnaGestione();
+      break;
+    }
+    case "cat-elimina": {
+      const i = Number(ds.indice), c = stato.categorie[i];
+      const n = stato.piatti.filter(p => p.categoria === c).length;
+      if (n) { alert("La categoria \"" + c + "\" contiene " + nPiatti(n) + ": spostali o eliminali prima."); break; }
+      if (stato.categorie.length === 1) { alert("Serve almeno una categoria."); break; }
+      stato.categorie.splice(i, 1);
+      salva();
+      disegnaGestione();
+      break;
+    }
+    case "esporta": esporta(); break;
+    case "importa": $("#file-import").click(); break;
+    case "ripristina":
+      if (!confirm("Ripristinare i dati d'esempio? Tutte le modifiche al menu e il PIN tornano come alla consegna. Conviene esportare prima un backup.")) break;
+      stato = statoIniziale();
+      salva();
+      disegna();
+      avvisa("Dati d'esempio ripristinati");
+      break;
+  }
+}
+
+function avvia() {
+  stato = carica();
+  salva(false);
+  document.title = CONFIG.attivita + " - Menu e allergeni";
+  $("#titolo").textContent = CONFIG.attivita;
+  $("#luogo").textContent = CONFIG.luogo || "";
+
+  document.addEventListener("click", ev => {
+    const b = ev.target.closest("[data-azione],[data-vista]");
+    if (!b || b.disabled) return;
+    if (b.dataset.vista) { vai(b.dataset.vista); return; }
+    azione(b.dataset.azione, b.dataset);
+  });
+  document.addEventListener("input", ev => {
+    if (ev.target.id === "cerca") { filtro.cerca = ev.target.value; disegnaRisultati(); }
+  });
+  document.addEventListener("change", ev => {
+    const t = ev.target;
+    if (t.id === "mostra-nondisp") { filtro.mostraNonDisp = t.checked; disegnaRisultati(); return; }
+    if (t.dataset && t.dataset.toggle) {
+      const p = stato.piatti.find(x => x.id === t.dataset.id);
+      if (!p) return;
+      p[t.dataset.toggle] = t.checked;
+      salva();
+      disegnaGestione();
+      avvisa("Modifica salvata");
+    }
+  });
+  document.addEventListener("submit", ev => {
+    const f = ev.target;
+    ev.preventDefault();
+    if (f.id === "form-pin") {
+      if (String(new FormData(f).get("pin")) === stato.pin) { sbloccato = true; disegnaGestione(); }
+      else { $("#errore-pin").textContent = "PIN errato."; f.reset(); }
+    } else if (f.id === "form-piatto") {
+      salvaForm(f);
+    } else if (f.id === "form-categoria") {
+      const n = String(new FormData(f).get("nome") || "").trim().slice(0, 60);
+      if (!n) return;
+      if (stato.categorie.includes(n)) { alert("Esiste gia' una categoria con questo nome."); return; }
+      stato.categorie.push(n);
+      salva();
+      disegnaGestione();
+      avvisa("Categoria aggiunta");
+    } else if (f.id === "form-nuovo-pin") {
+      const fd = new FormData(f), a = String(fd.get("pin1")), b = String(fd.get("pin2"));
+      if (!/^\d{4,8}$/.test(a)) { alert("Il PIN deve avere da 4 a 8 cifre."); return; }
+      if (a !== b) { alert("I due PIN non coincidono."); return; }
+      stato.pin = a;
+      salva(false);
+      f.reset();
+      avvisa("PIN cambiato");
+    }
+  });
+  $("#file-import").addEventListener("change", ev => {
+    const file = ev.target.files && ev.target.files[0];
+    if (file) importa(file);
+    ev.target.value = "";
+  });
+  $("#finestra").addEventListener("click", ev => { if (ev.target.id === "finestra") chiudiForm(); });
+  document.addEventListener("keydown", ev => { if (ev.key === "Escape" && !$("#finestra").hidden) chiudiForm(); });
+  window.addEventListener("beforeprint", () => {
+    const d = $("#data-stampa");
+    if (d) d.textContent = formatoData(new Date().toISOString(), true);
+  });
+  vai("menu");
+}
+
+if (typeof document !== "undefined" && typeof window !== "undefined") avvia();
+</script>
+</body>
+</html>

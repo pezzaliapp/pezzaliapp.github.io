@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Relazione di consulenza: quanto guadagni su ogni piatto · NodoZero</title><meta name="robots" content="noindex"><style>:root{--bg:#14213d;--pan:#1b2c50;--tx:#f3efe6;--mu:#b9c0cf;--ac:#f47a3a;--bl:#5a9bea;--li:rgba(243,239,230,.16)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--bl)}.w{max-width:860px;margin:0 auto;padding:22px}
+.sim{background:var(--ac);color:#14213d;font-weight:700;font-size:13px;letter-spacing:.06em;text-align:center;padding:7px 12px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;line-height:1.2}h1{font-size:2rem}h2{font-size:1.35rem;margin-top:2em}h3{font-size:1.08rem;margin-top:1.6em}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:1em 0;display:block;overflow-x:auto}th,td{border-bottom:1px solid var(--li);padding:6px 8px;text-align:left;vertical-align:top}
+blockquote{margin:1em 0;padding:.2em 1em;border-left:3px solid var(--ac);color:var(--mu)}code,pre{font-family:ui-monospace,Menlo,monospace;font-size:.88em}pre{background:var(--pan);padding:12px;overflow-x:auto;border-radius:6px}
+.back{font-size:.9rem}hr{border:0;border-top:1px solid var(--li);margin:2em 0}</style></head>
+<body><div class="sim">SIMULAZIONE · azienda, clienti, numeri e prezzi sono inventati</div>
+<div class="w"><p class="back"><a href="../../index.html">← Laboratorio NodoZero</a></p>
+<h1
+id="simulazione---relazione-di-consulenza-quanto-guadagni-su-ogni-piatto">SIMULAZIONE
+- Relazione di consulenza: quanto guadagni su ogni piatto</h1>
+<p><strong>Cliente:</strong> Trattoria Torcighera (Veneto) - commessa
+32, arrivata tramite un segnalatore della rete NodoZero. Nome e dati
+inventati. <strong>Problema:</strong> il costo delle materie prime è
+salito del 15% e i prezzi sono fermi; non sai quanto guadagni su ogni
+piatto. <strong>Domanda a cui rispondiamo:</strong> in una trattoria di
+entroterra che vive di griglia, polenta e funghi, e che la domenica
+lavora solo con il menu a prezzo fisso, quali piatti si sono mangiati il
+margine e cosa cambiare senza toccare ciò per cui la gente sale fin
+qui.</p>
+<blockquote>
+<p>Nota di metodo: i numeri sono un esempio costruito su una trattoria
+veneta di collina tipo: griglia a legna, circa 1.050 coperti al mese
+alla carta tra settimana e sabato, e la domenica circa 520 coperti con
+il solo menu a prezzo fisso da 32 euro (vino escluso). Ricette,
+grammature, prezzi d’acquisto e porzioni vendute sono d’esempio: vanno
+sostituiti con i tuoi seguendo il foglio di calcolo in fondo. Tutti i
+conti sono fatti con il nostro modello di calcolo per trattorie e
+osterie e ricontrollati riga per riga con un controllo separato.</p>
+</blockquote>
+<hr />
+<h2 id="cosa-abbiamo-analizzato">1. Cosa abbiamo analizzato</h2>
+<ul>
+<li><strong>Prezzo netto</strong> = prezzo in menu / 1,10 (IVA 10%,
+anche sul vino).</li>
+<li><strong>Costo porzione</strong> = per ogni ingrediente, grammi nel
+piatto x prezzo al kg / resa. Qui la resa pesa soprattutto su due cose:
+i <strong>porcini freschi</strong> (tra terra, parti molli e scarti
+arriva nel piatto il 70%: 34,50 euro al kg diventano 49,29 euro al kg
+pulito) e la <strong>carne alla griglia</strong> (la tagliata di
+scottona, tra rifilatura e calo sulla brace, rende il 78%; la salsiccia
+l’85%).</li>
+<li><strong>Menu della domenica</strong>: il costo è la somma di tutto
+quello che arriva al tavolo per un coperto, compreso il <strong>bis di
+grigliata</strong> che oggi porti in automatico: in media 0,45 grigliate
+in più a coperto, cioè 1,45 grigliate a persona.</li>
+<li><strong>Food cost</strong> = costo / prezzo netto.
+<strong>Margine</strong> = prezzo netto - costo: resta per personale,
+affitto, legna, energia e utile.</li>
+</ul>
+<p>Prezzi d’acquisto usati (già aumentati del 15%, IVA esclusa): porcini
+freschi 34,50 euro/kg, scottona per tagliata 25,30, coppa di maiale
+fresca a braciole 9,20, salsiccia 10,35, costine 8,05, cosce di pollo
+6,32, pancetta 12,65, sopressa 16,10, formaggio da piastra 10,35,
+tagliatelle fresche all’uovo 7,47, coniglio intero 10,35, vino sfuso
+2,76 euro/l, vini del territorio 7,50 euro a bottiglia. Le ricette
+complete sono al punto 7.</p>
+<h2 id="il-margine-piatto-per-piatto">2. Il margine piatto per
+piatto</h2>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Piatto</th>
+<th>Prezzo</th>
+<th>Netto IVA</th>
+<th>Costo porzione</th>
+<th>Food cost</th>
+<th>Margine/porz.</th>
+<th>Porzioni/mese</th>
+<th>Margine/mese</th>
+<th>Aumento costo/porz.</th>
+<th>Aumento/mese</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Menu della domenica (antipasto, due primi, grigliata con bis,
+contorno, dolce, acqua, caffè)</td>
+<td>32,00</td>
+<td>29,09</td>
+<td>15,78</td>
+<td>54%</td>
+<td>13,31</td>
+<td>520</td>
+<td>6.923</td>
+<td>2,06</td>
+<td>1.070</td>
+</tr>
+<tr class="even">
+<td>Sopressa e polenta abbrustolita</td>
+<td>9,00</td>
+<td>8,18</td>
+<td>1,54</td>
+<td>19%</td>
+<td>6,65</td>
+<td>210</td>
+<td>1.396</td>
+<td>0,20</td>
+<td>42</td>
+</tr>
+<tr class="odd">
+<td>Formaggio alla piastra con polenta e funghi</td>
+<td>10,00</td>
+<td>9,09</td>
+<td>2,15</td>
+<td>24%</td>
+<td>6,94</td>
+<td>130</td>
+<td>903</td>
+<td>0,28</td>
+<td>36</td>
+</tr>
+<tr class="even">
+<td>Tagliatelle ai porcini</td>
+<td>14,00</td>
+<td>12,73</td>
+<td>6,31</td>
+<td>50%</td>
+<td>6,42</td>
+<td>260</td>
+<td>1.669</td>
+<td>0,82</td>
+<td>214</td>
+</tr>
+<tr class="odd">
+<td>Gnocchi al ragù di carne</td>
+<td>11,00</td>
+<td>10,00</td>
+<td>1,73</td>
+<td>17%</td>
+<td>8,27</td>
+<td>190</td>
+<td>1.572</td>
+<td>0,23</td>
+<td>43</td>
+</tr>
+<tr class="even">
+<td>Risotto al radicchio</td>
+<td>13,00</td>
+<td>11,82</td>
+<td>1,81</td>
+<td>15%</td>
+<td>10,01</td>
+<td>110</td>
+<td>1.101</td>
+<td>0,24</td>
+<td>26</td>
+</tr>
+<tr class="odd">
+<td>Grigliata mista con polenta</td>
+<td>17,00</td>
+<td>15,45</td>
+<td>6,05</td>
+<td>39%</td>
+<td>9,40</td>
+<td>380</td>
+<td>3.574</td>
+<td>0,79</td>
+<td>300</td>
+</tr>
+<tr class="even">
+<td>Tagliata di scottona, rucola e grana</td>
+<td>19,00</td>
+<td>17,27</td>
+<td>8,96</td>
+<td>52%</td>
+<td>8,31</td>
+<td>220</td>
+<td>1.829</td>
+<td>1,17</td>
+<td>257</td>
+</tr>
+<tr class="odd">
+<td>Salsiccia, polenta e funghi</td>
+<td>13,00</td>
+<td>11,82</td>
+<td>3,39</td>
+<td>29%</td>
+<td>8,42</td>
+<td>170</td>
+<td>1.432</td>
+<td>0,44</td>
+<td>75</td>
+</tr>
+<tr class="even">
+<td>Coniglio in umido con polenta</td>
+<td>15,00</td>
+<td>13,64</td>
+<td>5,91</td>
+<td>43%</td>
+<td>7,72</td>
+<td>70</td>
+<td>541</td>
+<td>0,77</td>
+<td>54</td>
+</tr>
+<tr class="odd">
+<td>Crostata della casa</td>
+<td>5,00</td>
+<td>4,55</td>
+<td>0,78</td>
+<td>17%</td>
+<td>3,77</td>
+<td>260</td>
+<td>980</td>
+<td>0,10</td>
+<td>26</td>
+</tr>
+<tr class="even">
+<td>Vino della casa 1 l</td>
+<td>9,00</td>
+<td>8,18</td>
+<td>2,76</td>
+<td>34%</td>
+<td>5,42</td>
+<td>200</td>
+<td>1.084</td>
+<td>0,36</td>
+<td>72</td>
+</tr>
+<tr class="odd">
+<td>Vino della casa 0,5 l</td>
+<td>5,00</td>
+<td>4,55</td>
+<td>1,38</td>
+<td>30%</td>
+<td>3,17</td>
+<td>320</td>
+<td>1.013</td>
+<td>0,18</td>
+<td>58</td>
+</tr>
+<tr class="even">
+<td>Vino in bottiglia (vini del territorio)</td>
+<td>20,00</td>
+<td>18,18</td>
+<td>7,50</td>
+<td>41%</td>
+<td>10,68</td>
+<td>100</td>
+<td>1.068</td>
+<td>0,98</td>
+<td>98</td>
+</tr>
+<tr class="odd">
+<td>Acqua 0,75 l</td>
+<td>2,50</td>
+<td>2,27</td>
+<td>0,37</td>
+<td>16%</td>
+<td>1,90</td>
+<td>600</td>
+<td>1.143</td>
+<td>0,05</td>
+<td>29</td>
+</tr>
+<tr class="even">
+<td>Caffè</td>
+<td>1,30</td>
+<td>1,18</td>
+<td>0,15</td>
+<td>13%</td>
+<td>1,03</td>
+<td>500</td>
+<td>515</td>
+<td>0,02</td>
+<td>10</td>
+</tr>
+<tr class="odd">
+<td>Coperto</td>
+<td>2,00</td>
+<td>1,82</td>
+<td>0,30</td>
+<td>16%</td>
+<td>1,52</td>
+<td>1.050</td>
+<td>1.594</td>
+<td>0,04</td>
+<td>41</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Totale del mese:</strong> ricavi netti circa 47.130 euro,
+costo delle materie 18.790 euro (39,9%), margine sulle materie circa
+28.335 euro.</p>
+<h2 id="quanto-ti-costa-laumento">3. Quanto ti costa l’aumento</h2>
+<p><strong>Circa 2.450 euro al mese, 29.400 euro l’anno: il 5,2% dei
+ricavi.</strong></p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Gruppo di piatti</th>
+<th>Ricavi netti/mese</th>
+<th>Quota ricavi</th>
+<th>Food cost</th>
+<th>Margine/mese</th>
+<th>Aumento/mese</th>
+<th>Quota aumento</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>menu della domenica</td>
+<td>15.127</td>
+<td>32%</td>
+<td>54%</td>
+<td>6.923</td>
+<td>1.070</td>
+<td>44%</td>
+</tr>
+<tr class="even">
+<td>antipasti e primi</td>
+<td>9.409</td>
+<td>20%</td>
+<td>29%</td>
+<td>6.639</td>
+<td>361</td>
+<td>15%</td>
+</tr>
+<tr class="odd">
+<td>secondi</td>
+<td>12.636</td>
+<td>27%</td>
+<td>42%</td>
+<td>7.375</td>
+<td>686</td>
+<td>28%</td>
+</tr>
+<tr class="even">
+<td>dolci, caffè, acqua e coperto</td>
+<td>5.045</td>
+<td>11%</td>
+<td>16%</td>
+<td>4.232</td>
+<td>106</td>
+<td>4%</td>
+</tr>
+<tr class="odd">
+<td>vino</td>
+<td>4.909</td>
+<td>10%</td>
+<td>36%</td>
+<td>3.165</td>
+<td>227</td>
+<td>9%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Il 44% dell’aumento (1.070 euro) cade sulla
+domenica</strong>, che fa il 32% dei ricavi. Ogni menu della domenica ti
+costa oggi 2,06 euro in più di prima, e il prezzo è rimasto 32 euro. Il
+secondo blocco sono i secondi alla carta (690 euro, 28%), soprattutto
+grigliata (300 euro) e tagliata (255 euro). Un ingrediente da solo, il
+<strong>porcino fresco</strong>, vale circa 335 euro dell’aumento tra
+carta e domenica.</p>
+<h2 id="cosa-dicono-i-numeri">4. Cosa dicono i numeri</h2>
+<ol type="1">
+<li><strong>Il menu della domenica è al 54% di food cost.</strong> Costa
+15,78 euro di materie su 29,09 netti e ti lascia 13,31 euro a coperto.
+Più della metà del costo (8,25 euro) è la grigliata, e un terzo della
+grigliata è il <strong>bis</strong>: circa 234 grigliate al mese portate
+in tavola senza che nessuno le chieda, circa 133 kg di carne nel piatto.
+È generosità vera, ma oggi la paghi tutta tu.</li>
+<li><strong>I porcini freschi tutto l’anno sono il tuo acquisto più
+caro:</strong> circa 52 kg puliti al mese, 2.560 euro. Le tagliatelle ai
+porcini sono al 50% di food cost: 4,93 euro su 6,31 sono i 100 g di
+funghi. Fuori stagione il porcino fresco è importato, costa di più e ne
+butti di più.</li>
+<li><strong>La tagliata è sottoprezzata rispetto alla
+grigliata.</strong> Costa 2,91 euro di materie in più (8,96 contro 6,05)
+ma la vendi solo 2 euro in più (19 contro 17): è al 52% di food cost
+contro il 39% della grigliata. Il motivo è il peso: 250 g di tagliata
+nel piatto, cioè circa 320 g di controfiletto comprato.</li>
+<li><strong>Polenta, gnocchi, risotto al radicchio, sopressa e salsiccia
+sono la parte sana:</strong> tra il 15% e il 29%. Il vino della casa
+invece è al 30-34%: a 9 euro il litro e 5 il mezzo litro è sotto il
+prezzo che il cliente si aspetta.</li>
+<li><strong>Il coniglio è il secondo che rende meno a porzione</strong>
+(7,72 euro, 43% di food cost), ma <strong>non conviene
+toglierlo</strong>: anche ipotizzando che 8 clienti su 10 scelgano un
+altro secondo, il margine scenderebbe di circa 40 euro al mese. Resta in
+carta.</li>
+</ol>
+<h2 id="raccomandazioni-in-ordine-di-priorità">5. Raccomandazioni, in
+ordine di priorità</h2>
+<p>I valori sono calcolati con il modello applicando le azioni una dopo
+l’altra, così lo stesso euro non si conta due volte. Dove cambia un
+prezzo o una porzione abbiamo ipotizzato un calo delle vendite (indicato
+tra parentesi).</p>
+<p><strong>1. Porcini freschi solo in stagione, surgelati gli altri
+dieci mesi: circa 1.135 euro al mese.</strong> In settembre e ottobre
+porcini freschi; da novembre ad agosto porcini surgelati di buona
+qualità (19,55 euro al kg, resa 85% dopo lo scongelamento: 23 euro al kg
+pulito contro 49,29 del fresco), con l’asterisco e la nota “prodotto
+surgelato” in menu, come prevede la legge. In media d’anno è come avere
+17 g di freschi e 83 g di surgelati per porzione: le tagliatelle passano
+da 6,31 a 4,13 euro e dal 50% al 32% di food cost. Il valore è metà
+sulla carta e metà sul menu della domenica, dove le tagliatelle sono
+mezza porzione per 520 coperti. Il piatto resta lo stesso e allo stesso
+prezzo: cambia solo da dove arriva il porcino fuori stagione.</p>
+<p><strong>2. Menu della domenica: il bis di grigliata si offre a voce,
+il bis di polenta arriva da solo: circa 695 euro al mese</strong> (calo
+ipotizzato 2%, circa 10 coperti al mese). Il vassoio del bis non esce
+più dalla cucina per tutti i tavoli: il cameriere chiede “un altro giro
+di carne?” e intanto porta altra polenta. Abbiamo ipotizzato che la
+carne di bis scenda da 0,45 a 0,15 grigliate a coperto (chi ha ancora
+fame la chiede e la riceve) e che la polenta passi da 100 a 140 g. Sono
+circa 87 kg di carne in meno al mese nel piatto. Con le azioni 1 e 2 il
+menu passa dal 54% al 45% di food cost e lascia 16,05 euro a coperto
+invece di 13,31. Abbiamo valutato anche l’alternativa di portare il menu
+a 34 euro lasciando il bis com’è: vale meno (circa 550 euro) e la
+pagherebbero tutti i 520 clienti della domenica.</p>
+<p><strong>3. Tagliata di scottona da 250 a 220 g nel piatto, prezzo
+fermo a 19 euro: circa 215 euro al mese.</strong> In cucina vuol dire
+porzionare circa 280 g di controfiletto crudo invece di 320. Il costo
+scende da 8,96 a 7,99 euro e il food cost dal 52% al 46%. 220 g di
+tagliata restano una porzione piena per una trattoria; scrivi il peso in
+menu (“280 g a crudo”), così il cliente sa cosa compra e in cucina si
+porziona con la bilancia.</p>
+<p><strong>4. Vino della casa: litro da 9,00 a 10,00 euro e mezzo litro
+da 5,00 a 5,50 euro: circa 255 euro al mese</strong> (calo ipotizzato
+3%). Il litro scende dal 34% al 30% di food cost, il mezzo litro dal 30%
+al 28%. Le bottiglie del territorio restano come sono: le vendi a 2,7
+volte il costo, un ricarico già giusto.</p>
+<p><strong>Con le quattro azioni recuperi circa 2.300 euro al mese: il
+94% dell’aumento.</strong> Il margine sulle materie sale da 28.335 a
+circa 30.630 euro e il food cost complessivo scende dal 39,9% al 34,9%.
+Il resto (circa 155 euro) si cerca negli acquisti: dopo le azioni compri
+circa 5.900 euro al mese di carne da griglia (salsiccia, costine, coppa,
+pollo, pancetta); un preventivo da un secondo macellaio al 3% in meno
+vale circa 175 euro al mese (non contato nel totale).</p>
+<h2 id="il-primo-passo-da-fare-lunedì">6. Il primo passo da fare
+lunedì</h2>
+<p>Lunedì <strong>ordina 2 kg di porcini surgelati</strong> e martedì,
+prima del servizio, fai <strong>una prova alla cieca delle
+tagliatelle</strong>: due padelle uguali, una con i freschi e una con i
+surgelati, assaggiate da te, dal cuoco e da due clienti fissi senza dire
+quale è quale. Se la differenza non si sente, aggiungi l’asterisco al
+menu e dal giorno dopo cambia l’ordine. Nello stesso lunedì
+<strong>spiega ai camerieri il nuovo bis della domenica</strong> (la
+carne si offre a voce, la polenta si porta) e da domenica conta su un
+foglio quanti giri di carne escono: è il numero che ti dice se l’azione
+2 vale 695 euro al mese o meno.</p>
+<h2 id="le-ricette-per-porzione-usate-nel-calcolo">7. Le ricette per
+porzione usate nel calcolo</h2>
+<p>Grammi nel piatto x prezzo d’acquisto di oggi; dove c’è la resa il
+prezzo è diviso per la resa. “Varie” e pane sono forfait in euro a
+porzione (aromi, sale, brodo, marmellata della crostata). Le voci in
+corsivo sono le ricette che compongono il menu della domenica.</p>
+<ul>
+<li><strong>Menu della domenica (antipasto, due primi, grigliata con
+bis, contorno, dolce, acqua, caffè)</strong> - 15,78 euro: antipasto
+della domenica (ricetta a parte) 1,34; 0,5 x tagliatelle ai porcini
+(ricetta a parte) 3,15; 0,5 x gnocchi al ragù (ricetta a parte) 0,86;
+1,45 x grigliata mista (ricetta a parte) 8,25; farina di mais per
+polenta 100 g a 1,61 euro/kg = 0,16; contorno della domenica (ricetta a
+parte) 0,60; crostata (ricetta a parte) 0,78; acqua minerale 0,75 l 0,5
+x 0,37 = 0,18; caffè (ricetta a parte) 0,15; pane, grissini e burro del
+coperto 0,30.</li>
+<li><strong>Sopressa e polenta abbrustolita</strong> - 1,54 euro:
+sopressa veneta 80 g a 16,10 euro/kg (resa 95%) = 1,36; farina di mais
+per polenta 50 g a 1,61 euro/kg = 0,08; varie: aromi, sale, brodo,
+guarnizioni 0,10.</li>
+<li><strong>Formaggio alla piastra con polenta e funghi</strong> - 2,15
+euro: formaggio fresco da piastra 130 g a 10,35 euro/kg (resa 95%) =
+1,42; farina di mais per polenta 50 g a 1,61 euro/kg = 0,08; funghi
+coltivati misti 60 g a 6,90 euro/kg (resa 85%) = 0,49; olio extravergine
+8 ml a 8,05 euro/l = 0,06; varie: aromi, sale, brodo, guarnizioni
+0,10.</li>
+<li><strong>Tagliatelle ai porcini</strong> - 6,31 euro: tagliatelle
+fresche all’uovo 110 g a 7,47 euro/kg = 0,82; funghi porcini freschi 100
+g a 34,50 euro/kg (resa 70%) = 4,93; burro 15 g a 10,92 euro/kg = 0,16;
+olio extravergine 10 ml a 8,05 euro/l = 0,08; grana padano 10 g a 15,52
+euro/kg (resa 95%) = 0,16; varie: aromi, sale, brodo, guarnizioni
+0,15.</li>
+<li><strong>Gnocchi al ragù di carne</strong> - 1,73 euro: patate 220 g
+a 1,26 euro/kg (resa 85%) = 0,33; farina 00 60 g a 1,03 euro/kg = 0,06;
+uova 0,25 x 0,29 = 0,07; macinato di manzo e maiale 70 g a 10,92 euro/kg
+= 0,76; passata di pomodoro 70 g a 1,61 euro/kg = 0,11; verdure miste 25
+g a 2,07 euro/kg (resa 85%) = 0,06; grana padano 10 g a 15,52 euro/kg
+(resa 95%) = 0,16; olio extravergine 8 ml a 8,05 euro/l = 0,06; varie:
+aromi, sale, brodo, guarnizioni 0,10.</li>
+<li><strong>Risotto al radicchio</strong> - 1,81 euro: riso vialone nano
+85 g a 3,91 euro/kg = 0,33; radicchio tardivo 80 g a 5,75 euro/kg (resa
+70%) = 0,66; burro 20 g a 10,92 euro/kg = 0,22; grana padano 15 g a
+15,52 euro/kg (resa 95%) = 0,25; cipolle 20 g a 1,15 euro/kg (resa 90%)
+= 0,03; vino della casa sfuso 30 ml a 2,76 euro/l = 0,08; varie: aromi,
+sale, brodo, guarnizioni 0,25.</li>
+<li><strong>Grigliata mista con polenta</strong> - 6,05 euro: grigliata
+mista (ricetta a parte) 5,69; farina di mais per polenta 80 g a 1,61
+euro/kg = 0,13; olio extravergine 10 ml a 8,05 euro/l = 0,08; varie:
+aromi, sale, brodo, guarnizioni 0,15.</li>
+<li><strong>Tagliata di scottona, rucola e grana</strong> - 8,96 euro:
+controfiletto di scottona per tagliata 250 g a 25,30 euro/kg (resa 78%)
+= 8,11; insalata e rucola 50 g a 5,17 euro/kg (resa 85%) = 0,30; grana
+padano 20 g a 15,52 euro/kg (resa 95%) = 0,33; olio extravergine 15 ml a
+8,05 euro/l = 0,12; varie: aromi, sale, brodo, guarnizioni 0,10.</li>
+<li><strong>Salsiccia, polenta e funghi</strong> - 3,39 euro: salsiccia
+luganega 200 g a 10,35 euro/kg (resa 85%) = 2,44; farina di mais per
+polenta 80 g a 1,61 euro/kg = 0,13; funghi coltivati misti 80 g a 6,90
+euro/kg (resa 85%) = 0,65; olio extravergine 10 ml a 8,05 euro/l = 0,08;
+varie: aromi, sale, brodo, guarnizioni 0,10.</li>
+<li><strong>Coniglio in umido con polenta</strong> - 5,91 euro: coniglio
+intero 350 g a 10,35 euro/kg (resa 70%) = 5,17; verdure miste 50 g a
+2,07 euro/kg (resa 85%) = 0,12; vino della casa sfuso 60 ml a 2,76
+euro/l = 0,17; olio extravergine 15 ml a 8,05 euro/l = 0,12; farina di
+mais per polenta 80 g a 1,61 euro/kg = 0,13; varie: aromi, sale, brodo,
+guarnizioni 0,20.</li>
+<li><strong>Crostata della casa</strong> - 0,78 euro: farina 00 45 g a
+1,03 euro/kg = 0,05; burro 22 g a 10,92 euro/kg = 0,24; zucchero 20 g a
+1,26 euro/kg = 0,03; uova 0,4 x 0,29 = 0,11; varie: aromi, sale, brodo,
+guarnizioni 0,35.</li>
+<li><strong>Vino della casa 1 l</strong> - 2,76 euro: vino della casa
+sfuso 1.000 ml a 2,76 euro/l = 2,76.</li>
+<li><strong>Vino della casa 0,5 l</strong> - 1,38 euro: vino della casa
+sfuso 500 ml a 2,76 euro/l = 1,38.</li>
+<li><strong>Vino in bottiglia (vini del territorio)</strong> - 7,50
+euro: vino in bottiglia della carta 1 x 7,50 = 7,50.</li>
+<li><strong>Acqua 0,75 l</strong> - 0,37 euro: acqua minerale 0,75 l 1 x
+0,37 = 0,37.</li>
+<li><strong>Caffè</strong> - 0,15 euro: caffè (ricetta a parte)
+0,15.</li>
+<li><strong>Coperto</strong> - 0,30 euro: pane, grissini e burro del
+coperto 0,30.</li>
+<li><em>grigliata mista</em> - 5,69 euro: salsiccia luganega 100 g a
+10,35 euro/kg (resa 85%) = 1,22; costine e puntine di maiale 150 g a
+8,05 euro/kg = 1,21; coppa di maiale fresca a braciole 130 g a 9,20
+euro/kg (resa 80%) = 1,49; pancetta 40 g a 12,65 euro/kg = 0,51; cosce
+di pollo 150 g a 6,32 euro/kg (resa 75%) = 1,26.</li>
+<li><em>antipasto della domenica</em> - 1,34 euro: sopressa veneta 40 g
+a 16,10 euro/kg (resa 95%) = 0,68; formaggio fresco da piastra 50 g a
+10,35 euro/kg (resa 95%) = 0,54; farina di mais per polenta 40 g a 1,61
+euro/kg = 0,06; varie: aromi, sale, brodo, guarnizioni 0,05.</li>
+<li><em>tagliatelle ai porcini</em> - 6,31 euro: tagliatelle fresche
+all’uovo 110 g a 7,47 euro/kg = 0,82; funghi porcini freschi 100 g a
+34,50 euro/kg (resa 70%) = 4,93; burro 15 g a 10,92 euro/kg = 0,16; olio
+extravergine 10 ml a 8,05 euro/l = 0,08; grana padano 10 g a 15,52
+euro/kg (resa 95%) = 0,16; varie: aromi, sale, brodo, guarnizioni
+0,15.</li>
+<li><em>gnocchi al ragù</em> - 1,73 euro: patate 220 g a 1,26 euro/kg
+(resa 85%) = 0,33; farina 00 60 g a 1,03 euro/kg = 0,06; uova 0,25 x
+0,29 = 0,07; macinato di manzo e maiale 70 g a 10,92 euro/kg = 0,76;
+passata di pomodoro 70 g a 1,61 euro/kg = 0,11; verdure miste 25 g a
+2,07 euro/kg (resa 85%) = 0,06; grana padano 10 g a 15,52 euro/kg (resa
+95%) = 0,16; olio extravergine 8 ml a 8,05 euro/l = 0,06; varie: aromi,
+sale, brodo, guarnizioni 0,10.</li>
+<li><em>contorno della domenica</em> - 0,60 euro: patate 150 g a 1,26
+euro/kg (resa 85%) = 0,22; insalata e rucola 40 g a 5,17 euro/kg (resa
+85%) = 0,24; olio extravergine 10 ml a 8,05 euro/l = 0,08; varie: aromi,
+sale, brodo, guarnizioni 0,05.</li>
+<li><em>crostata</em> - 0,78 euro: farina 00 45 g a 1,03 euro/kg = 0,05;
+burro 22 g a 10,92 euro/kg = 0,24; zucchero 20 g a 1,26 euro/kg = 0,03;
+uova 0,4 x 0,29 = 0,11; varie: aromi, sale, brodo, guarnizioni
+0,35.</li>
+<li><em>caffè</em> - 0,15 euro: caffè in grani 7 g a 20,70 euro/kg =
+0,14; zucchero 5 g a 1,26 euro/kg = 0,01.</li>
+</ul>
+<h2 id="foglio-di-calcolo-da-tenere-aggiornato">8. Foglio di calcolo da
+tenere aggiornato</h2>
+<p>Tre fogli.</p>
+<p><strong>Foglio ricette</strong> (uno per piatto, compresi i pezzi del
+menu della domenica):</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Ingrediente</th>
+<th>Grammi nel piatto</th>
+<th>Prezzo d’acquisto al kg</th>
+<th>Resa</th>
+<th>Costo = grammi / 1000 x prezzo / resa</th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+<p><strong>Foglio della domenica</strong> (uno per domenica): coperti,
+giri di bis di carne usciti, kg di carne messi sulla griglia. Costo del
+menu = antipasto + mezza porzione di ciascun primo + grigliata x (1 +
+giri di bis / coperti) + polenta, contorno, dolce, acqua, caffè e pane.
+Regola: <strong>menu della domenica sotto il 45% di food cost</strong>;
+se una domenica il bis supera 0,25 giri a coperto, chiediti perché.</p>
+<p><strong>Foglio funghi</strong>: data, kg comprati, kg puliti, resa,
+freschi o surgelati. Se la resa dei freschi scende sotto il 65%, il
+porcino fresco costa oltre 53 euro al kg pulito e conviene il surgelato
+anche in stagione. Soglie per il tuo locale: <strong>primi sotto il 33%,
+grigliata e salsiccia sotto il 40%, tagliata sotto il 47%, vino della
+casa intorno al 30%, food cost del mese sotto il 36%</strong> (oggi
+39,9%, dopo le azioni 34,9%). Rifai il conto a ogni nuovo listino del
+macellaio e del fornitore di funghi.</p>
+<hr />
+<p><em>Documento prodotto nella simulazione NodoZero. Numeri d’esempio,
+non dati reali.</em></p>
+
+<hr><p class="back">Materiale dell'esperimento raccontato nel libro <i>L'azienda che non esiste</i> di Alessandro Pezzali.</p></div></body></html>

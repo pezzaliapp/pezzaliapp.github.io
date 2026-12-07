@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Relazione di consulenza: quanto guadagni su ogni piatto · NodoZero</title><meta name="robots" content="noindex"><style>:root{--bg:#14213d;--pan:#1b2c50;--tx:#f3efe6;--mu:#b9c0cf;--ac:#f47a3a;--bl:#5a9bea;--li:rgba(243,239,230,.16)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--bl)}.w{max-width:860px;margin:0 auto;padding:22px}
+.sim{background:var(--ac);color:#14213d;font-weight:700;font-size:13px;letter-spacing:.06em;text-align:center;padding:7px 12px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;line-height:1.2}h1{font-size:2rem}h2{font-size:1.35rem;margin-top:2em}h3{font-size:1.08rem;margin-top:1.6em}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:1em 0;display:block;overflow-x:auto}th,td{border-bottom:1px solid var(--li);padding:6px 8px;text-align:left;vertical-align:top}
+blockquote{margin:1em 0;padding:.2em 1em;border-left:3px solid var(--ac);color:var(--mu)}code,pre{font-family:ui-monospace,Menlo,monospace;font-size:.88em}pre{background:var(--pan);padding:12px;overflow-x:auto;border-radius:6px}
+.back{font-size:.9rem}hr{border:0;border-top:1px solid var(--li);margin:2em 0}</style></head>
+<body><div class="sim">SIMULAZIONE · azienda, clienti, numeri e prezzi sono inventati</div>
+<div class="w"><p class="back"><a href="../../index.html">← Laboratorio NodoZero</a></p>
+<h1
+id="simulazione---relazione-di-consulenza-quanto-guadagni-su-ogni-piatto">SIMULAZIONE
+- Relazione di consulenza: quanto guadagni su ogni piatto</h1>
+<p><strong>Cliente:</strong> Osteria Prarighera (Lombardia) - commessa
+27. Nome e dati inventati. <strong>Problema:</strong> il costo delle
+materie prime è salito del 14% e i prezzi sono fermi; non sai quanto
+guadagni su ogni piatto. <strong>Domanda a cui rispondiamo:</strong> in
+un’osteria di fascia alta, dove la materia prima è la ragione per cui il
+cliente viene, quali piatti stanno perdendo margine e come recuperarlo
+senza abbassare la qualità.</p>
+<blockquote>
+<p>Nota di metodo: i numeri sono un esempio costruito su un’osteria
+lombarda di fascia medio-alta (circa 900 coperti al mese, scontrino
+medio di circa 53 euro netti, costoletta con l’osso, pesce di lago,
+pasta fresca fatta in casa, carta dei vini importante). Ricette,
+grammature, prezzi d’acquisto e porzioni vendute sono d’esempio: vanno
+sostituiti con i tuoi seguendo il foglio in fondo. Tutti i conti sono
+fatti con il nostro modello di calcolo per trattorie e osterie e
+ricontrollati.</p>
+</blockquote>
+<hr />
+<h2 id="cosa-abbiamo-analizzato">1. Cosa abbiamo analizzato</h2>
+<ul>
+<li><strong>Prezzo netto</strong> = prezzo in menu / 1,10 (IVA
+10%).</li>
+<li><strong>Costo porzione</strong> = per ogni ingrediente, grammi nel
+piatto x prezzo al kg / resa. Qui la resa conta più che altrove: il
+carrè di vitello per la costoletta rende l’86% dopo la rifilatura (il
+14% di grasso, nervi e ritagli resta sul tagliere), il manzo da brasare
+rende il 62% dopo la cottura. Un kg di carrè pagato 27,36 euro costa
+quindi 31,81 euro al kg nel piatto.</li>
+<li><strong>Food cost</strong> = costo / prezzo netto.
+<strong>Margine</strong> = prezzo netto - costo: resta per personale,
+affitto, energia e utile.</li>
+</ul>
+<p>Prezzi d’acquisto usati (già aumentati del 14%, IVA esclusa): carrè
+di vitello 27,36 euro/kg, ossobuco 17,10, manzo da brasare 15,96,
+controfiletto 31,92, filetti di pesce persico 38,76, missoltini 45,60,
+formaggio d’alpe 20,52, grana 15,39, burro 10,83, zafferano 10,26 euro
+al grammo, vino della carta 16 euro a bottiglia di costo medio, vino al
+calice da bottiglie da 11 euro. Le ricette complete sono al punto 7.</p>
+<h2 id="il-margine-piatto-per-piatto">2. Il margine piatto per
+piatto</h2>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Piatto</th>
+<th>Prezzo</th>
+<th>Netto IVA</th>
+<th>Costo porzione</th>
+<th>Food cost</th>
+<th>Margine/porz.</th>
+<th>Porzioni/mese</th>
+<th>Margine/mese</th>
+<th>Aumento costo/porz.</th>
+<th>Aumento/mese</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Carpaccio di manzo, grana e rucola</td>
+<td>16,00</td>
+<td>14,55</td>
+<td>4,88</td>
+<td>34%</td>
+<td>9,67</td>
+<td>150</td>
+<td>1.451</td>
+<td>0,60</td>
+<td>90</td>
+</tr>
+<tr class="even">
+<td>Missoltini con polenta abbrustolita</td>
+<td>14,00</td>
+<td>12,73</td>
+<td>4,60</td>
+<td>36%</td>
+<td>8,13</td>
+<td>70</td>
+<td>569</td>
+<td>0,56</td>
+<td>40</td>
+</tr>
+<tr class="odd">
+<td>Selezione di formaggi lombardi e mostarde</td>
+<td>15,00</td>
+<td>13,64</td>
+<td>3,46</td>
+<td>25%</td>
+<td>10,18</td>
+<td>110</td>
+<td>1.120</td>
+<td>0,42</td>
+<td>47</td>
+</tr>
+<tr class="even">
+<td>Risotto alla milanese col midollo</td>
+<td>18,00</td>
+<td>16,36</td>
+<td>3,02</td>
+<td>18%</td>
+<td>13,34</td>
+<td>180</td>
+<td>2.401</td>
+<td>0,37</td>
+<td>67</td>
+</tr>
+<tr class="odd">
+<td>Risotto con filetti di pesce persico</td>
+<td>24,00</td>
+<td>21,82</td>
+<td>6,43</td>
+<td>29%</td>
+<td>15,39</td>
+<td>120</td>
+<td>1.846</td>
+<td>0,79</td>
+<td>95</td>
+</tr>
+<tr class="even">
+<td>Tortelli di zucca, burro e salvia</td>
+<td>17,00</td>
+<td>15,45</td>
+<td>1,83</td>
+<td>12%</td>
+<td>13,62</td>
+<td>140</td>
+<td>1.907</td>
+<td>0,23</td>
+<td>32</td>
+</tr>
+<tr class="odd">
+<td>Casoncelli bergamaschi</td>
+<td>17,00</td>
+<td>15,45</td>
+<td>2,33</td>
+<td>15%</td>
+<td>13,12</td>
+<td>120</td>
+<td>1.575</td>
+<td>0,29</td>
+<td>34</td>
+</tr>
+<tr class="even">
+<td>Costoletta alla milanese con l’osso</td>
+<td>34,00</td>
+<td>30,91</td>
+<td>14,42</td>
+<td>47%</td>
+<td>16,49</td>
+<td>210</td>
+<td>3.462</td>
+<td>1,77</td>
+<td>372</td>
+</tr>
+<tr class="odd">
+<td>Ossobuco con risotto giallo</td>
+<td>32,00</td>
+<td>29,09</td>
+<td>10,31</td>
+<td>35%</td>
+<td>18,78</td>
+<td>150</td>
+<td>2.818</td>
+<td>1,27</td>
+<td>190</td>
+</tr>
+<tr class="even">
+<td>Filetti di pesce persico dorati, burro e salvia</td>
+<td>26,00</td>
+<td>23,64</td>
+<td>9,01</td>
+<td>38%</td>
+<td>14,63</td>
+<td>130</td>
+<td>1.902</td>
+<td>1,11</td>
+<td>144</td>
+</tr>
+<tr class="odd">
+<td>Brasato al vino rosso con polenta</td>
+<td>26,00</td>
+<td>23,64</td>
+<td>7,24</td>
+<td>31%</td>
+<td>16,40</td>
+<td>140</td>
+<td>2.296</td>
+<td>0,89</td>
+<td>124</td>
+</tr>
+<tr class="even">
+<td>Sbrisolona con zabaione</td>
+<td>9,00</td>
+<td>8,18</td>
+<td>1,14</td>
+<td>14%</td>
+<td>7,04</td>
+<td>160</td>
+<td>1.127</td>
+<td>0,14</td>
+<td>22</td>
+</tr>
+<tr class="odd">
+<td>Vino in bottiglia (media della carta, costo 16 euro)</td>
+<td>42,00</td>
+<td>38,18</td>
+<td>16,00</td>
+<td>42%</td>
+<td>22,18</td>
+<td>230</td>
+<td>5.102</td>
+<td>1,96</td>
+<td>452</td>
+</tr>
+<tr class="even">
+<td>Vino al calice (0,15 l, bottiglia da 11 euro)</td>
+<td>8,00</td>
+<td>7,27</td>
+<td>2,59</td>
+<td>36%</td>
+<td>4,68</td>
+<td>260</td>
+<td>1.218</td>
+<td>0,32</td>
+<td>83</td>
+</tr>
+<tr class="odd">
+<td>Acqua 0,75 l</td>
+<td>3,50</td>
+<td>3,18</td>
+<td>0,36</td>
+<td>11%</td>
+<td>2,82</td>
+<td>520</td>
+<td>1.465</td>
+<td>0,04</td>
+<td>23</td>
+</tr>
+<tr class="even">
+<td>Coperto (pane fatto in casa, grissini, burro)</td>
+<td>3,50</td>
+<td>3,18</td>
+<td>0,55</td>
+<td>17%</td>
+<td>2,63</td>
+<td>900</td>
+<td>2.369</td>
+<td>0,07</td>
+<td>61</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Totale del mese:</strong> ricavi netti circa 47.890 euro,
+costo delle materie 15.265 euro (31,9%), margine sulle materie circa
+32.630 euro.</p>
+<h2 id="quanto-ti-costa-laumento">3. Quanto ti costa l’aumento</h2>
+<p><strong>Circa 1.875 euro al mese, 22.500 euro l’anno: il 3,9% dei
+ricavi.</strong> In percentuale è contenuto, perché i tuoi prezzi sono
+alti; ma in euro è tanto, e si concentra in tre voci: <strong>costoletta
+(370 euro al mese), pesce persico (240 euro) e vino in bottiglia (450
+euro)</strong>, che insieme fanno il 57% dell’aumento.</p>
+<h2 id="cosa-dicono-i-numeri">4. Cosa dicono i numeri</h2>
+<ol type="1">
+<li><strong>La costoletta con l’osso è il tuo piatto firma ed è quello
+che rende meno in proporzione:</strong> 47% di food cost. Su 30,91 euro
+netti, 12,73 sono solo carne. Ne vendi 210 al mese: è la voce di cucina
+che pesa di più sull’aumento.</li>
+<li><strong>Butti carne buona.</strong> Per servire 84 kg di costolette
+al mese compri circa 98 kg di carrè: <strong>circa 14 kg di rifilature
+al mese</strong>, che al prezzo d’acquisto valgono circa 375 euro. Oggi
+finiscono nel fondo o nel cestino.</li>
+<li><strong>Il pesce persico è caro e lo sottoprezzi:</strong> circa 42
+kg di filetti al mese, 1.610 euro. I filetti dorati sono al 38% di food
+cost, il risotto al 29%: i piatti di lago in una carta di fascia alta si
+vendono per quello che sono, non per il prezzo.</li>
+<li><strong>I primi fatti in casa sono il tuo punto di forza:</strong>
+tortelli di zucca, casoncelli e risotto col midollo sono tra il 12% e il
+18% di food cost e lasciano circa 5.880 euro al mese. Non vanno
+toccati.</li>
+<li><strong>Il calice rende più della bottiglia:</strong> la bottiglia
+ti costa 16 euro e la vendi a 2,4 volte il costo; il calice a 3,3 volte.
+Cinque calici (una bottiglia da 11 euro) lasciano circa 23,40 euro, più
+dei 22,18 di una bottiglia media della carta. Oggi però vendi solo 260
+calici al mese su 900 coperti: molti tavoli da due, che non prendono una
+bottiglia, bevono acqua.</li>
+</ol>
+<h2 id="raccomandazioni-in-ordine-di-priorità">5. Raccomandazioni, in
+ordine di priorità</h2>
+<p>I valori sono calcolati con il modello applicando le azioni una dopo
+l’altra, così lo stesso euro non si conta due volte. Dove cambia un
+prezzo abbiamo ipotizzato un calo delle porzioni vendute (indicato tra
+parentesi).</p>
+<p><strong>1. Rifilature del carrè in un antipasto nuovo: mondeghili
+(polpette milanesi) a 12 euro: circa 690 euro al mese.</strong> 80 g di
+rifilature macinate, pane ammollato nel latte, grana, uovo, fritte nel
+burro, servite con un’insalatina. La carne è già pagata nel costo della
+costoletta: il piatto costa 1,08 euro e lascia 9,83 euro. Abbiamo
+ipotizzato 100 porzioni al mese (servono 8 dei 14 kg di rifilature) e
+che 30 di quei clienti avrebbero preso comunque il carpaccio o i
+formaggi: il valore è già al netto di questo. È un piatto della
+tradizione milanese, sta bene nella tua carta e racconta una cucina che
+non spreca.</p>
+<p><strong>2. Pesce persico: risotto da 24 a 27 euro, filetti dorati da
+26 a 29 euro: circa 330 euro al mese</strong> (calo ipotizzato 8%). Il
+risotto scende al 26% di food cost, i filetti al 34%. Il calo dell’8% è
+prudente: chi viene da te per il pesce di lago di solito lo ordina
+comunque.</p>
+<p><strong>3. Costoletta con l’osso da 34 a 36 euro: circa 270 euro al
+mese</strong> (calo ipotizzato 3%). Resta al 44% di food cost, ma è il
+piatto per cui i clienti tornano: non va ridotta di peso nè sostituita.
+Due euro su un piatto da 34 si notano poco; un osso più piccolo si nota
+subito.</p>
+<p><strong>4. Calice consigliato scritto accanto a ogni secondo: circa
+250 euro al mese.</strong> Una riga sotto ogni secondo (“con questo
+piatto: calice di …, 8 euro”). Ipotesi: 100 calici in più al mese, e per
+prudenza 10 bottiglie in meno vendute a chi passa dalla bottiglia ai
+calici. Funziona soprattutto con i tavoli da due.</p>
+<p><strong>5. Brasato a bassa temperatura: circa 75 euro al
+mese.</strong> Più ore a 140 gradi invece che a fuoco vivo: la resa in
+cottura passa dal 62% al 68% e il costo del piatto da 7,24 a 6,71 euro.
+Compri circa 52 kg di manzo da brasare al mese: 6 punti di resa sono
+circa 3 kg di carne in più nel piatto. In più la carne è più
+morbida.</p>
+<p><strong>Con le cinque azioni recuperi circa 1.600 euro al mese: l’86%
+dell’aumento.</strong> Il margine sulle materie sale da 32.630 a circa
+34.230 euro e il food cost complessivo scende dal 31,9% al 30,5%. Il
+resto (circa 270 euro) non conviene prenderlo dai primi nè dalla carta
+dei vini, che ha già un ricarico al limite basso: lo si recupera nei
+prossimi mesi se il calice consigliato funziona meglio dell’ipotesi
+prudente.</p>
+<h2 id="il-primo-passo-da-fare-lunedì">6. Il primo passo da fare
+lunedì</h2>
+<p>Lunedì, quando arriva il carrè, <strong>pesa la carne prima e dopo la
+rifilatura</strong> e metti le rifilature in sottovuoto con la data
+invece di buttarle. In una settimana sai quanti kg recuperi davvero
+(l’ipotesi è circa 3,4 kg a settimana). Giovedì fai una prova di
+mondeghili con lo staff e decidi il prezzo; dal lunedì dopo li metti in
+carta come antipasto del giorno. Nello stesso lunedì riscrivi i due
+prezzi del persico per il menu del mese prossimo.</p>
+<h2 id="le-ricette-per-porzione-usate-nel-calcolo">7. Le ricette per
+porzione usate nel calcolo</h2>
+<p>Grammi nel piatto x prezzo d’acquisto di oggi; dove c’è la resa il
+prezzo è diviso per la resa. “Varie”, “giardiniera” (mostarde e miele
+dei formaggi) e il pane del coperto sono forfait in euro a porzione.</p>
+<ul>
+<li><strong>Carpaccio di manzo, grana e rucola</strong> - 4,88 euro:
+controfiletto di manzo per carpaccio 110 g a 31,92 euro/kg (resa 85%) =
+4,13; grana padano 20 g a 15,39 euro/kg (resa 95%) = 0,32; insalata e
+rucola 25 g a 5,13 euro/kg (resa 85%) = 0,15; olio extravergine 15 ml a
+7,98 euro/l = 0,12; varie: aromi, sale, brodo, guarnizioni 0,15.</li>
+<li><strong>Missoltini con polenta abbrustolita</strong> - 4,60 euro:
+missoltini 80 g a 45,60 euro/kg (resa 85%) = 4,29; farina di mais per
+polenta 50 g a 1,60 euro/kg = 0,08; olio extravergine 15 ml a 7,98
+euro/l = 0,12; aceto di vino 5 ml a 1,37 euro/l = 0,01; varie: aromi,
+sale, brodo, guarnizioni 0,10.</li>
+<li><strong>Selezione di formaggi lombardi e mostarde</strong> - 3,46
+euro: formaggio a crosta lavata 40 g a 13,11 euro/kg (resa 95%) = 0,55;
+gorgonzola 40 g a 11,97 euro/kg (resa 95%) = 0,50; formaggio d’alpe
+stagionato 50 g a 20,52 euro/kg (resa 93%) = 1,10; grana padano 30 g a
+15,39 euro/kg (resa 95%) = 0,49; mostarda 30 g a 13,68 euro/kg = 0,41;
+giardiniera, sottaceti, miele 0,40.</li>
+<li><strong>Risotto alla milanese col midollo</strong> - 3,02 euro: riso
+carnaroli 90 g a 3,65 euro/kg = 0,33; zafferano in pistilli 0,1 g a
+10.260,00 euro/kg = 1,03; burro 30 g a 10,83 euro/kg = 0,32; grana
+padano 22 g a 15,39 euro/kg (resa 95%) = 0,36; cipolle 20 g a 1,14
+euro/kg (resa 90%) = 0,03; ossobuco di vitello 30 g a 17,10 euro/kg =
+0,51; varie: aromi, sale, brodo, guarnizioni 0,45.</li>
+<li><strong>Risotto con filetti di pesce persico</strong> - 6,43 euro:
+riso carnaroli 90 g a 3,65 euro/kg = 0,33; filetti di pesce persico 130
+g a 38,76 euro/kg = 5,04; burro 40 g a 10,83 euro/kg = 0,43; grana
+padano 10 g a 15,39 euro/kg (resa 95%) = 0,16; cipolle 15 g a 1,14
+euro/kg (resa 90%) = 0,02; varie: aromi, sale, brodo, guarnizioni
+0,45.</li>
+<li><strong>Tortelli di zucca, burro e salvia</strong> - 1,83 euro:
+farina 00 70 g a 1,03 euro/kg = 0,07; uova 0,7 x 0,29 = 0,20; zucca 120
+g a 1,71 euro/kg (resa 70%) = 0,29; amaretti 15 g a 10,26 euro/kg =
+0,15; mostarda 15 g a 13,68 euro/kg = 0,21; grana padano 30 g a 15,39
+euro/kg (resa 95%) = 0,49; burro 30 g a 10,83 euro/kg = 0,32; varie:
+aromi, sale, brodo, guarnizioni 0,10.</li>
+<li><strong>Casoncelli bergamaschi</strong> - 2,33 euro: farina 00 70 g
+a 1,03 euro/kg = 0,07; uova 0,7 x 0,29 = 0,20; salame nostrano 25 g a
+18,24 euro/kg (resa 95%) = 0,48; macinato di manzo e maiale 35 g a 10,83
+euro/kg = 0,38; pane raffermo 15 g a 0,57 euro/kg = 0,01; grana padano
+30 g a 15,39 euro/kg (resa 95%) = 0,49; amaretti 3 g a 10,26 euro/kg =
+0,03; burro 30 g a 10,83 euro/kg = 0,32; pancetta 20 g a 12,54 euro/kg =
+0,25; varie: aromi, sale, brodo, guarnizioni 0,10.</li>
+<li><strong>Costoletta alla milanese con l’osso</strong> - 14,42 euro:
+carrè di vitello con osso 400 g a 27,36 euro/kg (resa 86%) = 12,73; uova
+0,7 x 0,29 = 0,20; pangrattato 45 g a 2,28 euro/kg = 0,10; burro 90 g a
+10,83 euro/kg = 0,97; patate 150 g a 1,25 euro/kg (resa 85%) = 0,22;
+varie: aromi, sale, brodo, guarnizioni 0,20.</li>
+<li><strong>Ossobuco con risotto giallo</strong> - 10,31 euro: ossobuco
+di vitello 450 g a 17,10 euro/kg = 7,70; verdure miste 80 g a 2,05
+euro/kg (resa 85%) = 0,19; farina 00 10 g a 1,03 euro/kg = 0,01; burro
+35 g a 10,83 euro/kg = 0,38; vino della casa sfuso 100 ml a 2,74 euro/l
+= 0,27; riso carnaroli 80 g a 3,65 euro/kg = 0,29; zafferano in pistilli
+0,08 g a 10.260,00 euro/kg = 0,82; grana padano 15 g a 15,39 euro/kg
+(resa 95%) = 0,24; varie: aromi, sale, brodo, guarnizioni 0,40.</li>
+<li><strong>Filetti di pesce persico dorati, burro e salvia</strong> -
+9,01 euro: filetti di pesce persico 200 g a 38,76 euro/kg = 7,75; uova
+0,5 x 0,29 = 0,14; pangrattato 40 g a 2,28 euro/kg = 0,09; burro 60 g a
+10,83 euro/kg = 0,65; patate 150 g a 1,25 euro/kg (resa 85%) = 0,22;
+varie: aromi, sale, brodo, guarnizioni 0,15.</li>
+<li><strong>Brasato al vino rosso con polenta</strong> - 7,24 euro:
+manzo da brasare 230 g a 15,96 euro/kg (resa 62%) = 5,92; vino della
+casa sfuso 200 ml a 2,74 euro/l = 0,55; verdure miste 80 g a 2,05
+euro/kg (resa 85%) = 0,19; farina di mais per polenta 70 g a 1,60
+euro/kg = 0,11; burro 15 g a 10,83 euro/kg = 0,16; varie: aromi, sale,
+brodo, guarnizioni 0,30.</li>
+<li><strong>Sbrisolona con zabaione</strong> - 1,14 euro: farina 00 25 g
+a 1,03 euro/kg = 0,03; farina di mais per polenta 20 g a 1,60 euro/kg =
+0,03; mandorle 25 g a 13,68 euro/kg = 0,34; burro 25 g a 10,83 euro/kg =
+0,27; zucchero 35 g a 1,25 euro/kg = 0,04; uova 1,2 x 0,29 = 0,34; vino
+della casa sfuso 30 ml a 2,74 euro/l = 0,08.</li>
+<li><strong>Vino in bottiglia (media della carta, costo 16
+euro)</strong> - 16,00 euro: vino in bottiglia della carta 1 x 16,00 =
+16,00.</li>
+<li><strong>Vino al calice (0,15 l, bottiglia da 11 euro)</strong> -
+2,59 euro: vino in bottiglia per la mescita al calice 150 ml a 14,67
+euro/l (resa 85%) = 2,59.</li>
+<li><strong>Acqua 0,75 l</strong> - 0,36 euro: acqua minerale 0,75 l 1 x
+0,36 = 0,36.</li>
+<li><strong>Coperto (pane fatto in casa, grissini, burro)</strong> -
+0,55 euro: pane, grissini e burro del coperto 0,55.</li>
+</ul>
+<h2 id="foglio-di-calcolo-da-tenere-aggiornato">8. Foglio di calcolo da
+tenere aggiornato</h2>
+<p>Un foglio per piatto, una riga per ingrediente:</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Ingrediente</th>
+<th>Grammi nel piatto</th>
+<th>Prezzo d’acquisto al kg</th>
+<th>Resa</th>
+<th>Costo = grammi / 1000 x prezzo / resa</th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+<p>Più un <strong>foglio rese</strong> per le carni: data, taglio, kg
+comprati, kg dopo rifilatura o cottura, resa = kg dopo / kg comprati, kg
+di rifilature recuperate. Si compila a ogni consegna del macellaio: se
+la resa del carrè scende sotto l’84% o quella del brasato sotto il 62%,
+il costo della porzione va ricalcolato e va chiesto perché al fornitore
+o in cucina. Soglie per il tuo locale: <strong>primi sotto il 20%,
+secondi di carne e pesce sotto il 40%, bottiglie almeno 2,4 volte il
+costo, calice almeno 3 volte</strong>. Rifai il conto a ogni nuovo
+listino del macellaio e del pescivendolo.</p>
+<hr />
+<p><em>Documento prodotto nella simulazione NodoZero. Numeri d’esempio,
+non dati reali.</em></p>
+
+<hr><p class="back">Materiale dell'esperimento raccontato nel libro <i>L'azienda che non esiste</i> di Alessandro Pezzali.</p></div></body></html>

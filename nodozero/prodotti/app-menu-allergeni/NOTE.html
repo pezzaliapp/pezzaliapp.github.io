@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>note di prodotto app-menu-allergeni · NodoZero</title><meta name="robots" content="noindex"><style>:root{--bg:#14213d;--pan:#1b2c50;--tx:#f3efe6;--mu:#b9c0cf;--ac:#f47a3a;--bl:#5a9bea;--li:rgba(243,239,230,.16)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--bl)}.w{max-width:860px;margin:0 auto;padding:22px}
+.sim{background:var(--ac);color:#14213d;font-weight:700;font-size:13px;letter-spacing:.06em;text-align:center;padding:7px 12px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;line-height:1.2}h1{font-size:2rem}h2{font-size:1.35rem;margin-top:2em}h3{font-size:1.08rem;margin-top:1.6em}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:1em 0;display:block;overflow-x:auto}th,td{border-bottom:1px solid var(--li);padding:6px 8px;text-align:left;vertical-align:top}
+blockquote{margin:1em 0;padding:.2em 1em;border-left:3px solid var(--ac);color:var(--mu)}code,pre{font-family:ui-monospace,Menlo,monospace;font-size:.88em}pre{background:var(--pan);padding:12px;overflow-x:auto;border-radius:6px}
+.back{font-size:.9rem}hr{border:0;border-top:1px solid var(--li);margin:2em 0}</style></head>
+<body><div class="sim">SIMULAZIONE · azienda, clienti, numeri e prezzi sono inventati</div>
+<div class="w"><p class="back"><a href="../../index.html">← Laboratorio NodoZero</a></p>
+<h1 id="simulazione---note-di-prodotto-app-menu-allergeni">SIMULAZIONE -
+note di prodotto app-menu-allergeni</h1>
+<p>Prodotto dimostrativo di NodoZero (azienda fittizia). Clienti e dati
+sono inventati.</p>
+<h2 id="versione-1-prima-realizzazione">Versione 1 (prima
+realizzazione)</h2>
+<p>File:</p>
+<ul>
+<li><code>index.html</code>: versione base con CONFIG di dimostrazione
+(“Trattoria Dimostrativa”, chiave <code>nz-menu-demo</code>, 12 piatti,
+PIN 1234).</li>
+<li><code>clienti/&lt;id&gt;.json</code>: configurazione di ogni cliente
+(stessa struttura della CONFIG).</li>
+<li><code>commessa-&lt;id&gt;.html</code>: copia consegnata al cliente,
+generata con
+<code>python3 prodotti/strumenti/personalizza.py app-menu-allergeni &lt;id&gt;</code>.</li>
+</ul>
+<h2 id="cosa-fa">Cosa fa</h2>
+<p>Un solo file HTML, funziona aprendolo nel browser del telefono o del
+tablet, senza connessione e senza librerie esterne.</p>
+<ul>
+<li><strong>Menu (vista cliente, predefinita)</strong>: piatti per
+categoria con prezzo, descrizione e allergeni (numero ufficiale 1-14 e
+nome). “Piatti del giorno” in evidenza in alto, data e ora dell’ultimo
+aggiornamento, ricerca per nome o ingrediente, scorciatoie per
+categoria. Filtro “Escludi allergeni”: si toccano gli allergeni da
+evitare e restano solo i piatti compatibili, con il conteggio di quelli
+nascosti. I piatti non disponibili oggi sono nascosti (si possono
+mostrare barrati). Avviso fisso per chi ha allergie (“chiedere al
+personale”) e legenda dei 14 allergeni del Reg. UE 1169/2011.</li>
+<li><strong>Sicurezza del filtro</strong>: un piatto con allergeni non
+ancora verificati compare con la scritta “Allergeni in verifica:
+chiedere al personale” e, se il cliente usa il filtro, non viene mai
+proposto come compatibile (lo si segnala a parte).</li>
+<li><strong>Registro allergeni</strong>: tabella piatti x 14 allergeni
+(X = presente), raggruppata per categoria, con data di aggiornamento,
+data di stampa, legenda completa e riquadro per nome, data e firma del
+responsabile. Stampa curata su A4 orizzontale (intestazioni ripetute,
+righe non spezzate, colori leggibili anche in bianco e nero). I piatti
+da verificare sono segnati “(DA VERIFICARE)”.</li>
+<li><strong>Gestione (titolare, con PIN)</strong>: aggiungere,
+modificare, duplicare (la copia nasce “da verificare”), eliminare e
+riordinare i piatti dentro la categoria; spunte rapide “disponibile
+oggi”, “del giorno”, “allergeni verificati”; 14 caselle allergeni nella
+scheda del piatto; categorie (aggiungi, rinomina, riordina, elimina se
+vuota); cambio PIN. Riquadro “Controlli” che elenca i piatti con
+allergeni da verificare, i piatti del giorno non disponibili e quelli
+senza prezzo.</li>
+<li><strong>Dati</strong>: salvataggio automatico in localStorage con la
+sola chiave <code>CONFIG.chiaveArchivio</code>; esporta/importa backup
+JSON; ripristino dei dati d’esempio (con conferma).</li>
+</ul>
+<h2
+id="cliente-commessa-5---trattoria-nerrighera-lombardia-ristorazione">Cliente:
+commessa 5 - Trattoria Nerrighera (Lombardia, ristorazione)</h2>
+<p>Problema: ristampava il menu a ogni cambio di piatto e non aveva un
+elenco allergeni aggiornato per i suoi 35 piatti.</p>
+<p>Personalizzazione in <code>clienti/5.json</code> (copia consegnata:
+<code>commessa-5.html</code>):</p>
+<ul>
+<li>intestazione “Trattoria Nerrighera - Cucina lombarda”, chiave
+archivio <code>nz-menu-5</code>, PIN iniziale 2580 (mostrato nella
+schermata di accesso finché non viene cambiato);</li>
+<li>35 piatti di cucina lombarda in 6 categorie (6 antipasti, 9 primi, 7
+secondi, 4 contorni, 5 dolci, 4 bevande): tra gli altri risotto alla
+milanese, casoncelli, pizzoccheri, tortelli di zucca, busecca,
+cotoletta, ossobuco, brasato con polenta, cassoeula, missoltini, sciatt,
+sbrisolona;</li>
+<li>allergeni assegnati ricetta per ricetta, compresi quelli “nascosti”:
+sedano nei brodi e nei soffritti, solfiti nel vino di cottura,
+nell’aceto, nel Marsala e nella mostarda, senape nella mostarda e nella
+maionese, frutta a guscio negli amaretti dei ripieni;</li>
+<li>2 piatti del giorno (tortelli di zucca, cassoeula), 2 non
+disponibili (busecca, solo il sabato; torta di mele finita), 2 da
+verificare (salumi misti con giardiniera e panettone: dipendono dalle
+etichette dei fornitori);</li>
+<li>avviso allergie scritto per la sala della trattoria.</li>
+</ul>
+<h2 id="limiti-noti">Limiti noti</h2>
+<ul>
+<li>Il menu sta sul dispositivo dove viene modificato. Per mostrarlo ai
+clienti va aperto su un tablet o telefono in sala, oppure pubblicato su
+un sito (con un QR code al tavolo): la pubblicazione non è inclusa. Per
+passare il menu su un altro dispositivo si usa esporta/importa
+backup.</li>
+<li>Gli allergeni d’esempio sono una bozza ragionata: il titolare deve
+verificarli su ricette ed etichette reali e spuntare “Allergeni
+verificati”. La responsabilità delle informazioni resta del
+titolare.</li>
+<li>Il PIN serve solo a evitare modifiche per sbaglio: non è una
+protezione di sicurezza (chi ha il file o il dispositivo può leggerlo o
+cambiare i dati).</li>
+<li>Se il browser cancella i dati del sito (pulizia, navigazione
+privata) le modifiche si perdono: esportare un backup dopo ogni cambio
+importante.</li>
+<li>Non gestisce tracce/contaminazioni piatto per piatto, menu in più
+lingue nè foto dei piatti.</li>
+</ul>
+<h2 id="controlli-eseguiti">Controlli eseguiti</h2>
+<ul>
+<li><code>personalizza.py --controlla</code> su <code>index.html</code>
+e <code>commessa-5.html</code>: OK.</li>
+<li>Test con node (fuori dal prodotto): filtro allergeni (nessun piatto
+compatibile contiene allergeni esclusi; piatti da verificare mai
+proposti come compatibili; somma dei conteggi = totale piatti), lettura
+prezzi con virgola, riconoscimento allergeni, riordino dentro la
+categoria, backup esporta/importa senza perdite, disegno di menu,
+registro, gestione e scheda piatto con tag bilanciati,
+duplica/elimina/rinomina/ripristina.</li>
+</ul>
+<h2 id="versione-2-mese-5">Versione 2 (mese 5)</h2>
+<h3 id="cosa-è-cambiato-nel-prodotto-base-index.html">Cosa è cambiato
+nel prodotto base (<code>index.html</code>)</h3>
+<ul>
+<li><strong>Varianti dei piatti</strong> (chiave CONFIG facoltativa
+<code>varianti</code>, predefinito nessuna): ogni variante ha nome,
+supplemento, allergeni che toglie e una nota (es. contaminazione del
+forno). Ogni piatto indica quali varianti ammette
+(<code>"varianti": ["id"]</code>, facoltativo).</li>
+<li>Nel menu: riquadro “Varianti su richiesta” con le note, e sotto ogni
+piatto la riga “Su richiesta: Impasto senza glutine (+2,50 euro) - senza
+glutine”.</li>
+<li>Nel filtro allergeni: un piatto escluso nella ricetta normale ma
+compatibile in variante finisce in una sezione a parte, “Possibili in
+versione adatta”, con gli allergeni della versione e la nota. Non è mai
+mescolato ai piatti compatibili. Un piatto con allergeni da verificare
+non è mai proposto in variante; una variante che non toglie allergeni
+(es. mozzarella senza lattosio, che contiene comunque latte) è solo
+informativa e non cambia il filtro.</li>
+<li>Registro allergeni: sotto il piatto, una riga “-&gt; variante” con
+gli allergeni della versione modificata, e l’elenco delle varianti con
+le note prima della legenda.</li>
+<li>Gestione: nella scheda del piatto si spuntano le varianti ammesse;
+“Duplica” le copia.</li>
+<li>Backup e archivio salvati come versione 2; quelli della versione 1
+si leggono senza cambi (i piatti risultano senza varianti).
+<code>clienti/5.json</code> resta valido: la copia di Nerrighera
+rigenerata (<code>commessa-5.html</code>) non mostra nulla di nuovo
+perché non ha varianti.</li>
+</ul>
+<h3 id="per-quale-cliente">Per quale cliente</h3>
+<p>Commessa 30 - <strong>Pizzeria Castenia</strong> (Lombardia).
+Problema: ristampa il menu a ogni cambio e non ha un elenco allergeni
+aggiornato per i suoi 28 piatti. Copia consegnata:
+<code>commessa-30.html</code>, da <code>clienti/30.json</code> (chiave
+archivio <code>nz-menu-30</code>, PIN iniziale 4826).</p>
+<ul>
+<li>28 voci in 5 categorie: 6 antipasti e fritti, 10 pizze classiche, 7
+pizze speciali, 3 dolci, 2 bevande;</li>
+<li>allergeni assegnati ingrediente per ingrediente: glutine
+nell’impasto, nel pane di semola, nel pangrattato e nella birra; latte
+in fior di latte, bufala, burrata, stracciatella, gorgonzola, taleggio,
+provola, ricotta, grana; pesce in acciughe e tonno; crostacei (gamberi)
+e molluschi (cozze, vongole, calamari) nella pescatora; solfiti nel vino
+(anche quello di cottura); frutta a guscio nel pesto della casa (fatto
+con anacardi: i pinoli non sono tra i 14 allergeni), nelle noci, nei
+pistacchi e nella crema di nocciole; soia (lecitina) nella crema di
+nocciole; uova e sedano nelle olive all’ascolana;</li>
+<li>2 varianti: “Impasto senza glutine” (+2,50 euro, ammesso su 16
+pizze, non sul calzone) con la nota che la base è cotta nello stesso
+forno, quindi non garantita per i celiaci; “Mozzarella senza lattosio”
+(+1 euro, su 7 pizze con fior di latte) con la nota che contiene
+comunque latte;</li>
+<li>patatine con l’avvertenza della friggitrice condivisa con gli
+impanati; avviso allergie scritto per la pizzeria (forno e friggitrice
+condivisi);</li>
+<li>2 del giorno (pesto, burrata e pomodorini; gorgonzola, pere e noci,
+la pizza del mese), 2 non disponibili (pescatora, solo venerdì e sabato;
+olive all’ascolana finite), 2 da verificare (mortadella e pistacchio,
+nuovo fornitore; calzoncino alla crema di nocciole, etichetta della
+crema).</li>
+</ul>
+<h3 id="controlli-fatti-versione-2">Controlli fatti (versione 2)</h3>
+<ul>
+<li><code>personalizza.py</code> su 5 e 30 e <code>--controlla</code> su
+<code>index.html</code>: OK.</li>
+<li>Test v1 (filtro, prezzi, riordino, backup, disegno con tag
+bilanciati, duplica/elimina/rinomina/ ripristina) ripassati su base, 5 e
+30; nel conto dei piatti ora rientra la nuova sezione delle
+varianti.</li>
+<li>Test nuovi con node, 122 controlli: la 5 non ha piatti in variante
+per nessuno dei 14 allergeni; nella 30 “senza glutine” propone in
+variante 14 pizze disponibili e non il calzone, la pizza da verificare
+nè quella non disponibile; “senza latte” non propone nulla in variante
+(la mozzarella senza lattosio non basta); “senza glutine e latte”
+propone solo marinara e ortolana; la pescatora senza glutine resta
+esclusa per chi evita i crostacei; 16 righe variante nel registro
+(pescatora senza glutine = crostacei, molluschi, solfiti); duplica e
+backup conservano le varianti; controllo automatico che gli allergeni
+dichiarati corrispondano agli ingredienti scritti nelle
+descrizioni.</li>
+</ul>
+<h3 id="limiti-in-più">Limiti in più</h3>
+<ul>
+<li>Le varianti si definiscono nella configurazione (da NodoZero), non
+dall’app: il titolare può solo decidere a quali piatti si
+applicano.</li>
+<li>La sezione “versione adatta” segnala la possibilità: resta il
+personale a confermare la preparazione al tavolo.</li>
+</ul>
+
+<hr><p class="back">Materiale dell'esperimento raccontato nel libro <i>L'azienda che non esiste</i> di Alessandro Pezzali.</p></div></body></html>

@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rete commerciale Italia - piano (SIMULAZIONE) · NodoZero</title><meta name="robots" content="noindex"><style>:root{--bg:#14213d;--pan:#1b2c50;--tx:#f3efe6;--mu:#b9c0cf;--ac:#f47a3a;--bl:#5a9bea;--li:rgba(243,239,230,.16)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--bl)}.w{max-width:860px;margin:0 auto;padding:22px}
+.sim{background:var(--ac);color:#14213d;font-weight:700;font-size:13px;letter-spacing:.06em;text-align:center;padding:7px 12px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;line-height:1.2}h1{font-size:2rem}h2{font-size:1.35rem;margin-top:2em}h3{font-size:1.08rem;margin-top:1.6em}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:1em 0;display:block;overflow-x:auto}th,td{border-bottom:1px solid var(--li);padding:6px 8px;text-align:left;vertical-align:top}
+blockquote{margin:1em 0;padding:.2em 1em;border-left:3px solid var(--ac);color:var(--mu)}code,pre{font-family:ui-monospace,Menlo,monospace;font-size:.88em}pre{background:var(--pan);padding:12px;overflow-x:auto;border-radius:6px}
+.back{font-size:.9rem}hr{border:0;border-top:1px solid var(--li);margin:2em 0}</style></head>
+<body><div class="sim">SIMULAZIONE · azienda, clienti, numeri e prezzi sono inventati</div>
+<div class="w"><p class="back"><a href="../index.html">← Laboratorio NodoZero</a></p>
+<h1 id="rete-commerciale-italia---piano-simulazione">Rete commerciale
+Italia - piano (SIMULAZIONE)</h1>
+<h2 id="canali-disponibili-nel-modello">Canali disponibili nel
+modello</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Canale</th>
+<th>Come si alimenta</th>
+<th>Resa</th>
+<th>Limite</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Prospezione</td>
+<td>ore di <code>prospezione</code></td>
+<td>1 lead ogni 2,5 ore circa</td>
+<td>mercato residuo della regione</td>
+</tr>
+<tr class="even">
+<td>Contenuti</td>
+<td>ore di <code>contenuti</code>, effetto che si accumula</td>
+<td>conversione 1,3 volte la base</td>
+<td>mercato residuo</td>
+</tr>
+<tr class="odd">
+<td>Segnalatori</td>
+<td>ore di <code>rete</code> e provvigione</td>
+<td>conversione 1,8 volte la base</td>
+<td>tetto per regione, resa che cala, 1 ora al mese di cura</td>
+</tr>
+<tr class="even">
+<td>Passaparola</td>
+<td>clienti con soddisfazione sopra 75</td>
+<td>conversione 2,2 volte la base</td>
+<td>dipende dai clienti soddisfatti</td>
+</tr>
+</tbody>
+</table>
+<h2 id="stato-a-fine-mese-3-marzo-2027">Stato a fine mese 3 (marzo
+2027)</h2>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Regione</th>
+<th>Clienti attivi</th>
+<th>Acquisiti / potenziale</th>
+<th>Segnalatori / tetto</th>
+<th>Pressione concorrenti</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Lombardia</td>
+<td>5</td>
+<td>10 / 192</td>
+<td>4 / 32</td>
+<td>0,03</td>
+</tr>
+<tr class="even">
+<td>Veneto</td>
+<td>2</td>
+<td>9 / 108</td>
+<td>0 / 18</td>
+<td>0,01</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Da dove arrivano le vendite:</strong> 19 su 19 dalla
+prospezione. Contenuti (11 lead) e segnalatori (4 lead) non hanno ancora
+convertito: sono canali lenti, il pubblico cresce mese dopo mese (circa
+165 persone a marzo).</li>
+<li><strong>Mercato residuo:</strong> abbondante (95% in Lombardia, 92%
+in Veneto). La pressione dei concorrenti è trascurabile.</li>
+<li><strong>Tetto mensile dei lead:</strong> in Lombardia si raggiunge
+con circa 200 ore di prospezione; il Veneto ha ancora spazio.</li>
+</ul>
+<h2 id="piano-per-il-secondo-trimestre">Piano per il secondo
+trimestre</h2>
+<ol type="1">
+<li><strong>Segnalatori:</strong> reclutare circa 2 al mese con 15-25
+ore di rete. Con reputazione sopra 40 abbandonano poco (4% al mese).
+Provvigione ferma al 12%: sotto l’8% se ne vanno di più. Primi
+segnalatori anche in Veneto.</li>
+<li><strong>Contenuti:</strong> 40-60 ore al mese, per tenere la
+reputazione in crescita e far lavorare il pubblico accumulato.</li>
+<li><strong>Passaparola:</strong> dal mese 4 i primi clienti superano 75
+di soddisfazione se l’assistenza è coperta al 100%: non tagliare mai
+l’assistenza.</li>
+<li><strong>Prossima regione:</strong> <strong>Emilia-Romagna</strong>
+(peso 8, potenziale 96, vicina a entrambe). Si entra quando i lead persi
+per il tetto superano 10 al mese o la pressione in Lombardia supera
+0,15. Costo: l’efficienza della prospezione scende da 1,1 a 1,0.</li>
+<li><strong>Settori:</strong> restano ristorazione e officine finché i
+prodotti a catalogo coprono quasi tutte le richieste. Candidato per un
+terzo settore: turismo (domanda in crescita, 1,15), che si collega bene
+alla ristorazione.</li>
+</ol>
+<h2 id="stato-a-fine-mese-6-giugno-2027">Stato a fine mese 6 (giugno
+2027)</h2>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Regione</th>
+<th>Clienti attivi</th>
+<th>Acquisiti / potenziale</th>
+<th>Segnalatori / tetto</th>
+<th>Pressione concorrenti</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Lombardia</td>
+<td>12</td>
+<td>26 / 192</td>
+<td>7 / 32</td>
+<td>0,10</td>
+</tr>
+<tr class="even">
+<td>Veneto</td>
+<td>7</td>
+<td>14 / 108</td>
+<td>2 / 18</td>
+<td>0,09</td>
+</tr>
+<tr class="odd">
+<td>Emilia-Romagna</td>
+<td>0</td>
+<td>2 / 96</td>
+<td>0 / 16</td>
+<td>0,00</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Da dove arrivano le vendite (6 mesi, 42 in tutto):</strong>
+prospezione 38, segnalatori 3, contenuti 1, passaparola 0. I canali
+lenti cominciano a muoversi solo ora: a giugno 7 lead dai segnalatori, 9
+dai contenuti, 2 dal passaparola.</li>
+<li><strong>Segnalatori:</strong> 9, nessuno perso in sei mesi
+(reputazione sopra 40 e cura coperta al 100%). Rendono meno di quanto
+costano in ore nel breve periodo, ma la resa sale con la reputazione
+(ora 70,7).</li>
+<li><strong>Pressione dei concorrenti:</strong> in crescita in Lombardia
+e Veneto (0,10 e 0,09). Riduce le conversioni e rende i clienti più
+sensibili al prezzo: è il primo segnale del limite della crescita in
+quelle regioni.</li>
+<li><strong>Mercato residuo:</strong> ancora ampio (86% in Lombardia,
+87% in Veneto, 98% in Emilia-Romagna).</li>
+</ul>
+<h2 id="piano-per-il-terzo-trimestre">Piano per il terzo trimestre</h2>
+<ol type="1">
+<li><strong>Crescere in Emilia-Romagna</strong> più che in Lombardia:
+mercato intatto e pressione zero. Se la pressione in Lombardia supera
+0,15, valutare di sostituire la Lombardia nel focus con una quarta
+regione vicina (Piemonte, peso 7) per due-tre mesi.</li>
+<li><strong>Luglio e agosto:</strong> stagionalità 0,85 e 0,5. Ad agosto
+conviene ridurre la prospezione e usare le ore per consegna, contenuti e
+reclutamento dei segnalatori, oppure ridurre le ore extra per un
+mese.</li>
+<li><strong>Segnalatori:</strong> continuare con 10-15 ore di
+reclutamento al mese, ora anche in Emilia-Romagna (tetto 16).</li>
+<li><strong>Prezzi:</strong> marketing fermo a 1,2 finché la pressione
+resta sotto 0,15; nessun aumento su app e consulenza.</li>
+<li><strong>Settori:</strong> il turismo resta in crescita (1,24).
+Valutarlo come terzo settore quando il catalogo attuale non ha più
+bisogno di nuove varianti: costerebbe sei prodotti nuovi e il 9% di
+efficienza della prospezione.</li>
+</ol>
+<h2 id="stato-a-fine-mese-9-settembre-2027">Stato a fine mese 9
+(settembre 2027)</h2>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Regione</th>
+<th>Clienti attivi</th>
+<th>Acquisiti / potenziale</th>
+<th>Segnalatori / tetto</th>
+<th>Pressione concorrenti</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Lombardia</td>
+<td>16</td>
+<td>36 / 192</td>
+<td>9 / 32</td>
+<td>0,15</td>
+</tr>
+<tr class="even">
+<td>Veneto</td>
+<td>10</td>
+<td>21 / 108</td>
+<td>3 / 18</td>
+<td>0,16</td>
+</tr>
+<tr class="odd">
+<td>Emilia-Romagna</td>
+<td>2</td>
+<td>6 / 96</td>
+<td>2 / 16</td>
+<td>0,03</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Vendite del trimestre (21):</strong> prospezione 12,
+contenuti 7, segnalatori 2, passaparola 0. I contenuti sono passati da 1
+a 7 vendite al mese.</li>
+<li><strong>Segnalatori:</strong> 14, nessuno perso in nove mesi.</li>
+<li><strong>Pressione:</strong> Lombardia e Veneto hanno raggiunto la
+soglia di 0,15 fissata a giugno. La pressione segue il numero di clienti
+nella regione (bersaglio 2,5 x clienti / potenziale): con 16 clienti la
+Lombardia tende a 0,21, il Veneto con 10 a 0,23.</li>
+</ul>
+<h2 id="decisione-per-il-quarto-trimestre">Decisione per il quarto
+trimestre</h2>
+<p><strong>Il focus commerciale passa a Emilia-Romagna, Piemonte e
+Toscana.</strong> Lombardia e Veneto escono dal focus ma non vengono
+abbandonate: i 26 clienti restano seguiti come prima, e i 12 segnalatori
+di quelle regioni e il passaparola continuano a portare contatti lì. La
+ricerca attiva e i contenuti si spostano su tre regioni con mercato
+intatto e pressione nulla, dove la conversione è circa il 15-20% più
+alta a parità di tutto il resto. Il tetto mensile di lead delle tre
+regioni (circa 100 a ottobre) è sopra i contatti attesi. I nuovi
+segnalatori si reclutano nelle tre regioni nuove.</p>
+<h2 id="stato-a-fine-mese-12-dicembre-2027">Stato a fine mese 12
+(dicembre 2027)</h2>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Regione</th>
+<th>Clienti attivi</th>
+<th>Acquisiti / potenziale</th>
+<th>Segnalatori / tetto</th>
+<th>Pressione concorrenti</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Lombardia</td>
+<td>22</td>
+<td>40 / 192</td>
+<td>9 / 32</td>
+<td>0,23</td>
+</tr>
+<tr class="even">
+<td>Veneto</td>
+<td>15</td>
+<td>23 / 108</td>
+<td>2 / 18</td>
+<td>0,26</td>
+</tr>
+<tr class="odd">
+<td>Emilia-Romagna</td>
+<td>11</td>
+<td>14 / 96</td>
+<td>4 / 16</td>
+<td>0,13</td>
+</tr>
+<tr class="even">
+<td>Piemonte</td>
+<td>5</td>
+<td>7 / 84</td>
+<td>2 / 14</td>
+<td>0,05</td>
+</tr>
+<tr class="odd">
+<td>Toscana</td>
+<td>1</td>
+<td>6 / 84</td>
+<td>1 / 14</td>
+<td>0,01</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Vendite del trimestre (27):</strong> prospezione 10,
+contenuti 8, segnalatori 8, passaparola 1. Lo spostamento del focus ha
+funzionato: 21 delle 27 vendite in Emilia-Romagna, Piemonte e Toscana
+(acquisiti: Emilia-Romagna da 6 a 14, Piemonte da 0 a 7, Toscana da 0 a
+6), 6 in Lombardia e Veneto.</li>
+<li><strong>Segnalatori:</strong> 18, un abbandono a dicembre, e due
+tentativi di reclutamento a vuoto. Lombardia e Veneto continuano a
+portare contatti anche fuori dal focus.</li>
+<li><strong>Pressione:</strong> Lombardia e Veneto salgono (0,23 e 0,26)
+anche senza ricerca attiva, perché segue il numero di clienti.
+L’Emilia-Romagna (11 clienti) è a 0,13 e si avvicina alla soglia di
+0,15.</li>
+</ul>
+<h2 id="indicazioni-per-il-primo-trimestre-2028">Indicazioni per il
+primo trimestre 2028</h2>
+<ul>
+<li>Tenere Piemonte e Toscana nel focus (pressione quasi zero, mercato
+intatto). Quando l’Emilia-Romagna supera 0,15, sostituirla con una
+regione nuova (Friuli Venezia Giulia, Liguria o Marche: verificarne il
+mercato nel report).</li>
+<li>Rete: priorità alla cura dei 18 segnalatori (1 ora al mese
+ciascuno); reclutare solo in Piemonte e Toscana.</li>
+<li>Turismo: la domanda è la più alta (1,35 per gennaio). Il catalogo
+per il turismo ha due prodotti; il terzo naturale è un’app per le
+prenotazioni dirette, quando arriverà la prima richiesta.</li>
+</ul>
+
+<hr><p class="back">Materiale dell'esperimento raccontato nel libro <i>L'azienda che non esiste</i> di Alessandro Pezzali.</p></div></body></html>

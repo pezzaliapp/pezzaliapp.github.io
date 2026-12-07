@@ -1,0 +1,1402 @@
+<!DOCTYPE html>
+<!-- SIMULAZIONE - prodotto dimostrativo di NodoZero (azienda fittizia). App "agenda officina" v3.2: agenda dei ponti/postazioni con promemoria, meccanici, auto di cortesia e deposito gomme. Nomi, targhe e telefoni sono inventati. -->
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d4e89">
+<title>Agenda officina</title>
+<style>
+*{box-sizing:border-box}
+:root{--blu:#1d4e89;--sfondo:#f3f5f8;--testo:#1b2430;--grigio:#647083;--bordo:#d9dee5;--arancio:#e8590c}
+html,body{margin:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--sfondo);color:var(--testo);font-size:16px;line-height:1.4;padding-bottom:84px;-webkit-text-size-adjust:100%}
+.sim{background:#fff3cd;color:#664d03;font-size:12px;text-align:center;padding:5px 8px;border-bottom:1px solid #e6d28a;font-weight:700}
+header{background:var(--blu);color:#fff;padding:10px 14px}
+header h1{font-size:19px;margin:0}
+header p{margin:2px 0 0;font-size:13px;opacity:.85}
+main{padding:12px;max-width:980px;margin:0 auto}
+h2{font-size:18px;margin:6px 0 10px}
+h3{font-size:16px;margin:0 0 8px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fff;border-top:1px solid var(--bordo);padding-bottom:env(safe-area-inset-bottom);z-index:20}
+nav button{flex:1;border:0;background:none;color:var(--grigio);border-radius:0;min-height:0;padding:7px 2px 9px;font-size:11.5px;display:flex;flex-direction:column;align-items:center;gap:1px}
+nav button span{font-size:19px;line-height:1.1}
+nav button.attivo{color:var(--blu);font-weight:700}
+#fab{position:fixed;right:16px;bottom:80px;width:58px;height:58px;border-radius:50%;background:var(--arancio);border-color:var(--arancio);color:#fff;font-size:32px;padding:0;box-shadow:0 3px 10px rgba(0,0,0,.28);z-index:21}
+.card{background:#fff;border:1px solid var(--bordo);border-radius:12px;padding:12px;margin-bottom:12px}
+.vuoto{color:var(--grigio);text-align:center}
+button,.btn{font:inherit;font-size:15px;border:1px solid var(--blu);background:var(--blu);color:#fff;border-radius:9px;padding:8px 12px;min-height:40px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:4px}
+button.sec,.btn.sec{background:#fff;color:var(--blu)}
+button.peric{background:#fff;color:#b42318;border-color:#b42318}
+button:disabled{opacity:.5}
+input,select,textarea{font:inherit;font-size:16px;width:100%;padding:8px 10px;border:1px solid var(--bordo);border-radius:9px;background:#fff;color:var(--testo);min-height:42px}
+textarea{min-height:70px}
+input[type=checkbox]{width:22px;height:22px;min-height:0;vertical-align:middle}
+label{display:block;font-size:13px;color:var(--grigio);margin:8px 0 3px}
+label.inline{display:flex;align-items:center;gap:8px;color:var(--testo);font-size:15px}
+.riga{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.riga>*{flex:0 0 auto}
+.cresce{flex:1 1 auto!important}
+.due{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.piccolo{font-size:13px;color:var(--grigio)}
+.targa{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;letter-spacing:.5px;background:#fff;border:1px solid #9aa4b2;border-radius:4px;padding:0 4px}
+.barra-data{display:flex;gap:6px;align-items:center;margin-bottom:6px}
+.barra-data input{flex:1}
+.barra-data button{min-width:44px}
+.riepilogo{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chip{display:inline-block;font-size:12px;font-style:normal;border-radius:20px;padding:2px 8px;border:1px solid var(--bordo);background:#fff;white-space:nowrap}
+/* griglia giorno */
+.griglia-wrap{overflow:auto;max-height:68vh;border:1px solid var(--bordo);border-radius:12px;background:#fff;-webkit-overflow-scrolling:touch}
+.griglia{display:grid;grid-template-columns:46px repeat(var(--np),minmax(112px,1fr));min-width:min-content}
+.testa{position:sticky;top:0;z-index:5;background:#eef2f7;border-bottom:1px solid var(--bordo);border-left:1px solid var(--bordo);padding:5px 4px;font-size:13px;font-weight:700;text-align:center}
+.testa small{display:block;font-weight:600;font-size:11.5px}
+.angolo{left:0;z-index:7;border-left:0}
+.ore{position:sticky;left:0;z-index:4;background:#fff;border-right:1px solid var(--bordo)}
+.ore span{position:absolute;right:4px;font-size:11px;color:var(--grigio);margin-top:-1px}
+.col{position:relative;border-left:1px solid var(--bordo)}
+.cella{position:absolute;left:0;right:0;border:0;border-bottom:1px solid #f0f2f5;border-radius:0;background:transparent;min-height:0;padding:0}
+.cella.piena{border-top:1px solid #cfd6df}
+.cella:active,.cella:focus{background:#e6f0ff;outline:none}
+.chiuso{position:absolute;left:0;right:0;background:repeating-linear-gradient(45deg,#f3f3f3 0 6px,#e8e8e8 6px 12px);font-size:11px;color:#888;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.app{position:absolute;left:3px;right:3px;border-radius:7px;padding:1px 5px;font-size:12px;line-height:1.25;overflow:hidden;border-left:4px solid;cursor:pointer;z-index:2;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.app b{font-family:ui-monospace,Menlo,Consolas,monospace}
+.adesso{position:absolute;left:0;right:0;height:2px;background:var(--arancio);z-index:3;pointer-events:none}
+.st-prenotato{background:#dbe8fb;border-color:#2f6fd0}
+.st-lavorazione{background:#fff0c2;border-color:#d99a00}
+.st-pronto{background:#d6f5de;border-color:#1f9d4c}
+.st-ritirato{background:#e9ecef;border-color:#868e96;color:#555}
+.st-assente{background:#fde2e1;border-color:#d92d20;color:#7a271a}
+.app.st-assente{opacity:.75;text-decoration:line-through}
+.app.ric-att{border-right:4px dashed #e8590c}
+.ric{display:inline-block;background:#ffe8cc;color:#8a3b00;border:1px solid #f08c00;border-radius:5px;font-size:11.5px;font-weight:700;padding:0 5px;white-space:nowrap}
+.chip.ric-chip{background:#ffe8cc;border-color:#f08c00;color:#8a3b00}
+.obiettivo{height:14px;background:#eef1f5;border-radius:7px;overflow:hidden;margin:6px 0 4px}
+.obiettivo i{display:block;height:100%}
+.app i.mecc{font-style:normal;font-weight:700}
+.cort{display:inline-block;background:#e7f5ff;color:#0b4f7c;border:1px solid #4dabf7;border-radius:5px;font-size:11.5px;font-weight:700;padding:0 5px;white-space:nowrap}
+.chip.cort-chip{background:#e7f5ff;border-color:#4dabf7;color:#0b4f7c}
+.dep{display:inline-block;background:#ebfbee;color:#1b5e20;border:1px solid #69db7c;border-radius:5px;font-size:11.5px;font-weight:700;padding:0 5px;white-space:nowrap;font-family:ui-monospace,Menlo,Consolas,monospace}
+.chip.dep-chip{background:#ebfbee;border-color:#69db7c;color:#1b5e20}
+.gomme li .pos{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;min-width:64px}
+.elenco{list-style:none;margin:0;padding:0}
+.elenco li{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #eef0f3}
+.elenco li:last-child{border-bottom:0}
+.elenco .ora{font-weight:700;min-width:48px}
+.elenco select{width:auto;min-width:130px;font-size:14px;min-height:36px;padding:4px 6px}
+.elenco .testo{flex:1;min-width:0;cursor:pointer}
+/* settimana */
+.barra{height:10px;background:#eef1f5;border-radius:5px;overflow:hidden;flex:1}
+.barra i{display:block;height:100%}
+.bassa{background:#d92d20}.media{background:#f0a500}.alta{background:#1f9d4c}
+.occ{display:flex;align-items:center;gap:8px;font-size:13px;margin:4px 0}
+.occ .nome{width:42%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.occ .perc{width:42px;text-align:right;font-weight:700}
+.giorno-card{cursor:pointer}
+.giorno-card.oggi{border-color:var(--blu);box-shadow:0 0 0 1px var(--blu)}
+.legenda{font-size:12px;color:var(--grigio);display:flex;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.legenda i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:middle}
+/* promemoria */
+.prom-testo{background:#f6f8fb;border:1px dashed #b9c3d0;border-radius:9px;padding:8px;font-size:14px;margin:8px 0;white-space:pre-wrap}
+.prom.inviato{opacity:.65}
+/* storico */
+.storico{list-style:none;margin:8px 0;padding:0}
+.storico li{padding:6px 0;border-top:1px solid #eef0f3;font-size:14px;cursor:pointer}
+/* foglio modale */
+.velo{position:fixed;inset:0;background:rgba(10,20,35,.45);z-index:30;display:flex;align-items:flex-end;justify-content:center}
+.velo.nascosto{display:none}
+.foglio{background:#fff;width:100%;max-width:560px;max-height:94vh;overflow:auto;border-radius:16px 16px 0 0;padding:14px 14px 28px}
+.foglio-testa{display:flex;justify-content:space-between;align-items:center}
+.esito{margin-top:10px;padding:10px;border-radius:9px;font-size:14px}
+.esito.ok{background:#e3f6e8;color:#146c2e}
+.esito.ko{background:#fde8e7;color:#a11d12}
+.esito button{margin-top:6px}
+.rosso{color:#b42318}
+.azioni{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.azioni button{flex:1 1 auto}
+#avviso{position:fixed;left:50%;bottom:150px;transform:translateX(-50%);background:#1b2430;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:40;max-width:90vw;text-align:center;display:none}
+.imp-riga{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center;margin-bottom:6px}
+.tipo-box{border:1px solid var(--bordo);border-radius:10px;padding:8px;margin-bottom:8px}
+.tipo-box .postazioni-check{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px}
+.tipo-box .postazioni-check label{margin:0}
+@media (min-width:700px){.foglio{border-radius:16px;margin-bottom:5vh}.velo{align-items:center}}
+</style>
+</head>
+<body>
+<div class="sim">SIMULAZIONE - prodotto dimostrativo di NodoZero (azienda fittizia)</div>
+<header>
+  <h1 id="titolo">Agenda officina</h1>
+  <p id="sottotitolo"></p>
+</header>
+<main id="vista"></main>
+<button id="fab" data-act="nuovo" aria-label="Nuovo appuntamento">+</button>
+<nav>
+  <button data-vista="giorno"><span>&#128197;</span>Giorno</button>
+  <button data-vista="settimana"><span>&#128202;</span>Settimana</button>
+  <button data-vista="promemoria"><span>&#128172;</span>Promemoria</button>
+  <button data-vista="targhe"><span>&#128269;</span>Targhe</button>
+  <button data-vista="impostazioni"><span>&#9881;</span>Impostazioni</button>
+</nav>
+<div id="velo" class="velo nascosto"><div class="foglio" id="foglio"></div></div>
+<div id="avviso"></div>
+<input type="file" id="fileImporta" accept="application/json,.json" style="display:none">
+<script>
+/*CONFIG-INIZIO*/
+const CONFIG = {
+ "attivita": "Officina Dimostrativa",
+ "luogo": "Citta' di prova (dimostrazione)",
+ "chiaveArchivio": "nz-agenda-demo",
+ "telefonoAttivita": "000 0000000",
+ "slotMinuti": 15,
+ "obiettivoSettimanale": 30,
+ "etichettaRicambi": "In attesa ricambi",
+ "postazioni": [
+  {"id": "ponte1", "nome": "Ponte 1"},
+  {"id": "ponte2", "nome": "Ponte 2"},
+  {"id": "smonta", "nome": "Smontagomme/Equilibratrice"}
+ ],
+ "orari": {
+  "lun": [["08:00", "12:30"], ["14:00", "18:30"]],
+  "mar": [["08:00", "12:30"], ["14:00", "18:30"]],
+  "mer": [["08:00", "12:30"], ["14:00", "18:30"]],
+  "gio": [["08:00", "12:30"], ["14:00", "18:30"]],
+  "ven": [["08:00", "12:30"], ["14:00", "18:30"]],
+  "sab": [["08:00", "12:30"]],
+  "dom": []
+ },
+ "festivi": ["01-01", "01-06", "04-25", "05-01", "06-02", "08-15", "11-01", "12-08", "12-25", "12-26"],
+ "tipiLavoro": [
+  {"id": "stagionale", "nome": "Cambio gomme stagionale", "durata": 45, "postazioni": ["ponte1", "ponte2"]},
+  {"id": "foratura", "nome": "Riparazione foratura", "durata": 30, "postazioni": ["smonta", "ponte1", "ponte2"]},
+  {"id": "equilibratura", "nome": "Equilibratura", "durata": 30, "postazioni": ["smonta"]},
+  {"id": "convergenza", "nome": "Convergenza", "durata": 45, "postazioni": ["ponte2"]},
+  {"id": "stag-conv", "nome": "Cambio gomme + convergenza", "durata": 90, "postazioni": ["ponte2"]},
+  {"id": "tagliando", "nome": "Tagliando", "durata": 90, "postazioni": ["ponte1"]}
+ ],
+ "testoPromemoria": "Buongiorno {cliente}, le ricordiamo l'appuntamento presso {officina} {giorno} {data} alle ore {ora} per: {lavoro} (auto {targa}). Se non riesce a venire ci avvisi al {telefono}. Grazie!",
+ "appuntamentiEsempio": [
+  {"giorno": -2, "ora": "09:00", "postazione": "ponte1", "tipo": "tagliando", "targa": "ZZ101AA", "cliente": "Cliente Prova Uno", "telefono": "000 0000001", "stato": "ritirato", "note": "Filtri olio e aria sostituiti"},
+  {"giorno": -1, "ora": "10:00", "postazione": "smonta", "tipo": "foratura", "targa": "ZZ202BB", "cliente": "Cliente Prova Due", "telefono": "000 0000002", "stato": "ritirato"},
+  {"giorno": -1, "ora": "15:00", "postazione": "ponte2", "tipo": "convergenza", "targa": "ZZ303CC", "cliente": "Cliente Prova Tre", "telefono": "000 0000003", "stato": "assente"},
+  {"giorno": 0, "ora": "08:00", "postazione": "ponte1", "tipo": "stagionale", "targa": "ZZ404DD", "cliente": "Cliente Prova Quattro", "telefono": "000 0000004", "stato": "pronto"},
+  {"giorno": 0, "ora": "08:30", "postazione": "ponte2", "tipo": "stag-conv", "targa": "ZZ505EE", "cliente": "Cliente Prova Cinque", "telefono": "000 0000005", "stato": "lavorazione"},
+  {"giorno": 0, "ora": "10:00", "postazione": "smonta", "tipo": "equilibratura", "targa": "ZZ202BB", "cliente": "Cliente Prova Due", "telefono": "000 0000002", "stato": "prenotato", "note": "Vibrazioni al volante oltre i 100 km/h"},
+  {"giorno": 0, "ora": "14:30", "postazione": "ponte1", "tipo": "stagionale", "targa": "ZZ606FF", "cliente": "Cliente Prova Sei", "telefono": "000 0000006", "stato": "prenotato"},
+  {"giorno": 1, "ora": "08:00", "postazione": "ponte1", "tipo": "stagionale", "targa": "ZZ707GG", "cliente": "Cliente Prova Sette", "telefono": "000 0000007", "stato": "prenotato", "promemoria": true},
+  {"giorno": 1, "ora": "09:00", "postazione": "ponte2", "tipo": "convergenza", "targa": "ZZ303CC", "cliente": "Cliente Prova Tre", "telefono": "000 0000003", "stato": "prenotato", "note": "Riprenotato dopo la mancata presentazione"},
+  {"giorno": 1, "ora": "11:00", "postazione": "smonta", "tipo": "foratura", "targa": "ZZ808HH", "cliente": "Cliente Prova Otto", "telefono": "000 0000008", "stato": "prenotato"},
+  {"giorno": 2, "ora": "08:30", "postazione": "ponte1", "tipo": "tagliando", "targa": "ZZ909II", "cliente": "Cliente Prova Nove", "telefono": "000 0000009", "stato": "prenotato", "ricambi": true, "note": "Filtro abitacolo ordinato"},
+  {"giorno": 2, "ora": "14:00", "postazione": "ponte2", "tipo": "stag-conv", "targa": "ZZ111LL", "cliente": "Cliente Prova Dieci", "telefono": "000 0000010", "stato": "prenotato"},
+  {"giorno": 3, "ora": "09:30", "postazione": "ponte1", "tipo": "stagionale", "targa": "ZZ222MM", "cliente": "Cliente Prova Undici", "telefono": "000 0000011", "stato": "prenotato"},
+  {"giorno": 4, "ora": "08:00", "postazione": "ponte2", "tipo": "stagionale", "targa": "ZZ333NN", "cliente": "Cliente Prova Dodici", "telefono": "000 0000012", "stato": "prenotato"}
+ ]
+};
+/*CONFIG-FINE*/
+
+/* ================== Costanti e utilita' ================== */
+const GIORNI = ["domenica", "lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato"];
+const CHIAVI_GIORNO = ["dom", "lun", "mar", "mer", "gio", "ven", "sab"];
+const ORDINE_GIORNI = [1, 2, 3, 4, 5, 6, 0];
+const MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
+const STATI = [["prenotato", "Prenotato"], ["lavorazione", "In lavorazione"], ["pronto", "Pronto"], ["ritirato", "Ritirato"], ["assente", "Non presentato"]];
+const TESTO_PREDEFINITO = "Buongiorno {cliente}, le ricordiamo l'appuntamento presso {officina} {giorno} {data} alle ore {ora} per: {lavoro} (auto {targa}). Se non riesce a venire ci avvisi al {telefono}. Grazie!";
+const TESTO_CORTESIA = "Le teniamo pronta l'auto di cortesia ({cortesia}) fino a {riconsegna}: porti la patente.";
+
+function pad(n) { return String(n).padStart(2, "0"); }
+function toMin(s) {
+  const m = /^(\d{1,2}):(\d{2})$/.exec(String(s == null ? "" : s).trim());
+  if (!m) return NaN;
+  const h = +m[1], mi = +m[2];
+  if (h > 24 || mi > 59) return NaN;
+  return h * 60 + mi;
+}
+function fmtMin(m) { return pad(Math.floor(m / 60)) + ":" + pad(m % 60); }
+function chiaveData(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+function daChiave(k) { const p = String(k).split("-").map(Number); return new Date(p[0], p[1] - 1, p[2]); }
+function aggiungiGiorni(k, n) { const d = daChiave(k); d.setDate(d.getDate() + n); return chiaveData(d); }
+function giornoSett(k) { return daChiave(k).getDay(); }
+function lunediDi(k) { const g = giornoSett(k); return aggiungiGiorni(k, g === 0 ? -6 : 1 - g); }
+function normTarga(t) { return String(t == null ? "" : t).toUpperCase().replace(/[^A-Z0-9]/g, ""); }
+function clona(o) { return JSON.parse(JSON.stringify(o)); }
+function nomeStato(id) { const s = STATI.find(x => x[0] === id); return s ? s[1] : id; }
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+/* ================== Regole dell'agenda (pure, testabili) ================== */
+function eFestivo(dati, k) { return (dati.festivi || []).some(f => f === k || f === k.slice(5)); }
+
+// Fasce di apertura del giorno in minuti, ordinate: [[480,750],[840,1110]]
+function fasceDelGiorno(dati, k) {
+  if (eFestivo(dati, k)) return [];
+  const f = (dati.orari || {})[CHIAVI_GIORNO[giornoSett(k)]] || [];
+  return f.map(x => [toMin(x[0]), toMin(x[1])])
+    .filter(x => !isNaN(x[0]) && !isNaN(x[1]) && x[0] < x[1])
+    .sort((a, b) => a[0] - b[0]);
+}
+function aperto(dati, k) { return fasceDelGiorno(dati, k).length > 0; }
+function minutiDisponibili(dati, k) { return fasceDelGiorno(dati, k).reduce((s, f) => s + f[1] - f[0], 0); }
+// Il lavoro deve stare per intero in una sola fascia: non puo' scavalcare la pausa o la chiusura.
+function dentroOrario(dati, k, inizio, durata) {
+  return fasceDelGiorno(dati, k).some(f => inizio >= f[0] && inizio + durata <= f[1]);
+}
+// Intervalli semiaperti [inizio, inizio+durata): 9:00-9:45 e 9:45-10:30 NON si sovrappongono.
+function sovrapposti(i1, d1, i2, d2) { return i1 < i2 + d2 && i2 < i1 + d1; }
+// Un appuntamento "non presentato" libera la postazione.
+function occupa(a) { return a.stato !== "assente"; }
+function conflittiIn(lista, cand, escludiId) {
+  return lista.filter(a => a.id !== escludiId && occupa(a) && a.data === cand.data &&
+    a.postazione === cand.postazione && sovrapposti(a.inizio, a.durata, cand.inizio, cand.durata));
+}
+function conflitti(dati, cand, escludiId) { return conflittiIn(dati.appuntamenti, cand, escludiId); }
+
+function verifica(dati, cand, escludiId) {
+  if (!cand.data || !/^\d{4}-\d{2}-\d{2}$/.test(cand.data)) return { ok: false, motivo: "Scegli il giorno." };
+  if (!(cand.durata > 0)) return { ok: false, motivo: "La durata deve essere maggiore di zero." };
+  if (isNaN(cand.inizio) || cand.inizio == null) return { ok: false, motivo: "Scegli l'ora." };
+  const post = (dati.postazioni || []).find(p => p.id === cand.postazione);
+  if (!post) return { ok: false, motivo: "Scegli una postazione valida." };
+  const fasce = fasceDelGiorno(dati, cand.data);
+  if (!fasce.length) return { ok: false, motivo: eFestivo(dati, cand.data) ? "Quel giorno e' festivo: officina chiusa." : "Quel giorno l'officina e' chiusa." };
+  if (!dentroOrario(dati, cand.data, cand.inizio, cand.durata)) {
+    const f = fasce.find(x => cand.inizio >= x[0] && cand.inizio < x[1]);
+    const orario = fasce.map(x => fmtMin(x[0]) + "-" + fmtMin(x[1])).join(" e ");
+    if (f) return { ok: false, motivo: "Il lavoro finirebbe alle " + fmtMin(cand.inizio + cand.durata) + ", ma alle " + fmtMin(f[1]) + " la postazione chiude (pausa o fine giornata)." };
+    return { ok: false, motivo: "Fuori orario: quel giorno si lavora " + orario + "." };
+  }
+  if (cand.stato !== "assente") {
+    const c = conflitti(dati, cand, escludiId);
+    if (c.length) return {
+      ok: false, conflitti: c,
+      motivo: "Doppia prenotazione: " + post.nome + " e' gia' occupata " +
+        c.map(a => fmtMin(a.inizio) + "-" + fmtMin(a.inizio + a.durata) + " (" + (a.targa || a.cliente || "senza targa") + ")").join(", ") + "."
+    };
+    const cm = conflittiMeccanicoIn(dati.appuntamenti, cand, escludiId);
+    if (cm.length) return {
+      ok: false, conflitti: cm,
+      motivo: "Meccanico gia' impegnato: " + nomeMeccanico(dati, cand.meccanico) + " ha gia' un lavoro " +
+        cm.map(a => fmtMin(a.inizio) + "-" + fmtMin(a.inizio + a.durata) + " (" + (a.targa || a.cliente || "senza targa") + ")").join(", ") + "."
+    };
+    if (cand.cortesia && cand.stato !== "ritirato") {
+      if (cand.cortesiaFino && (!/^\d{4}-\d{2}-\d{2}$/.test(cand.cortesiaFino) || cand.cortesiaFino < cand.data))
+        return { ok: false, cortesia: true, motivo: "La riconsegna dell'auto di cortesia non puo' essere prima del giorno dell'appuntamento." };
+      const cc = conflittiCortesiaIn(dati.appuntamenti, cand, escludiId);
+      if (cc.length) return {
+        ok: false, cortesia: true, conflitti: cc,
+        motivo: "Auto di cortesia gia' prenotata: " + nomeCortesia(dati, cand.cortesia) + " e' con " +
+          cc.map(a => (a.targa || a.cliente || "senza targa") + " " + periodoCortesia(a)).join(", ") + "."
+      };
+    }
+  }
+  return { ok: true };
+}
+
+// Versione 3.1: auto di cortesia (facoltative). Si prenotano a giorni, dal giorno dell'appuntamento alla riconsegna
+// (compresa). Un "non presentato" o un'auto gia' ritirata liberano l'auto di cortesia. Senza auto di cortesia
+// (CONFIG o impostazioni) l'agenda funziona come la versione 3.
+function cortesiaDi(dati) {
+  if (dati && Array.isArray(dati.autoCortesia)) return dati.autoCortesia;
+  return (typeof CONFIG !== "undefined" && Array.isArray(CONFIG.autoCortesia)) ? CONFIG.autoCortesia : [];
+}
+function nomeCortesia(dati, id) {
+  if (!id) return "Nessuna";
+  const c = cortesiaDi(dati).find(x => x.id === id);
+  return c ? c.nome : "(auto di cortesia rimossa)";
+}
+function fineCortesia(a) { return a.cortesiaFino && a.cortesiaFino > a.data ? a.cortesiaFino : a.data; }
+function occupaCortesia(a) { return !!(a && a.cortesia) && a.stato !== "assente" && a.stato !== "ritirato"; }
+function periodoCortesia(a) {
+  const f = fineCortesia(a), d = x => { const g = daChiave(x); return GIORNI[g.getDay()].slice(0, 3) + " " + g.getDate() + "/" + (g.getMonth() + 1); };
+  return f === a.data ? "il " + d(a.data) : "dal " + d(a.data) + " al " + d(f);
+}
+function conflittiCortesiaIn(lista, cand, escludiId) {
+  if (!cand.cortesia) return [];
+  const f = fineCortesia(cand);
+  return lista.filter(a => a.id !== escludiId && occupaCortesia(a) && a.cortesia === cand.cortesia && a.data <= f && cand.data <= fineCortesia(a));
+}
+// Auto di cortesia libere per tutto il periodo [data, fino].
+function cortesiaLibere(dati, data, fino, escludiId) {
+  return cortesiaDi(dati).filter(c => !conflittiCortesiaIn(dati.appuntamenti, { data: data, cortesiaFino: fino, cortesia: c.id }, escludiId).length);
+}
+// Situazione di ogni auto di cortesia in un giorno: libera, oppure con quale cliente (consegna oggi / rientra oggi).
+function cortesiaDelGiorno(dati, k) {
+  return cortesiaDi(dati).map(c => {
+    const a = dati.appuntamenti.filter(x => occupaCortesia(x) && x.cortesia === c.id && x.data <= k && k <= fineCortesia(x))
+      .sort((x, y) => x.data.localeCompare(y.data) || x.inizio - y.inizio)[0] || null;
+    return { id: c.id, nome: c.nome, app: a, consegna: !!a && a.data === k, rientro: !!a && fineCortesia(a) === k };
+  });
+}
+// Uso delle auto di cortesia sui giorni indicati (contano solo i giorni di apertura).
+function usoCortesia(dati, giorni) {
+  const aperti = giorni.filter(k => aperto(dati, k)).sort();
+  const da = aperti[0], a = aperti[aperti.length - 1];
+  return cortesiaDi(dati).map(c => {
+    const mie = dati.appuntamenti.filter(x => occupaCortesia(x) && x.cortesia === c.id);
+    const occ = aperti.filter(k => mie.some(x => x.data <= k && k <= fineCortesia(x))).length;
+    const pren = da ? mie.filter(x => x.data <= a && da <= fineCortesia(x)).sort((x, y) => x.data.localeCompare(y.data) || x.inizio - y.inizio) : [];
+    return { id: c.id, nome: c.nome, giorni: occ, aperti: aperti.length, perc: aperti.length ? Math.round(occ * 100 / aperti.length) : 0, prenotazioni: pren };
+  });
+}
+
+// Versione 3.2: deposito gomme (facoltativo). Sull'appuntamento si segna la posizione del treno di gomme nel deposito
+// (campo "treno", es. "B-12"); per il giorno dopo l'app elenca i treni da tirare fuori la sera prima, nell'ordine dello
+// scaffale, con la spunta "preparate" (campo "gommePronte"). Senza deposito (CONFIG o impostazioni) l'agenda funziona
+// come la versione 3.1.
+function depositoAttivo(dati) {
+  if (dati && typeof dati.deposito === "boolean") return dati.deposito;
+  return typeof CONFIG !== "undefined" && CONFIG.deposito === true;
+}
+function normPosizione(s) { return String(s == null ? "" : s).trim().toUpperCase().replace(/\s+/g, " ").slice(0, 20); }
+// Ordine dello scaffale: lettere in ordine alfabetico, numeri come numeri ("A-2" prima di "A-10").
+function confrontaPosizioni(x, y) {
+  const pezzi = s => normPosizione(s).split(/(\d+)/).filter(p => p !== "");
+  const a = pezzi(x), b = pezzi(y);
+  for (let i = 0; i < Math.max(a.length, b.length); i++) {
+    if (a[i] == null) return -1;
+    if (b[i] == null) return 1;
+    const na = /^\d+$/.test(a[i]), nb = /^\d+$/.test(b[i]);
+    if (na && nb) { if (+a[i] !== +b[i]) return +a[i] - +b[i]; }
+    else if (a[i] !== b[i]) return a[i] < b[i] ? -1 : 1;
+  }
+  return 0;
+}
+// Le gomme sono gia' fuori se spuntate "preparate" o se l'auto e' gia' in lavorazione.
+function trenoPronto(a) { return !!(a && a.gommePronte) || (!!a && a.stato === "lavorazione"); }
+// Treni da preparare per il giorno k: appuntamenti con la posizione, prenotati o in lavorazione, in ordine di scaffale.
+function gommeDaPreparare(dati, k) {
+  const lista = dati.appuntamenti.filter(a => a.data === k && a.treno && (a.stato === "prenotato" || a.stato === "lavorazione"))
+    .sort((a, b) => confrontaPosizioni(a.treno, b.treno) || a.inizio - b.inizio);
+  const fatte = lista.filter(trenoPronto).length;
+  return { lista: lista, preparate: fatte, daPreparare: lista.length - fatte };
+}
+// Ultima posizione in deposito di ogni targa (dall'appuntamento piu' recente che ne ha una).
+function posizioniDeposito(dati, escludiId) {
+  const ult = {};
+  for (const a of dati.appuntamenti) {
+    if (!a.treno || !a.targa || a.id === escludiId) continue;
+    const ch = a.data + fmtMin(a.inizio);
+    if (!ult[a.targa] || ch > ult[a.targa].ch) ult[a.targa] = { ch: ch, pos: normPosizione(a.treno) };
+  }
+  const r = {};
+  for (const t in ult) r[t] = ult[t].pos;
+  return r;
+}
+function ultimaPosizione(dati, targa, escludiId) { return posizioniDeposito(dati, escludiId)[normTarga(targa)] || ""; }
+// Altre targhe che risultano nella stessa posizione (avviso, non blocca: lo scaffale lo conosce il gommista).
+function altreTargheInPosizione(dati, pos, targa, escludiId) {
+  const p = normPosizione(pos), t = normTarga(targa), m = posizioniDeposito(dati, escludiId);
+  if (!p) return [];
+  return Object.keys(m).filter(x => x !== t && m[x] === p).sort();
+}
+
+// Versione 3: meccanici (facoltativi). Senza meccanici (CONFIG o impostazioni) l'agenda funziona come la versione 2.
+function meccaniciDi(dati) {
+  if (dati && Array.isArray(dati.meccanici)) return dati.meccanici;
+  return (typeof CONFIG !== "undefined" && Array.isArray(CONFIG.meccanici)) ? CONFIG.meccanici : [];
+}
+function nomeMeccanico(dati, id) {
+  if (!id) return "Da assegnare";
+  const m = meccaniciDi(dati).find(x => x.id === id);
+  return m ? m.nome : "(meccanico rimosso)";
+}
+// Un meccanico non puo' lavorare su due auto nello stesso momento. Senza meccanico assegnato non c'e' vincolo.
+function conflittiMeccanicoIn(lista, cand, escludiId) {
+  if (!cand.meccanico) return [];
+  return lista.filter(a => a.id !== escludiId && occupa(a) && a.meccanico === cand.meccanico && a.data === cand.data &&
+    sovrapposti(a.inizio, a.durata, cand.inizio, cand.durata));
+}
+// Carico dei meccanici sui giorni indicati: minuti assegnati / minuti di apertura, auto, e auto ancora da assegnare.
+function caricoMeccanici(dati, giorni) {
+  const set = new Set(giorni);
+  const disp = giorni.reduce((s, k) => s + minutiDisponibili(dati, k), 0);
+  const apps = dati.appuntamenti.filter(a => set.has(a.data) && occupa(a));
+  const mecc = meccaniciDi(dati), ids = mecc.map(m => m.id);
+  const righe = mecc.map(m => {
+    const mie = apps.filter(a => a.meccanico === m.id);
+    const min = mie.reduce((s, a) => s + (Number(a.durata) || 0), 0);
+    return { id: m.id, nome: m.nome, auto: mie.length, minuti: min, disponibili: disp, liberi: Math.max(0, disp - min), perc: disp ? Math.round(min * 100 / disp) : 0 };
+  });
+  const daAssegnare = apps.filter(a => (a.stato === "prenotato" || a.stato === "lavorazione") && !(a.meccanico && ids.includes(a.meccanico)));
+  return { meccanici: righe, daAssegnare: daAssegnare, disponibili: disp };
+}
+
+// Primo buco libero: dal giorno daData (dai minuti daMinuti solo per quel giorno) in avanti,
+// sulle postazioni indicate (nell'ordine di preferenza). Restituisce {data, inizio, postazione} o null.
+function primoLibero(dati, opz) {
+  const slot = dati.slot || 15;
+  const durata = Number(opz.durata);
+  const ids = (dati.postazioni || []).map(p => p.id);
+  let posti = (opz.postazioni && opz.postazioni.length ? opz.postazioni : ids).filter(id => ids.includes(id));
+  if (!posti.length || !(durata > 0) || !opz.daData) return null;
+  // Versione 3: se opz.meccanici e' indicato (non vuoto) serve anche un meccanico libero, nell'ordine dato.
+  const mecc = (opz.meccanici || []).filter(Boolean);
+  const perGiorno = {};
+  for (const a of dati.appuntamenti) if (occupa(a) && a.id !== opz.escludiId) (perGiorno[a.data] = perGiorno[a.data] || []).push(a);
+  const giorniMax = opz.giorniMax || 120;
+  for (let i = 0; i < giorniMax; i++) {
+    const k = aggiungiGiorni(opz.daData, i);
+    const minimo = i === 0 ? (opz.daMinuti || 0) : 0;
+    const lista = perGiorno[k] || [];
+    for (const f of fasceDelGiorno(dati, k)) {
+      for (let t = f[0]; t + durata <= f[1]; t += slot) {
+        if (t < minimo) continue;
+        for (const p of posti) {
+          if (!conflittiIn(lista, { data: k, inizio: t, durata: durata, postazione: p }, opz.escludiId).length) {
+            if (!mecc.length) return { data: k, inizio: t, postazione: p };
+            const m = mecc.find(id => !conflittiMeccanicoIn(lista, { data: k, inizio: t, durata: durata, meccanico: id }, opz.escludiId).length);
+            if (m) return { data: k, inizio: t, postazione: p, meccanico: m };
+          }
+        }
+      }
+    }
+  }
+  return null;
+}
+
+// Minuti prenotati / minuti disponibili di una postazione in un giorno (solo dentro l'orario).
+function occupazione(dati, k, postId) {
+  const fasce = fasceDelGiorno(dati, k);
+  const disp = fasce.reduce((s, f) => s + f[1] - f[0], 0);
+  let pren = 0;
+  for (const a of dati.appuntamenti) {
+    if (a.data !== k || a.postazione !== postId || !occupa(a)) continue;
+    for (const f of fasce) pren += Math.max(0, Math.min(f[1], a.inizio + a.durata) - Math.max(f[0], a.inizio));
+  }
+  pren = Math.min(pren, disp);
+  return { prenotati: pren, disponibili: disp, perc: disp ? Math.round(pren * 100 / disp) : 0 };
+}
+
+// Giorno relativo degli esempi: 0 = oggi (o il primo giorno aperto), 1 = giorno aperto successivo, -1 = precedente.
+// Domeniche, giorni di chiusura e festivi vengono saltati.
+function dataDaOffset(dati, oggi, n) {
+  let k = oggi, g = 0;
+  const avanti = () => { k = aggiungiGiorni(k, 1); };
+  if (n >= 0) {
+    while (!aperto(dati, k) && g++ < 60) avanti();
+    for (let i = 0; i < n; i++) { avanti(); g = 0; while (!aperto(dati, k) && g++ < 60) avanti(); }
+  } else {
+    for (let i = 0; i < -n; i++) { k = aggiungiGiorni(k, -1); g = 0; while (!aperto(dati, k) && g++ < 60) k = aggiungiGiorni(k, -1); }
+  }
+  return k;
+}
+
+// Versione 2: spunta "in attesa ricambi". Conta solo finche' l'auto non e' pronta.
+function inAttesaRicambi(a) { return !!(a && a.ricambi) && (a.stato === "prenotato" || a.stato === "lavorazione"); }
+function etichettaRicambi() { return (typeof CONFIG !== "undefined" && CONFIG.etichettaRicambi) || "In attesa ricambi"; }
+// Obiettivo di auto a settimana: dalle impostazioni salvate, altrimenti da CONFIG (facoltativo, 0 = non mostrato).
+function obiettivoSett(dati) {
+  const v = dati && dati.obiettivoSettimanale != null ? dati.obiettivoSettimanale : CONFIG.obiettivoSettimanale;
+  const n = Math.round(Number(v));
+  return n > 0 ? n : 0;
+}
+// Conteggi della settimana che parte dal lunedi' lun: auto (esclusi i non presentati), non presentati, in attesa ricambi.
+function contaSettimana(dati, lun) {
+  const fine = aggiungiGiorni(lun, 6);
+  const apps = dati.appuntamenti.filter(a => a.data >= lun && a.data <= fine);
+  const auto = apps.filter(occupa).length;
+  const ricambi = apps.filter(inAttesaRicambi).sort((a, b) => (a.data + fmtMin(a.inizio)).localeCompare(b.data + fmtMin(b.inizio)));
+  const obiettivo = obiettivoSett(dati);
+  return { auto: auto, assenti: apps.length - auto, ricambi: ricambi, obiettivo: obiettivo, mancano: Math.max(0, obiettivo - auto), perc: obiettivo ? Math.round(auto * 100 / obiettivo) : 0 };
+}
+
+function ammessePer(dati, tipo) {
+  const ids = (dati.postazioni || []).map(p => p.id);
+  const l = tipo && Array.isArray(tipo.postazioni) ? tipo.postazioni.filter(id => ids.includes(id)) : [];
+  return l.length ? l : ids;
+}
+
+function nuovoId(dati) {
+  dati.prossimoId = Number(dati.prossimoId) || 1;
+  let id;
+  do { id = "a" + (dati.prossimoId++); } while ((dati.appuntamenti || []).some(a => a.id === id));
+  return id;
+}
+
+function datiBase() {
+  return {
+    versione: 3,
+    slot: Number(CONFIG.slotMinuti) || 15,
+    obiettivoSettimanale: Math.max(0, Math.round(Number(CONFIG.obiettivoSettimanale) || 0)),
+    telefonoAttivita: CONFIG.telefonoAttivita || "",
+    testoPromemoria: CONFIG.testoPromemoria || TESTO_PREDEFINITO,
+    postazioni: clona(CONFIG.postazioni || []),
+    orari: clona(CONFIG.orari || {}),
+    festivi: clona(CONFIG.festivi || []),
+    tipiLavoro: clona(CONFIG.tipiLavoro || []),
+    meccanici: clona(Array.isArray(CONFIG.meccanici) ? CONFIG.meccanici : []),
+    autoCortesia: clona(Array.isArray(CONFIG.autoCortesia) ? CONFIG.autoCortesia : []),
+    appuntamenti: [],
+    prossimoId: 1
+  };
+}
+
+// Converte gli appuntamenti d'esempio (giorni relativi) in date vere. Se un esempio cade fuori orario
+// (es. pomeriggio di sabato) o si sovrappone, viene spostato al primo buco libero adatto.
+function creaDatiEsempio(oggi) {
+  const dati = datiBase();
+  for (const e of (CONFIG.appuntamentiEsempio || [])) {
+    const tipo = dati.tipiLavoro.find(t => t.id === e.tipo);
+    const durata = Number(e.durata) || (tipo ? Number(tipo.durata) : 30) || 30;
+    const ammesse = ammessePer(dati, tipo);
+    const data = dataDaOffset(dati, oggi, Number(e.giorno) || 0);
+    const stato = e.stato || "prenotato";
+    const cand = { data: data, inizio: toMin(e.ora), durata: durata, postazione: e.postazione || ammesse[0], stato: stato, meccanico: e.meccanico || "" };
+    if (!verifica(dati, cand).ok) {
+      const lista = [...new Set([cand.postazione].concat(ammesse))];
+      // stesso meccanico se possibile, altrimenti il primo libero (solo se l'esempio aveva un meccanico)
+      const mecc = cand.meccanico ? [...new Set([cand.meccanico].concat(meccaniciDi(dati).map(m => m.id)))] : [];
+      const alt = (!isNaN(cand.inizio) && primoLibero(dati, { durata: durata, postazioni: lista, meccanici: mecc, daData: data, daMinuti: cand.inizio, giorniMax: 1 })) ||
+        primoLibero(dati, { durata: durata, postazioni: lista, meccanici: mecc, daData: data, daMinuti: 0, giorniMax: 1 }) ||
+        primoLibero(dati, { durata: durata, postazioni: lista, meccanici: mecc, daData: aggiungiGiorni(data, 1), giorniMax: 30 });
+      if (!alt) continue;
+      cand.data = alt.data; cand.inizio = alt.inizio; cand.postazione = alt.postazione;
+      if (alt.meccanico) cand.meccanico = alt.meccanico;
+    }
+    const nuovo = {
+      id: nuovoId(dati), data: cand.data, inizio: cand.inizio, durata: durata, postazione: cand.postazione,
+      tipo: e.tipo || "", lavoro: e.lavoro || (tipo ? tipo.nome : "Lavoro"), targa: normTarga(e.targa),
+      cliente: e.cliente || "", telefono: e.telefono || "", note: e.note || "", stato: stato, promemoria: !!e.promemoria, ricambi: !!e.ricambi, meccanico: cand.meccanico
+    };
+    // Versione 3.1: auto di cortesia dell'esempio ("cortesiaFino" = giorno relativo della riconsegna). Se l'esempio
+    // e' stato spostato la riconsegna non va prima del nuovo giorno; se l'auto non e' libera l'esempio resta senza.
+    if (e.cortesia) {
+      let fino = dataDaOffset(dati, oggi, Number(e.cortesiaFino != null ? e.cortesiaFino : e.giorno) || 0);
+      if (fino < nuovo.data) fino = nuovo.data;
+      const c = { data: nuovo.data, cortesia: e.cortesia, cortesiaFino: fino, stato: stato };
+      if (!conflittiCortesiaIn(dati.appuntamenti, c).length) { nuovo.cortesia = e.cortesia; nuovo.cortesiaFino = fino; }
+    }
+    // Versione 3.2: posizione del treno in deposito ("treno") e gomme gia' preparate ("gommePronte").
+    if (e.treno) nuovo.treno = normPosizione(e.treno);
+    if (e.treno && e.gommePronte) nuovo.gommePronte = true;
+    dati.appuntamenti.push(nuovo);
+  }
+  return dati;
+}
+
+function datiValidi(d) {
+  return !!d && typeof d === "object" && Array.isArray(d.postazioni) && Array.isArray(d.appuntamenti) &&
+    Array.isArray(d.tipiLavoro) && d.orari && typeof d.orari === "object" &&
+    d.appuntamenti.every(a => a && a.id && typeof a.data === "string" && typeof a.postazione === "string" &&
+      typeof a.inizio === "number" && typeof a.durata === "number");
+}
+
+function testoPromemoria(dati, a) {
+  const d = daChiave(a.data);
+  const mappa = {
+    cliente: a.cliente || "gentile cliente", officina: CONFIG.attivita, luogo: CONFIG.luogo || "",
+    giorno: GIORNI[d.getDay()], data: d.getDate() + " " + MESI[d.getMonth()], ora: fmtMin(a.inizio),
+    lavoro: a.lavoro || "", targa: a.targa || "", telefono: dati.telefonoAttivita || "", cortesia: "nessuna", riconsegna: "-"
+  };
+  const sost = t => String(t).replace(/\{(\w+)\}/g, (m, c) => (c in mappa ? mappa[c] : m));
+  const modello = String(dati.testoPromemoria || TESTO_PREDEFINITO);
+  // Versione 3.1: con l'auto di cortesia prenotata il testo lo dice (in coda, se il modello non usa gia' {cortesia}).
+  if (!occupaCortesia(a)) return sost(modello);
+  const f = daChiave(fineCortesia(a));
+  mappa.cortesia = nomeCortesia(dati, a.cortesia);
+  mappa.riconsegna = fineCortesia(a) === a.data ? "fine giornata" : GIORNI[f.getDay()] + " " + f.getDate() + " " + MESI[f.getMonth()];
+  if (/\{cortesia\}/.test(modello)) return sost(modello);
+  return sost(modello).replace(/\s*$/, "") + " " + sost((typeof CONFIG !== "undefined" && CONFIG.testoCortesia) || TESTO_CORTESIA);
+}
+
+function analizzaOrario(testo) {
+  const t = String(testo || "").trim().toLowerCase();
+  if (!t || t === "chiuso") return [];
+  const fasce = [];
+  for (const pezzo of t.split(/[,;]/)) {
+    const m = /^\s*(\d{1,2}[:.]\d{2})\s*-\s*(\d{1,2}[:.]\d{2})\s*$/.exec(pezzo);
+    if (!m) throw new Error("Orario non valido: \"" + pezzo.trim() + "\". Usa ad esempio 08:00-12:30, 14:00-18:30");
+    const a = m[1].replace(".", ":"), b = m[2].replace(".", ":");
+    const am = toMin(a), bm = toMin(b);
+    if (isNaN(am) || isNaN(bm) || am >= bm) throw new Error("Orario non valido: " + a + "-" + b);
+    fasce.push([fmtMin(am), fmtMin(bm)]);
+  }
+  fasce.sort((x, y) => toMin(x[0]) - toMin(y[0]));
+  for (let i = 1; i < fasce.length; i++) if (toMin(fasce[i][0]) < toMin(fasce[i - 1][1])) throw new Error("Fasce sovrapposte: " + fasce[i - 1].join("-") + " e " + fasce[i].join("-"));
+  return fasce;
+}
+
+/* ================== Interfaccia ================== */
+let DATI = null;
+let UI = null;
+let avvisoSalvataggio = false;
+
+function OGGI() { return chiaveData(new Date()); }
+function adessoArrotondato() {
+  const d = new Date(), s = DATI.slot || 15;
+  return Math.ceil((d.getHours() * 60 + d.getMinutes()) / s) * s;
+}
+function etichettaData(k, lungo) {
+  const d = daChiave(k);
+  const anno = d.getFullYear() !== new Date().getFullYear() ? " " + d.getFullYear() : "";
+  if (lungo) return GIORNI[d.getDay()] + " " + d.getDate() + " " + MESI[d.getMonth()] + anno;
+  return GIORNI[d.getDay()].slice(0, 3) + " " + d.getDate() + " " + MESI[d.getMonth()].slice(0, 3) + anno;
+}
+function nomePost(id) { const p = DATI.postazioni.find(x => x.id === id); return p ? p.nome : "(postazione rimossa)"; }
+function tipoDi(id) { return DATI.tipiLavoro.find(t => t.id === id); }
+function classePerc(p) { return p < 40 ? "bassa" : p < 75 ? "media" : "alta"; }
+function prossimoAperto(k, dir) {
+  let g = 0;
+  do { k = aggiungiGiorni(k, dir); } while (!aperto(DATI, k) && g++ < 60);
+  return k;
+}
+
+function carica() {
+  try {
+    const s = localStorage.getItem(CONFIG.chiaveArchivio);
+    if (s) { const d = JSON.parse(s); if (datiValidi(d)) return d; }
+  } catch (e) { /* archivio illeggibile: si riparte dagli esempi */ }
+  return null;
+}
+function salva() {
+  try { localStorage.setItem(CONFIG.chiaveArchivio, JSON.stringify(DATI)); }
+  catch (e) {
+    if (!avvisoSalvataggio) { avvisoSalvataggio = true; avviso("Attenzione: il browser non permette di salvare sul dispositivo. Usa Esporta backup."); }
+  }
+}
+let timerAvviso = null;
+function avviso(t) {
+  const el = document.getElementById("avviso");
+  el.textContent = t; el.style.display = "block";
+  clearTimeout(timerAvviso);
+  timerAvviso = setTimeout(() => { el.style.display = "none"; }, 3200);
+}
+
+function render() {
+  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("attivo", b.dataset.vista === UI.vista));
+  const viste = { giorno: vistaGiorno, settimana: vistaSettimana, promemoria: vistaPromemoria, targhe: vistaTarghe, impostazioni: vistaImpostazioni };
+  document.getElementById("vista").innerHTML = viste[UI.vista]();
+  document.getElementById("fab").style.display = UI.vista === "impostazioni" ? "none" : "";
+  if (UI.vista === "giorno") scorriAdesso();
+}
+
+/* ---------- Vista giorno ---------- */
+function vistaGiorno() {
+  const k = UI.giorno, fasce = fasceDelGiorno(DATI, k), slot = DATI.slot || 15;
+  const apps = DATI.appuntamenti.filter(a => a.data === k).sort((a, b) => a.inizio - b.inizio || a.postazione.localeCompare(b.postazione));
+  let h = '<div class="barra-data"><button class="sec" data-act="giorno-prec" aria-label="Giorno precedente">&#9664;</button>' +
+    '<input type="date" id="sceltaGiorno" value="' + k + '">' +
+    '<button class="sec" data-act="giorno-succ" aria-label="Giorno successivo">&#9654;</button>' +
+    '<button class="sec" data-act="giorno-oggi">Oggi</button></div>';
+  h += '<h2>' + esc(etichettaData(k, true)) + (k === OGGI() ? " &middot; oggi" : "") + '</h2>';
+  if (!fasce.length) {
+    h += '<div class="card vuoto">Officina chiusa' + (eFestivo(DATI, k) ? " (festivo)" : "") + '.<br><br><button data-act="giorno-aperto">Vai al prossimo giorno di apertura</button></div>';
+    if (apps.length) h += '<div class="card"><h3>Appuntamenti registrati in questo giorno</h3>' + elencoGiorno(apps) + '</div>';
+    return h;
+  }
+  const attivi = apps.filter(occupa), nRic = apps.filter(inAttesaRicambi).length;
+  h += '<div class="riepilogo"><span class="chip"><b>' + attivi.length + '</b> auto</span>' +
+    (nRic ? '<span class="chip ric-chip"><b>' + nRic + '</b> ' + esc(etichettaRicambi().toLowerCase()) + '</span>' : "") +
+    (cortesiaDi(DATI).length ? '<span class="chip cort-chip">&#128663; <b>' + cortesiaDelGiorno(DATI, k).filter(c => !c.app).length + '</b> su ' + cortesiaDi(DATI).length + ' auto di cortesia libere</span>' : "") +
+    (depositoAttivo(DATI) && gommeDaPreparare(DATI, k).lista.length ? (g => '<span class="chip dep-chip">&#128230; <b>' + g.lista.length + '</b> treni dal deposito' + (g.daPreparare ? ', ' + g.daPreparare + ' da preparare' : ", tutti pronti") + '</span>')(gommeDaPreparare(DATI, k)) : "") +
+    DATI.postazioni.map(p => { const o = occupazione(DATI, k, p.id); return '<span class="chip">' + esc(p.nome) + ': <b>' + o.perc + '%</b></span>'; }).join("") + '</div>';
+
+  const H = 24;
+  const ini = fasce[0][0], fine = fasce[fasce.length - 1][1];
+  const altezza = Math.ceil((fine - ini) / slot) * H;
+  const y = m => (m - ini) / slot * H;
+  h += '<div class="griglia-wrap" id="grigliaWrap"><div class="griglia" style="--np:' + DATI.postazioni.length + '">';
+  h += '<div class="testa angolo"></div>';
+  for (const p of DATI.postazioni) {
+    const o = occupazione(DATI, k, p.id);
+    h += '<div class="testa">' + esc(p.nome) + '<small class="' + (o.perc < 40 ? "rosso" : "") + '">occupata ' + o.perc + '%</small></div>';
+  }
+  h += '<div class="ore" style="height:' + altezza + 'px">';
+  for (let t = Math.ceil(ini / 30) * 30; t < fine; t += 30) h += '<span style="top:' + y(t) + 'px">' + fmtMin(t) + '</span>';
+  h += '</div>';
+  const pause = [];
+  for (let i = 1; i < fasce.length; i++) pause.push([fasce[i - 1][1], fasce[i][0]]);
+  const ora = new Date(), oraMin = ora.getHours() * 60 + ora.getMinutes();
+  const conMecc = meccaniciDi(DATI).length > 0;
+  for (const p of DATI.postazioni) {
+    h += '<div class="col" style="height:' + altezza + 'px">';
+    for (const pa of pause) h += '<div class="chiuso" style="top:' + y(pa[0]) + 'px;height:' + (y(pa[1]) - y(pa[0])) + 'px">pausa</div>';
+    for (const f of fasce) for (let t = f[0]; t < f[1]; t += slot) {
+      h += '<button class="cella' + (t % 60 === 0 ? " piena" : "") + '" data-act="nuovo-qui" data-post="' + esc(p.id) + '" data-min="' + t +
+        '" style="top:' + y(t) + 'px;height:' + (Math.min(slot, f[1] - t) / slot * H) + 'px" aria-label="Nuovo alle ' + fmtMin(t) + ' su ' + esc(p.nome) + '"></button>';
+    }
+    for (const a of apps.filter(x => x.postazione === p.id)) {
+      const alto = Math.max(H - 2, a.durata / slot * H - 2);
+      h += '<div class="app st-' + esc(a.stato) + (inAttesaRicambi(a) ? " ric-att" : "") + '" data-act="apri" data-id="' + esc(a.id) + '" style="top:' + (y(a.inizio) + 1) + 'px;height:' + alto + 'px">' +
+        fmtMin(a.inizio) + ' <b>' + esc(a.targa) + '</b>' + (inAttesaRicambi(a) ? ' &#9888;' : "") + (occupaCortesia(a) ? ' &#128663;' : "") + (mostraTreno(a) ? ' &#128230;' + esc(a.treno) : "") + (alto > 30 ? '<br>' + esc(a.lavoro) : "") + (alto > 50 ? '<br>' + (conMecc ? '<i class="mecc">' + esc(nomeMeccanico(DATI, a.meccanico)) + '</i> ' : "") + esc(a.cliente) : "") + '</div>';
+    }
+    if (k === OGGI() && oraMin >= ini && oraMin <= fine) h += '<div class="adesso" style="top:' + y(oraMin) + 'px"></div>';
+    h += '</div>';
+  }
+  h += '</div></div>';
+  h += '<p class="piccolo">Tocca una casella vuota per prenotare a quell\'ora su quella postazione. Tocca un appuntamento per modificarlo.' + (nRic ? ' &#9888; = ' + esc(etichettaRicambi().toLowerCase()) + '.' : "") + (cortesiaDi(DATI).length ? ' &#128663; = con auto di cortesia.' : "") + (depositoAttivo(DATI) ? ' &#128230; = posizione del treno in deposito.' : "") + '</p>';
+  h += cardCortesiaGiorno(k);
+  h += cardMeccanici([k], "Carico dei meccanici");
+  h += '<div class="card"><h3>Elenco del giorno</h3>' + (apps.length ? elencoGiorno(apps) : '<div class="vuoto">Nessun appuntamento.</div>') + '</div>';
+  return h;
+}
+// Versione 3.1: dove sono le auto di cortesia in quel giorno. Vuota se l'officina non ne ha.
+function cardCortesiaGiorno(k) {
+  if (!cortesiaDi(DATI).length) return "";
+  const st = cortesiaDelGiorno(DATI, k);
+  return '<div class="card"><h3>&#128663; Auto di cortesia</h3><ul class="elenco">' + st.map(c => '<li><span class="testo"' + (c.app ? ' data-act="apri" data-id="' + esc(c.app.id) + '"' : "") + '><b>' + esc(c.nome) + '</b><br><span class="piccolo">' +
+    (c.app ? 'con <span class="targa">' + esc(c.app.targa || "?") + '</span> ' + esc(c.app.cliente) + ' &middot; ' + esc(periodoCortesia(c.app)) +
+      (c.consegna ? ' &middot; <b>da consegnare alle ' + fmtMin(c.app.inizio) + '</b>' : "") + (c.rientro ? ' &middot; <b>rientra oggi</b>' : "")
+      : '<b style="color:#146c2e">libera</b>') + '</span></span></li>').join("") +
+    '</ul><div class="piccolo">Si prenota nel modulo dell\'appuntamento, con il giorno di riconsegna. L\'app non presta la stessa auto a due clienti negli stessi giorni.</div></div>';
+}
+// Versione 3: carico di ogni meccanico (giorno o settimana). Vuota se non ci sono meccanici.
+function cardMeccanici(giorni, titolo) {
+  if (!meccaniciDi(DATI).length) return "";
+  const c = caricoMeccanici(DATI, giorni);
+  if (!c.disponibili) return "";
+  let h = '<div class="card"><h3>' + esc(titolo) + '</h3>' + c.meccanici.map(m =>
+    '<div class="occ"><span class="nome">' + esc(m.nome) + '</span><span class="barra"><i class="' + classePerc(m.perc) + '" style="width:' + Math.min(100, m.perc) + '%"></i></span><span class="perc">' + m.perc + '%</span></div>' +
+    '<div class="piccolo" style="margin:-2px 0 6px">' + m.auto + ' auto &middot; ' + oreMin(m.minuti) + ' di lavoro &middot; libero ' + oreMin(m.liberi) + '</div>').join("");
+  if (c.daAssegnare.length) h += '<div class="esito ko">' + c.daAssegnare.length + ' auto senza meccanico: ' +
+    c.daAssegnare.slice(0, 8).map(a => '<span class="targa" data-act="apri" data-id="' + esc(a.id) + '" style="cursor:pointer">' + esc(a.targa || a.cliente || "?") + '</span>').join(" ") +
+    (c.daAssegnare.length > 8 ? " ..." : "") + '<br>Toccale per assegnarle: l\'app non ti fa dare due auto insieme alla stessa persona.</div>';
+  return h + '<div class="piccolo">Carico = minuti di lavoro assegnati / minuti di apertura. Un meccanico non puo\' avere due lavori sovrapposti.</div></div>';
+}
+function selectStato(a) {
+  return '<select data-stato-id="' + esc(a.id) + '" aria-label="Stato">' + STATI.map(s => '<option value="' + s[0] + '"' + (s[0] === a.stato ? " selected" : "") + '>' + s[1] + '</option>').join("") + '</select>';
+}
+function elencoGiorno(apps) {
+  return '<ul class="elenco">' + apps.map(a =>
+    '<li><span class="ora">' + fmtMin(a.inizio) + '</span><span class="testo" data-act="apri" data-id="' + esc(a.id) + '"><span class="targa">' + esc(a.targa) + '</span> ' + esc(a.lavoro) +
+    (inAttesaRicambi(a) ? ' <span class="ric">&#9888; ' + esc(etichettaRicambi()) + '</span>' : "") +
+    (mostraTreno(a) ? ' <span class="dep">&#128230; ' + esc(a.treno) + '</span>' : "") +
+    '<br><span class="piccolo">' + esc(nomePost(a.postazione)) + ' &middot; ' + fmtMin(a.inizio) + '-' + fmtMin(a.inizio + a.durata) + (meccaniciDi(DATI).length ? ' &middot; <b>' + esc(nomeMeccanico(DATI, a.meccanico)) + '</b>' : "") + (a.cliente ? ' &middot; ' + esc(a.cliente) : "") +
+    (occupaCortesia(a) ? '<br><span class="cort">&#128663; ' + esc(nomeCortesia(DATI, a.cortesia)) + ', ' + esc(periodoCortesia(a)) + '</span>' : "") + '</span></span>' +
+    selectStato(a) + '</li>').join("") + '</ul>';
+}
+function mostraTreno(a) { return !!(a && a.treno) && depositoAttivo(DATI); }
+function scorriAdesso() {
+  const w = document.getElementById("grigliaWrap");
+  if (!w || UI.giorno !== OGGI()) return;
+  const n = w.querySelector(".adesso");
+  if (n) w.scrollTop = Math.max(0, n.offsetTop - 120);
+}
+
+/* ---------- Vista settimana ---------- */
+function vistaSettimana() {
+  const lun = UI.settimana, oggi = OGGI();
+  const giorni = [];
+  for (let i = 0; i < 7; i++) {
+    const k = aggiungiGiorni(lun, i);
+    const apps = DATI.appuntamenti.filter(a => a.data === k);
+    if (aperto(DATI, k) || apps.length) giorni.push(k);
+  }
+  const tot = {}; DATI.postazioni.forEach(p => { tot[p.id] = { pren: 0, disp: 0 }; });
+  const cs = contaSettimana(DATI, lun), auto = cs.auto, assenti = cs.assenti;
+  const schede = giorni.map(k => {
+    const apps = DATI.appuntamenti.filter(a => a.data === k);
+    const n = apps.filter(occupa).length, r = apps.filter(inAttesaRicambi).length;
+    let righe = "";
+    if (!aperto(DATI, k)) righe = '<div class="piccolo">Chiuso' + (eFestivo(DATI, k) ? " (festivo)" : "") + '</div>';
+    else for (const p of DATI.postazioni) {
+      const o = occupazione(DATI, k, p.id);
+      tot[p.id].pren += o.prenotati; tot[p.id].disp += o.disponibili;
+      righe += '<div class="occ"><span class="nome">' + esc(p.nome) + '</span><span class="barra"><i class="' + classePerc(o.perc) + '" style="width:' + o.perc + '%"></i></span><span class="perc">' + o.perc + '%</span></div>';
+    }
+    return '<div class="card giorno-card' + (k === oggi ? " oggi" : "") + '" data-act="vai-giorno" data-giorno="' + k + '"><div class="riga"><b class="cresce">' + esc(etichettaData(k, true)) + '</b>' + (r ? '<span class="chip ric-chip">&#9888; ' + r + '</span>' : "") + '<span class="chip"><b>' + n + '</b> auto</span></div>' + righe + '</div>';
+  }).join("");
+  let prenTot = 0, dispTot = 0;
+  const riep = DATI.postazioni.map(p => {
+    const t = tot[p.id]; prenTot += t.pren; dispTot += t.disp;
+    const perc = t.disp ? Math.round(t.pren * 100 / t.disp) : 0;
+    return '<div class="occ"><span class="nome">' + esc(p.nome) + '</span><span class="barra"><i class="' + classePerc(perc) + '" style="width:' + perc + '%"></i></span><span class="perc">' + perc + '%</span></div>' +
+      '<div class="piccolo" style="margin:-2px 0 6px">ferma ' + oreMin(t.disp - t.pren) + ' su ' + oreMin(t.disp) + '</div>';
+  }).join("");
+  const fine = aggiungiGiorni(lun, 6);
+  let h = '<div class="barra-data"><button class="sec" data-act="sett-prec" aria-label="Settimana precedente">&#9664;</button>' +
+    '<button class="sec cresce" data-act="sett-oggi">Questa settimana</button>' +
+    '<button class="sec" data-act="sett-succ" aria-label="Settimana successiva">&#9654;</button></div>';
+  h += '<h2>Settimana ' + daChiave(lun).getDate() + ' ' + MESI[daChiave(lun).getMonth()].slice(0, 3) + ' - ' + daChiave(fine).getDate() + ' ' + MESI[daChiave(fine).getMonth()].slice(0, 3) + '</h2>';
+  h += '<div class="card"><div class="riga"><span class="chip"><b>' + auto + '</b> auto prenotate</span>' + (assenti ? '<span class="chip st-assente">' + assenti + ' non presentati</span>' : "") +
+    '<span class="chip">occupazione media <b>' + (dispTot ? Math.round(prenTot * 100 / dispTot) : 0) + '%</b></span></div>' +
+    '<h3 style="margin-top:10px">Occupazione delle postazioni</h3>' + riep +
+    '<div class="legenda"><span><i class="bassa"></i>sotto 40%: postazione ferma</span><span><i class="media"></i>40-75%</span><span><i class="alta"></i>oltre 75%</span></div>' +
+    '<div class="piccolo">Occupazione = minuti prenotati / minuti di apertura. I "non presentati" non contano.</div></div>';
+  h += cardMeccanici([0, 1, 2, 3, 4, 5, 6].map(i => aggiungiGiorni(lun, i)), "Carico dei meccanici nella settimana");
+  if (cortesiaDi(DATI).length) {
+    const uso = usoCortesia(DATI, [0, 1, 2, 3, 4, 5, 6].map(i => aggiungiGiorni(lun, i)));
+    h += '<div class="card"><h3>&#128663; Auto di cortesia nella settimana</h3>' + uso.map(c =>
+      '<div class="occ"><span class="nome">' + esc(c.nome) + '</span><span class="barra"><i class="alta" style="width:' + c.perc + '%"></i></span><span class="perc">' + c.giorni + '/' + c.aperti + '</span></div>' +
+      '<div class="piccolo" style="margin:-2px 0 6px">' + (c.prenotazioni.length ? c.prenotazioni.map(a => '<span class="targa" data-act="apri" data-id="' + esc(a.id) + '" style="cursor:pointer">' + esc(a.targa || "?") + '</span> ' + esc(periodoCortesia(a))).join(" &middot; ") : "libera tutta la settimana") + '</div>').join("") +
+      '<div class="piccolo">Giorni di apertura in cui l\'auto e\' fuori / giorni di apertura della settimana.</div></div>';
+  }
+  if (cs.obiettivo) {
+    h += '<div class="card"><h3>Obiettivo della settimana</h3><div class="riga"><b class="cresce">' + auto + ' auto su ' + cs.obiettivo + '</b><span class="perc">' + cs.perc + '%</span></div>' +
+      '<div class="obiettivo"><i class="' + classePerc(cs.perc) + '" style="width:' + Math.min(100, cs.perc) + '%"></i></div>' +
+      '<div class="piccolo">' + (cs.mancano ? 'Mancano <b>' + cs.mancano + '</b> auto: usa "Trova il primo orario libero" quando chiama un cliente e richiama chi ha lavori in sospeso.' : 'Obiettivo raggiunto' + (auto > cs.obiettivo ? ' (+' + (auto - cs.obiettivo) + ')' : "") + '.') +
+      ' L\'obiettivo si cambia in Impostazioni.</div></div>';
+  }
+  if (cs.ricambi.length) {
+    h += '<div class="card"><h3>&#9888; ' + esc(etichettaRicambi()) + ' (' + cs.ricambi.length + ')</h3><ul class="elenco">' + cs.ricambi.map(a =>
+      '<li><span class="ora">' + esc(etichettaData(a.data).slice(0, 6)) + '</span><span class="testo" data-act="apri" data-id="' + esc(a.id) + '"><span class="targa">' + esc(a.targa) + '</span> ' + esc(a.lavoro) +
+      '<br><span class="piccolo">' + fmtMin(a.inizio) + ' &middot; ' + esc(nomePost(a.postazione)) + (a.note ? ' &middot; ' + esc(a.note) : "") + '</span></span></li>').join("") +
+      '</ul><div class="piccolo">Controlla l\'arrivo prima del giorno fissato; quando arrivano apri l\'appuntamento e togli la spunta.</div></div>';
+  }
+  h += schede || '<div class="card vuoto">Nessun giorno di apertura in questa settimana.</div>';
+  return h;
+}
+function oreMin(m) { const h = Math.floor(m / 60), r = m % 60; return h + " h" + (r ? " " + pad(r) : ""); }
+
+/* ---------- Vista promemoria ---------- */
+function giornoPromemoriaPredefinito() {
+  const domani = aggiungiGiorni(OGGI(), 1);
+  return aperto(DATI, domani) ? domani : prossimoAperto(domani, 1);
+}
+function vistaPromemoria() {
+  const k = UI.promGiorno || giornoPromemoriaPredefinito();
+  const domani = aggiungiGiorni(OGGI(), 1);
+  const apps = DATI.appuntamenti.filter(a => a.data === k && a.stato !== "assente" && a.stato !== "ritirato").sort((a, b) => a.inizio - b.inizio);
+  const daInviare = apps.filter(a => !a.promemoria).length;
+  let h = '<h2>Promemoria ai clienti</h2>';
+  h += '<div class="barra-data"><input type="date" id="promGiorno" value="' + k + '"><button class="sec" data-act="prom-domani">Domani</button></div>';
+  if (!UI.promGiorno && k !== domani) h += '<div class="card piccolo">Domani (' + esc(etichettaData(domani, true)) + ') l\'officina e\' chiusa: qui sotto ci sono gli appuntamenti del prossimo giorno di apertura.</div>';
+  h += '<p><b>' + esc(etichettaData(k, true)) + '</b>: ' + apps.length + ' appuntamenti, <b>' + daInviare + '</b> promemoria da inviare.</p>';
+  h += cardGomme(k);
+  if (!apps.length) return h + '<div class="card vuoto">Nessun appuntamento da ricordare per questo giorno.</div>';
+  h += apps.map(a => {
+    const t = testoPromemoria(DATI, a);
+    const num = String(a.telefono || "").replace(/[^\d+]/g, "");
+    return '<div class="card prom' + (a.promemoria ? " inviato" : "") + '"><div class="riga"><b class="cresce">' + fmtMin(a.inizio) + ' &middot; ' + esc(a.cliente || "Cliente") + '</b><span class="targa">' + esc(a.targa) + '</span></div>' +
+      '<div class="piccolo">' + esc(a.lavoro) + ' &middot; ' + esc(nomePost(a.postazione)) + (a.telefono ? ' &middot; ' + esc(a.telefono) : " &middot; telefono mancante") + '</div>' +
+      (inAttesaRicambi(a) ? '<div class="esito ko">&#9888; ' + esc(etichettaRicambi()) + ': verifica che arrivino prima di confermare l\'appuntamento.</div>' : "") +
+      (mostraTreno(a) ? '<div class="piccolo"><span class="dep">&#128230; ' + esc(a.treno) + '</span> gomme in deposito' + (trenoPronto(a) ? ": preparate" : ": da preparare") + '</div>' : "") +
+      (occupaCortesia(a) ? '<div class="piccolo"><span class="cort">&#128663; ' + esc(nomeCortesia(DATI, a.cortesia)) + ', ' + esc(periodoCortesia(a)) + '</span> prepararla pulita e col pieno</div>' : "") +
+      '<div class="prom-testo">' + esc(t) + '</div>' +
+      '<div class="riga"><button class="sec" data-act="copia" data-id="' + esc(a.id) + '">Copia testo</button>' +
+      (num ? '<a class="btn" href="sms:' + esc(num) + '?&amp;body=' + esc(encodeURIComponent(t)) + '">SMS</a><a class="btn sec" href="tel:' + esc(num) + '">Chiama</a>' : "") +
+      '<label class="inline cresce" style="justify-content:flex-end"><input type="checkbox" data-prom-id="' + esc(a.id) + '"' + (a.promemoria ? " checked" : "") + '> inviato</label></div></div>';
+  }).join("");
+  return h;
+}
+
+// Versione 3.2: treni di gomme da tirare fuori dal deposito per il giorno k (la sera prima), in ordine di scaffale.
+function cardGomme(k) {
+  if (!depositoAttivo(DATI)) return "";
+  const g = gommeDaPreparare(DATI, k);
+  let h = '<div class="card"><h3>&#128230; Gomme da preparare dal deposito</h3>';
+  if (!g.lista.length) return h + '<div class="piccolo">Nessun treno da preparare per questo giorno.</div></div>';
+  h += '<p class="piccolo" style="margin-top:0"><b>' + g.daPreparare + '</b> da preparare su ' + g.lista.length + ', in ordine di scaffale: tirale fuori la sera prima e spunta "preparate".</p>';
+  h += '<ul class="elenco gomme">' + g.lista.map(a => '<li><span class="pos">' + esc(a.treno) + '</span><span class="testo" data-act="apri" data-id="' + esc(a.id) + '"><span class="targa">' + esc(a.targa) + '</span> ' + fmtMin(a.inizio) +
+    '<br><span class="piccolo">' + esc(a.lavoro) + (a.cliente ? ' &middot; ' + esc(a.cliente) : "") + (a.stato === "lavorazione" ? ' &middot; gia\' in lavorazione' : "") + '</span></span>' +
+    '<label class="inline"><input type="checkbox" data-gomme-id="' + esc(a.id) + '"' + (trenoPronto(a) ? " checked" : "") + (a.stato === "lavorazione" ? " disabled" : "") + '> preparate</label></li>').join("") + '</ul>';
+  return h + '<div class="riga" style="margin-top:8px"><button class="sec" data-act="copia-gomme" data-giorno="' + esc(k) + '">Copia elenco</button></div></div>';
+}
+function testoGomme(k) {
+  const g = gommeDaPreparare(DATI, k);
+  return CONFIG.attivita + " - gomme da preparare per " + etichettaData(k, true) + " (" + g.lista.length + "):\n" +
+    g.lista.map(a => a.treno + "  " + a.targa + "  ore " + fmtMin(a.inizio) + (a.cliente ? "  " + a.cliente : "") + (trenoPronto(a) ? "  [preparate]" : "")).join("\n");
+}
+
+/* ---------- Vista targhe ---------- */
+function vistaTarghe() {
+  return '<h2>Ricerca per targa</h2><input id="cercaTarga" placeholder="Targa, anche parziale (es. GH512)" autocomplete="off" autocapitalize="characters" value="' + esc(UI.ricerca) + '">' +
+    '<div id="risultatiTarga" style="margin-top:12px">' + risultatiTarga() + '</div>';
+}
+function risultatiTarga() {
+  const q = normTarga(UI.ricerca);
+  const gruppi = {};
+  for (const a of DATI.appuntamenti) {
+    if (!a.targa || (q && !a.targa.includes(q))) continue;
+    (gruppi[a.targa] = gruppi[a.targa] || []).push(a);
+  }
+  const chiave = a => a.data + fmtMin(a.inizio);
+  const targhe = Object.keys(gruppi).sort((x, y) => {
+    const ux = gruppi[x].map(chiave).sort().pop(), uy = gruppi[y].map(chiave).sort().pop();
+    return uy.localeCompare(ux);
+  });
+  if (!targhe.length) return '<div class="card vuoto">Nessuna targa trovata' + (q ? ' per "' + esc(q) + '"' : "") + '.</div>';
+  const intro = q ? "" : '<p class="piccolo">' + targhe.length + ' targhe in archivio, dalla piu\' recente. Scrivi per filtrare.</p>';
+  return intro + targhe.slice(0, 50).map(t => {
+    const lista = gruppi[t].slice().sort((a, b) => chiave(b).localeCompare(chiave(a)));
+    const conNome = lista.find(a => a.cliente) || lista[0], conTel = lista.find(a => a.telefono);
+    const fatti = lista.filter(a => a.stato === "ritirato" || a.stato === "pronto").length;
+    const assenti = lista.filter(a => a.stato === "assente").length;
+    const pos = depositoAttivo(DATI) ? (lista.find(a => a.treno) || {}).treno : "";
+    return '<div class="card"><div class="riga"><span class="targa">' + esc(t) + '</span><b class="cresce">' + esc(conNome.cliente) + '</b>' + (pos ? '<span class="dep">&#128230; ' + esc(pos) + '</span>' : "") + '</div>' +
+      '<div class="piccolo">' + (conTel ? esc(conTel.telefono) + ' &middot; ' : "") + lista.length + ' appuntamenti, ' + fatti + ' completati' + (assenti ? ', ' + assenti + ' non presentato' : "") + '</div>' +
+      '<ul class="storico">' + lista.map(a => '<li data-act="apri" data-id="' + esc(a.id) + '"><b>' + esc(etichettaData(a.data)) + ' ' + fmtMin(a.inizio) + '</b> ' + esc(a.lavoro) +
+        ' <em class="chip st-' + esc(a.stato) + '">' + esc(nomeStato(a.stato)) + '</em>' + (inAttesaRicambi(a) ? ' <span class="ric">&#9888; ricambi</span>' : "") + '<br><span class="piccolo">' + esc(nomePost(a.postazione)) + (a.meccanico ? ' &middot; ' + esc(nomeMeccanico(DATI, a.meccanico)) : "") + (a.cortesia ? ' &middot; &#128663; ' + esc(nomeCortesia(DATI, a.cortesia)) : "") + (mostraTreno(a) ? ' &middot; &#128230; ' + esc(a.treno) : "") + (a.note ? ' &middot; ' + esc(a.note) : "") + '</span></li>').join("") + '</ul>' +
+      '<button class="sec" data-act="nuovo-targa" data-targa="' + esc(t) + '">+ Nuovo appuntamento per ' + esc(t) + '</button></div>';
+  }).join("");
+}
+
+/* ---------- Vista impostazioni ---------- */
+function vistaImpostazioni() {
+  const b = UI.bozza || (UI.bozza = { postazioni: clona(DATI.postazioni), tipiLavoro: clona(DATI.tipiLavoro), orari: clona(DATI.orari), festivi: clona(DATI.festivi || []), telefonoAttivita: DATI.telefonoAttivita, testoPromemoria: DATI.testoPromemoria, obiettivo: obiettivoSett(DATI), meccanici: clona(meccaniciDi(DATI)), cortesia: clona(cortesiaDi(DATI)), deposito: depositoAttivo(DATI) });
+  let h = '<h2>Impostazioni</h2>';
+  h += '<div class="card"><h3>Officina</h3><div class="piccolo">' + esc(CONFIG.attivita) + ' &middot; ' + esc(CONFIG.luogo || "") + '</div>' +
+    '<label for="iTel">Telefono dell\'officina (va nei promemoria)</label><input id="iTel" value="' + esc(b.telefonoAttivita) + '">' +
+    '<label for="iTesto">Testo del promemoria</label><textarea id="iTesto" rows="4">' + esc(b.testoPromemoria) + '</textarea>' +
+    '<div class="piccolo">Segnaposto: {cliente} {officina} {giorno} {data} {ora} {lavoro} {targa} {telefono} {luogo}</div>' +
+    '<label for="iObiettivo">Obiettivo di auto a settimana (0 = non mostrare)</label><input id="iObiettivo" type="number" min="0" max="500" step="1" value="' + esc(b.obiettivo) + '"></div>';
+  h += '<div class="card"><h3>Postazioni</h3>' + b.postazioni.map((p, i) =>
+    '<div class="imp-riga"><input data-imp-post="' + i + '" value="' + esc(p.nome) + '" aria-label="Nome postazione"><button class="peric" data-act="del-post" data-i="' + i + '">Togli</button></div>').join("") +
+    '<button class="sec" data-act="add-post">+ Aggiungi postazione</button></div>';
+  h += '<div class="card"><h3>Meccanici</h3><div class="piccolo">Facoltativo. Con i meccanici ogni appuntamento ha chi lo fa: l\'app non assegna due auto insieme alla stessa persona e mostra il carico di ciascuno.</div>' +
+    (b.meccanici.length ? "" : '<div class="piccolo" style="margin-top:6px">Nessun meccanico: l\'agenda guarda solo le postazioni.</div>') +
+    b.meccanici.map((m, i) =>
+    '<div class="imp-riga" style="margin-top:6px"><input data-imp-mecc="' + i + '" value="' + esc(m.nome) + '" aria-label="Nome meccanico"><button class="peric" data-act="del-mecc" data-i="' + i + '">Togli</button></div>').join("") +
+    '<button class="sec" data-act="add-mecc" style="margin-top:6px">+ Aggiungi meccanico</button></div>';
+  h += '<div class="card"><h3>Auto di cortesia</h3><div class="piccolo">Facoltativo. Le auto che presti ai clienti mentre la loro e\' in officina: si prenotano con l\'appuntamento, a giorni, e l\'app non presta la stessa auto a due clienti negli stessi giorni.</div>' +
+    (b.cortesia.length ? "" : '<div class="piccolo" style="margin-top:6px">Nessuna auto di cortesia.</div>') +
+    b.cortesia.map((c, i) =>
+    '<div class="imp-riga" style="margin-top:6px"><input data-imp-cort="' + i + '" value="' + esc(c.nome) + '" aria-label="Nome auto di cortesia"><button class="peric" data-act="del-cort" data-i="' + i + '">Togli</button></div>').join("") +
+    '<button class="sec" data-act="add-cort" style="margin-top:6px">+ Aggiungi auto di cortesia</button></div>';
+  h += '<div class="card"><h3>Deposito gomme</h3><label class="inline"><input type="checkbox" id="iDeposito"' + (b.deposito ? " checked" : "") + '> Segno sugli appuntamenti la posizione del treno in deposito</label>' +
+    '<div class="piccolo">Facoltativo. Nel modulo compare il campo "posizione" (es. B-12, ricordato per ogni targa) e in Promemoria l\'elenco delle gomme da tirare fuori la sera prima, in ordine di scaffale.</div></div>';
+  h += '<div class="card"><h3>Orari di apertura</h3><div class="piccolo">Una o piu\' fasce separate da virgola, es. 08:00-12:30, 14:00-18:30. Vuoto = chiuso. Slot da ' + (DATI.slot || 15) + ' minuti.</div>' +
+    ORDINE_GIORNI.map(g => {
+      const ch = CHIAVI_GIORNO[g];
+      const v = b.orariTesto && ch in b.orariTesto ? b.orariTesto[ch] : (b.orari[ch] || []).map(f => f[0] + "-" + f[1]).join(", ");
+      return '<label for="iOr' + ch + '">' + GIORNI[g] + '</label><input id="iOr' + ch + '" data-imp-orario="' + ch + '" value="' + esc(v) + '" placeholder="chiuso">';
+    }).join("") +
+    '<label for="iFest">Festivi e chiusure (MM-GG ogni anno, oppure AAAA-MM-GG)</label><textarea id="iFest" rows="3">' + esc(b.festiviTesto != null ? b.festiviTesto : b.festivi.join(", ")) + '</textarea></div>';
+  h += '<div class="card"><h3>Tipi di lavoro</h3>' + b.tipiLavoro.map((t, i) =>
+    '<div class="tipo-box"><div class="imp-riga"><input data-imp-tipo-nome="' + i + '" value="' + esc(t.nome) + '" aria-label="Nome lavoro"><button class="peric" data-act="del-tipo" data-i="' + i + '">Togli</button></div>' +
+    '<div class="riga"><label class="inline" style="margin:0">Durata <input type="number" min="5" step="5" style="width:90px" data-imp-tipo-durata="' + i + '" value="' + esc(t.durata) + '"> min</label></div>' +
+    '<div class="postazioni-check">' + b.postazioni.map(p => '<label class="inline"><input type="checkbox" data-imp-tipo-post="' + i + '" value="' + esc(p.id) + '"' + ((t.postazioni || []).includes(p.id) ? " checked" : "") + '>' + esc(p.nome) + '</label>').join("") + '</div></div>').join("") +
+    '<button class="sec" data-act="add-tipo">+ Aggiungi tipo di lavoro</button></div>';
+  h += '<div class="azioni"><button data-act="salva-imp">Salva impostazioni</button><button class="sec" data-act="annulla-imp">Annulla modifiche</button></div>';
+  h += '<div class="card" style="margin-top:16px"><h3>Dati e backup</h3><p class="piccolo">I dati restano solo su questo dispositivo (archivio "' + esc(CONFIG.chiaveArchivio) + '", ' + DATI.appuntamenti.length + ' appuntamenti). Esporta un backup ogni settimana.</p>' +
+    '<div class="azioni"><button class="sec" data-act="esporta">Esporta backup</button><button class="sec" data-act="importa">Importa backup</button><button class="peric" data-act="ripristina">Ripristina dati d\'esempio</button></div></div>';
+  return h;
+}
+function leggiBozza() {
+  const b = UI.bozza; if (!b) return;
+  const q = s => document.querySelector(s);
+  if (q("#iTel")) b.telefonoAttivita = q("#iTel").value.trim();
+  if (q("#iTesto")) b.testoPromemoria = q("#iTesto").value;
+  if (q("#iObiettivo")) b.obiettivo = q("#iObiettivo").value;
+  if (q("#iDeposito")) b.deposito = !!q("#iDeposito").checked;
+  document.querySelectorAll("[data-imp-post]").forEach(el => { b.postazioni[+el.dataset.impPost].nome = el.value.trim(); });
+  document.querySelectorAll("[data-imp-mecc]").forEach(el => { b.meccanici[+el.dataset.impMecc].nome = el.value.trim(); });
+  document.querySelectorAll("[data-imp-cort]").forEach(el => { b.cortesia[+el.dataset.impCort].nome = el.value.trim(); });
+  document.querySelectorAll("[data-imp-orario]").forEach(el => { b.orariTesto = b.orariTesto || {}; b.orariTesto[el.dataset.impOrario] = el.value; });
+  if (b.orariTesto) for (const ch in b.orariTesto) { try { b.orari[ch] = analizzaOrario(b.orariTesto[ch]); } catch (e) { /* validato al salvataggio */ } }
+  if (q("#iFest")) b.festiviTesto = q("#iFest").value;
+  document.querySelectorAll("[data-imp-tipo-nome]").forEach(el => { b.tipiLavoro[+el.dataset.impTipoNome].nome = el.value.trim(); });
+  document.querySelectorAll("[data-imp-tipo-durata]").forEach(el => { b.tipiLavoro[+el.dataset.impTipoDurata].durata = Number(el.value); });
+  b.tipiLavoro.forEach(t => { t.postazioni = []; });
+  document.querySelectorAll("[data-imp-tipo-post]").forEach(el => { if (el.checked) b.tipiLavoro[+el.dataset.impTipoPost].postazioni.push(el.value); });
+}
+function salvaImpostazioni() {
+  leggiBozza();
+  const b = UI.bozza;
+  try {
+    const orari = {};
+    for (const ch of CHIAVI_GIORNO) orari[ch] = analizzaOrario(b.orariTesto ? b.orariTesto[ch] : (b.orari[ch] || []).map(f => f.join("-")).join(", "));
+    const festivi = String(b.festiviTesto != null ? b.festiviTesto : b.festivi.join(",")).split(/[\s,;]+/).filter(Boolean);
+    for (const f of festivi) if (!/^(\d{4}-)?\d{2}-\d{2}$/.test(f)) throw new Error("Festivo non valido: " + f + " (usa MM-GG o AAAA-MM-GG)");
+    const obiettivo = String(b.obiettivo).trim() === "" ? 0 : Number(b.obiettivo);
+    if (!(obiettivo >= 0 && obiettivo <= 500) || Math.round(obiettivo) !== obiettivo) throw new Error("Obiettivo settimanale non valido: usa un numero intero da 0 a 500.");
+    if (!b.postazioni.length) throw new Error("Serve almeno una postazione.");
+    if (b.postazioni.some(p => !p.nome)) throw new Error("Ogni postazione deve avere un nome.");
+    const ids = b.postazioni.map(p => p.id);
+    const oggi = OGGI();
+    const orfani = DATI.appuntamenti.filter(a => a.data >= oggi && occupa(a) && !ids.includes(a.postazione));
+    if (orfani.length) throw new Error("Ci sono " + orfani.length + " appuntamenti futuri su postazioni che vuoi togliere: spostali prima.");
+    if (b.meccanici.some(m => !m.nome)) throw new Error("Ogni meccanico deve avere un nome.");
+    const idsM = b.meccanici.map(m => m.id);
+    const senzaMecc = DATI.appuntamenti.filter(a => a.data >= oggi && occupa(a) && a.meccanico && meccaniciDi(DATI).some(m => m.id === a.meccanico) && !idsM.includes(a.meccanico));
+    if (senzaMecc.length) throw new Error("Ci sono " + senzaMecc.length + " appuntamenti futuri assegnati a meccanici che vuoi togliere: assegnali a un altro prima.");
+    const cort = b.cortesia || [];
+    if (cort.some(c => !c.nome)) throw new Error("Ogni auto di cortesia deve avere un nome.");
+    const idsC = cort.map(c => c.id);
+    const senzaCort = DATI.appuntamenti.filter(a => fineCortesia(a) >= oggi && occupaCortesia(a) && cortesiaDi(DATI).some(c => c.id === a.cortesia) && !idsC.includes(a.cortesia));
+    if (senzaCort.length) throw new Error("Ci sono " + senzaCort.length + " prenotazioni future di auto di cortesia che vuoi togliere: cambiale prima.");
+    for (const t of b.tipiLavoro) {
+      if (!t.nome) throw new Error("Ogni tipo di lavoro deve avere un nome.");
+      if (!(t.durata > 0) || t.durata > 600) throw new Error("Durata non valida per " + t.nome + ".");
+      if (!t.postazioni.length) throw new Error("Scegli almeno una postazione per " + t.nome + ".");
+    }
+    DATI.postazioni = b.postazioni; DATI.tipiLavoro = b.tipiLavoro; DATI.orari = orari; DATI.festivi = festivi;
+    DATI.telefonoAttivita = b.telefonoAttivita; DATI.testoPromemoria = b.testoPromemoria || TESTO_PREDEFINITO;
+    DATI.obiettivoSettimanale = obiettivo;
+    DATI.meccanici = b.meccanici;
+    DATI.autoCortesia = cort;
+    if (typeof DATI.deposito === "boolean" || !!b.deposito !== depositoAttivo(DATI)) DATI.deposito = !!b.deposito;
+    salva(); UI.bozza = null; render(); avviso("Impostazioni salvate");
+  } catch (e) { avviso(e.message); }
+}
+
+/* ---------- Modulo appuntamento ---------- */
+function apriForm(app, pre) {
+  pre = pre || {};
+  let a;
+  if (app) a = clona(app);
+  else {
+    const tipo = DATI.tipiLavoro[0] || { id: "", nome: "Lavoro", durata: 30 };
+    const conMecc = meccaniciDi(DATI).length > 0;
+    a = { id: null, tipo: tipo.id, lavoro: tipo.nome, durata: Number(tipo.durata) || 30, targa: normTarga(pre.targa), cliente: pre.cliente || "", telefono: pre.telefono || "", note: "", stato: "prenotato", promemoria: false, ricambi: false, meccanico: conMecc ? "auto" : "", cortesia: "", cortesiaFino: "" };
+    if (pre.data != null && pre.inizio != null) { a.data = pre.data; a.inizio = pre.inizio; a.postazione = pre.postazione; }
+    else {
+      const p = primoLibero(DATI, { durata: a.durata, postazioni: ammessePer(DATI, tipo), meccanici: conMecc ? meccaniciDi(DATI).map(m => m.id) : [], daData: OGGI(), daMinuti: adessoArrotondato() });
+      if (p) { a.data = p.data; a.inizio = p.inizio; a.postazione = p.postazione; } else { a.data = OGGI(); a.inizio = NaN; a.postazione = "auto"; }
+    }
+  }
+  UI.form = { id: a.id, originale: app || null };
+  const opzTipi = DATI.tipiLavoro.map(t => '<option value="' + esc(t.id) + '"' + (t.id === a.tipo ? " selected" : "") + '>' + esc(t.nome) + ' (' + t.durata + "')</option>").join("") +
+    (a.tipo && !tipoDi(a.tipo) ? '<option value="' + esc(a.tipo) + '" selected>' + esc(a.lavoro) + '</option>' : "");
+  let h = '<div class="foglio-testa"><h2>' + (app ? "Appuntamento" : "Nuovo appuntamento") + '</h2><button class="sec" data-act="chiudi" aria-label="Chiudi">&#10005;</button></div>';
+  h += '<div class="due"><div><label for="fTarga">Targa</label><input id="fTarga" autocapitalize="characters" autocomplete="off" value="' + esc(a.targa) + '" placeholder="AB123CD"></div>' +
+    '<div><label for="fTel">Telefono</label><input id="fTel" type="tel" value="' + esc(a.telefono) + '"></div></div>';
+  h += '<div id="fStorico" class="piccolo"></div>';
+  h += '<label for="fCliente">Cliente</label><input id="fCliente" value="' + esc(a.cliente) + '" autocomplete="off">';
+  h += '<div class="due"><div><label for="fTipo">Lavoro</label><select id="fTipo">' + opzTipi + '</select></div>' +
+    '<div><label for="fDurata">Durata (minuti)</label><input id="fDurata" type="number" min="5" step="15" value="' + esc(a.durata) + '"></div></div>';
+  h += '<label for="fPost">Postazione</label><select id="fPost"></select>';
+  if (meccaniciDi(DATI).length) h += '<label for="fMecc">Meccanico</label><select id="fMecc">' + opzioniMeccanico(a.meccanico) + '</select>';
+  h += '<div class="due"><div><label for="fData">Giorno</label><input id="fData" type="date" value="' + esc(a.data) + '"></div>' +
+    '<div><label for="fOra">Ora</label><select id="fOra" data-iniziale="' + (isNaN(a.inizio) ? "" : a.inizio) + '"></select></div></div>';
+  if (cortesiaDi(DATI).length) h += '<div class="due"><div><label for="fCort">&#128663; Auto di cortesia</label><select id="fCort" data-iniziale="' + esc(a.cortesia || "") + '"></select></div>' +
+    '<div><label for="fCortFino">Riconsegna (compreso)</label><input id="fCortFino" type="date" value="' + esc(a.cortesia ? fineCortesia(a) : (a.data || "")) + '"></div></div>';
+  if (depositoAttivo(DATI)) h += '<label for="fTreno">&#128230; Posizione del treno in deposito</label><input id="fTreno" autocapitalize="characters" autocomplete="off" value="' + esc(a.treno || "") + '" placeholder="es. B-12 (vuoto = gomme non in deposito)"><div id="fTrenoAvviso" class="piccolo"></div>';
+  h += '<button class="sec" data-act="primo-libero" style="width:100%;margin-top:10px">Trova il primo orario libero da adesso</button>';
+  h += '<div id="fEsito" class="esito"></div>';
+  h += '<div class="due"><div><label for="fStato">Stato</label><select id="fStato">' + STATI.map(s => '<option value="' + s[0] + '"' + (s[0] === a.stato ? " selected" : "") + '>' + s[1] + '</option>').join("") + '</select></div>' +
+    '<div><label>&nbsp;</label><label class="inline"><input type="checkbox" id="fProm"' + (a.promemoria ? " checked" : "") + '> promemoria inviato</label></div></div>';
+  h += '<label class="inline" style="margin-top:10px"><input type="checkbox" id="fRic"' + (a.ricambi ? " checked" : "") + '> &#9888; ' + esc(etichettaRicambi()) + ' (ricambi ordinati, non ancora arrivati)</label>';
+  h += '<label for="fNote">Note</label><textarea id="fNote" rows="2">' + esc(a.note) + '</textarea>';
+  h += '<div class="azioni"><button data-act="salva-app">Salva</button>' + (app ? '<button class="peric" data-act="elimina-app">Elimina</button>' : "") + '<button class="sec" data-act="chiudi">Annulla</button></div>';
+  document.getElementById("foglio").innerHTML = h;
+  document.getElementById("velo").classList.remove("nascosto");
+  riempiPostazioni(a.postazione);
+  riempiOre();
+  riempiCortesia();
+  aggiornaStorico();
+  avvisoTreno();
+  controllaForm();
+}
+function opzioniMeccanico(sel) {
+  const mecc = meccaniciDi(DATI);
+  sel = sel == null ? "" : sel;
+  let h = '<option value="auto"' + (sel === "auto" ? " selected" : "") + '>Automatico: il primo libero</option>' +
+    '<option value=""' + (sel === "" ? " selected" : "") + '>Da assegnare</option>' +
+    mecc.map(m => '<option value="' + esc(m.id) + '"' + (m.id === sel ? " selected" : "") + '>' + esc(m.nome) + '</option>').join("");
+  if (sel && sel !== "auto" && !mecc.some(m => m.id === sel)) h += '<option value="' + esc(sel) + '" selected>(meccanico rimosso)</option>';
+  return h;
+}
+// Meccanici da provare per il modulo: "auto" = tutti nell'ordine, "" = nessun vincolo.
+function meccaniciCandidati() {
+  const v = val("fMecc");
+  if (v === "auto") { const l = meccaniciDi(DATI).map(m => m.id); return l.length ? l : [""]; }
+  return [v];
+}
+// Versione 3.1: tendina delle auto di cortesia, con quelle gia' prestate nei giorni scelti segnate "occupata".
+function riempiCortesia() {
+  const s = document.getElementById("fCort");
+  if (!s) return;
+  const cur = s.value !== "" && s.value != null ? s.value : (s.dataset.iniziale || "");
+  s.dataset.iniziale = "";
+  const data = val("fData"), fino = val("fCortFino") || data;
+  const lib = data ? cortesiaLibere(DATI, data, fino < data ? data : fino, UI.form && UI.form.id).map(c => c.id) : [];
+  let h = '<option value="">Nessuna</option>' + cortesiaDi(DATI).map(c => '<option value="' + esc(c.id) + '"' + (c.id === cur ? " selected" : "") + '>' + esc(c.nome) + (lib.includes(c.id) ? "" : " - occupata") + '</option>').join("");
+  if (cur && !cortesiaDi(DATI).some(c => c.id === cur)) h += '<option value="' + esc(cur) + '" selected>(auto di cortesia rimossa)</option>';
+  s.innerHTML = h;
+  s.value = cur;
+}
+function chiudiForm() { document.getElementById("velo").classList.add("nascosto"); UI.form = null; }
+function val(id) { const el = document.getElementById(id); return el ? el.value : ""; }
+function tipoForm() { return tipoDi(val("fTipo")); }
+function riempiPostazioni(sel) {
+  const tipo = tipoForm(), amm = ammessePer(DATI, tipo);
+  const s = document.getElementById("fPost");
+  const cur = sel || s.value || "auto";
+  s.innerHTML = '<option value="auto">Automatica: la prima libera adatta</option>' + DATI.postazioni.map(p =>
+    '<option value="' + esc(p.id) + '"' + (p.id === cur ? " selected" : "") + '>' + esc(p.nome) + (amm.includes(p.id) ? "" : " (non indicata per questo lavoro)") + '</option>').join("");
+  if (cur === "auto" || !DATI.postazioni.some(p => p.id === cur)) s.value = "auto";
+}
+function postazioniCandidate() {
+  const p = val("fPost");
+  return p === "auto" ? ammessePer(DATI, tipoForm()) : [p];
+}
+function candidatoForm() {
+  const cort = val("fCort");
+  return { data: val("fData"), inizio: val("fOra") === "" ? NaN : Number(val("fOra")), durata: Number(val("fDurata")), stato: val("fStato"),
+    cortesia: cort, cortesiaFino: cort ? (val("fCortFino") || val("fData")) : "" };
+}
+// Prova le postazioni candidate e restituisce la prima valida, o l'esito della prima.
+function provaPostazioni(cand) {
+  let primo = null, cort = null;
+  const mecc = meccaniciCandidati();
+  for (const p of postazioniCandidate()) for (const m of mecc) {
+    const c = Object.assign({}, cand, { postazione: p, meccanico: m });
+    const r = verifica(DATI, c, UI.form && UI.form.id);
+    if (r.ok) return { ok: true, postazione: p, meccanico: m };
+    if (r.cortesia && !cort) cort = r;
+    if (!primo) primo = r;
+  }
+  if (cort) return cort; // ponte e meccanico ci sarebbero: manca solo l'auto di cortesia
+  if (primo && mecc.length > 1 && /^Meccanico/.test(primo.motivo)) primo = { ok: false, motivo: "Tutti i meccanici hanno gia' un lavoro a quell'ora." };
+  return primo || { ok: false, motivo: "Nessuna postazione disponibile." };
+}
+function riempiOre() {
+  const s = document.getElementById("fOra");
+  const k = val("fData"), slot = DATI.slot || 15;
+  const corrente = s.value !== "" ? s.value : (s.dataset.iniziale || "");
+  s.dataset.iniziale = "";
+  const fasce = k ? fasceDelGiorno(DATI, k) : [];
+  const base = candidatoForm();
+  let h = "";
+  const valori = [];
+  for (const f of fasce) for (let t = f[0]; t < f[1]; t += slot) {
+    valori.push(String(t));
+    const r = provaPostazioni(Object.assign({}, base, { inizio: t, stato: "prenotato", cortesia: "" }));
+    h += '<option value="' + t + '">' + fmtMin(t) + (r.ok ? "" : " - non disponibile") + '</option>';
+  }
+  if (corrente !== "" && !valori.includes(corrente)) h = '<option value="' + corrente + '">' + fmtMin(Number(corrente)) + ' (fuori orario)</option>' + h;
+  if (!h) h = '<option value="">chiuso</option>';
+  s.innerHTML = h;
+  if (corrente !== "") s.value = corrente;
+}
+function controllaForm() {
+  const el = document.getElementById("fEsito");
+  const cand = candidatoForm();
+  const r = provaPostazioni(cand);
+  UI.proposta = null;
+  if (r.ok) {
+    el.className = "esito ok";
+    el.innerHTML = "Libero: " + esc(etichettaData(cand.data, true)) + " " + fmtMin(cand.inizio) + "-" + fmtMin(cand.inizio + cand.durata) + " su <b>" + esc(nomePost(r.postazione)) + "</b>" +
+      (r.meccanico ? " con <b>" + esc(nomeMeccanico(DATI, r.meccanico)) + "</b>" : (meccaniciDi(DATI).length ? " (meccanico da assegnare)" : "")) + "." +
+      (cand.cortesia && cand.stato !== "assente" && cand.stato !== "ritirato" ? "<br>&#128663; " + esc(nomeCortesia(DATI, cand.cortesia)) + " libera " + esc(periodoCortesia(cand)) + "." : "");
+    return r;
+  }
+  el.className = "esito ko";
+  let h = esc(r.motivo);
+  if (r.cortesia) {
+    const lib = cand.cortesiaFino >= cand.data ? cortesiaLibere(DATI, cand.data, cand.cortesiaFino, UI.form && UI.form.id) : [];
+    h += lib.length ? '<br>Libere in quei giorni: ' + lib.map(c => '<button class="sec" data-act="usa-cortesia" data-cort="' + esc(c.id) + '">Usa ' + esc(c.nome) + '</button>').join(" ")
+      : (cand.cortesiaFino >= cand.data ? '<br>Nessuna auto di cortesia libera in quei giorni: accorcia il periodo, scegli un altro giorno o metti "Nessuna".' : "");
+    el.innerHTML = h;
+    return r;
+  }
+  if (cand.durata > 0 && cand.data) {
+    const da = cand.data < OGGI() ? OGGI() : cand.data;
+    const daMin = da === cand.data && !isNaN(cand.inizio) ? cand.inizio : (da === OGGI() ? adessoArrotondato() : 0);
+    const p = primoLibero(DATI, { durata: cand.durata, postazioni: postazioniCandidate(), meccanici: meccaniciCandidati(), daData: da, daMinuti: daMin, escludiId: UI.form && UI.form.id });
+    if (p) {
+      UI.proposta = p;
+      h += '<br>Primo orario libero: <b>' + esc(etichettaData(p.data, true)) + ' alle ' + fmtMin(p.inizio) + '</b> su ' + esc(nomePost(p.postazione)) + (p.meccanico ? ' con ' + esc(nomeMeccanico(DATI, p.meccanico)) : "") + '.<br><button data-act="usa-proposta">Usa questo orario</button>';
+    }
+  }
+  el.innerHTML = h;
+  return r;
+}
+function applicaProposta(p) {
+  document.getElementById("fData").value = p.data;
+  riempiPostazioni(val("fPost") === "auto" ? "auto" : p.postazione);
+  const s = document.getElementById("fOra");
+  s.dataset.iniziale = String(p.inizio); s.value = "";
+  riempiOre();
+  document.getElementById("fOra").value = String(p.inizio);
+  controllaForm();
+}
+function aggiornaStorico() {
+  const t = normTarga(val("fTarga")), el = document.getElementById("fStorico");
+  if (!el) return;
+  if (t.length < 5) { el.textContent = ""; return; }
+  const prec = DATI.appuntamenti.filter(a => a.targa === t && a.id !== (UI.form && UI.form.id)).sort((a, b) => (b.data + fmtMin(b.inizio)).localeCompare(a.data + fmtMin(a.inizio)));
+  if (!prec.length) { el.textContent = "Targa nuova."; return; }
+  el.textContent = "Gia' in archivio: " + prec.length + " appuntamenti, l'ultimo " + etichettaData(prec[0].data) + " (" + prec[0].lavoro + ").";
+  if (!val("fCliente") && prec[0].cliente) document.getElementById("fCliente").value = prec[0].cliente;
+  if (!val("fTel") && prec[0].telefono) document.getElementById("fTel").value = prec[0].telefono;
+  const tr = document.getElementById("fTreno");
+  if (tr && !tr.value) { const pos = ultimaPosizione(DATI, t, UI.form && UI.form.id); if (pos) { tr.value = pos; avvisoTreno(); } }
+}
+// Versione 3.2: avvisa se la posizione risulta gia' di un'altra targa (non blocca il salvataggio).
+function avvisoTreno() {
+  const el = document.getElementById("fTrenoAvviso");
+  if (!el) return;
+  const altre = altreTargheInPosizione(DATI, val("fTreno"), val("fTarga"), UI.form && UI.form.id);
+  el.innerHTML = altre.length ? '<span class="rosso">Attenzione: in ' + esc(normPosizione(val("fTreno"))) + ' risulta gia\' il treno di ' + altre.map(esc).join(", ") + '. Controlla lo scaffale.</span>' : "";
+}
+function salvaForm() {
+  const targa = normTarga(val("fTarga"));
+  if (!targa && !val("fCliente").trim()) { avviso("Scrivi almeno la targa o il cliente."); return; }
+  const cand = candidatoForm();
+  const r = provaPostazioni(cand);
+  if (!r.ok) { controllaForm(); avviso("Non salvato: " + r.motivo); return; }
+  const tipo = tipoForm();
+  const orig = UI.form.originale;
+  const a = {
+    id: orig ? orig.id : nuovoId(DATI), data: cand.data, inizio: cand.inizio, durata: cand.durata, postazione: r.postazione,
+    tipo: val("fTipo"), lavoro: tipo ? tipo.nome : (orig ? orig.lavoro : "Lavoro"), targa: targa, cliente: val("fCliente").trim(),
+    telefono: val("fTel").trim(), note: val("fNote").trim(), stato: cand.stato, promemoria: document.getElementById("fProm").checked,
+    ricambi: document.getElementById("fRic").checked, meccanico: r.meccanico || ""
+  };
+  if (cand.cortesia) { a.cortesia = cand.cortesia; a.cortesiaFino = cand.cortesiaFino; }
+  // Versione 3.2: posizione in deposito (scritta solo se c'e'). Se il deposito e' spento si conserva quella che c'era.
+  const treno = depositoAttivo(DATI) ? normPosizione(val("fTreno")) : (orig && orig.treno) || "";
+  if (treno) { a.treno = treno; if (orig && orig.gommePronte && orig.treno === treno) a.gommePronte = true; }
+  if (orig && (orig.data !== a.data || orig.inizio !== a.inizio)) a.promemoria = false; // spostato: il promemoria va rifatto
+  if (orig) DATI.appuntamenti[DATI.appuntamenti.findIndex(x => x.id === orig.id)] = a; else DATI.appuntamenti.push(a);
+  salva(); chiudiForm();
+  if (UI.vista === "giorno") UI.giorno = a.data;
+  render();
+  avviso("Salvato: " + etichettaData(a.data) + " " + fmtMin(a.inizio) + " su " + nomePost(a.postazione) + (a.meccanico ? " con " + nomeMeccanico(DATI, a.meccanico) : "") + (occupaCortesia(a) ? " + " + nomeCortesia(DATI, a.cortesia) : ""));
+}
+
+/* ---------- Backup ---------- */
+function esporta() {
+  const blob = new Blob([JSON.stringify(DATI, null, 1)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = "backup-" + CONFIG.chiaveArchivio + "-" + OGGI() + ".json";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+  avviso("Backup esportato");
+}
+function importa(file) {
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const d = JSON.parse(r.result);
+      if (!datiValidi(d)) throw new Error("formato");
+      if (!confirm("Sostituire tutti i dati attuali con il backup (" + d.appuntamenti.length + " appuntamenti)?")) return;
+      DATI = d; salva(); UI.bozza = null; render(); avviso("Backup importato");
+    } catch (e) { avviso("File non valido: non e' un backup di questa agenda."); }
+  };
+  r.readAsText(file);
+}
+function copia(testo) {
+  const vecchio = () => {
+    const ta = document.createElement("textarea");
+    ta.value = testo; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    let ok = false; try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    ta.remove();
+    avviso(ok ? "Testo copiato" : "Copia non riuscita: tieni premuto sul testo per copiarlo");
+  };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(testo).then(() => avviso("Testo copiato"), vecchio);
+  else vecchio();
+}
+
+/* ---------- Eventi ---------- */
+function alClick(e) {
+  const nav = e.target.closest("nav button[data-vista]");
+  if (nav) { if (UI.vista === "impostazioni") UI.bozza = null; UI.vista = nav.dataset.vista; render(); window.scrollTo(0, 0); return; }
+  if (e.target.id === "velo") { chiudiForm(); return; }
+  const el = e.target.closest("[data-act]");
+  if (!el) return;
+  const act = el.dataset.act;
+  const trova = id => DATI.appuntamenti.find(a => a.id === id);
+  switch (act) {
+    case "nuovo": apriForm(null, {}); break;
+    case "nuovo-qui": apriForm(null, { data: UI.giorno, inizio: Number(el.dataset.min), postazione: el.dataset.post }); break;
+    case "nuovo-targa": {
+      const prec = DATI.appuntamenti.filter(a => a.targa === el.dataset.targa).sort((a, b) => b.data.localeCompare(a.data))[0] || {};
+      apriForm(null, { targa: el.dataset.targa, cliente: prec.cliente, telefono: prec.telefono }); break;
+    }
+    case "apri": { const a = trova(el.dataset.id); if (a) apriForm(a); break; }
+    case "giorno-prec": UI.giorno = aggiungiGiorni(UI.giorno, -1); render(); break;
+    case "giorno-succ": UI.giorno = aggiungiGiorni(UI.giorno, 1); render(); break;
+    case "giorno-oggi": UI.giorno = OGGI(); render(); break;
+    case "giorno-aperto": UI.giorno = prossimoAperto(UI.giorno, 1); render(); break;
+    case "sett-prec": UI.settimana = aggiungiGiorni(UI.settimana, -7); render(); break;
+    case "sett-succ": UI.settimana = aggiungiGiorni(UI.settimana, 7); render(); break;
+    case "sett-oggi": UI.settimana = lunediDi(OGGI()); render(); break;
+    case "vai-giorno": UI.giorno = el.dataset.giorno; UI.vista = "giorno"; render(); window.scrollTo(0, 0); break;
+    case "prom-domani": UI.promGiorno = null; render(); break;
+    case "copia": { const a = trova(el.dataset.id); if (a) copia(testoPromemoria(DATI, a)); break; }
+    case "copia-gomme": copia(testoGomme(el.dataset.giorno)); break;
+    case "chiudi": chiudiForm(); break;
+    case "salva-app": salvaForm(); break;
+    case "elimina-app":
+      if (UI.form && UI.form.id && confirm("Eliminare questo appuntamento?")) {
+        DATI.appuntamenti = DATI.appuntamenti.filter(a => a.id !== UI.form.id); salva(); chiudiForm(); render(); avviso("Appuntamento eliminato");
+      }
+      break;
+    case "primo-libero": {
+      const p = primoLibero(DATI, { durata: Number(val("fDurata")), postazioni: postazioniCandidate(), meccanici: meccaniciCandidati(), daData: OGGI(), daMinuti: adessoArrotondato(), escludiId: UI.form && UI.form.id });
+      if (p) { applicaProposta(p); avviso("Primo libero: " + etichettaData(p.data) + " " + fmtMin(p.inizio)); } else avviso("Nessun orario libero nei prossimi 4 mesi.");
+      break;
+    }
+    case "usa-proposta": if (UI.proposta) applicaProposta(UI.proposta); break;
+    case "add-post": leggiBozza(); UI.bozza.postazioni.push({ id: "p" + Date.now().toString(36), nome: "Nuova postazione" }); render(); break;
+    case "del-post": {
+      leggiBozza();
+      const tolta = UI.bozza.postazioni.splice(+el.dataset.i, 1)[0];
+      UI.bozza.tipiLavoro.forEach(t => { t.postazioni = (t.postazioni || []).filter(id => id !== tolta.id); });
+      render(); break;
+    }
+    case "add-tipo": leggiBozza(); UI.bozza.tipiLavoro.push({ id: "t" + Date.now().toString(36), nome: "Nuovo lavoro", durata: 30, postazioni: UI.bozza.postazioni.map(p => p.id) }); render(); break;
+    case "add-mecc": leggiBozza(); UI.bozza.meccanici.push({ id: "m" + Date.now().toString(36), nome: "Nuovo meccanico" }); render(); break;
+    case "del-mecc": leggiBozza(); UI.bozza.meccanici.splice(+el.dataset.i, 1); render(); break;
+    case "add-cort": leggiBozza(); UI.bozza.cortesia.push({ id: "c" + Date.now().toString(36), nome: "Auto di cortesia " + (UI.bozza.cortesia.length + 1) }); render(); break;
+    case "del-cort": leggiBozza(); UI.bozza.cortesia.splice(+el.dataset.i, 1); render(); break;
+    case "usa-cortesia": { const s = document.getElementById("fCort"); if (s) { s.value = el.dataset.cort; riempiCortesia(); controllaForm(); } break; }
+    case "del-tipo": leggiBozza(); UI.bozza.tipiLavoro.splice(+el.dataset.i, 1); render(); break;
+    case "salva-imp": salvaImpostazioni(); break;
+    case "annulla-imp": UI.bozza = null; render(); avviso("Modifiche annullate"); break;
+    case "esporta": esporta(); break;
+    case "importa": document.getElementById("fileImporta").click(); break;
+    case "ripristina":
+      if (confirm("Cancellare tutti i dati di questo dispositivo e ricaricare gli appuntamenti d'esempio?")) {
+        DATI = creaDatiEsempio(OGGI()); salva(); UI.bozza = null; UI.vista = "giorno"; UI.giorno = OGGI(); render(); avviso("Dati d'esempio ripristinati");
+      }
+      break;
+  }
+}
+function alCambio(e) {
+  const t = e.target;
+  if (t.id === "sceltaGiorno" && t.value) { UI.giorno = t.value; render(); return; }
+  if (t.id === "promGiorno" && t.value) { UI.promGiorno = t.value; render(); return; }
+  if (t.id === "fileImporta") { if (t.files[0]) importa(t.files[0]); t.value = ""; return; }
+  if (t.dataset.statoId) {
+    const a = DATI.appuntamenti.find(x => x.id === t.dataset.statoId);
+    if (!a) return;
+    if (a.stato === "assente" && t.value !== "assente") {
+      const r = verifica(DATI, Object.assign({}, a, { stato: t.value }), a.id);
+      if (!r.ok) { t.value = a.stato; avviso("Impossibile: " + r.motivo); return; }
+    }
+    a.stato = t.value; salva(); render(); avviso("Stato: " + nomeStato(a.stato)); return;
+  }
+  if (t.dataset.gommeId) {
+    const a = DATI.appuntamenti.find(x => x.id === t.dataset.gommeId);
+    if (a) { if (t.checked) a.gommePronte = true; else delete a.gommePronte; salva(); render(); }
+    return;
+  }
+  if (t.dataset.promId) {
+    const a = DATI.appuntamenti.find(x => x.id === t.dataset.promId);
+    if (a) { a.promemoria = t.checked; salva(); render(); }
+    return;
+  }
+  if (!UI.form) return;
+  if (t.id === "fTipo") {
+    const tipo = tipoForm();
+    if (tipo) document.getElementById("fDurata").value = tipo.durata;
+    riempiPostazioni(); riempiOre(); controllaForm();
+  } else if (t.id === "fData") {
+    const f = document.getElementById("fCortFino");
+    if (f && t.value && (!f.value || f.value < t.value)) f.value = t.value; // la riconsegna non puo' essere prima
+    riempiOre(); riempiCortesia(); controllaForm();
+  } else if (t.id === "fCort" || t.id === "fCortFino") { riempiCortesia(); controllaForm(); }
+  else if (t.id === "fPost" || t.id === "fMecc" || t.id === "fDurata" || t.id === "fStato") { riempiOre(); controllaForm(); }
+  else if (t.id === "fOra") controllaForm();
+  else if (t.id === "fTarga") { t.value = normTarga(t.value); aggiornaStorico(); avvisoTreno(); }
+  else if (t.id === "fTreno") { t.value = normPosizione(t.value); avvisoTreno(); }
+}
+function alInput(e) {
+  const t = e.target;
+  if (t.id === "cercaTarga") { UI.ricerca = t.value; document.getElementById("risultatiTarga").innerHTML = risultatiTarga(); }
+  else if (t.id === "fDurata" && UI.form) { riempiOre(); controllaForm(); }
+  else if (t.id === "fTarga" && UI.form) { aggiornaStorico(); avvisoTreno(); }
+  else if (t.id === "fTreno" && UI.form) avvisoTreno();
+}
+
+function avvia() {
+  document.title = CONFIG.attivita + " - Agenda";
+  document.getElementById("titolo").textContent = CONFIG.attivita;
+  document.getElementById("sottotitolo").textContent = (CONFIG.luogo ? CONFIG.luogo + " · " : "") + "agenda dei ponti e promemoria";
+  DATI = carica();
+  if (!DATI) { DATI = creaDatiEsempio(OGGI()); salva(); }
+  UI = { vista: "giorno", giorno: OGGI(), settimana: lunediDi(OGGI()), promGiorno: null, ricerca: "", bozza: null, form: null, proposta: null };
+  document.addEventListener("click", alClick);
+  document.addEventListener("change", alCambio);
+  document.addEventListener("input", alInput);
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && UI.form) chiudiForm(); });
+  render();
+}
+if (typeof document !== "undefined") avvia();
+</script>
+</body>
+</html>

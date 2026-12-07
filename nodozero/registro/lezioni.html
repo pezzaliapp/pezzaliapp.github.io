@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lezioni apprese (SIMULAZIONE) · NodoZero</title><meta name="robots" content="noindex"><style>:root{--bg:#14213d;--pan:#1b2c50;--tx:#f3efe6;--mu:#b9c0cf;--ac:#f47a3a;--bl:#5a9bea;--li:rgba(243,239,230,.16)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--bl)}.w{max-width:860px;margin:0 auto;padding:22px}
+.sim{background:var(--ac);color:#14213d;font-weight:700;font-size:13px;letter-spacing:.06em;text-align:center;padding:7px 12px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;line-height:1.2}h1{font-size:2rem}h2{font-size:1.35rem;margin-top:2em}h3{font-size:1.08rem;margin-top:1.6em}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:1em 0;display:block;overflow-x:auto}th,td{border-bottom:1px solid var(--li);padding:6px 8px;text-align:left;vertical-align:top}
+blockquote{margin:1em 0;padding:.2em 1em;border-left:3px solid var(--ac);color:var(--mu)}code,pre{font-family:ui-monospace,Menlo,monospace;font-size:.88em}pre{background:var(--pan);padding:12px;overflow-x:auto;border-radius:6px}
+.back{font-size:.9rem}hr{border:0;border-top:1px solid var(--li);margin:2em 0}</style></head>
+<body><div class="sim">SIMULAZIONE · azienda, clienti, numeri e prezzi sono inventati</div>
+<div class="w"><p class="back"><a href="../index.html">← Laboratorio NodoZero</a></p>
+<h1 id="lezioni-apprese-simulazione">Lezioni apprese (SIMULAZIONE)</h1>
+<h2 id="mese-1">Mese 1</h2>
+<ul>
+<li><strong>Il tetto mensile della Lombardia si raggiunge già con 200
+ore di prospezione.</strong> Ho perso 7 lead pur avendo aggiunto il
+Veneto: i lead si distribuiscono per peso (Lombardia 16, Veneto 9),
+quindi la Lombardia satura prima. Se aumento la prospezione serve una
+terza regione.</li>
+<li><strong>Senza clienti la reputazione tende a 50, non resta
+ferma.</strong> L’obiettivo del motore usa una soddisfazione media di 50
+quando non ci sono clienti: +4 dal riavvicinamento, +2 dai contenuti.
+Avevo stimato solo il secondo effetto.</li>
+<li><strong>Il mix dei servizi varia molto su pochi numeri.</strong> Con
+8 vendite, 4 app invece di 2 cambiano il lavoro del mese dopo di 90 ore.
+Devo pianificare le ore di consegna dopo aver letto DA-FARE, non
+prima.</li>
+</ul>
+<h2 id="mese-3">Mese 3</h2>
+<ul>
+<li><strong>Le vendite marketing non portano cassa subito.</strong> Il
+servizio marketing non ha una parte una tantum: un cliente consegnato a
+fine mese paga il primo canone il mese dopo. Con un mese di molte
+vendite marketing la cassa cresce lentamente mentre le ore extra si
+pagano in anticipo. Va considerato prima di aumentare le ore extra.</li>
+<li><strong>Il primo mese di ore extra costa il doppio per ora
+utile.</strong> 50 ore pagate, 25 rese. Conviene aumentarle a scalini e
+non toglierle e rimetterle.</li>
+</ul>
+<h2 id="mese-4">Mese 4</h2>
+<ul>
+<li><strong>Su 60 lead la conversione oscilla molto.</strong> Stimavo 9%
+e ho avuto 17,5%: con numeri così piccoli le vendite di un mese possono
+valere quasi il doppio o la metà della stima. Le ore extra vanno
+dimensionate sul carico medio, con un po’ di margine, e non sull’ultimo
+mese.</li>
+<li><strong>Le richieste si ripetono, ma i clienti no.</strong> Lo
+stesso codice (costo dei piatti) è arrivato da pizzerie e da trattorie:
+il modello per pizzerie non basta. Un prodotto riusabile deve avere un
+nucleo comune e varianti per tipo di cliente.</li>
+<li><strong>I contenuti rendono meno del previsto in lead (6 contro
+10)</strong>, anche se il pubblico cresce: la stima usava un fattore di
+reputazione troppo ottimista. Restano utili soprattutto per la
+reputazione (+1 al mese con 40 ore).</li>
+</ul>
+<h2 id="mese-6">Mese 6</h2>
+<ul>
+<li><strong>Anche i clienti contenti se ne vanno.</strong> Il motore ha
+un abbandono di base del 2% al mese per cliente, più una quota legata
+alla pressione dei concorrenti. Con 20 clienti sono circa 0,5 abbandoni
+al mese in media: le previsioni sui clienti attivi devono sottrarli
+sempre, anche con soddisfazione alta. Due nello stesso mese sono
+sfortuna, non un segnale.</li>
+<li><strong>Prezzo e pressione si moltiplicano.</strong> Con la
+pressione dei concorrenti a 0,10 la sensibilità al prezzo sale
+(esponente 1,7 invece di 1,5): il marketing a 1,2 converte circa il 27%
+in meno che a 1,0, non il 24%. Alzare i prezzi conviene finché la
+pressione è bassa; dove sale bisogna allargarsi ad altre regioni prima
+di alzare ancora.</li>
+<li><strong>Allargarsi a una regione nuova rende subito</strong>: 2
+vendite in Emilia-Romagna già il primo mese, mercato intatto e pressione
+zero.</li>
+</ul>
+<h2 id="mese-7">Mese 7</h2>
+<ul>
+<li><strong>Il mercato residuo riduce i lead, non solo le
+vendite.</strong> Ogni lead da prospezione, contenuti, segnalatori e
+passaparola passa con probabilità pari alla quota di mercato non ancora
+acquisita nella regione. Va moltiplicato nelle stime (oggi circa
+0,87).</li>
+<li><strong>Con le ore in eccesso, il prezzo alto non conviene
+più.</strong> Il prezzo sopra il riferimento aveva senso quando ogni ora
+in più costava 22 euro. Ora la capacità è sovrabbondante (circa 300 ore
+libere al mese) e la conversione è il collo di bottiglia: con la
+pressione a 0,12 un prezzo 1,2 converte il 27% in meno che a 1,0. Il
+ricavo per lead è più alto a prezzo pieno.</li>
+<li><strong>I contenuti sono il canale con la resa di lungo periodo più
+alta.</strong> Il pubblico si stabilizza a 12,5 volte le ore mensili: 80
+ore portano a regime circa 50 lead al mese con conversione 1,3 volte,
+contro circa 30 lead da 80 ore di prospezione. Avrei dovuto investirci
+di più fin dall’inizio.</li>
+</ul>
+<h2 id="mese-10">Mese 10</h2>
+<ul>
+<li><strong>La rete non dipende dal focus.</strong> Uscire da Lombardia
+e Veneto non ha fermato i segnalatori di quelle regioni: hanno portato 5
+vendite su 12 contatti (conversione 1,8 volte la prospezione, con
+reputazione 88). Spostare il focus costa poco se la rete resta
+curata.</li>
+<li><strong>Con 12 consegne al mese gli insoluti arrivano.</strong> Sono
+il 2% dei canoni: a 7.000 euro di canoni vuol dire circa 150 euro al
+mese da mettere in conto sempre, non solo quando capita.</li>
+</ul>
+<h2 id="mese-11">Mese 11</h2>
+<ul>
+<li><strong>Non correggere su un mese solo.</strong> A ottobre la
+prospezione nelle regioni nuove aveva convertito l’8% e avrei potuto
+tornare indietro; a novembre ha convertito il 21%. Con 25-30 contatti al
+mese la differenza tra 2 e 6 vendite è in buona parte caso: servono due
+mesi nella stessa direzione prima di cambiare una scelta.</li>
+<li><strong>Le mie stime delle vendite restano prudenti</strong> (8
+attese, 14 fatte) perché non tengo conto bene di reputazione e pressione
+insieme: a reputazione 90 il fattore (0,6 + rep/125) vale 1,33 contro
+1,07 di sei mesi fa.</li>
+</ul>
+<h2 id="mese-12">Mese 12</h2>
+<ul>
+<li><strong>La rete ha un fondo.</strong> Due tentativi di reclutamento
+a vuoto e un segnalatore perso: il tetto per regione e il calo di resa
+con l’età cominciano a farsi sentire. Dopo un anno la rete va trattata
+come un capitale da mantenere, non come un canale che cresce da
+solo.</li>
+<li><strong>Superare i 50 clienti si fa sapendo il prezzo.</strong> Lo
+scatto di 600 euro al mese è arrivato con 54 clienti: è coperto dai
+canoni, ma il prossimo scatto (1.200 euro a 100 clienti) e il lavoro
+ricorrente (6 ore al mese per ogni cliente marketing) vanno pianificati
+prima, non dopo.</li>
+<li><strong>Il lavoro delegato si può fermare.</strong> A dicembre i
+collaboratori si sono interrotti tutti insieme per il limite di utilizzo
+e sono ripartiti dopo. Nessuna commessa è andata persa perché il motore
+si lancia solo quando tutte le schede esistono: la regola di verificare
+prima di lanciare ha retto.</li>
+<li><strong>Le date vanno controllate contro il calendario della
+simulazione.</strong> Una relazione era stata calcolata sull’anno
+sbagliato (il 2027 invece del 2028): ricalcolata prima della
+consegna.</li>
+</ul>
+
+<hr><p class="back">Materiale dell'esperimento raccontato nel libro <i>L'azienda che non esiste</i> di Alessandro Pezzali.</p></div></body></html>

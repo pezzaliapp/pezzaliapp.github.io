@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>note di prodotto app-agenda-officina · NodoZero</title><meta name="robots" content="noindex"><style>:root{--bg:#14213d;--pan:#1b2c50;--tx:#f3efe6;--mu:#b9c0cf;--ac:#f47a3a;--bl:#5a9bea;--li:rgba(243,239,230,.16)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--bl)}.w{max-width:860px;margin:0 auto;padding:22px}
+.sim{background:var(--ac);color:#14213d;font-weight:700;font-size:13px;letter-spacing:.06em;text-align:center;padding:7px 12px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;line-height:1.2}h1{font-size:2rem}h2{font-size:1.35rem;margin-top:2em}h3{font-size:1.08rem;margin-top:1.6em}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:1em 0;display:block;overflow-x:auto}th,td{border-bottom:1px solid var(--li);padding:6px 8px;text-align:left;vertical-align:top}
+blockquote{margin:1em 0;padding:.2em 1em;border-left:3px solid var(--ac);color:var(--mu)}code,pre{font-family:ui-monospace,Menlo,monospace;font-size:.88em}pre{background:var(--pan);padding:12px;overflow-x:auto;border-radius:6px}
+.back{font-size:.9rem}hr{border:0;border-top:1px solid var(--li);margin:2em 0}</style></head>
+<body><div class="sim">SIMULAZIONE · azienda, clienti, numeri e prezzi sono inventati</div>
+<div class="w"><p class="back"><a href="../../index.html">← Laboratorio NodoZero</a></p>
+<h1 id="simulazione---note-di-prodotto-app-agenda-officina">SIMULAZIONE
+- note di prodotto app-agenda-officina</h1>
+<p>Prodotto dimostrativo di NodoZero (azienda fittizia). Clienti, targhe
+e telefoni sono inventati.</p>
+<h2 id="versione-1-prima-consegna">Versione 1 (prima consegna)</h2>
+<h3 id="cosa-fa">Cosa fa</h3>
+<p>App in un solo file (<code>index.html</code>), in italiano, per il
+telefono. Funziona aperta da file, senza connessione e senza librerie
+esterne. È un’agenda delle postazioni di lavoro (ponti, smontagomme) che
+sostituisce l’agenda di carta.</p>
+<ul>
+<li><strong>Postazioni, orari e lavori configurabili</strong> (scheda
+Impostazioni): nomi delle postazioni, fasce di apertura per ogni giorno
+(es. 08:00-12:30, 14:00-18:30; sabato solo mattina), festivi, slot da 15
+minuti, tipi di lavoro con durata standard e postazioni adatte.</li>
+<li><strong>Nuovo appuntamento</strong>: targa, cliente, telefono,
+lavoro (durata proposta e modificabile), postazione (o “automatica”),
+giorno e ora. L’app blocca le doppie prenotazioni: controlla la
+sovrapposizione degli intervalli sulla stessa postazione e rifiuta i
+lavori che scavalcano la pausa pranzo o la chiusura, i giorni chiusi e i
+festivi. Gli orari già occupati sono segnati “non disponibile” nella
+tendina dell’ora.</li>
+<li><strong>Primo orario libero</strong>: quando apri un nuovo
+appuntamento l’app lo propone già nel primo buco libero da adesso in
+avanti, su una postazione adatta al lavoro. Se l’orario scelto è
+occupato, propone il primo libero da quel momento con un pulsante “Usa
+questo orario”.</li>
+<li><strong>Vista giorno</strong>: griglia a colonne per postazione,
+scorrevole sul telefono, con pausa tratteggiata, linea dell’ora attuale,
+percentuale di occupazione di ogni postazione. Tocchi una casella vuota
+per prenotare lì. Sotto, l’elenco del giorno con il cambio stato
+rapido.</li>
+<li><strong>Vista settimana</strong>: auto per giorno e occupazione di
+ogni postazione (minuti prenotati / minuti di apertura) con barre
+colorate (rosso sotto il 40% = postazione ferma) e ore ferme della
+settimana per postazione.</li>
+<li><strong>Stati</strong>: prenotato, in lavorazione, pronto, ritirato,
+non presentato. Un “non presentato” libera la postazione e resta nello
+storico.</li>
+<li><strong>Promemoria</strong>: appuntamenti di domani (se domani
+l’officina è chiusa, il prossimo giorno di apertura) con il testo già
+scritto (officina, giorno, data, ora, lavoro, targa, telefono), pulsanti
+Copia, SMS e Chiama precompilati, spunta “inviato”. Il testo è
+modificabile con segnaposto.</li>
+<li><strong>Ricerca per targa</strong> con storico interventi, note e
+numero di mancate presentazioni; dalla scheda della targa si prenota di
+nuovo con cliente e telefono già compilati. Anche nel modulo, scrivendo
+una targa già vista, l’app compila nome e telefono.</li>
+<li><strong>Dati</strong>: salvataggio in localStorage (chiave
+<code>CONFIG.chiaveArchivio</code>), esporta/importa backup JSON,
+ripristino dei dati d’esempio.</li>
+</ul>
+<p>Gli appuntamenti d’esempio sono scritti in giorni relativi (“giorno”:
+0 = oggi, 1 = giorno di apertura successivo, numeri negativi = passato)
+e diventano date vere al primo avvio, saltando domeniche e festivi; se
+un esempio cade fuori orario (es. un sabato pomeriggio) viene spostato
+al primo buco libero. Così l’agenda è sempre popolata.</p>
+<h3 id="per-quale-cliente">Per quale cliente</h3>
+<p><strong>Commessa 6 - Gommista Pratemora</strong> (Lombardia, officine
+auto). Problema: appuntamenti presi al telefono su un’agenda di carta,
+33 auto a settimana, doppie prenotazioni e ponti fermi. Consegna:
+<code>commessa-6.html</code>, generata da <code>index.html</code> con
+<code>clienti/6.json</code>
+(<code>python3 prodotti/strumenti/personalizza.py app-agenda-officina 6</code>).</p>
+<p>Personalizzato in <code>clienti/6.json</code>:</p>
+<ul>
+<li>archivio <code>nz-agenda-6</code>, intestazione “Gommista
+Pratemora”, luogo Pratemora (Lombardia);</li>
+<li>3 postazioni: Ponte 1, Ponte 2 (assetto), Smontagomme +
+equilibratrice;</li>
+<li>orari lun-ven 08:00-12:30 e 14:00-18:30, sabato 08:00-12:30, festivi
+nazionali fissi;</li>
+<li>9 lavori da gommista: cambio gomme stagionale 45’, riparazione
+foratura 30’, equilibratura 30’, convergenza 45’ (solo ponte con
+assetto), cambio gomme + convergenza 90’, montaggio gomme nuove 60’,
+tagliando 90’, controllo sensori TPMS 15’, ritiro/consegna gomme in
+deposito 15’;</li>
+<li>33 appuntamenti d’esempio in pieno periodo di cambio gomme (alcuni
+già passati per lo storico, il resto su questa settimana e la prossima),
+con un cliente non presentato e riprenotato, una targa tornata per
+vibrazioni dopo una foratura, e promemoria di domani ancora da
+inviare;</li>
+<li>testo del promemoria che chiede di avvisare se non si viene, “così
+liberiamo il ponte”.</li>
+</ul>
+<h3 id="controlli-fatti">Controlli fatti</h3>
+<ul>
+<li><code>personalizza.py --controlla</code> su <code>index.html</code>
+e generazione di <code>commessa-6.html</code>: OK.</li>
+<li>Test con node della logica (sovrapposizione di intervalli, orari e
+pausa, domenica, festivo dell’8 dicembre, sabato pomeriggio, “non
+presentato” che libera il posto, primo orario libero anche a cavallo di
+pausa, chiusura, festivo e postazione piena, occupazione percentuale,
+conversione degli esempi partendo da 14 giorni diversi senza
+sovrapposizioni, testo del promemoria, lettura degli orari): tutti
+superati. Le viste sono state generate senza errori; l’interazione nel
+browser (tocchi, moduli) non è stata provata da uno strumento
+automatico.</li>
+</ul>
+<h3 id="limiti-noti">Limiti noti</h3>
+<ul>
+<li>I dati restano solo sul dispositivo e nel browser in cui si apre
+l’app: niente condivisione tra telefono e computer se non tramite backup
+esportato e importato. Se si cancellano i dati del browser si perde
+l’agenda: esportare un backup ogni settimana.</li>
+<li>I promemoria si inviano a mano dal telefono (Copia, SMS o Chiama):
+nessun invio automatico, nessun servizio esterno. Su un computer il link
+SMS potrebbe non fare nulla.</li>
+<li>Un lavoro deve stare tutto dentro una fascia di apertura: non si può
+prenotare un lavoro che continua dopo la pausa pranzo (va spezzato in
+due appuntamenti).</li>
+<li>Festivi mobili (es. Pasquetta) e ferie vanno aggiunti a mano in
+Impostazioni.</li>
+<li>Un solo utente: nessun accesso per più persone
+contemporaneamente.</li>
+</ul>
+<h2 id="versione-2-mese-4">Versione 2 (mese 4)</h2>
+<h3 id="cosa-è-cambiato-nel-prodotto-base-index.html">Cosa è cambiato
+nel prodotto base (<code>index.html</code>)</h3>
+<p>Due miglioramenti piccoli, nati dalle commesse 17 e 18. Le copie
+esistenti restano compatibili: le nuove chiavi di CONFIG sono
+facoltative e un archivio salvato con la versione 1 si apre senza
+perdere nulla (la spunta mancante vale “no”, l’obiettivo mancante si
+prende da CONFIG).</p>
+<ul>
+<li><strong>Spunta “in attesa ricambi”</strong> su ogni appuntamento
+(campo <code>ricambi</code>, casella nel modulo). Conta finché l’auto è
+“prenotato” o “in lavorazione”: nella vista giorno l’appuntamento ha un
+simbolo ⚠ e un bordo tratteggiato arancione, il riepilogo del giorno
+mostra quante auto aspettano ricambi, l’elenco del giorno e lo storico
+della targa hanno l’etichetta; la vista settimana ha un riquadro con
+tutte le auto della settimana in attesa (giorno, ora, note) e il
+conteggio su ogni giorno; nei promemoria compare l’avviso “verifica che
+arrivino prima di confermare l’appuntamento”. Serve a non far arrivare
+un cliente per un lavoro che non si può fare. Chiave facoltativa
+<code>etichettaRicambi</code> (predefinito “In attesa ricambi”); negli
+esempi <code>"ricambi": true</code>.</li>
+<li><strong>Obiettivo di auto a settimana</strong> (chiave facoltativa
+<code>obiettivoSettimanale</code>, 0 o assente = non mostrato). Nella
+vista settimana: “N auto su obiettivo”, barra colorata come
+l’occupazione e quante auto mancano. Si cambia in Impostazioni (numero
+intero 0-500, validato al salvataggio).</li>
+<li>Funzioni pure nuove, testate: <code>inAttesaRicambi</code>,
+<code>obiettivoSett</code>, <code>contaSettimana</code>.</li>
+</ul>
+<p>La commessa 6 (<code>clienti/6.json</code>) non è stata toccata:
+rigenerata, riceve la spunta ricambi; la riga dell’obiettivo resta
+nascosta finché il gommista non lo imposta in Impostazioni.</p>
+<h3 id="commessa-17---gommista-valdazano-lombardia">Commessa 17 -
+Gommista Valdazano (Lombardia)</h3>
+<p>Problema: appuntamenti al telefono su agenda di carta, 42 auto a
+settimana, doppie prenotazioni e ponti fermi. Consegna:
+<code>commessa-17.html</code> da <code>clienti/17.json</code>.</p>
+<ul>
+<li>archivio <code>nz-agenda-17</code>; gommista più grande della 6:
+<strong>4 postazioni</strong> (Ponte 1, Ponte 2 SUV/furgoni, Ponte 3
+assetto, Smontagomme + equilibratrice);</li>
+<li>orari lun-ven 08:00-12:30 e 14:00-18:30, sabato mattina, festivi
+nazionali;</li>
+<li><strong>10 lavori</strong>: rispetto alla 6 aggiunti cambio gomme
+SUV/furgone 60’ (ponti 1-2) e inversione gomme 30’; convergenza e cambio
+gomme + convergenza solo sul ponte assetto; tolto il tagliando (non lo
+fa);</li>
+<li><strong>obiettivo 42 auto/settimana</strong>, etichetta “In attesa
+gomme/ricambi” (gomme ordinate al grossista);</li>
+<li><strong>54 appuntamenti d’esempio</strong>: 8 nel passato (con un
+non presentato riprenotato e una targa tornata per vibrazioni dopo una
+foratura), <strong>42 sui primi 6 giorni di apertura</strong> (pari
+all’obiettivo), 4 la settimana dopo; 3 in attesa gomme;</li>
+<li>promemoria che ricorda il deposito gomme e chiede di avvisare perché
+“c’è la fila”.</li>
+</ul>
+<h3
+id="commessa-18---officina-fontenia-veneto-officina-meccanica">Commessa
+18 - Officina Fontenia (Veneto), officina meccanica</h3>
+<p>Stesso problema, 36 auto a settimana, ma è un’officina meccanica:
+lavori più lunghi e ricambi da ordinare. Consegna:
+<code>commessa-18.html</code> da <code>clienti/18.json</code>.</p>
+<ul>
+<li>archivio <code>nz-agenda-18</code>; <strong>3 postazioni</strong>:
+Ponte 1, Ponte 2, Ponte 3 / diagnosi;</li>
+<li>orari lun-ven 08:00-12:30 e 14:00-18:30, sabato mattina, festivi
+nazionali;</li>
+<li><strong>11 lavori da meccanico</strong> con durate da tempario
+semplificato: tagliando 90’, cambio olio e filtro 45’, pastiglie 60’,
+dischi e pastiglie 120’, diagnosi elettronica 45’ (solo ponte 3),
+cinghia distribuzione + pompa acqua 210’, kit frizione 240’,
+ammortizzatori 120’, revisione pre-collaudo 45’, ricarica clima 45’,
+batteria 30’. I lavori lunghi stanno dentro una fascia (mattina o
+pomeriggio, 270’);</li>
+<li><strong>obiettivo 36 auto/settimana</strong>, etichetta “In attesa
+ricambi”;</li>
+<li><strong>46 appuntamenti d’esempio</strong>: 6 nel passato (un non
+presentato riprenotato, una diagnosi con preventivo che torna per la
+riparazione, un tagliando che ha segnalato pastiglie da cambiare),
+<strong>36 sui primi 6 giorni di apertura</strong>, 4 la settimana dopo;
+4 in attesa ricambi (dischi, frizione, ammortizzatori,
+distribuzione);</li>
+<li>promemoria che chiede libretto di circolazione e dei tagliandi.</li>
+</ul>
+<h3 id="controlli-fatti-versione-2">Controlli fatti (versione 2)</h3>
+<ul>
+<li><code>personalizza.py</code> per 6, 17, 18 e
+<code>--controlla</code> su <code>index.html</code>: tutti OK.</li>
+<li>Test con node della versione 1 rieseguito su <code>index.html</code>
+e <code>commessa-6.html</code> (1470 controlli) ed esteso alle copie 17
+e 18 (4424 controlli): superati.</li>
+<li>Test nuovi (3394 controlli): numero di postazioni ed esempi,
+obiettivo da CONFIG e da archivio v1 senza la chiave, regole della
+spunta ricambi, ogni tipo di lavoro su postazioni esistenti e dentro una
+fascia; esempi convertiti partendo da 28 giorni diversi: nessuno perso,
+nessuna sovrapposizione, spunte ricambi conservate; settimana che parte
+di lunedì: 42/42 auto per la 17, 36/36 per la 18; riquadri obiettivo e
+ricambi presenti nelle viste. Gli esempi che cadono di sabato pomeriggio
+vengono spostati al primo buco libero (comportamento della versione
+1).</li>
+<li>L’interazione nel browser (tocchi, moduli) non è stata provata da
+uno strumento automatico.</li>
+</ul>
+<h3 id="limiti-in-più">Limiti in più</h3>
+<ul>
+<li>La spunta ricambi va tolta a mano quando arrivano: l’app non
+gestisce ordini o fornitori.</li>
+<li>L’obiettivo conta gli appuntamenti (esclusi i non presentati), non
+le targhe distinte: un’auto con due lavori nella stessa settimana conta
+due volte.</li>
+</ul>
+<h2 id="versione-3-mese-10">Versione 3 (mese 10)</h2>
+<h3 id="cosa-è-cambiato-nel-prodotto-base-index.html-1">Cosa è cambiato
+nel prodotto base (<code>index.html</code>)</h3>
+<p>Un miglioramento, nato dalla commessa 52 (officina grande, 4
+meccanici, 54 auto a settimana): in un’officina con più meccanici la
+doppia prenotazione non è solo “due auto sullo stesso ponte”, ma anche
+“due auto date nello stesso momento alla stessa persona”. Con 5 ponti e
+4 meccanici il quinto ponte può essere libero mentre nessuno può
+lavorarci.</p>
+<ul>
+<li><strong>Meccanici facoltativi</strong> (chiave nuova
+<code>meccanici</code>: elenco <code>{id, nome}</code>; assente o vuota
+= la funzione non compare e l’agenda si comporta come la versione 2).
+Ogni appuntamento ha il campo <code>meccanico</code> (id, oppure vuoto =
+“da assegnare”).</li>
+<li><strong>Nessuna sovrapposizione per meccanico</strong>:
+<code>verifica</code> rifiuta un lavoro se quel meccanico ne ha già uno
+nello stesso intervallo, anche su un altro ponte (“Meccanico già
+impegnato: Davide ha già un lavoro 09:00-10:30 (targa)”). Un “non
+presentato” libera anche il meccanico; senza meccanico assegnato non c’è
+vincolo.</li>
+<li><strong>Modulo</strong>: campo Meccanico con “Automatico: il primo
+libero” (predefinito per i nuovi appuntamenti), “Da assegnare” o un
+nome. Il primo orario libero e la tendina delle ore tengono conto sia
+del ponte sia del meccanico; se in automatico sono tutti occupati il
+messaggio dice “Tutti i meccanici hanno già un lavoro a quell’ora”.</li>
+<li><strong>Carico dei meccanici</strong>: nella vista giorno e nella
+vista settimana, per ciascuno: auto, ore di lavoro assegnate, ore libere
+e percentuale sui minuti di apertura (stessi colori dell’occupazione dei
+ponti). Le auto ancora “da assegnare” (prenotate o in lavorazione) sono
+elencate con un avviso e si aprono toccando la targa. Il nome del
+meccanico compare anche nella griglia (riquadri alti), nell’elenco del
+giorno e nello storico della targa.</li>
+<li><strong>Impostazioni</strong>: scheda Meccanici (aggiungi, rinomina,
+togli). Non si può togliere un meccanico che ha appuntamenti futuri:
+l’app chiede di riassegnarli prima.</li>
+<li>Esempi: la chiave facoltativa <code>meccanico</code> negli
+<code>appuntamentiEsempio</code>; se un esempio va spostato (es. sabato
+pomeriggio) l’app tiene lo stesso meccanico se è libero, altrimenti il
+primo libero.</li>
+<li>Funzioni pure nuove, testate: <code>meccaniciDi</code>,
+<code>nomeMeccanico</code>, <code>conflittiMeccanicoIn</code>,
+<code>caricoMeccanici</code>; <code>primoLibero</code> accetta
+<code>meccanici</code> (facoltativo) e restituisce anche il meccanico
+scelto. Archivio salvato <code>versione: 3</code>; un archivio v2 senza
+la chiave <code>meccanici</code> prende l’elenco da CONFIG.</li>
+</ul>
+<p>Le copie 6, 17 e 18 non hanno meccanici: rigenerate, si comportano
+come prima (verificato confrontando con la versione 2). In Impostazioni
+compare solo la scheda Meccanici vuota, se un giorno l’officina volesse
+usarla.</p>
+<h3
+id="commessa-52---autofficina-rivcivetto-emilia-romagna-officina-meccanica-grande">Commessa
+52 - Autofficina Rivcivetto (Emilia-Romagna), officina meccanica
+grande</h3>
+<p>Problema: appuntamenti al telefono su agenda di carta, <strong>54
+auto a settimana</strong> (il volume più alto finora), doppie
+prenotazioni e ponti fermi; vuole agenda dei ponti con promemoria ai
+clienti. Consegna: <code>commessa-52.html</code> da
+<code>clienti/52.json</code> (generato con uno script che controlla
+postazioni adatte, fasce orarie e sovrapposizioni per ponte e per
+meccanico).</p>
+<ul>
+<li>archivio <code>nz-agenda-52</code>; <strong>5 postazioni</strong>:
+Ponte 1, Ponte 2, Ponte 3 (furgoni), Ponte 4 / assetto e gomme, Box
+diagnosi e clima;</li>
+<li><strong>4 meccanici</strong>: Davide (capofficina), Stefano, Matteo,
+Ilaria (diagnosi);</li>
+<li>orari lun-ven 08:00-12:30 e 14:00-18:30, sabato mattina, festivi
+nazionali;</li>
+<li><strong>13 lavori</strong>: gli 11 della 18 (con i ponti 1-3;
+pastiglie e ammortizzatori anche sul ponte 4) più cambio gomme
+stagionale 45’ e convergenza 45’ sul ponte 4;</li>
+<li><strong>obiettivo 54 auto/settimana</strong>, etichetta “In attesa
+ricambi”;</li>
+<li><strong>67 appuntamenti d’esempio</strong>: 8 nel passato (un non
+presentato riprenotato, una diagnosi con preventivo che torna per la
+riparazione, un tagliando che ha segnalato le pastiglie), <strong>54 sui
+primi 6 giorni di apertura</strong> (10 al giorno lun-ven, 4 il sabato
+mattina: pari all’obiettivo), 5 la settimana dopo; 4 in attesa ricambi;
+tutti con meccanico tranne uno “preso al banco, da assegnare” per
+mostrare l’avviso;</li>
+<li>promemoria che chiede libretto e chiavi di scorta e ricorda la lista
+d’attesa.</li>
+<li>Carico della settimana d’esempio (dal lunedì): Davide 46%, Stefano
+48%, Matteo 35%, Ilaria 27%: si vede subito chi ha ore libere da
+riempire.</li>
+</ul>
+<h3 id="controlli-fatti-versione-3">Controlli fatti (versione 3)</h3>
+<ul>
+<li><code>personalizza.py</code> per 6, 17, 18, 52 e
+<code>--controlla</code> su <code>index.html</code>: tutti OK.</li>
+<li>Test v1 e v2 rieseguiti su <code>index.html</code>, 6, 17, 18 (4424
++ 3394 controlli) e, in una copia, anche sulla 52 (6377 + 5216):
+superati.</li>
+<li>Test nuovi (23831 controlli): le copie senza meccanici producono gli
+stessi esempi, gli stessi “primo orario libero” e le stesse verifiche
+della versione 2 (35 giorni di partenza); regole del meccanico (stesso
+meccanico su altro ponte rifiutato, adiacenti ammessi, non presentato
+libera, ritirato occupa, senza meccanico nessun vincolo, ponte
+controllato prima del meccanico); primo libero con meccanico preferito e
+con automatico; carico (minuti, percentuale, assenti esclusi, da
+assegnare e meccanico rimosso); scelta nel modulo con un DOM finto;
+commessa 52 da 42 giorni di partenza: nessun esempio perso, nessuna
+sovrapposizione nè per ponte nè per meccanico, tutti validi; dal lunedì
+54/54 auto e nessun esempio della settimana spostato; viste giorno,
+settimana, promemoria, impostazioni e storico targa.</li>
+<li>Prova a fumo con DOM finto: nuovo appuntamento salvato con meccanico
+automatico, viste generate, rimozione di un meccanico con lavori futuri
+bloccata, aggiunta salvata. L’interazione nel browser (tocchi, moduli)
+non è stata provata da uno strumento automatico.</li>
+</ul>
+<h3 id="limiti-in-più-1">Limiti in più</h3>
+<ul>
+<li>Tutti i meccanici seguono l’orario dell’officina: ferie, permessi e
+mezze giornate non sono gestiti. In quei giorni non gli si assegnano
+lavori (si sceglie un altro nome o “Da assegnare”).</li>
+<li>Un lavoro ha un solo meccanico; i lavori in due persone vanno
+segnati su uno solo.</li>
+<li>Il carico conta il tempo prenotato, non il tempo reale di
+lavoro.</li>
+</ul>
+<h2 id="versione-3.1-mese-11">Versione 3.1 (mese 11)</h2>
+<h3 id="cosa-è-cambiato-nel-prodotto-base-index.html-2">Cosa è cambiato
+nel prodotto base (<code>index.html</code>)</h3>
+<p>Un miglioramento piccolo, nato dalle commesse 68 e 69: le
+<strong>auto di cortesia</strong>. In un’officina con carrozzeria o con
+lavori lunghi (frizione, distribuzione) il cliente lascia l’auto solo se
+ne ha un’altra per tornare a casa. Sull’agenda di carta l’auto di
+cortesia si “promette” al telefono e capita di prometterla a due clienti
+per gli stessi giorni: è la stessa doppia prenotazione dei ponti,
+spostata su un’altra risorsa. (Il promemoria del giorno prima, con testo
+pronto, Copia, SMS e elenco di chi avvisare, c’era già dalla versione 1:
+non è stato rifatto.)</p>
+<ul>
+<li><strong>Chiave facoltativa <code>autoCortesia</code></strong>
+(elenco <code>{id, nome}</code>; assente o vuota = la funzione non
+compare e l’agenda si comporta come la versione 3). Ogni appuntamento
+può avere <code>cortesia</code> (id dell’auto) e
+<code>cortesiaFino</code> (giorno di riconsegna, compreso; vuoto =
+stesso giorno). I campi vengono scritti solo se l’auto è prenotata: gli
+archivi delle copie senza auto non cambiano.</li>
+<li><strong>Prenotazione a giorni, senza sovrapposizioni</strong>:
+<code>verifica</code> rifiuta la stessa auto in giorni che si
+sovrappongono (“Auto di cortesia già prenotata: Cortesia 1 è con AA111AA
+dal lun 14/12 al mar 15/12”) e una riconsegna prima del giorno
+dell’appuntamento. Un “non presentato” o un’auto già “ritirata” liberano
+l’auto di cortesia; “pronto” no (il cliente non l’ha ancora riportata).
+Il controllo viene dopo ponte e meccanico.</li>
+<li><strong>Modulo</strong>: tendina “Auto di cortesia” (Nessuna o una
+delle auto, con “- occupata” accanto a quelle già prestate nei giorni
+scelti) e data di riconsegna, che segue il giorno se lo sposti dopo. Se
+l’auto scelta è occupata l’app propone le auto libere con un pulsante
+“Usa …”, non un altro orario (l’orario del ponte va bene). La tendina
+delle ore non dipende dall’auto di cortesia.</li>
+<li><strong>Vista giorno</strong>: chip “N su M auto di cortesia
+libere”, simbolo 🚗 sugli appuntamenti nella griglia e nell’elenco,
+riquadro “Auto di cortesia” con ogni auto: libera, oppure con quale
+targa e cliente, fino a quando, “da consegnare alle 08:00” o “rientra
+oggi”.</li>
+<li><strong>Vista settimana</strong>: per ogni auto i giorni di apertura
+in cui è fuori (es. 5/6) e le prenotazioni con targa e periodo (si
+aprono toccandole).</li>
+<li><strong>Promemoria</strong>: se l’auto è prenotata il testo aggiunge
+in coda la frase dell’auto di cortesia (chiave facoltativa
+<code>testoCortesia</code>, segnaposto <code>{cortesia}</code> e
+<code>{riconsegna}</code>; predefinito “Le teniamo pronta l’auto di
+cortesia ({cortesia}) fino a {riconsegna}: porti la patente.”); la
+scheda ricorda di prepararla “pulita e col pieno”. Storico della targa
+con l’auto prestata.</li>
+<li><strong>Impostazioni</strong>: scheda Auto di cortesia (aggiungi,
+rinomina, togli); non si può togliere un’auto con prenotazioni
+future.</li>
+<li><strong>Esempi</strong>: <code>cortesia</code> e
+<code>cortesiaFino</code> (giorno relativo, come <code>giorno</code>)
+negli <code>appuntamentiEsempio</code>. Se un esempio va spostato (es.
+sabato pomeriggio) la riconsegna non va prima del nuovo giorno; se
+l’auto non è più libera l’esempio resta senza.</li>
+<li>Funzioni pure nuove, testate: <code>cortesiaDi</code>,
+<code>nomeCortesia</code>, <code>fineCortesia</code>,
+<code>occupaCortesia</code>, <code>conflittiCortesiaIn</code>,
+<code>cortesiaLibere</code>, <code>cortesiaDelGiorno</code>,
+<code>usoCortesia</code>. Archivio sempre <code>versione: 3</code> (le
+chiavi nuove sono facoltative); un archivio v3 senza
+<code>autoCortesia</code> prende l’elenco da CONFIG.</li>
+</ul>
+<p>Le copie 6, 17, 18 e 52 non hanno auto di cortesia: rigenerate, si
+comportano come la versione 3 (verificato confrontando esempi,
+verifiche, primo orario libero, promemoria e viste con la copia v3). In
+Impostazioni compare solo la scheda Auto di cortesia vuota.</p>
+<h3
+id="commessa-68---officina-rivtelisca-veneto-meccanica-con-carrozzeria-interna">Commessa
+68 - Officina Rivtelisca (Veneto), meccanica con carrozzeria
+interna</h3>
+<p>Problema: appuntamenti al telefono su agenda di carta, <strong>38
+auto a settimana</strong>, doppie prenotazioni e ponti fermi. Arrivata
+da un segnalatore. Consegna: <code>commessa-68.html</code> da
+<code>clienti/68.json</code>.</p>
+<ul>
+<li>archivio <code>nz-agenda-68</code>; <strong>5 postazioni</strong>:
+Ponte 1, Ponte 2, Ponte 3 / diagnosi, Banco carrozzeria (lattoneria),
+Cabina di verniciatura;</li>
+<li><strong>3 persone</strong>: Loris (titolare), Denis, Ivano
+(carrozziere): banco e cabina hanno una sola persona, e l’app non gli
+da’ lamiera e verniciatura nello stesso momento;</li>
+<li><strong>2 auto di cortesia</strong>: Cortesia 1 (utilitaria bianca),
+Cortesia 2 (station wagon grigia);</li>
+<li>orari lun-ven 08:00-12:30 e 14:00-18:30, sabato mattina, festivi
+nazionali;</li>
+<li><strong>13 lavori</strong>: 8 di meccanica (tagliando, olio,
+pastiglie, dischi, distribuzione, frizione, diagnosi, clima) e 5 di
+carrozzeria (perizia e preventivo 30’, lamiera/paraurti 240’,
+verniciatura 240’ solo in cabina, lucidatura e fari 90’, parabrezza
+120’);</li>
+<li><strong>obiettivo 38 auto/settimana</strong>, etichetta “In attesa
+ricambi o pezzi di carrozzeria”;</li>
+<li><strong>48 appuntamenti d’esempio</strong>: 6 nel passato (un non
+presentato riprenotato, una diagnosi con preventivo che torna per la
+riparazione, un tagliando che ha segnalato le pastiglie, una portiera
+lamiera + verniciatura con auto di cortesia già riconsegnata),
+<strong>38 sui primi 6 giorni di apertura</strong> (7 al giorno lun-ven,
+3 il sabato mattina), 4 la settimana dopo (la grandinata periziata
+lunedì che torna a preventivo accettato); lavori di carrozzeria in due
+fasi (lamiera, poi verniciatura) con l’auto di cortesia per tutto il
+periodo; 10 prenotazioni di auto di cortesia, 3 in attesa ricambi
+(frizione, parabrezza con sensore, paraurti nuovo da verniciare);</li>
+<li>promemoria che chiede constatazione amichevole o numero di sinistro;
+frase dell’auto di cortesia propria (“la riconsegni con lo stesso
+livello di carburante”).</li>
+<li>Settimana d’esempio (dal lunedì): Loris 47%, Denis 41%, Ivano 61%;
+Cortesia 1 fuori 6 giorni su 6, Cortesia 2 5 su 6: si vede che le auto
+di cortesia sono il collo di bottiglia della carrozzeria.</li>
+</ul>
+<h3
+id="commessa-69---autofficina-nercilume-lombardia-officina-con-linea-revisioni">Commessa
+69 - Autofficina Nercilume (Lombardia), officina con linea
+revisioni</h3>
+<p>Problema: appuntamenti al telefono su agenda di carta, <strong>51
+auto a settimana</strong>, doppie prenotazioni e ponti fermi. Arrivata
+da un segnalatore. Consegna: <code>commessa-69.html</code> da
+<code>clienti/69.json</code>.</p>
+<ul>
+<li>archivio <code>nz-agenda-69</code>; <strong>5 postazioni</strong>:
+Ponte 1, Ponte 2, Ponte 3 (lavori rapidi), Box diagnosi e clima,
+<strong>Linea revisioni</strong> (postazione dedicata: revisione 30’ e
+regolazione fari 15’ si prenotano solo lì, a fasce fisse da
+mezz’ora);</li>
+<li><strong>4 meccanici</strong>: Fabio (capofficina), Nicola, Samuele,
+Teresa (responsabile revisioni: tutte le revisioni d’esempio sono sue,
+così la linea non si sovrappone a se stessa);</li>
+<li><strong>1 auto di cortesia</strong> (city car blu) per i lavori
+lunghi;</li>
+<li>orari lun-ven 08:00-12:30 e 14:00-18:30, sabato mattina, festivi
+nazionali;</li>
+<li><strong>13 lavori</strong>: revisione, regolazione fari, controllo
+pre-revisione (Ponte 3), tagliando, olio, pastiglie, dischi,
+distribuzione, frizione, ammortizzatori, diagnosi, clima, batteria;</li>
+<li><strong>obiettivo 51 auto/settimana</strong>, etichetta “In attesa
+ricambi”;</li>
+<li><strong>61 appuntamenti d’esempio</strong>: 6 nel passato (un non
+presentato riprenotato, una revisione con esito “ripetere” che torna per
+pastiglie e poi per la revisione ripetuta lo stesso giorno, una diagnosi
+con preventivo), <strong>51 sui primi 6 giorni</strong> (9 al giorno
+lun-ven, 6 il sabato mattina), 4 la settimana dopo; 26 revisioni, un
+controllo pre-revisione subito prima della revisione della stessa auto,
+6 prenotazioni dell’auto di cortesia, 2 in attesa ricambi;</li>
+<li>promemoria che chiede la carta di circolazione e di arrivare 10
+minuti prima (la linea lavora a orari fissi); frase dell’auto di
+cortesia predefinita.</li>
+<li>Settimana d’esempio: Fabio 41%, Nicola 25%, Samuele 19%, Teresa 23%:
+ponti e meccanici hanno ore libere da riempire, l’auto di cortesia è
+fuori 6 giorni su 6.</li>
+</ul>
+<h3 id="controlli-fatti-versione-3.1">Controlli fatti (versione
+3.1)</h3>
+<ul>
+<li><code>personalizza.py</code> per 6, 17, 18, 52, 68, 69 e
+<code>--controlla</code> su <code>index.html</code>: tutti OK.</li>
+<li>Test precedenti rieseguiti: v1 (1470 controlli), v2 (3394), v2 con
+la 52 (5216), v3 (23831), prova a fumo v3 su index, 6, 17, 18, 52 e (con
+la chiave d’archivio letta da CONFIG) 68 e 69: superati.</li>
+<li>Test nuovi (47394 controlli): le copie senza auto di cortesia
+producono gli stessi esempi, verifiche, primo orario libero, promemoria
+e viste giorno/settimana/promemoria/targhe della versione 3 (35 giorni
+di partenza); regole dell’auto di cortesia (giorni sovrapposti
+rifiutati, giorno dopo la riconsegna ammesso, altra auto ammessa,
+riconsegna prima del giorno rifiutata, non presentato e ritirato
+liberano, pronto no, ponte controllato prima); auto libere, situazione
+del giorno (consegna, rientro), uso settimanale senza la domenica; testo
+del promemoria (frase propria, predefinita, in giornata, segnaposto nel
+modello); modulo con DOM finto (tendina “occupata”, proposta dell’auto
+libera, salvataggio rifiutato e poi riuscito, nessun campo in più senza
+auto); impostazioni (togliere un’auto prestata bloccato, aggiungerla
+salvato). Commesse 68 e 69 da 42 giorni di partenza: nessun esempio
+perso, nessuna sovrapposizione per ponte, meccanico, targa e auto di
+cortesia, tutti validi, niente domeniche e festivi; dal lunedì 38/38 e
+51/51, nessun esempio della settimana spostato, tutte le auto di
+cortesia conservate.</li>
+<li>Su 42 partenze diverse, nella 68 un esempio con auto di cortesia
+perde l’auto 6 volte in tutto: succede quando cade di sabato pomeriggio,
+viene spostato e l’auto in quel giorno è già prestata (comportamento
+voluto: meglio senza che sovrapposta).</li>
+<li>L’interazione nel browser (tocchi, moduli) non è stata provata da
+uno strumento automatico.</li>
+</ul>
+<h3 id="limiti-in-più-2">Limiti in più</h3>
+<ul>
+<li>L’auto di cortesia si prenota a giorni interi: la stessa auto non
+passa da un cliente all’altro nello stesso giorno (scelta prudente: non
+si sa a che ora rientra).</li>
+<li>Non gestisce chilometri, carburante, danni o contratto di prestito
+dell’auto di cortesia.</li>
+<li>Un lavoro di carrozzeria su più giorni resta fatto di più
+appuntamenti (es. lamiera, poi verniciatura): l’auto di cortesia si
+prenota sul primo, con la riconsegna all’ultimo giorno.</li>
+</ul>
+<h2 id="versione-3.2-mese-12">Versione 3.2 (mese 12)</h2>
+<h3 id="cosa-è-cambiato-nel-prodotto-base-index.html-3">Cosa è cambiato
+nel prodotto base (<code>index.html</code>)</h3>
+<p>Un miglioramento piccolo, nato dalla commessa 77 (primo gommista
+“puro” per questa app dopo le 6 e 17): il <strong>deposito
+gomme</strong>. In coda al cambio stagionale quasi ogni appuntamento
+parte da un treno di gomme che sta sullo scaffale; sull’agenda di carta
+la posizione non c’è, e la mattina si perde tempo a cercare le gomme con
+l’auto già sul ponte (ponte fermo). Ora la posizione sta
+sull’appuntamento e la sera prima l’app dice quali treni tirare
+fuori.</p>
+<ul>
+<li><strong>Chiave facoltativa <code>deposito</code></strong>
+(<code>true</code> = attivo; assente = la funzione non compare e
+l’agenda si comporta come la versione 3.1). Si accende o spegne anche da
+Impostazioni (scheda “Deposito gomme”, salvata nell’archivio come
+<code>deposito</code>; scritta solo se la si cambia), così le copie 6 e
+17 possono usarla senza una nuova consegna.</li>
+<li><strong>Campo <code>treno</code> sull’appuntamento</strong>
+(posizione nello scaffale, es. “B-12”, in maiuscolo): nel modulo
+“Posizione del treno in deposito”; scrivendo una targa già vista l’app
+compila l’ultima posizione nota. Se la posizione risulta già di un’altra
+targa compare un avviso (non blocca: lo scaffale lo conosce il
+gommista). Il campo viene scritto solo se compilato. Se il deposito
+viene spento la posizione già registrata resta.</li>
+<li><strong>“Gomme da preparare dal deposito”</strong> in cima alla
+scheda Promemoria (che di serie mostra il prossimo giorno di apertura):
+treni degli appuntamenti prenotati o in lavorazione, <strong>in ordine
+di scaffale</strong> (lettere, poi numeri come numeri: A-2 prima di
+A-10), con ora, targa, cliente, spunta “preparate” (campo
+<code>gommePronte</code>; un’auto già in lavorazione conta come
+preparata) e “Copia elenco” per passarlo a chi va in magazzino. Se la
+posizione di un appuntamento cambia, la spunta si toglie.</li>
+<li><strong>Vista giorno</strong>: chip “N treni dal deposito, M da
+preparare”, simbolo 📦 con la posizione nella griglia e nell’elenco.
+<strong>Promemoria</strong> e <strong>storico della targa</strong>
+mostrano la posizione.</li>
+<li><strong>Esempi</strong>: chiavi facoltative <code>treno</code> e
+<code>gommePronte</code> negli <code>appuntamentiEsempio</code>.</li>
+<li>Funzioni pure nuove, testate: <code>depositoAttivo</code>,
+<code>normPosizione</code>, <code>confrontaPosizioni</code>,
+<code>trenoPronto</code>, <code>gommeDaPreparare</code>,
+<code>posizioniDeposito</code>, <code>ultimaPosizione</code>,
+<code>altreTargheInPosizione</code>. Archivio sempre
+<code>versione: 3</code>.</li>
+</ul>
+<p>Le copie 6, 17, 18, 52, 68 e 69 non hanno <code>deposito</code>:
+rigenerate, producono lo stesso archivio d’esempio e le stesse viste
+della 3.1 (verificato). In Impostazioni compare solo la casella del
+deposito, spenta. La griglia resta a 15 minuti: per i lavori brevi del
+gommista (15-30’) basta.</p>
+<h3 id="commessa-77---gommista-fonsoghera-veneto">Commessa 77 - Gommista
+Fonsoghera (Veneto)</h3>
+<p>Problema: appuntamenti al telefono su agenda di carta, <strong>29
+auto a settimana</strong>, doppie prenotazioni e ponti fermi. Arrivata
+con il passaparola. Consegna: <code>commessa-77.html</code> da
+<code>clienti/77.json</code> (generato con uno script che controlla
+postazioni adatte, fasce orarie, sovrapposizioni per postazione e per
+persona e che ogni posizione del deposito abbia una sola targa).</p>
+<ul>
+<li>archivio <code>nz-agenda-77</code>; <strong>deposito
+attivo</strong>; <strong>3 postazioni</strong>: Postazione gomme 1,
+Postazione gomme 2 (SUV e runflat), Ponte assetto (convergenza);</li>
+<li><strong>2 persone</strong>: Renzo (titolare) e Mattia: con 3
+postazioni e 2 persone l’app non da’ due auto insieme alla stessa
+persona; niente auto di cortesia (lavori brevi);</li>
+<li>orari lun-ven 08:00-12:30 e 14:00-18:30, sabato mattina, festivi
+nazionali;</li>
+<li><strong>9 lavori brevi</strong>: cambio stagionale (treno in
+deposito) 45’, cambio SUV/furgone 60’ (postazione 2), montaggio gomme
+nuove + equilibratura 60’, foratura 30’, equilibratura 30’, convergenza
+45’ e cambio
+<ul>
+<li>convergenza 90’ (ponte assetto), sensori TPMS 15’, consegna/ritiro
+treno in deposito 15’;</li>
+</ul></li>
+<li><strong>obiettivo 29 auto/settimana</strong>, etichetta “In attesa
+gomme ordinate”;</li>
+<li><strong>38 appuntamenti d’esempio</strong> in coda al cambio
+invernale (dicembre-gennaio): 6 nel passato (un non presentato
+riprenotato, una foratura che torna per vibrazioni all’equilibratura),
+<strong>29 sui primi 6 giorni</strong> (5 al giorno lun-ven, 4 il sabato
+mattina), 3 la settimana dopo; <strong>23 con la posizione in
+deposito</strong> (scaffali A, B, C), 2 già preparate, un primo deposito
+(cliente che lascia le estive), una convergenza nata dall’usura vista al
+cambio gomme, 2 in attesa gomme ordinate;</li>
+<li>promemoria che dice al cliente che le gomme in deposito gliele
+prepara l’officina e chiede di avvisare “così diamo il posto a chi è in
+lista d’attesa”.</li>
+<li>Settimana d’esempio (dal lunedì): mar 15 da preparare A-12, B-03,
+C-02; mer 16 A-01, A-15, B-20, C-08.</li>
+</ul>
+<h3 id="controlli-fatti-versione-3.2">Controlli fatti (versione
+3.2)</h3>
+<ul>
+<li><code>personalizza.py</code> per 6, 17, 18, 52, 68, 69, 77 e
+<code>--controlla</code> su <code>index.html</code>: tutti OK.</li>
+<li>Test precedenti rieseguiti: v2 (3394), v2 con la 52 (5216), v3
+(23831), v3.1 (47394), prova a fumo v3.1 su index e tutte le copie, 77
+compresa: superati.</li>
+<li>Test nuovi (15137 controlli): le copie senza deposito producono lo
+stesso archivio d’esempio, primo orario libero, verifiche, promemoria e
+viste giorno/settimana/promemoria/targhe della 3.1 (35 giorni di
+partenza); funzioni del deposito (ordine di scaffale, stati inclusi,
+preparate, ultima posizione per targa, avviso posizione occupata);
+commessa 77 da 42 giorni di partenza (23/11-3/1, con 8/12, Natale e
+Capodanno): nessun esempio perso, nessuna sovrapposizione per
+postazione, persona e targa, tutti validi, niente domeniche e festivi,
+posizioni conservate, elenchi in ordine di scaffale; dal lunedì 29/29 e
+nessun esempio della settimana spostato (su 42 partenze 64 spostamenti
+in tutto, per sabati pomeriggio e festivi); modulo con DOM finto
+(posizione compilata dalla targa, avviso, salvataggio normalizzato,
+nessun campo senza posizione, spunta conservata o tolta, deposito spento
+che conserva la posizione); impostazioni (la 6 non cambia archivio se
+non si tocca la casella, la accende e il modulo mostra il campo).</li>
+<li>L’interazione nel browser (tocchi, moduli) non è stata provata da
+uno strumento automatico.</li>
+</ul>
+<h3 id="limiti-in-più-3">Limiti in più</h3>
+<ul>
+<li>La posizione è testo libero: l’app non conosce la mappa dello
+scaffale nè i posti liberi, avvisa solo se una posizione risulta già di
+un’altra targa.</li>
+<li>Un treno per appuntamento: chi ha due treni (es. auto e furgone) li
+segna su due appuntamenti.</li>
+<li>Non gestisce stato del battistrada, misure o DOT delle gomme in
+deposito (vanno nelle note).</li>
+</ul>
+
+<hr><p class="back">Materiale dell'esperimento raccontato nel libro <i>L'azienda che non esiste</i> di Alessandro Pezzali.</p></div></body></html>

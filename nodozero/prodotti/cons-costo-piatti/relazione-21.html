@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Relazione di consulenza: quanto guadagni su ogni piatto · NodoZero</title><meta name="robots" content="noindex"><style>:root{--bg:#14213d;--pan:#1b2c50;--tx:#f3efe6;--mu:#b9c0cf;--ac:#f47a3a;--bl:#5a9bea;--li:rgba(243,239,230,.16)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--bl)}.w{max-width:860px;margin:0 auto;padding:22px}
+.sim{background:var(--ac);color:#14213d;font-weight:700;font-size:13px;letter-spacing:.06em;text-align:center;padding:7px 12px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;line-height:1.2}h1{font-size:2rem}h2{font-size:1.35rem;margin-top:2em}h3{font-size:1.08rem;margin-top:1.6em}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:1em 0;display:block;overflow-x:auto}th,td{border-bottom:1px solid var(--li);padding:6px 8px;text-align:left;vertical-align:top}
+blockquote{margin:1em 0;padding:.2em 1em;border-left:3px solid var(--ac);color:var(--mu)}code,pre{font-family:ui-monospace,Menlo,monospace;font-size:.88em}pre{background:var(--pan);padding:12px;overflow-x:auto;border-radius:6px}
+.back{font-size:.9rem}hr{border:0;border-top:1px solid var(--li);margin:2em 0}</style></head>
+<body><div class="sim">SIMULAZIONE · azienda, clienti, numeri e prezzi sono inventati</div>
+<div class="w"><p class="back"><a href="../../index.html">← Laboratorio NodoZero</a></p>
+<h1
+id="simulazione---relazione-di-consulenza-quanto-guadagni-su-ogni-piatto">SIMULAZIONE
+- Relazione di consulenza: quanto guadagni su ogni piatto</h1>
+<p><strong>Cliente:</strong> Osteria Rivcinia (Lombardia) - commessa 21.
+Nome e dati inventati. <strong>Problema:</strong> il costo delle materie
+prime è salito del 20% e i prezzi sono fermi; non sai quanto guadagni su
+ogni piatto. <strong>Domanda a cui rispondiamo:</strong> dove l’aumento
+ti fa più male in un’osteria che vive di taglieri e di vino, e cosa
+cambiare per primo.</p>
+<blockquote>
+<p>Nota di metodo: i numeri sono un esempio costruito su un’osteria
+serale tipo (circa 1.450 coperti al mese, molti taglieri, quasi un
+calice di vino a coperto, cucina lombarda). Ricette, grammature, prezzi
+d’acquisto e porzioni vendute sono d’esempio: vanno sostituiti con i
+tuoi seguendo il foglio di calcolo in fondo. Tutti i conti sono fatti
+con lo stesso modello di calcolo (ricette a più ingredienti, rese,
+scenari) che usiamo per trattorie e osterie, e ricontrollati.</p>
+</blockquote>
+<hr />
+<h2 id="cosa-abbiamo-analizzato">1. Cosa abbiamo analizzato</h2>
+<ul>
+<li><strong>Prezzo netto</strong> = prezzo in menu / 1,10 (IVA 10%,
+anche su vino e coperto).</li>
+<li><strong>Costo porzione</strong> = per ogni ingrediente, grammi nel
+piatto x prezzo al kg / resa. La <strong>resa</strong> è la parte che
+arriva davvero nel piatto: il manzo da brasare perde il 38% in cottura
+(resa 62%), quindi un kg pagato 16,80 euro costa 27,10 euro al kg cotto.
+Per il <strong>vino al calice</strong> la resa è lo spreco: oggi
+stimiamo che il 15% delle bottiglie aperte finisca nel lavandino.</li>
+<li><strong>Food cost</strong> = costo porzione / prezzo netto.
+<strong>Margine per porzione</strong> = prezzo netto - costo porzione: è
+quello che resta per personale, affitto, energia e utile.</li>
+<li><strong>Aumento per porzione</strong> = quanto costa in più oggi
+rispetto a prima del +20%.</li>
+</ul>
+<p>Prezzi d’acquisto usati (già aumentati del 20%, IVA esclusa): salame
+19,20 euro/kg, coppa 21,60, bresaola 38,40, lardo 16,80, formaggio
+d’alpe 21,60, taleggio 13,80, gorgonzola 12,60, grana 16,20, fesa di
+vitello 22,80, ossobuco 18,00, manzo da brasare 16,80, vino per il
+calice 7,80 euro a bottiglia, vino della carta 9,60 euro a bottiglia di
+costo medio. Le ricette complete sono al punto 7.</p>
+<h2 id="il-margine-piatto-per-piatto">2. Il margine piatto per
+piatto</h2>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Piatto</th>
+<th>Prezzo</th>
+<th>Netto IVA</th>
+<th>Costo porzione</th>
+<th>Food cost</th>
+<th>Margine/porz.</th>
+<th>Porzioni/mese</th>
+<th>Margine/mese</th>
+<th>Aumento costo/porz.</th>
+<th>Aumento/mese</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Tagliere di salumi</td>
+<td>14,00</td>
+<td>12,73</td>
+<td>5,23</td>
+<td>41%</td>
+<td>7,50</td>
+<td>430</td>
+<td>3.226</td>
+<td>0,87</td>
+<td>374</td>
+</tr>
+<tr class="even">
+<td>Tagliere di formaggi con mostarda</td>
+<td>13,00</td>
+<td>11,82</td>
+<td>4,12</td>
+<td>35%</td>
+<td>7,69</td>
+<td>290</td>
+<td>2.231</td>
+<td>0,69</td>
+<td>199</td>
+</tr>
+<tr class="odd">
+<td>Tagliere misto per due</td>
+<td>24,00</td>
+<td>21,82</td>
+<td>10,06</td>
+<td>46%</td>
+<td>11,76</td>
+<td>190</td>
+<td>2.235</td>
+<td>1,68</td>
+<td>318</td>
+</tr>
+<tr class="even">
+<td>Nervetti in insalata con cipolla</td>
+<td>9,00</td>
+<td>8,18</td>
+<td>1,73</td>
+<td>21%</td>
+<td>6,45</td>
+<td>90</td>
+<td>580</td>
+<td>0,29</td>
+<td>26</td>
+</tr>
+<tr class="odd">
+<td>Polenta e gorgonzola</td>
+<td>10,00</td>
+<td>9,09</td>
+<td>1,67</td>
+<td>18%</td>
+<td>7,42</td>
+<td>170</td>
+<td>1.261</td>
+<td>0,28</td>
+<td>47</td>
+</tr>
+<tr class="even">
+<td>Pizzoccheri</td>
+<td>13,00</td>
+<td>11,82</td>
+<td>2,24</td>
+<td>19%</td>
+<td>9,57</td>
+<td>250</td>
+<td>2.393</td>
+<td>0,37</td>
+<td>94</td>
+</tr>
+<tr class="odd">
+<td>Risotto alla milanese</td>
+<td>13,00</td>
+<td>11,82</td>
+<td>2,18</td>
+<td>18%</td>
+<td>9,64</td>
+<td>220</td>
+<td>2.121</td>
+<td>0,36</td>
+<td>80</td>
+</tr>
+<tr class="even">
+<td>Casoncelli burro e salvia</td>
+<td>13,00</td>
+<td>11,82</td>
+<td>2,12</td>
+<td>18%</td>
+<td>9,69</td>
+<td>200</td>
+<td>1.939</td>
+<td>0,35</td>
+<td>71</td>
+</tr>
+<tr class="odd">
+<td>Busecca (trippa in umido)</td>
+<td>12,00</td>
+<td>10,91</td>
+<td>3,02</td>
+<td>28%</td>
+<td>7,89</td>
+<td>80</td>
+<td>631</td>
+<td>0,50</td>
+<td>40</td>
+</tr>
+<tr class="even">
+<td>Cotoletta alla milanese con patate</td>
+<td>22,00</td>
+<td>20,00</td>
+<td>6,98</td>
+<td>35%</td>
+<td>13,02</td>
+<td>240</td>
+<td>3.126</td>
+<td>1,16</td>
+<td>279</td>
+</tr>
+<tr class="odd">
+<td>Brasato con polenta</td>
+<td>19,00</td>
+<td>17,27</td>
+<td>6,54</td>
+<td>38%</td>
+<td>10,74</td>
+<td>190</td>
+<td>2.040</td>
+<td>1,09</td>
+<td>207</td>
+</tr>
+<tr class="even">
+<td>Ossobuco con polenta</td>
+<td>20,00</td>
+<td>18,18</td>
+<td>8,67</td>
+<td>48%</td>
+<td>9,51</td>
+<td>130</td>
+<td>1.237</td>
+<td>1,44</td>
+<td>188</td>
+</tr>
+<tr class="odd">
+<td>Torta sbrisolona</td>
+<td>6,00</td>
+<td>5,45</td>
+<td>0,67</td>
+<td>12%</td>
+<td>4,78</td>
+<td>230</td>
+<td>1.100</td>
+<td>0,11</td>
+<td>26</td>
+</tr>
+<tr class="even">
+<td>Vino al calice (0,15 l)</td>
+<td>5,50</td>
+<td>5,00</td>
+<td>1,84</td>
+<td>37%</td>
+<td>3,16</td>
+<td>980</td>
+<td>3.101</td>
+<td>0,31</td>
+<td>300</td>
+</tr>
+<tr class="odd">
+<td>Vino in bottiglia (media della carta)</td>
+<td>24,00</td>
+<td>21,82</td>
+<td>9,60</td>
+<td>44%</td>
+<td>12,22</td>
+<td>240</td>
+<td>2.932</td>
+<td>1,60</td>
+<td>384</td>
+</tr>
+<tr class="even">
+<td>Acqua 0,75 l</td>
+<td>3,00</td>
+<td>2,73</td>
+<td>0,38</td>
+<td>14%</td>
+<td>2,34</td>
+<td>700</td>
+<td>1.640</td>
+<td>0,06</td>
+<td>45</td>
+</tr>
+<tr class="odd">
+<td>Coperto</td>
+<td>2,50</td>
+<td>2,27</td>
+<td>0,35</td>
+<td>15%</td>
+<td>1,92</td>
+<td>1.450</td>
+<td>2.788</td>
+<td>0,06</td>
+<td>85</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Totale del mese:</strong> ricavi netti circa 51.160 euro,
+costo delle materie 16.580 euro (32,4%), margine sulle materie circa
+34.580 euro.</p>
+<h2 id="quanto-ti-costa-laumento">3. Quanto ti costa l’aumento</h2>
+<p><strong>Circa 2.760 euro al mese, 33.150 euro l’anno: il 5,4% dei
+ricavi.</strong> Più di una pizzeria (dove pesa il 2-4%), perché in
+un’osteria come la tua le materie prime più care sono proprio quelle che
+vendi di più: salumi, formaggi e vino.</p>
+<ul>
+<li><strong>I taglieri valgono 890 euro dell’aumento (il 32%)</strong>,
+il vino al calice e in bottiglia altri 680 euro (25%). Taglieri e vino
+insieme: 57% dell’aumento.</li>
+<li>I primi della casa (pizzoccheri, risotto, casoncelli) assorbono solo
+245 euro dell’aumento.</li>
+</ul>
+<h2 id="cosa-dicono-i-numeri">4. Cosa dicono i numeri</h2>
+<ol type="1">
+<li><strong>Il tagliere misto per due è il piatto che rende meno in
+proporzione:</strong> 46% di food cost. A 24 euro dai 410 g tra salumi e
+formaggi: 10,06 euro di materia. Il tagliere di salumi è al 41%, quello
+di formaggi al 35%. Con taglieri composti “a occhio” bastano 20-30 g in
+più a piatto per perdere centinaia di euro al mese: vendi oltre 900
+taglieri al mese e compri circa 130 kg di salumi.</li>
+<li><strong>I tuoi primi sono la parte sana del menu:</strong> food cost
+18-19%, quasi 9,60 euro di margine a piatto, 6.450 euro al mese. Non
+vanno toccati: sono il motivo per cui il conto resta onesto.</li>
+<li><strong>L’ossobuco è il secondo che rende meno:</strong> 8,67 euro
+di materia (420 g di stinco a 18 euro/kg) su 18,18 netti, 48% di food
+cost. Cotoletta (35%) e brasato (38%) sono alti ma accettabili per dei
+secondi di carne.</li>
+<li><strong>Il vino al calice spreca:</strong> con 980 calici al mese
+apri circa 230 bottiglie; se il 15% finisce buttato perdi circa
+<strong>270 euro al mese</strong> senza venderlo. A 5,50 euro il calice
+è al 37% di food cost, troppo per una mescita.</li>
+<li><strong>La carta dei vini ha un ricarico basso:</strong> una
+bottiglia che ti costa 9,60 euro la vendi in media a 24 (21,82 netti),
+cioè 2,3 volte il costo. Per un’osteria che vive di vino è poco: il
+riferimento è almeno 2,5.</li>
+</ol>
+<h2 id="raccomandazioni-in-ordine-di-priorità">5. Raccomandazioni, in
+ordine di priorità</h2>
+<p>I valori sono calcolati con il modello applicando le azioni una dopo
+l’altra, così lo stesso euro non si conta due volte. Dove cambia un
+prezzo abbiamo ipotizzato un calo delle porzioni vendute (indicato tra
+parentesi).</p>
+<p><strong>1. Taglieri pesati e scheda di composizione (costo zero):
+circa 700 euro al mese.</strong> Salumi da 190 a 160 g (60 salame, 40
+coppa, 40 bresaola, 20 lardo), formaggi da 205 a 175 g, misto per due da
+410 a 350 g. Costo del tagliere di salumi da 5,23 a 4,51 euro (308 euro
+al mese), formaggi da 4,12 a 3,64 (139 euro), misto da 10,06 a 8,70 (257
+euro). Il tagliere resta abbondante: 160 g di salumi a persona è una
+porzione piena. Il valore vale se oggi la media è davvero 190 g:
+pesalo.</p>
+<p><strong>2. Vino al calice: tappi sottovuoto, al massimo 4 etichette
+aperte, calice da 5,50 a 6,00 euro: circa 490 euro al mese.</strong> Lo
+spreco dal 15% al 5% vale circa 190 euro; il calice a 6,00 euro (calo
+ipotizzato 4%) circa 300 euro. A 6,00 euro il calice scende al 30% di
+food cost ed è ancora un prezzo da osteria.</p>
+<p><strong>3. Carta dei vini: nessuna bottiglia sotto 2,5 volte il
+costo: circa 300 euro al mese.</strong> Ritocca solo le etichette con
+ricarico basso, così che la media passi da 24 a 26 euro (calo ipotizzato
+4%). Le bottiglie più care hanno già un ricarico giusto: si lavora su
+quelle da 18-24 euro, che sono quelle che vendi di più.</p>
+<p><strong>4. Ossobuco da 20 a 22 euro e brasato da 19 a 20 euro: circa
+225 euro al mese</strong> (cali ipotizzati 6% e 4%). L’ossobuco resta
+comunque al 43% di food cost: se preferisci non toccare il prezzo,
+chiedi al macellaio fette da 350 g invece di 420 (ogni 10 g in meno sono
+18 centesimi a porzione).</p>
+<p><strong>5. Taglieri a prezzo pieno: misto per due da 24 a 26 euro,
+salumi da 14 a 15 euro: circa 385 euro al mese</strong> (calo ipotizzato
+5%). Da fare dopo l’azione 1, quando il tagliere ha un peso fisso e lo
+puoi descrivere in menu (“160 g di salumi lombardi”).</p>
+<p><strong>Con le cinque azioni recuperi circa 2.100 euro al mese: il
+76% dell’aumento.</strong> Il margine sulle materie sale da 34.580 a
+circa 36.680 euro e il food cost complessivo scende dal 32,4% al 29,3%.
+Il resto (circa 660 euro) non conviene prenderlo dai primi: lo cerchi
+negli acquisti. Compri circa 5.280 euro al mese di salumi e formaggi; un
+5% di sconto ottenuto con due preventivi vale circa 260 euro al mese
+(non l’abbiamo contato nel totale).</p>
+<h2 id="il-primo-passo-da-fare-lunedì">6. Il primo passo da fare
+lunedì</h2>
+<p>Lunedì mattina <strong>metti una bilancia da cucina accanto al banco
+dei taglieri</strong> e pesa i primi 10 taglieri del servizio, scrivendo
+i grammi su un foglio. Se la media dei salumi supera 170 g, martedì
+prepara le <strong>schede di composizione</strong> (foto del tagliere e
+grammi di ogni salume, appese dove si affetta) e da quel giorno si
+affetta pesando. Nello stesso giorno ordina i tappi sottovuoto per il
+vino al calice e decidi le 4 etichette che restano aperte.</p>
+<h2 id="le-ricette-per-porzione-usate-nel-calcolo">7. Le ricette per
+porzione usate nel calcolo</h2>
+<p>Grammi nel piatto x prezzo d’acquisto di oggi; dove c’è la resa il
+prezzo è diviso per la resa. “Giardiniera” e “varie” sono forfait in
+euro a porzione (sottaceti e miele del tagliere; aromi, sale,
+brodo).</p>
+<ul>
+<li><strong>Tagliere di salumi</strong> - 5,23 euro: salame nostrano 70
+g a 19,20 euro/kg (resa 95%) = 1,41; coppa stagionata 50 g a 21,60
+euro/kg (resa 95%) = 1,14; bresaola 45 g a 38,40 euro/kg (resa 97%) =
+1,78; lardo 25 g a 16,80 euro/kg (resa 95%) = 0,44; giardiniera,
+sottaceti, miele 0,45.</li>
+<li><strong>Tagliere di formaggi con mostarda</strong> - 4,12 euro:
+formaggio a crosta lavata 60 g a 13,80 euro/kg (resa 95%) = 0,87;
+gorgonzola 55 g a 12,60 euro/kg (resa 95%) = 0,73; grana padano 45 g a
+16,20 euro/kg (resa 95%) = 0,77; formaggio d’alpe stagionato 45 g a
+21,60 euro/kg (resa 93%) = 1,05; mostarda 25 g a 14,40 euro/kg = 0,36;
+giardiniera, sottaceti, miele 0,35.</li>
+<li><strong>Tagliere misto per due</strong> - 10,06 euro: salame
+nostrano 90 g a 19,20 euro/kg (resa 95%) = 1,82; coppa stagionata 60 g a
+21,60 euro/kg (resa 95%) = 1,36; bresaola 55 g a 38,40 euro/kg (resa
+97%) = 2,18; lardo 30 g a 16,80 euro/kg (resa 95%) = 0,53; formaggio a
+crosta lavata 50 g a 13,80 euro/kg (resa 95%) = 0,73; gorgonzola 45 g a
+12,60 euro/kg (resa 95%) = 0,60; grana padano 40 g a 16,20 euro/kg (resa
+95%) = 0,68; formaggio d’alpe stagionato 40 g a 21,60 euro/kg (resa 93%)
+= 0,93; mostarda 30 g a 14,40 euro/kg = 0,43; giardiniera, sottaceti,
+miele 0,80.</li>
+<li><strong>Nervetti in insalata con cipolla</strong> - 1,73 euro:
+nervetti bolliti pronti 150 g a 9,60 euro/kg = 1,44; cipolle 60 g a 1,20
+euro/kg (resa 90%) = 0,08; olio extravergine 12 ml a 8,40 euro/l = 0,10;
+aceto di vino 8 ml a 1,44 euro/l = 0,01; varie: aromi, sale, brodo,
+guarnizioni 0,10.</li>
+<li><strong>Polenta e gorgonzola</strong> - 1,67 euro: farina di mais
+per polenta 80 g a 1,68 euro/kg = 0,13; gorgonzola 100 g a 12,60 euro/kg
+(resa 95%) = 1,33; burro 10 g a 11,40 euro/kg = 0,11; varie: aromi,
+sale, brodo, guarnizioni 0,10.</li>
+<li><strong>Pizzoccheri</strong> - 2,24 euro: farina di grano saraceno
+90 g a 3,36 euro/kg = 0,30; farina 00 25 g a 1,08 euro/kg = 0,03; patate
+90 g a 1,32 euro/kg (resa 85%) = 0,14; verza 90 g a 1,44 euro/kg (resa
+80%) = 0,16; formaggio latteria da fondere 70 g a 12,00 euro/kg (resa
+97%) = 0,87; grana padano 15 g a 16,20 euro/kg (resa 95%) = 0,26; burro
+30 g a 11,40 euro/kg = 0,34; varie: aromi, sale, brodo, guarnizioni
+0,15.</li>
+<li><strong>Risotto alla milanese</strong> - 2,18 euro: riso carnaroli
+90 g a 3,84 euro/kg = 0,35; zafferano in pistilli 0,08 g a 10.800,00
+euro/kg = 0,86; burro 25 g a 11,40 euro/kg = 0,29; grana padano 18 g a
+16,20 euro/kg (resa 95%) = 0,31; cipolle 20 g a 1,20 euro/kg (resa 90%)
+= 0,03; varie: aromi, sale, brodo, guarnizioni 0,35.</li>
+<li><strong>Casoncelli burro e salvia</strong> - 2,12 euro: farina 00 70
+g a 1,08 euro/kg = 0,08; uova 0,5 x 0,30 = 0,15; salame nostrano 25 g a
+19,20 euro/kg (resa 95%) = 0,51; macinato di manzo e maiale 30 g a 11,40
+euro/kg = 0,34; pane raffermo 15 g a 0,60 euro/kg = 0,01; grana padano
+25 g a 16,20 euro/kg (resa 95%) = 0,43; amaretti 3 g a 10,80 euro/kg =
+0,03; burro 25 g a 11,40 euro/kg = 0,29; pancetta 15 g a 13,20 euro/kg =
+0,20; varie: aromi, sale, brodo, guarnizioni 0,10.</li>
+<li><strong>Busecca (trippa in umido)</strong> - 3,02 euro: trippa
+precotta 260 g a 7,80 euro/kg = 2,03; fagioli borlotti secchi 25 g a
+4,80 euro/kg (resa 2,2 kg per kg secco) = 0,05; pancetta 20 g a 13,20
+euro/kg = 0,26; verdure miste 80 g a 2,16 euro/kg (resa 85%) = 0,20;
+passata di pomodoro 60 g a 1,68 euro/kg = 0,10; grana padano 10 g a
+16,20 euro/kg (resa 95%) = 0,17; varie: aromi, sale, brodo, guarnizioni
+0,20.</li>
+<li><strong>Cotoletta alla milanese con patate</strong> - 6,98 euro:
+fesa di vitello 230 g a 22,80 euro/kg (resa 95%) = 5,52; uova 0,5 x 0,30
+= 0,15; pangrattato 40 g a 2,40 euro/kg = 0,10; burro 60 g a 11,40
+euro/kg = 0,68; patate 220 g a 1,32 euro/kg (resa 85%) = 0,34; olio
+extravergine 10 ml a 8,40 euro/l = 0,08; varie: aromi, sale, brodo,
+guarnizioni 0,10.</li>
+<li><strong>Brasato con polenta</strong> - 6,54 euro: manzo da brasare
+200 g a 16,80 euro/kg (resa 62%) = 5,42; verdure miste 80 g a 2,16
+euro/kg (resa 85%) = 0,20; vino della casa sfuso 150 ml a 2,88 euro/l =
+0,43; farina di mais per polenta 70 g a 1,68 euro/kg = 0,12; burro 10 g
+a 11,40 euro/kg = 0,11; varie: aromi, sale, brodo, guarnizioni
+0,25.</li>
+<li><strong>Ossobuco con polenta</strong> - 8,67 euro: ossobuco di
+vitello 420 g a 18,00 euro/kg = 7,56; verdure miste 80 g a 2,16 euro/kg
+(resa 85%) = 0,20; farina 00 10 g a 1,08 euro/kg = 0,01; burro 20 g a
+11,40 euro/kg = 0,23; vino della casa sfuso 80 ml a 2,88 euro/l = 0,23;
+passata di pomodoro 40 g a 1,68 euro/kg = 0,07; farina di mais per
+polenta 70 g a 1,68 euro/kg = 0,12; varie: aromi, sale, brodo,
+guarnizioni 0,25.</li>
+<li><strong>Torta sbrisolona</strong> - 0,67 euro: farina 00 25 g a 1,08
+euro/kg = 0,03; farina di mais per polenta 20 g a 1,68 euro/kg = 0,03;
+mandorle 20 g a 14,40 euro/kg = 0,29; burro 22 g a 11,40 euro/kg = 0,25;
+zucchero 20 g a 1,32 euro/kg = 0,03; uova 0,15 x 0,30 = 0,04.</li>
+<li><strong>Vino al calice (0,15 l)</strong> - 1,84 euro: vino in
+bottiglia per la mescita al calice 150 ml a 10,40 euro/l (resa 85%) =
+1,84.</li>
+<li><strong>Vino in bottiglia (media della carta)</strong> - 9,60 euro:
+vino in bottiglia della carta 1 x 9,60 = 9,60.</li>
+<li><strong>Acqua 0,75 l</strong> - 0,38 euro: acqua minerale 0,75 l 1 x
+0,38 = 0,38.</li>
+<li><strong>Coperto</strong> - 0,35 euro: pane, grissini e burro del
+coperto 0,35.</li>
+</ul>
+<h2 id="foglio-di-calcolo-da-tenere-aggiornato">8. Foglio di calcolo da
+tenere aggiornato</h2>
+<p>Un foglio per piatto, una riga per ingrediente, con queste
+colonne:</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Ingrediente</th>
+<th>Grammi nel piatto</th>
+<th>Prezzo d’acquisto al kg</th>
+<th>Resa</th>
+<th>Costo = grammi / 1000 x prezzo / resa</th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+<p>Sotto: somma dei costi = costo porzione; prezzo netto = prezzo in
+menu / 1,10; food cost = costo / netto; margine = netto - costo; margine
+del mese = margine x porzioni vendute (dal registratore di cassa).
+Soglie per il tuo locale: <strong>taglieri sotto il 35%, piatti di
+cucina sotto il 33%, vino al calice sotto il 30%, bottiglie almeno 2,5
+volte il costo</strong>. Rifai il conto a ogni nuovo listino del
+salumiere e del fornitore di vino, e ripesa un tagliere a settimana.</p>
+<hr />
+<p><em>Documento prodotto nella simulazione NodoZero. Numeri d’esempio,
+non dati reali.</em></p>
+
+<hr><p class="back">Materiale dell'esperimento raccontato nel libro <i>L'azienda che non esiste</i> di Alessandro Pezzali.</p></div></body></html>

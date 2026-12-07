@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Relazione di consulenza: quanto guadagni su ogni pizza · NodoZero</title><meta name="robots" content="noindex"><style>:root{--bg:#14213d;--pan:#1b2c50;--tx:#f3efe6;--mu:#b9c0cf;--ac:#f47a3a;--bl:#5a9bea;--li:rgba(243,239,230,.16)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--bl)}.w{max-width:860px;margin:0 auto;padding:22px}
+.sim{background:var(--ac);color:#14213d;font-weight:700;font-size:13px;letter-spacing:.06em;text-align:center;padding:7px 12px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;line-height:1.2}h1{font-size:2rem}h2{font-size:1.35rem;margin-top:2em}h3{font-size:1.08rem;margin-top:1.6em}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:1em 0;display:block;overflow-x:auto}th,td{border-bottom:1px solid var(--li);padding:6px 8px;text-align:left;vertical-align:top}
+blockquote{margin:1em 0;padding:.2em 1em;border-left:3px solid var(--ac);color:var(--mu)}code,pre{font-family:ui-monospace,Menlo,monospace;font-size:.88em}pre{background:var(--pan);padding:12px;overflow-x:auto;border-radius:6px}
+.back{font-size:.9rem}hr{border:0;border-top:1px solid var(--li);margin:2em 0}</style></head>
+<body><div class="sim">SIMULAZIONE · azienda, clienti, numeri e prezzi sono inventati</div>
+<div class="w"><p class="back"><a href="../../index.html">← Laboratorio NodoZero</a></p>
+<h1
+id="simulazione---relazione-di-consulenza-quanto-guadagni-su-ogni-pizza">SIMULAZIONE
+- Relazione di consulenza: quanto guadagni su ogni pizza</h1>
+<p><strong>Cliente:</strong> Pizzeria Fonnaghera (Toscana) - commessa
+76. Nome e dati inventati. <strong>Problema:</strong> il costo delle
+materie prime è salito del 20% e i prezzi sono fermi; non sai quanto
+guadagni su ogni piatto. <strong>Domanda a cui rispondiamo:</strong> in
+una pizzeria di quartiere per famiglie, con prezzi popolari, quanto ti
+costa un aumento del 20%, se basta recuperarlo con piccoli ritocchi in
+cucina e al tavolo o se serve toccare il listino, e in quel caso quanto
+e dove.</p>
+<blockquote>
+<p>Nota di metodo: i numeri sono un esempio costruito su una pizzeria di
+quartiere tipo, in periferia, aperta la sera (chiusa il lunedì) e piena
+dal venerdì alla domenica con le famiglie: circa 2.100 pizze da adulto
+al mese, circa un terzo da asporto (35%), più 260 menu bambini; fritti
+dalla friggitrice (patatine, fritto misto di surgelati e coccoli fatti
+in casa con stracchino e crudo), birra alla spina, bibite in lattina e
+da 1,5 l per il tavolo. Prezzi popolari: Margherita a 6,50 euro, coperto
+di 1,50 euro solo agli adulti in sala. Ricette, grammature, prezzi
+d’acquisto e porzioni vendute sono d’esempio: vanno sostituiti con i
+tuoi seguendo il foglio di calcolo in fondo. Tutti i conti sono fatti
+con il nostro modello di calcolo per ricette (lo stesso di trattorie e
+pizzerie: una pizza è panetto + base + farcitura) e ricontrollati riga
+per riga con un controllo separato.</p>
+</blockquote>
+<hr />
+<h2 id="cosa-abbiamo-analizzato">1. Cosa abbiamo analizzato</h2>
+<ul>
+<li><strong>Prezzo netto</strong> = prezzo in menu / 1,10 (IVA 10%,
+anche su birra e bibite).</li>
+<li><strong>Costo porzione</strong> = per ogni ingrediente, grammi nel
+piatto x prezzo al kg / resa. I grammi sono <strong>grammi nel
+piatto</strong>; per le patatine surgelate la resa del 75% è il peso che
+perdono in friggitrice (100 g nel piatto sono 133 g tolti dal
+sacchetto).</li>
+<li><strong>Pizza</strong> = panetto (150 g di farina 00, olio, sale,
+lievito) + base (pomodoro oppure olio, con la quota di cartone: il 35%
+delle pizze da adulto va via) + farcitura.</li>
+<li><strong>Menu bambini</strong> = pizza baby (panetto piccolo,
+pomodoro, 80 g di fiordilatte, wurstel per metà dei bambini), una
+lattina o un succo (6 bambini su 10 prendono la bibita), una coppetta di
+gelato da 90 g.</li>
+<li><strong>Food cost</strong> = costo / prezzo netto.
+<strong>Margine</strong> = prezzo netto - costo: resta per personale,
+affitto, forno, energia e utile.</li>
+</ul>
+<p>Prezzi d’acquisto usati (già aumentati del 20%, IVA esclusa):
+fiordilatte 8,16 euro/kg, mozzarella di bufala 14,40, farina 00 1,08,
+pomodoro pelato 3,12, salame piccante 16,80, prosciutto cotto 13,20,
+wurstel 6,60, tonno 16,80, patatine surgelate 1,92, crocchette 5,04,
+olive ascolane 11,40, mozzarelline 9,00, stracchino 8,40, prosciutto
+crudo 22,80, gelato 7,20, birra chiara in fusto 2,76 euro al litro,
+bibita in lattina 0,54, bibita da 1,5 l 1,14, cartone 0,26 euro. Le
+ricette complete sono al punto 7.</p>
+<h2 id="il-margine-piatto-per-piatto">2. Il margine piatto per
+piatto</h2>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Piatto</th>
+<th>Prezzo</th>
+<th>Netto IVA</th>
+<th>Costo porzione</th>
+<th>Food cost</th>
+<th>Margine/porz.</th>
+<th>Porzioni/mese</th>
+<th>Margine/mese</th>
+<th>Aumento costo/porz.</th>
+<th>Aumento/mese</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Marinara</td>
+<td>5,50</td>
+<td>5,00</td>
+<td>0,75</td>
+<td>15%</td>
+<td>4,25</td>
+<td>120</td>
+<td>510</td>
+<td>0,13</td>
+<td>15</td>
+</tr>
+<tr class="even">
+<td>Margherita</td>
+<td>6,50</td>
+<td>5,91</td>
+<td>1,79</td>
+<td>30%</td>
+<td>4,11</td>
+<td>700</td>
+<td>2.880</td>
+<td>0,30</td>
+<td>209</td>
+</tr>
+<tr class="odd">
+<td>Napoli (acciughe e capperi)</td>
+<td>7,50</td>
+<td>6,82</td>
+<td>2,13</td>
+<td>31%</td>
+<td>4,69</td>
+<td>90</td>
+<td>422</td>
+<td>0,35</td>
+<td>32</td>
+</tr>
+<tr class="even">
+<td>Diavola</td>
+<td>7,50</td>
+<td>6,82</td>
+<td>2,57</td>
+<td>38%</td>
+<td>4,25</td>
+<td>230</td>
+<td>977</td>
+<td>0,43</td>
+<td>99</td>
+</tr>
+<tr class="odd">
+<td>Prosciutto cotto</td>
+<td>7,50</td>
+<td>6,82</td>
+<td>2,52</td>
+<td>37%</td>
+<td>4,30</td>
+<td>220</td>
+<td>945</td>
+<td>0,42</td>
+<td>92</td>
+</tr>
+<tr class="even">
+<td>Wurstel e patatine</td>
+<td>7,50</td>
+<td>6,82</td>
+<td>2,33</td>
+<td>34%</td>
+<td>4,49</td>
+<td>210</td>
+<td>942</td>
+<td>0,39</td>
+<td>82</td>
+</tr>
+<tr class="odd">
+<td>Tonno e cipolla</td>
+<td>8,00</td>
+<td>7,27</td>
+<td>2,68</td>
+<td>37%</td>
+<td>4,59</td>
+<td>110</td>
+<td>505</td>
+<td>0,45</td>
+<td>49</td>
+</tr>
+<tr class="even">
+<td>Capricciosa</td>
+<td>8,50</td>
+<td>7,73</td>
+<td>3,04</td>
+<td>39%</td>
+<td>4,68</td>
+<td>200</td>
+<td>937</td>
+<td>0,51</td>
+<td>101</td>
+</tr>
+<tr class="odd">
+<td>Quattro formaggi</td>
+<td>8,50</td>
+<td>7,73</td>
+<td>2,81</td>
+<td>36%</td>
+<td>4,92</td>
+<td>100</td>
+<td>492</td>
+<td>0,47</td>
+<td>47</td>
+</tr>
+<tr class="even">
+<td>Bufala</td>
+<td>9,00</td>
+<td>8,18</td>
+<td>2,64</td>
+<td>32%</td>
+<td>5,54</td>
+<td>120</td>
+<td>665</td>
+<td>0,44</td>
+<td>53</td>
+</tr>
+<tr class="odd">
+<td>Menu bambini (pizza baby, bibita o succo, coppetta di gelato)</td>
+<td>9,00</td>
+<td>8,18</td>
+<td>2,36</td>
+<td>29%</td>
+<td>5,82</td>
+<td>260</td>
+<td>1.514</td>
+<td>0,39</td>
+<td>102</td>
+</tr>
+<tr class="even">
+<td>Patatine fritte</td>
+<td>4,00</td>
+<td>3,64</td>
+<td>0,57</td>
+<td>16%</td>
+<td>3,07</td>
+<td>380</td>
+<td>1.165</td>
+<td>0,10</td>
+<td>36</td>
+</tr>
+<tr class="odd">
+<td>Fritto misto (crocchette, olive ascolane, mozzarelline,
+patatine)</td>
+<td>7,00</td>
+<td>6,36</td>
+<td>2,41</td>
+<td>38%</td>
+<td>3,95</td>
+<td>230</td>
+<td>910</td>
+<td>0,40</td>
+<td>92</td>
+</tr>
+<tr class="even">
+<td>Coccoli con stracchino e crudo (8 pezzi)</td>
+<td>7,50</td>
+<td>6,82</td>
+<td>1,72</td>
+<td>25%</td>
+<td>5,09</td>
+<td>170</td>
+<td>866</td>
+<td>0,29</td>
+<td>49</td>
+</tr>
+<tr class="odd">
+<td>Tiramisù</td>
+<td>4,50</td>
+<td>4,09</td>
+<td>1,65</td>
+<td>40%</td>
+<td>2,44</td>
+<td>140</td>
+<td>342</td>
+<td>0,27</td>
+<td>38</td>
+</tr>
+<tr class="even">
+<td>Pizza dolce alla crema di nocciole (per due)</td>
+<td>6,00</td>
+<td>5,45</td>
+<td>1,09</td>
+<td>20%</td>
+<td>4,37</td>
+<td>120</td>
+<td>524</td>
+<td>0,18</td>
+<td>22</td>
+</tr>
+<tr class="odd">
+<td>Birra chiara alla spina 0,4 l</td>
+<td>4,50</td>
+<td>4,09</td>
+<td>1,20</td>
+<td>29%</td>
+<td>2,89</td>
+<td>650</td>
+<td>1.879</td>
+<td>0,20</td>
+<td>130</td>
+</tr>
+<tr class="even">
+<td>Bibita in lattina</td>
+<td>2,50</td>
+<td>2,27</td>
+<td>0,54</td>
+<td>24%</td>
+<td>1,73</td>
+<td>600</td>
+<td>1.040</td>
+<td>0,09</td>
+<td>54</td>
+</tr>
+<tr class="odd">
+<td>Bibita da 1,5 l per il tavolo</td>
+<td>5,00</td>
+<td>4,55</td>
+<td>1,14</td>
+<td>25%</td>
+<td>3,41</td>
+<td>220</td>
+<td>749</td>
+<td>0,19</td>
+<td>42</td>
+</tr>
+<tr class="even">
+<td>Acqua 0,75 l</td>
+<td>2,00</td>
+<td>1,82</td>
+<td>0,38</td>
+<td>21%</td>
+<td>1,43</td>
+<td>600</td>
+<td>861</td>
+<td>0,06</td>
+<td>38</td>
+</tr>
+<tr class="odd">
+<td>Caffè</td>
+<td>1,20</td>
+<td>1,09</td>
+<td>0,16</td>
+<td>14%</td>
+<td>0,93</td>
+<td>450</td>
+<td>420</td>
+<td>0,03</td>
+<td>12</td>
+</tr>
+<tr class="even">
+<td>Coperto (adulti in sala)</td>
+<td>1,50</td>
+<td>1,36</td>
+<td>0,05</td>
+<td>4%</td>
+<td>1,31</td>
+<td>1.450</td>
+<td>1.905</td>
+<td>0,01</td>
+<td>12</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Totale del mese:</strong> ricavi netti circa 29.890 euro,
+costo delle materie 8.440 euro (28,2%), margine sulle materie circa
+21.450 euro.</p>
+<h2 id="quanto-ti-costa-laumento">3. Quanto ti costa l’aumento</h2>
+<p><strong>Circa 1.410 euro al mese, 16.880 euro l’anno: il 4,7% dei
+ricavi.</strong> È il peso più alto che abbiamo visto in una pizzeria
+(di solito tra il 2% e il 4%): con prezzi popolari le materie sono già
+una fetta grande di ogni pizza, e il 20% di una fetta grande pesa come
+in un’osteria.</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Gruppo di piatti</th>
+<th>Ricavi netti/mese</th>
+<th>Quota ricavi</th>
+<th>Food cost</th>
+<th>Margine/mese</th>
+<th>Aumento/mese</th>
+<th>Quota aumento</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>pizze</td>
+<td>13.950</td>
+<td>47%</td>
+<td>34%</td>
+<td>9.274</td>
+<td>779</td>
+<td>55%</td>
+</tr>
+<tr class="even">
+<td>menu bambini</td>
+<td>2.127</td>
+<td>7%</td>
+<td>29%</td>
+<td>1.514</td>
+<td>102</td>
+<td>7%</td>
+</tr>
+<tr class="odd">
+<td>fritti</td>
+<td>4.005</td>
+<td>13%</td>
+<td>27%</td>
+<td>2.941</td>
+<td>177</td>
+<td>13%</td>
+</tr>
+<tr class="even">
+<td>dolci</td>
+<td>1.227</td>
+<td>4%</td>
+<td>29%</td>
+<td>866</td>
+<td>60</td>
+<td>4%</td>
+</tr>
+<tr class="odd">
+<td>bevande</td>
+<td>6.605</td>
+<td>22%</td>
+<td>25%</td>
+<td>4.948</td>
+<td>276</td>
+<td>20%</td>
+</tr>
+<tr class="even">
+<td>coperto</td>
+<td>1.977</td>
+<td>7%</td>
+<td>4%</td>
+<td>1.905</td>
+<td>12</td>
+<td>1%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Chi regge il margine e chi si è mangiato
+l’aumento:</strong></p>
+<ul>
+<li><strong>Le pizze da adulto</strong> fanno il 47% dei ricavi, il 43%
+del margine e <strong>il 55% dell’aumento (779 euro)</strong>. Il gruppo
+è al 34% di food cost: è qui che i prezzi popolari si sentono.</li>
+<li><strong>La Margherita da sola vale 209 euro di aumento al
+mese</strong>, la riga più pesante del menu: 700 pizze per 0,30 euro in
+più a pizza.</li>
+<li><strong>Bevande e fritti</strong> fanno il 35% dei ricavi, il 37%
+del margine e il 32% dell’aumento (453 euro). Le bevande sono al
+25%.</li>
+<li><strong>Il menu bambini</strong> fa il 7% dei ricavi e il 7%
+dell’aumento (102 euro), al 29% di food cost.</li>
+</ul>
+<h2 id="cosa-dicono-i-numeri">4. Cosa dicono i numeri</h2>
+<ol type="1">
+<li><strong>Il fiordilatte è il tuo acquisto più grande: circa 268 kg
+comprati al mese (247 kg sgocciolati nelle pizze), 2.191 euro, il 26% di
+tutte le materie del mese.</strong> La Margherita ne porta 130 g, le
+farcite 110-120: sono grammature generose, e in una pizzeria per
+famiglie la mano del pizzaiolo tende ad abbondare. Ogni 10 g di
+fiordilatte in meno su una pizza valgono 0,09 euro.</li>
+<li><strong>Le pizze farcite sono tra il 31% e il 39% di food
+cost</strong> (Capricciosa 39%, Diavola 38%, Prosciutto cotto e Tonno
+37%) e lasciano tra 4,25 e 5,54 euro a pizza. La Margherita è al 30% e
+lascia 4,11 euro. L’aumento costa da 0,13 euro (Marinara) a 0,51 euro
+(Capricciosa) a pizza; l’impasto costa 0,22 euro a pizza, il cartone
+0,26 euro a pizza portata via (circa 735 cartoni, 194 euro al
+mese).</li>
+<li><strong>Il menu bambini è un buon affare, non un regalo:</strong>
+lascia 5,82 euro a menu, più di qualunque pizza da adulto (la migliore,
+la Bufala, 5,54). È anche quello che porta le famiglie al tavolo: va
+lasciato com’è.</li>
+<li><strong>I coccoli fatti in casa sono il fritto migliore</strong>
+(25% di food cost, 5,09 euro di margine) e il <strong>fritto misto di
+surgelati il peggiore</strong> (38%, 3,95 euro): costa quasi 0,70 euro
+di materie in più dei coccoli e si vende a 0,50 euro in meno. Le olive
+ascolane da sole sono 0,91 euro del fritto misto.</li>
+<li><strong>La bottiglia da 1,5 l per il tavolo ti lascia meno delle
+lattine:</strong> 3,41 euro contro 5,20 di tre lattine. Va bene quando
+la chiede la famiglia, non va proposta ai tavoli da due o tre.</li>
+<li><strong>Il tiramisù è il piatto con il food cost più alto (40%) e il
+margine più basso tra pizze, fritti e dolci (2,44 euro),</strong> ma ne
+vendi 140 al mese: pesa 38 euro sull’aumento.</li>
+<li><strong>Il conto onesto:</strong> nel menu non ci sono sprechi
+grandi da tagliare come in una trattoria. I ritocchi che non toccano i
+prezzi (punto 5, azioni 1-3) valgono circa 450 euro al mese, <strong>un
+terzo dell’aumento</strong>. Il resto si recupera solo con il listino, e
+il punto è scegliere dove.</li>
+</ol>
+<h2 id="raccomandazioni-in-ordine-di-priorità">5. Raccomandazioni, in
+ordine di priorità</h2>
+<p>I valori sono calcolati con il modello applicando le azioni una dopo
+l’altra, così lo stesso euro non si conta due volte. Dove cambia un
+prezzo abbiamo ipotizzato un calo delle vendite (indicato tra
+parentesi).</p>
+<h3 id="prima-i-piccoli-ritocchi-senza-cambiare-nessun-prezzo">Prima i
+piccoli ritocchi, senza cambiare nessun prezzo</h3>
+<p><strong>1. Fiordilatte pesato: circa 169 euro al mese.</strong> Una
+bilancina sul banco del pizzaiolo e il fiordilatte già tagliato in
+vaschette: Margherita da 130 a 115 g; Diavola, Prosciutto cotto, Wurstel
+e patatine e Capricciosa da 120 a 110 g. Sono circa 19 kg di fiordilatte
+in meno nelle pizze al mese (21 kg in meno da comprare). La Margherita
+passa dal 30% al 28% di food cost; 115 g restano una Margherita
+piena.</p>
+<p><strong>2. Coccoli proposti a voce mentre il tavolo aspetta la pizza:
+circa 255 euro al mese.</strong> Quando il cameriere prende l’ordine
+chiede: <em>“Intanto che aspettate vi porto un piatto di coccoli?”</em>
+Abbiamo ipotizzato 50 piatti in più al mese (da 170 a 220), circa uno
+ogni 30 adulti in sala. Nessun prezzo cambia ed è il fritto che ti
+lascia di più. È l’ipotesi più incerta della relazione: se non esce un
+solo piatto in più, il recupero totale scende a circa 1.180 euro.</p>
+<p><strong>3. Patatine dosate con il misurino: circa 29 euro al
+mese.</strong> Da 180 a 150 g nel piatto, sempre lo stesso cono di carta
+pieno.</p>
+<p><strong>Con le azioni 1-3 recuperi circa 453 euro al mese: il 32%
+dell’aumento. Non basta:</strong> per gli altri due terzi serve il
+listino.</p>
+<h3 id="poi-il-listino-dove-ritoccare">Poi il listino: dove
+ritoccare</h3>
+<p><strong>4. Pizze farcite +0,50 euro, Margherita, Marinara e menu
+bambini fermi: circa 382 euro al mese</strong> (calo ipotizzato 3%). Le
+otto farcite passano da 7,50-9,00 a 8,00-9,50 euro e dal 31-39% al
+29-36% di food cost. Margherita a 6,50 e menu bambini a 9,00 restano i
+prezzi che le famiglie e i clienti dell’asporto confrontano con le altre
+pizzerie del quartiere.</p>
+<p><strong>5. Bibite: lattina da 2,50 a 3,00 euro e bottiglia da 1,5 l
+da 5,00 a 5,50: circa 306 euro al mese</strong> (calo ipotizzato 3%).
+Sono salite del 20% anche loro; la bottiglia resta più conveniente di
+due lattine (5,50 contro 6,00) per chi è in quattro.</p>
+<p><strong>6. Birra alla spina 0,4 l da 4,50 a 5,00 euro: circa 229 euro
+al mese</strong> (calo ipotizzato 3%). Dal 29% al 26% di food cost.</p>
+<p><strong>7. Fritto misto da 7,00 a 7,50 euro, come i coccoli: circa 65
+euro al mese</strong> (calo ipotizzato 4%). Dal 38% al 35%.</p>
+<p><strong>Con le sette azioni recuperi circa 1.435 euro al mese: il
+102% dell’aumento,</strong> con Margherita, Marinara e menu bambini
+fermi. Il margine sulle materie sale da circa 21.450 a circa 22.880 euro
+e il food cost complessivo scende dal 28,2% al 26,3%. I circa 30 euro in
+più dell’aumento sono il cuscinetto per le ipotesi: se i cali delle
+vendite fossero il doppio di quelli ipotizzati (6% e 8%), le azioni 1-7
+varrebbero circa 1.076 euro (76%). Non contiamo nel totale un preventivo
+sul fiordilatte: dopo l’azione 1 ne compri circa 248 kg al mese (2.021
+euro), e un 3% in meno varrebbe circa 61 euro al mese.</p>
+<h3 id="il-confronto-le-strade-possibili-per-il-listino">Il confronto:
+le strade possibili per il listino</h3>
+<p>Tutte partono dai piccoli ritocchi (azioni 1-3, 453 euro) e
+aggiungono un ritocco diverso del listino. Valori calcolati con il
+modello.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Strada</th>
+<th>Recupero/mese</th>
+<th>Quota dell’aumento</th>
+<th>Pizze da adulto rincarate al mese</th>
+<th>Food cost dopo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A. Solo piccoli ritocchi (azioni 1-3), nessun prezzo cambiato</td>
+<td>453</td>
+<td>32%</td>
+<td>0</td>
+<td>27,6%</td>
+</tr>
+<tr class="even">
+<td><strong>B. Consigliata: A + farcite +0,50, bibite, birra, fritto
+misto (azioni 4-7)</strong></td>
+<td><strong>1.435</strong></td>
+<td><strong>102%</strong></td>
+<td><strong>1.280</strong></td>
+<td><strong>26,3%</strong></td>
+</tr>
+<tr class="odd">
+<td>C. A + solo farcite +0,50 (azione 4)</td>
+<td>835</td>
+<td>59%</td>
+<td>1.280</td>
+<td>27,0%</td>
+</tr>
+<tr class="even">
+<td>D. A + tutte le pizze +0,50, Margherita e Marinara comprese</td>
+<td>1.053</td>
+<td>75%</td>
+<td>2.100</td>
+<td>26,7%</td>
+</tr>
+<tr class="odd">
+<td>E. A + farcite +1,00</td>
+<td>1.043</td>
+<td>74%</td>
+<td>1.280</td>
+<td>26,4%</td>
+</tr>
+<tr class="even">
+<td>F. A + farcite +0,50 + coperto da 1,50 a 2,00, bevande e fritto
+fermi</td>
+<td>1.495</td>
+<td>106%</td>
+<td>1.280</td>
+<td>26,4%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Perché la B:</strong> rincara 1.280 pizze al mese invece di
+2.100 e recupera più della D; mette il ritocco dove il costo è salito
+(farcite, bibite, birra, fritto) e lascia fermi i tre prezzi che portano
+i clienti (Margherita, Marinara, menu bambini). La E rincara di un euro
+una pizza da 7,50 (+13%) e recupera meno della B. La F recupera qualcosa
+di più sulla carta, ma il coperto è contato senza nessun calo e lo
+pagano tutti gli adulti in sala, anche chi beve acqua: è la riga che la
+famiglia legge sullo scontrino. Se preferisci non toccare le bevande, la
+F è l’unica alternativa che arriva all’aumento.</p>
+<p><strong>Valutate e scartate, con il numero</strong> (valore di
+ciascuna da sola, sul menu di oggi): - <strong>Tutte le pizze +0,50
+euro, Margherita e Marinara comprese</strong> (calo 3% sulle farcite, 4%
+su Margherita e Marinara): circa 606 euro al mese. La pagano 2.100
+pizze, asporto compreso. - <strong>Pizze farcite +1,00 euro</strong>
+(calo 8%): circa 596 euro al mese, contro 385 di +0,50 da solo: il
+secondo mezzo euro su 1.280 pizze rende solo circa 210 euro, perché il
+calo delle vendite se ne mangia buona parte. - <strong>Solo la
+Margherita da 6,50 a 7,00 euro</strong> (calo 4%): circa 190 euro al
+mese. È la pizza che tiene il quartiere: la teniamo come riserva se dopo
+due mesi il recupero non arriva. - <strong>Coperto da 1,50 a 2,00
+euro</strong>: circa 659 euro al mese senza contare nessun calo (vedi
+strada F). - <strong>Menu bambini da 9,00 a 9,50 euro</strong> (calo
+4%): circa 55 euro al mese. Troppo poco per toccare il piatto che porta
+le famiglie. - <strong>Tiramisù da 4,50 a 5,00 euro</strong> (calo 5%):
+circa 43 euro al mese. Non serve oggi; è il primo da rivedere al
+prossimo listino.</p>
+<h2 id="il-primo-passo-da-fare-lunedì">6. Il primo passo da fare
+lunedì</h2>
+<p>Lunedì sei chiuso: è il giorno giusto. <strong>Prendi le fatture del
+caseificio dell’ultimo mese e calcola quanti grammi di fiordilatte metti
+davvero in una pizza:</strong> kg comprati x 0,92 (la parte
+sgocciolata), meno 80 g per ogni menu bambini, diviso per le pizze da
+adulto con il fiordilatte (tutte tranne Marinara e Bufala). Nell’esempio
+sono circa 122 g a pizza (226 kg su 1.860 pizze): se la tua media è più
+alta, l’azione 1 vale di più. Poi <strong>metti la bilancina sul banco,
+prepara il misurino delle patatine e riscrivi il listino</strong> con i
+nuovi prezzi di farcite, bibite, birra e fritto misto, che vanno in
+vigore dal primo del mese. Martedì, prima del servizio, spiega ai
+camerieri la domanda sui coccoli e da quella sera segna su un foglio
+quanti piatti di coccoli escono: a fine mese sai se l’azione 2 vale 255
+euro.</p>
+<h2 id="le-ricette-per-porzione-usate-nel-calcolo">7. Le ricette per
+porzione usate nel calcolo</h2>
+<p>Grammi x prezzo d’acquisto di oggi; dove c’è la resa il prezzo è
+diviso per la resa. “Varie” e coperto sono forfait in euro a porzione
+(qui sale, lievito, basilico, origano, capperi, tovaglietta e grissini).
+Le voci in corsivo sono le ricette a parte usate nelle pizze (panetto,
+base rossa, base bianca, pizza baby) e nei dolci. La base contiene 0,35
+cartoni: la quota media dell’asporto; la pizza baby si mangia solo in
+sala e non ha cartone.</p>
+<ul>
+<li><strong>Marinara</strong> - 0,75 euro: panetto (ricetta a parte)
+0,22; base rossa (ricetta a parte) 0,42; pomodoro pelato di qualità 20 g
+a 3,12 euro/kg = 0,06; varie: aromi, sale, brodo, guarnizioni 0,05.</li>
+<li><strong>Margherita</strong> - 1,79 euro: panetto (ricetta a parte)
+0,22; base rossa (ricetta a parte) 0,42; fiordilatte 130 g a 8,16
+euro/kg (resa 92%) = 1,15.</li>
+<li><strong>Napoli (acciughe e capperi)</strong> - 2,13 euro: panetto
+(ricetta a parte) 0,22; base rossa (ricetta a parte) 0,42; fiordilatte
+110 g a 8,16 euro/kg (resa 92%) = 0,98; acciughe sotto sale 15 g a 21,60
+euro/kg (resa 70%) = 0,46; varie: aromi, sale, brodo, guarnizioni
+0,05.</li>
+<li><strong>Diavola</strong> - 2,57 euro: panetto (ricetta a parte)
+0,22; base rossa (ricetta a parte) 0,42; fiordilatte 120 g a 8,16
+euro/kg (resa 92%) = 1,06; salame piccante 50 g a 16,80 euro/kg (resa
+97%) = 0,87.</li>
+<li><strong>Prosciutto cotto</strong> - 2,52 euro: panetto (ricetta a
+parte) 0,22; base rossa (ricetta a parte) 0,42; fiordilatte 120 g a 8,16
+euro/kg (resa 92%) = 1,06; prosciutto cotto 60 g a 13,20 euro/kg (resa
+97%) = 0,82.</li>
+<li><strong>Wurstel e patatine</strong> - 2,33 euro: panetto (ricetta a
+parte) 0,22; base rossa (ricetta a parte) 0,42; fiordilatte 120 g a 8,16
+euro/kg (resa 92%) = 1,06; wurstel di suino e pollo 60 g a 6,60 euro/kg
+= 0,40; patatine surgelate prefritte 80 g a 1,92 euro/kg (resa 75%) =
+0,20; olio di semi per frittura 10 ml a 2,64 euro/l = 0,03.</li>
+<li><strong>Tonno e cipolla</strong> - 2,68 euro: panetto (ricetta a
+parte) 0,22; base rossa (ricetta a parte) 0,42; fiordilatte 110 g a 8,16
+euro/kg (resa 92%) = 0,98; tonno sott’olio 60 g a 16,80 euro/kg = 1,01;
+cipolle 40 g a 1,20 euro/kg (resa 90%) = 0,05.</li>
+<li><strong>Capricciosa</strong> - 3,04 euro: panetto (ricetta a parte)
+0,22; base rossa (ricetta a parte) 0,42; fiordilatte 120 g a 8,16
+euro/kg (resa 92%) = 1,06; prosciutto cotto 40 g a 13,20 euro/kg (resa
+97%) = 0,54; funghi coltivati misti 40 g a 7,20 euro/kg (resa 85%) =
+0,34; carciofini sott’olio 30 g a 9,60 euro/kg (resa 85%) = 0,34; olive
+nere denocciolate 15 g a 7,80 euro/kg = 0,12.</li>
+<li><strong>Quattro formaggi</strong> - 2,81 euro: panetto (ricetta a
+parte) 0,22; base bianca (ricetta a parte) 0,19; fiordilatte 100 g a
+8,16 euro/kg (resa 92%) = 0,89; gorgonzola 40 g a 12,60 euro/kg (resa
+95%) = 0,53; pecorino stagionato 25 g a 18,00 euro/kg (resa 92%) = 0,49;
+formaggio latteria da fondere 40 g a 12,00 euro/kg (resa 97%) =
+0,49.</li>
+<li><strong>Bufala</strong> - 2,64 euro: panetto (ricetta a parte) 0,22;
+base rossa (ricetta a parte) 0,42; mozzarella di bufala 125 g a 14,40
+euro/kg (resa 90%) = 2,00.</li>
+<li><strong>Menu bambini (pizza baby, bibita o succo, coppetta di
+gelato)</strong> - 2,36 euro: pizza baby (ricetta a parte) 1,16; bibita
+in lattina 0,6 x 0,54 = 0,32; succo di frutta in brick 0,2 l 0,4 x 0,42
+= 0,17; gelato in vaschetta per le coppette 90 g a 7,20 euro/kg = 0,65;
+varie: aromi, sale, brodo, guarnizioni 0,06.</li>
+<li><strong>Patatine fritte</strong> - 0,57 euro: patatine surgelate
+prefritte 180 g a 1,92 euro/kg (resa 75%) = 0,46; olio di semi per
+frittura 30 ml a 2,64 euro/l = 0,08; varie: aromi, sale, brodo,
+guarnizioni 0,03.</li>
+<li><strong>Fritto misto (crocchette, olive ascolane, mozzarelline,
+patatine)</strong> - 2,41 euro: crocchette di patate surgelate 80 g a
+5,04 euro/kg = 0,40; olive ripiene impanate surgelate 80 g a 11,40
+euro/kg = 0,91; mozzarelline impanate surgelate 80 g a 9,00 euro/kg =
+0,72; patatine surgelate prefritte 80 g a 1,92 euro/kg (resa 75%) =
+0,20; olio di semi per frittura 45 ml a 2,64 euro/l = 0,12; varie:
+aromi, sale, brodo, guarnizioni 0,05.</li>
+<li><strong>Coccoli con stracchino e crudo (8 pezzi)</strong> - 1,72
+euro: farina 00 90 g a 1,08 euro/kg = 0,10; stracchino 60 g a 8,40
+euro/kg = 0,50; prosciutto crudo stagionato disossato 40 g a 22,80
+euro/kg (resa 92%) = 0,99; olio di semi per frittura 35 ml a 2,64 euro/l
+= 0,09; varie: aromi, sale, brodo, guarnizioni 0,04.</li>
+<li><strong>Tiramisù</strong> - 1,65 euro: tiramisù (ricetta a parte)
+1,65.</li>
+<li><strong>Pizza dolce alla crema di nocciole (per due)</strong> - 1,09
+euro: panetto (ricetta a parte) 0,22; crema spalmabile alle nocciole 80
+g a 10,80 euro/kg = 0,86; zucchero 5 g a 1,32 euro/kg = 0,01.</li>
+<li><strong>Birra chiara alla spina 0,4 l</strong> - 1,20 euro: birra
+chiara in fusto 400 ml a 2,76 euro/l (resa 92%) = 1,20.</li>
+<li><strong>Bibita in lattina</strong> - 0,54 euro: bibita in lattina 1
+x 0,54 = 0,54.</li>
+<li><strong>Bibita da 1,5 l per il tavolo</strong> - 1,14 euro: bibita
+in bottiglia 1,5 l 1 x 1,14 = 1,14.</li>
+<li><strong>Acqua 0,75 l</strong> - 0,38 euro: acqua minerale 0,75 l 1 x
+0,38 = 0,38.</li>
+<li><strong>Caffè</strong> - 0,16 euro: caffè (ricetta a parte)
+0,16.</li>
+<li><strong>Coperto (adulti in sala)</strong> - 0,05 euro: pane,
+grissini e burro del coperto 0,05.</li>
+<li><em>panetto</em> - 0,22 euro: farina 00 150 g a 1,08 euro/kg = 0,16;
+olio extravergine 3 ml a 8,40 euro/l = 0,03; varie: aromi, sale, brodo,
+guarnizioni 0,03.</li>
+<li><em>base rossa</em> - 0,42 euro: pomodoro pelato di qualità 80 g a
+3,12 euro/kg = 0,25; olio extravergine 5 ml a 8,40 euro/l = 0,04; varie:
+aromi, sale, brodo, guarnizioni 0,04; cartone per pizza da asporto 0,35
+x 0,26 = 0,09.</li>
+<li><em>base bianca</em> - 0,19 euro: olio extravergine 7 ml a 8,40
+euro/l = 0,06; varie: aromi, sale, brodo, guarnizioni 0,04; cartone per
+pizza da asporto 0,35 x 0,26 = 0,09.</li>
+<li><em>pizza baby</em> - 1,16 euro: farina 00 95 g a 1,08 euro/kg =
+0,10; olio extravergine 2 ml a 8,40 euro/l = 0,02; pomodoro pelato di
+qualità 50 g a 3,12 euro/kg = 0,16; fiordilatte 80 g a 8,16 euro/kg
+(resa 92%) = 0,71; wurstel di suino e pollo 20 g a 6,60 euro/kg = 0,13;
+varie: aromi, sale, brodo, guarnizioni 0,04.</li>
+<li><em>tiramisù</em> - 1,65 euro: mascarpone 80 g a 9,60 euro/kg =
+0,77; uova 1 x 0,30 = 0,30; zucchero 25 g a 1,32 euro/kg = 0,03;
+savoiardi 40 g a 8,40 euro/kg = 0,34; caffè in grani 6 g a 21,60 euro/kg
+= 0,13; varie: aromi, sale, brodo, guarnizioni 0,08.</li>
+<li><em>caffè</em> - 0,16 euro: caffè in grani 7 g a 21,60 euro/kg =
+0,15; zucchero 5 g a 1,32 euro/kg = 0,01.</li>
+</ul>
+<h2 id="foglio-di-calcolo-da-tenere-aggiornato">8. Foglio di calcolo da
+tenere aggiornato</h2>
+<p>Tre fogli.</p>
+<p><strong>Foglio pizze</strong> (una riga per pizza): costo del panetto
++ costo della base + farcitura, ingrediente per ingrediente:</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Ingrediente</th>
+<th>Grammi</th>
+<th>Prezzo d’acquisto al kg</th>
+<th>Resa</th>
+<th>Costo = grammi / 1000 x prezzo / resa</th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+<p><strong>Foglio del fiordilatte</strong> (uno per settimana): kg
+comprati, menu bambini battuti, pizze da adulto con il fiordilatte
+battute. Grammi medi a pizza = (kg comprati x 920 - menu bambini x 80) /
+pizze. Regola: <strong>media sotto i 112 g a pizza</strong> (oggi circa
+122, dopo l’azione 1 circa 111).</p>
+<p><strong>Foglio della friggitrice</strong> (uno per sera): piatti di
+coccoli, fritti misti e patatine usciti, sacchetti di surgelati aperti,
+cambi dell’olio. Dice se la domanda sui coccoli funziona e quanto olio
+va via a porzione. Soglie per il tuo locale: <strong>pizze farcite sotto
+il 37% (oggi la Capricciosa è al 39%), Margherita sotto il 29%, fritti
+sotto il 36%, bevande sotto il 25%, food cost del mese sotto il
+27%</strong> (oggi 28,2%, dopo le azioni 26,3%). Regola utile, già usata
+con altre pizzerie: un piatto con più materie di un altro nello stesso
+gruppo non deve costare meno o uguale (oggi il fritto misto rispetto ai
+coccoli). Rifai il conto a ogni nuovo listino del caseificio, dei
+surgelati e delle bevande.</p>
+<hr />
+<p><em>Documento prodotto nella simulazione NodoZero. Numeri d’esempio,
+non dati reali.</em></p>
+
+<hr><p class="back">Materiale dell'esperimento raccontato nel libro <i>L'azienda che non esiste</i> di Alessandro Pezzali.</p></div></body></html>
