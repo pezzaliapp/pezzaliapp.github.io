@@ -1,10 +1,16 @@
 {
   "fonte": "CERT-AGID, Agenzia per l'Italia Digitale",
   "fonte_url": "https://cert-agid.gov.it/feed/",
-  "aggiornato": "2026-12-17T06:32:05.780Z",
-  "ultimo_tentativo": "2026-12-17T06:32:05.780Z",
+  "aggiornato": "2026-12-17T06:33:38.486Z",
+  "ultimo_tentativo": "2026-12-17T06:33:38.486Z",
   "errore": "",
   "items": [
+    {
+      "titolo": "False convocazioni giudiziarie a nome della Polizia Postale e di Europol",
+      "link": "https://cert-agid.gov.it/news/false-convocazioni-giudiziarie-a-nome-della-polizia-postale-e-di-europol/",
+      "data": "2026-12-16T09:23:45.000Z",
+      "tipo": "cittadini"
+    },
     {
       "titolo": "Falsi solleciti di pagamento via PEC: allegati HTML per distribuire il malware Mintsloader su Windows",
       "link": "https://cert-agid.gov.it/news/falsi-solleciti-di-pagamento-via-pec-allegati-html-per-distribuire-il-malware-mintsloader-su-windows/",
@@ -34,6 +40,30 @@
       "link": "https://cert-agid.gov.it/news/sintesi-riepilogativa-delle-campagne-malevole-nella-settimana-del-28-novembre-4-dicembre/",
       "data": "2026-12-04T15:54:26.000Z",
       "tipo": "riepilogo"
+    },
+    {
+      "titolo": "False richieste di documenti riservati via PEC a nome della Procura di Roma",
+      "link": "https://cert-agid.gov.it/news/false-richieste-di-documenti-riservati-via-pec-a-nome-della-procura-di-roma/",
+      "data": "2026-12-03T16:28:27.000Z",
+      "tipo": "cittadini"
+    },
+    {
+      "titolo": "Sintesi riepilogativa delle campagne malevole nella settimana del 21 – 27 novembre",
+      "link": "https://cert-agid.gov.it/news/sintesi-riepilogativa-delle-campagne-malevole-nella-settimana-del-21-27-novembre/",
+      "data": "2026-11-27T16:51:28.000Z",
+      "tipo": "riepilogo"
+    },
+    {
+      "titolo": "ClickFix: falsa verifica Cloudflare su un portale scolastico diffonde nuovo RAT Olympic 0.1.0",
+      "link": "https://cert-agid.gov.it/news/clickfix-falsa-verifica-cloudflare-su-un-portale-scolastico-diffonde-nuovo-rat-olympic-0-1-0/",
+      "data": "2026-11-27T12:18:52.000Z",
+      "tipo": "tecnico"
+    },
+    {
+      "titolo": "L'identità digitale CIE nel mirino dei criminali con phishing interattivo",
+      "link": "https://cert-agid.gov.it/news/lidentita-digitale-cie-nel-mirino-dei-criminali-con-phishing-interattivo/",
+      "data": "2026-11-26T09:26:18.000Z",
+      "tipo": "cittadini"
     }
   ]
 }
