@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f4c5c">
+<title>Traduttore dialetti al telefono</title>
+<meta name="description" content="Ascolta una telefonata in vivavoce e traduce i dialetti italiani in italiano, frase per frase. Gratuita, senza server, senza account: nessun dato raccolto.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffdf6,#0b171b);--ink:light-dark(#10232a,#eef4f2);--sea:#0f4c5c;--sea2:light-dark(#e3eff0,#12303a);--lemon:#f6d32d;--coral:#e4572e;--card:light-dark(#ffffff,#10252c);--line:light-dark(#dbe4e2,#23414b);--mute:light-dark(#566a70,#9db3b8)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Archivo,Inter,sans-serif;line-height:1.05;margin:0}
+button,select,textarea,input{font:inherit;font-size:16px}
+a{color:inherit}
+button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--lemon);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--sea);color:#fff;padding:28px 0 30px}
+header h1{font-size:clamp(32px,5vw,50px);font-weight:800}
+header p{margin:8px 0 0;max-width:62ch;color:#d7ebee}
+.bar{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:22px}
+#mic{display:flex;align-items:center;gap:12px;background:var(--lemon);color:#10232a;border:0;border-radius:999px;padding:14px 26px 14px 18px;font-weight:600;cursor:pointer;min-height:56px}
+#mic .dot{width:26px;height:26px;border-radius:50%;background:#10232a;display:grid;place-items:center}
+#mic .dot::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--lemon)}
+#mic.on{background:var(--coral);color:#fff}
+#mic.on .dot{background:#fff;animation:pulse 1.2s infinite}
+#mic.on .dot::after{background:var(--coral)}
+@keyframes pulse{50%{transform:scale(1.18)}}
+label.sel{display:flex;flex-direction:column;font-size:13px;color:#d7ebee;gap:4px}
+select{background:#fff;color:#10232a;border:0;border-radius:10px;padding:10px 12px;min-height:44px}
+#stato{font-size:14px;color:#d7ebee;flex-basis:100%}
+#motore{display:inline-block;background:rgba(255,255,255,.15);border-radius:999px;padding:2px 10px;margin-right:6px}
+</style>
+<header>
+ <div class="wrap">
+  <h1>Dal dialetto all'italiano, mentre telefoni</h1>
+  <p>Metti la chiamata in vivavoce vicino a questo dispositivo e premi il microfono: ogni frase detta in dialetto, da Bergamo a Palermo, compare tradotta in italiano.</p>
+  <div class="bar">
+   <button id="mic" type="button" aria-pressed="false"><span class="dot"></span><span id="micTxt">Avvia ascolto</span></button>
+   <label class="sel">Dialetto parlato
+    <select id="dial">
+     <option>Riconosci da solo</option>
+     <optgroup label="Nord"><option>Bergamasco</option><option>Bresciano</option><option>Lombardo / Milanese</option><option>Piemontese</option><option>Ligure / Genovese</option><option>Veneto</option><option>Trentino</option><option>Ladino</option><option>Friulano</option><option>Emiliano-romagnolo</option></optgroup>
+     <optgroup label="Centro"><option>Toscano</option><option>Umbro</option><option>Marchigiano</option><option>Romanesco</option><option>Abruzzese / Molisano</option></optgroup>
+     <optgroup label="Sud e isole"><option>Napoletano</option><option>Casertano</option><option>Pugliese / Barese</option><option>Salentino</option><option>Lucano</option><option>Calabrese</option><option>Siciliano</option><option>Sardo</option></optgroup>
+    </select>
+   </label>
+   <div id="stato"><span id="motore">Dizionario</span><span id="msg">Pronto.</span></div>
+  </div>
+ </div>
+</header>
+
+<style>
+main{padding:26px 0 10px}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;font-size:13px;font-weight:600;color:var(--mute);padding:0 18px 8px}
+#lista{display:flex;flex-direction:column;gap:10px;min-height:220px}
+.riga{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.src{color:var(--mute);font-style:italic}
+.it{font-size:18px;font-weight:500}
+.it.busy{color:var(--mute);font-weight:400;font-size:16px}
+.meta{grid-column:1/-1;font-size:13px;color:var(--mute);border-top:1px dashed var(--line);padding-top:6px}
+.riga.live{border-style:dashed;background:var(--sea2)}
+.vuoto{border:2px dashed var(--line);border-radius:14px;padding:30px;text-align:center;color:var(--mute)}
+@media(max-width:640px){.head{display:none}.riga{grid-template-columns:minmax(0,1fr);gap:6px}}
+form{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+textarea{flex:1 1 320px;min-height:56px;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card);color:var(--ink);resize:vertical}
+.btn{border:0;border-radius:12px;padding:0 20px;min-height:48px;background:var(--sea);color:#fff;font-weight:600;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+</style>
+<main class="wrap">
+ <div class="head"><span>Detto in dialetto</span><span>In italiano</span></div>
+ <div id="lista" aria-live="polite"></div>
+ <form id="f">
+  <textarea id="testo" placeholder="Oppure scrivi o incolla una frase, es. «Uagliò, mo nun tengo tiempo» o «Pota, ndóm a laurà»"></textarea>
+  <button class="btn" type="submit">Traduci</button>
+ </form>
+ <div class="tools">
+  <button class="btn alt" id="copia" type="button">Copia la traduzione</button>
+  <button class="btn alt" id="svuota" type="button">Svuota</button>
+ </div>
+</main>
+
+<style>
+.gem{margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 18px}
+.gem summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px}
+.gem p{margin:0 0 12px;color:var(--mute);font-size:15px;max-width:75ch}
+.campi{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.campi input{flex:1 1 260px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:46px;background:var(--bg);color:var(--ink)}
+.campi input#mod{flex:0 1 220px}
+</style>
+<section class="wrap">
+ <details class="gem" id="gem">
+  <summary>Motore di traduzione: AI di Chrome, Gemini con la tua chiave, o dizionario</summary>
+  <p><b>Senza chiave</b>, su Chrome per computer recente l'app usa l'AI integrata nel browser (Gemini Nano): gira sul tuo computer, gratis, senza account, e la conversazione non esce dal dispositivo. La prima volta Chrome scarica il modello; servono un computer abbastanza potente e spazio libero su disco. Su telefono e su altri browser l'app usa un dizionario interno, che traduce parola per parola.</p>
+  <p><b>Per la traduzione migliore</b> usa una chiave <b>tua</b> di Google Gemini: la traduzione capisce frasi intere e modi di dire. La chiave è gratuita: la crei in un minuto su <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> con il tuo account Google, senza carta di credito.</p>
+  <p>La chiave resta salvata solo in questo browser e va soltanto a Google: questa pagina non ha server e non la vede nessuno. Attenzione: con il piano gratuito Google può usare i testi inviati per migliorare i suoi servizi. Per conversazioni riservate usa solo il dizionario.</p>
+  <div class="campi">
+   <input id="chiave" type="password" autocomplete="off" placeholder="Incolla qui la tua chiave Gemini" aria-label="Chiave Gemini">
+   <input id="mod" type="text" value="gemini-flash-latest" aria-label="Modello Gemini" title="Modello Gemini">
+   <button class="btn" id="salva" type="button">Salva</button>
+   <button class="btn alt" id="dimentica" type="button">Rimuovi chiave</button>
+  </div>
+ </details>
+</section>
+
+<style>
+.come{background:var(--sea2);margin-top:34px;padding:30px 0 36px}
+.come h2{font-size:28px;margin-bottom:16px}
+.passi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px}
+.passi div{border-top:4px solid var(--sea);padding-top:10px}
+.passi b{display:block;font-family:Archivo,sans-serif;font-size:18px;margin-bottom:4px}
+.nota{margin-top:20px;font-size:14px;color:var(--mute);max-width:80ch}
+</style>
+<section class="come">
+ <div class="wrap">
+  <h2>Come si usa</h2>
+  <div class="passi">
+   <div><b>Vivavoce vicino al microfono</b>Apri questa pagina in Chrome o Edge su un secondo dispositivo (computer o tablet) e appoggia il telefono in vivavoce vicino al microfono.</div>
+   <div><b>Scegli il dialetto</b>Se sai da dove chiama la persona, sceglilo: la traduzione è più precisa. Altrimenti lascia il riconoscimento automatico.</div>
+   <div><b>Premi Avvia ascolto</b>Ogni frase finita viene tradotta. Con Gemini, le parole incerte sono spiegate sotto la frase.</div>
+  </div>
+  <p class="nota"><b>Privacy.</b> Questa pagina è un file statico: non ha server, non usa account, non salva né invia le conversazioni a chi l'ha creata. Il riconoscimento vocale è quello del browser (in Chrome l'audio viene elaborato da Google). La traduzione Gemini, se la attivi, va dal tuo browser direttamente a Google con la tua chiave. Per correttezza avvisa sempre la persona al telefono che la conversazione viene trascritta.</p>
+  <p class="nota">Costo zero: niente abbonamenti, niente chiavi condivise, niente a pagamento. Il riconoscimento vocale è tarato sull'italiano, quindi un dialetto molto stretto può essere trascritto male: per nomi, cifre e appuntamenti fai ripetere. App sperimentale, può contenere errori.</p>
+ </div>
+</section>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const DIZ={
+"guaglione":"ragazzo","guagliò":"ragazzo","uagliò":"ragazzo","guagliona":"ragazza","mo":"adesso","mò":"adesso","aggio":"ho","aggia":"devo","tengo":"ho","tiene":"hai","tene":"ha","nun":"non","jamme":"andiamo","jammo":"andiamo","pecché":"perché","pecchè":"perché","chillo":"quello","chella":"quella","chisto":"questo","chesto":"questo","chesta":"questa","accà":"qua","ccà":"qua","llà":"là","addò":"dove","addo":"dove","comme":"come","stongo":"sto","staje":"stai","songo":"sono","simme":"siamo","facimmo":"facciamo","dimane":"domani","aiere":"ieri","ampressa":"in fretta","assaje":"molto","'nzieme":"insieme","nzieme":"insieme","criaturo":"bambino","criatura":"bambina","piccerillo":"piccolo","pateme":"mio padre","mammeta":"tua madre","frate":"fratello","soreta":"tua sorella","faticà":"lavorare","tiempo":"tempo","chiammo":"chiamo","chiamma":"chiama","nisciuno":"nessuno","sempe":"sempre","vulimmo":"vogliamo","saccio":"so","ije":"io","isso":"lui","essa":"lei","nuje":"noi","vuje":"voi","lloro":"loro","tenimmo":"abbiamo","tenite":"avete","stammo":"stiamo","avimma":"dobbiamo","bbuono":"buono","bbona":"buona","statte":"stai","'o":"il","'a":"la","'na":"una","'nu":"un",
+"chiju":"quello","chissu":"questo","jeu":"io","eu":"io","ndavimu":"abbiamo","cotraru":"ragazzo","quatraru":"ragazzo","quatrara":"ragazza","vaju":"vado","jamu":"andiamo","dduvi":"dove","duvi":"dove","pecchì":"perché","picchì":"perché","nenti":"niente","cchiù":"più","dumani":"domani","aieri":"ieri","sugnu":"sono","semu":"siamo","chiddu":"quello","chidda":"quella","unni":"dove","nuddu":"nessuno","talìa":"guarda","amunì":"andiamo","picciotto":"ragazzo","picciriddu":"bambino","travagghiu":"lavoro","travagghiari":"lavorare","uagnone":"ragazzo","uagnò":"ragazzo","ajò":"andiamo","daje":"dai","mejo":"meglio","regazzino":"ragazzino",
+"bagai":"ragazzi","bagaì":"ragazzi","gnaro":"ragazzo","gnari":"ragazzi","laurà":"lavorare","fiöl":"figlio","ndóm":"andiamo","ndom":"andiamo","ndemo":"andiamo","schei":"soldi","fioi":"ragazzi","putèo":"bambino","xe":"è","gnente":"niente","doman":"domani","desso":"adesso","ancuo":"oggi","mandi":"ciao","cemût":"come","frut":"bambino","fruts":"bambini","cit":"bambino","adess":"adesso"
+};
+let lines=[],partial="",rec=null,ascolto=false,coda=Promise.resolve(),chiave="",modello="gemini-flash-latest";
+try{chiave=localStorage.getItem("td_chiave")||"";modello=localStorage.getItem("td_modello")||modello}catch{}
+$("mod").value=modello;
+
+function msg(t){$("msg").textContent=t}
+function motoreUI(){$("motore").textContent=chiave?"Gemini (tua chiave)":nano?"AI di Chrome":"Dizionario";$("chiave").placeholder=chiave?"Chiave salvata in questo browser":"Incolla qui la tua chiave Gemini"}
+function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function render(){
+ const L=$("lista");L.replaceChildren();
+ if(!lines.length&&!partial){L.append(el("div","vuoto","Qui compariranno le frasi della telefonata: a sinistra come sono state dette, a destra in italiano."));return}
+ for(const l of lines){
+  const r=el("div","riga");r.append(el("div","src",l.src));
+  r.append(el("div","it"+(l.busy?" busy":""),l.busy?"Traduco…":l.it));
+  const m=[l.det?"Dialetto: "+l.det:"",l.note||""].filter(Boolean).join(" · ");
+  if(m&&!l.busy)r.append(el("div","meta",m));
+  L.append(r)}
+ if(partial){const r=el("div","riga live");r.append(el("div","src",partial),el("div","it busy","in ascolto…"));L.append(r)}
+ L.lastElementChild?.scrollIntoView({block:"nearest"});
+}
+function offline(t){
+ return t.split(/(\s+|[.,!?;:«»"]+)/).map(w=>{const k=w.toLowerCase().replace(/[’`]/g,"'");const v=DIZ[k];if(!v)return w;return w[0]!==w[0].toLowerCase()?v[0].toUpperCase()+v.slice(1):v}).join("");
+}
+function crea(l){
+ const dial=$("dial").value,auto=dial==="Riconosci da solo";
+ const ctx=lines.filter(x=>x!==l&&x.ok).slice(-4).map(x=>"- "+x.src+" => "+x.it).join("\n");
+ const prompt=`Sei un interprete esperto di tutti i dialetti italiani, dal nord al sud e delle isole.
+Ti do una frase da una telefonata. È una TRASCRIZIONE AUTOMATICA fatta da un riconoscitore vocale impostato sull'italiano: le parole dialettali possono essere scritte in modo fonetico o sbagliato. Ricostruisci il senso più probabile.
+Dialetto: ${auto?"non indicato, riconoscilo tu":dial}.
+${ctx?"Frasi precedenti della stessa telefonata, per contesto:\n"+ctx+"\n":""}
+Frase da tradurre:
+"""${l.src}"""
+Traduci in italiano standard, naturale e fedele, mantenendo il tono e senza aggiungere nulla. Se la frase è già in italiano, riscrivila corretta.
+Rispondi solo con JSON: {"italiano":"traduzione","dialetto":"dialetto riconosciuto, breve","note":"parole incerte o modi di dire spiegati in breve, oppure stringa vuota"}`;
+ return {prompt,auto};
+}
+function leggi(l,t,auto){
+ const o=JSON.parse(String(t).replace(/^\s*```(json)?|```\s*$/g,"").trim());
+ l.it=String(o?.italiano??"").trim()||offline(l.src);l.det=auto?String(o?.dialetto??""):"";l.note=String(o?.note??"");l.ok=true;
+}
+const SCHEMA={type:"object",properties:{italiano:{type:"string"},dialetto:{type:"string"},note:{type:"string"}},required:["italiano","dialetto","note"]};
+let nano=null,nanoInCorso=false;
+async function preparaNano(){
+ if(nano||nanoInCorso||chiave||!("LanguageModel" in self))return;
+ nanoInCorso=true;
+ try{
+  let opts={expectedInputs:[{type:"text",languages:["it"]}],expectedOutputs:[{type:"text",languages:["it"]}]};
+  let a=await LanguageModel.availability(opts);
+  if(a==="unavailable"){opts={};a=await LanguageModel.availability()}
+  if(a!=="unavailable"){
+   if(a!=="available")msg("Scarico l'AI integrata di Chrome (solo la prima volta)…");
+   nano=await LanguageModel.create({...opts,monitor(m){m.addEventListener("downloadprogress",e=>msg("Scarico l'AI integrata di Chrome: "+Math.round(e.loaded*100)+"%"))}});
+   motoreUI();msg("AI integrata di Chrome attiva: traduzione sul tuo computer, gratis e senza chiave.");
+  }
+ }catch{}
+ nanoInCorso=false;
+}
+async function chrome(l){
+ const {prompt,auto}=crea(l);const s=await nano.clone();
+ try{leggi(l,await s.prompt(prompt,{responseConstraint:SCHEMA}),auto)}finally{try{s.destroy()}catch{}}
+}
+async function gemini(l){
+ const {prompt,auto}=crea(l);
+ const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(modello)+":generateContent",{
+  method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":chiave},
+  body:JSON.stringify({contents:[{role:"user",parts:[{text:prompt}]}],generationConfig:{responseMimeType:"application/json"}})});
+ if(!r.ok){const e=new Error("http");e.status=r.status;throw e}
+ const j=await r.json();
+ const t=(j?.candidates?.[0]?.content?.parts||[]).map(p=>p.text||"").join("");
+ leggi(l,t,auto);
+}
+async function traduci(l){
+ if(chiave){
+  try{await gemini(l)}
+  catch(e){
+   l.it=offline(l.src);
+   l.note=e.status===429?"Limite gratuito di Gemini raggiunto per ora: traduzione approssimativa dal dizionario.":(e.status===400||e.status===401||e.status===403)?"Chiave Gemini non valida: controllala nelle impostazioni. Traduzione dal dizionario.":e.status===404?"Modello Gemini non trovato: prova a cambiarne il nome. Traduzione dal dizionario.":"Gemini non raggiungibile: traduzione approssimativa dal dizionario.";
+  }
+ }else if(nano){
+  try{await chrome(l)}catch{l.it=offline(l.src);l.note="L'AI integrata di Chrome non ha risposto: traduzione dal dizionario."}
+ }else{l.it=offline(l.src);l.note="Traduzione approssimativa dal dizionario interno."}
+ l.busy=false;render();
+}
+function aggiungi(t){
+ t=String(t||"").trim();if(!t)return;
+ const l={src:t,it:"",busy:true};lines.push(l);render();
+ coda=coda.then(()=>traduci(l));
+}
+function micUI(){
+ const m=$("mic");m.classList.toggle("on",ascolto);m.setAttribute("aria-pressed",ascolto);
+ $("micTxt").textContent=ascolto?"Ferma ascolto":"Avvia ascolto";
+}
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function avviaRec(){
+ rec=new SR();rec.lang="it-IT";rec.continuous=true;rec.interimResults=true;
+ rec.onresult=e=>{let p="";for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)aggiungi(r[0].transcript);else p+=r[0].transcript}partial=p;render()};
+ rec.onerror=e=>{if(e.error==="not-allowed"||e.error==="service-not-allowed"){ascolto=false;micUI();msg("Accesso al microfono negato: puoi scrivere le frasi qui sotto.")}};
+ rec.onend=()=>{if(ascolto){try{rec.start()}catch{}}else{partial="";render()}};
+ rec.start();
+}
+$("mic").addEventListener("click",()=>{
+ preparaNano();
+ if(!SR){msg("Questo browser non riconosce la voce: usa Chrome o Edge. Puoi comunque scrivere le frasi qui sotto.");return}
+ if(ascolto){ascolto=false;micUI();try{rec.stop()}catch{};msg("Ascolto fermo.");return}
+ ascolto=true;micUI();msg("In ascolto: parla o metti la chiamata in vivavoce.");
+ try{avviaRec()}catch{ascolto=false;micUI();msg("Microfono non avviato. Riprova.")}
+});
+$("f").addEventListener("submit",e=>{e.preventDefault();preparaNano();aggiungi($("testo").value);$("testo").value=""});
+$("testo").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("f").requestSubmit()}});
+$("svuota").addEventListener("click",()=>{lines=[];partial="";render()});
+$("copia").addEventListener("click",async()=>{
+ const t=lines.map(l=>"Dialetto: "+l.src+"\nItaliano: "+l.it).join("\n\n");
+ try{await navigator.clipboard.writeText(t);msg("Traduzione copiata.")}catch{msg("Copia non riuscita: seleziona il testo a mano.")}
+});
+$("salva").addEventListener("click",()=>{
+ const k=$("chiave").value.trim();if(k)chiave=k;
+ modello=$("mod").value.trim()||"gemini-flash-latest";$("mod").value=modello;
+ try{localStorage.setItem("td_chiave",chiave);localStorage.setItem("td_modello",modello)}catch{}
+ $("chiave").value="";motoreUI();msg(chiave?"Chiave salvata in questo browser: traduzione con Gemini attiva.":"Nessuna chiave: uso il dizionario.");
+});
+$("dimentica").addEventListener("click",()=>{chiave="";preparaNano();try{localStorage.removeItem("td_chiave")}catch{}$("chiave").value="";motoreUI();msg("Chiave rimossa da questo browser.")});
+motoreUI();render();
+if(!SR)msg("Riconoscimento vocale non disponibile in questo browser: usa Chrome o Edge, oppure scrivi le frasi.");
+}
+</script>
+</body>
+</html>
