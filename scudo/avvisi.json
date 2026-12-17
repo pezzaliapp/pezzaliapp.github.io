@@ -1,0 +1,39 @@
+{
+  "fonte": "CERT-AGID, Agenzia per l'Italia Digitale",
+  "fonte_url": "https://cert-agid.gov.it/feed/",
+  "aggiornato": "2026-12-17T06:32:05.780Z",
+  "ultimo_tentativo": "2026-12-17T06:32:05.780Z",
+  "errore": "",
+  "items": [
+    {
+      "titolo": "Falsi solleciti di pagamento via PEC: allegati HTML per distribuire il malware Mintsloader su Windows",
+      "link": "https://cert-agid.gov.it/news/falsi-solleciti-di-pagamento-via-pec-allegati-html-per-distribuire-il-malware-mintsloader-su-windows/",
+      "data": "2026-12-15T15:59:07.000Z",
+      "tipo": "cittadini"
+    },
+    {
+      "titolo": "Sintesi riepilogativa delle campagne malevole nella settimana del 5 – 11 Dicembre",
+      "link": "https://cert-agid.gov.it/news/sintesi-riepilogativa-delle-campagne-malevole-nella-settimana-del-5-11-dicembre/",
+      "data": "2026-12-11T15:00:45.000Z",
+      "tipo": "riepilogo"
+    },
+    {
+      "titolo": "Campagna di phishing via PEC a tema BancoPosta mirata a truffare clienti di Poste Italiane",
+      "link": "https://cert-agid.gov.it/news/campagna-di-phishing-via-pec-a-tema-bancoposta-mirata-a-truffare-clienti-di-poste-italiane/",
+      "data": "2026-12-09T16:04:11.000Z",
+      "tipo": "cittadini"
+    },
+    {
+      "titolo": "Crittografia post-quantistica: prepararsi oggi alle minacce di domani. Impatto sui servizi fiduciari in Italia",
+      "link": "https://cert-agid.gov.it/news/crittografia-post-quantistica-prepararsi-oggi-alle-minacce-di-domani/",
+      "data": "2026-12-07T10:34:22.000Z",
+      "tipo": "tecnico"
+    },
+    {
+      "titolo": "Sintesi riepilogativa delle campagne malevole nella settimana del 28 Novembre – 4 Dicembre",
+      "link": "https://cert-agid.gov.it/news/sintesi-riepilogativa-delle-campagne-malevole-nella-settimana-del-28-novembre-4-dicembre/",
+      "data": "2026-12-04T15:54:26.000Z",
+      "tipo": "riepilogo"
+    }
+  ]
+}

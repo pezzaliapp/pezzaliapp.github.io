@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a5cff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon/scudo-192.png">
+<link rel="apple-touch-icon" href="icon/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Scudo">
+<meta name="description" content="Difesa a strati contro le truffe online e telefoniche, con gli avvisi ufficiali del CERT-AGID aggiornati in automatico. Gratuita, senza pubblicità, non raccoglie dati.">
+<title>Scudo anti-truffa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111111,#eef0f3);--soft:light-dark(#555b66,#a9b0bb);--card:light-dark(#f4f5f7,#171b22);--line:light-dark(#e2e4e8,#2a2f38);--hl:light-dark(#ffe9a8,#4a3a00);--red:#e6261f;--blue:#0a5cff;--amber:#ffb400;--green:#00a05a;--violet:#7a3cff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.08;margin:0}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+button{font:600 16px Figtree,system-ui,sans-serif;min-height:44px;border-radius:12px;border:0;padding:0 18px;cursor:pointer;color:var(--ink)}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.go{background:var(--blue);color:#fff}.ghost{background:var(--card);border:2px solid var(--line)}
+.stop{position:relative;padding:34px 0 34px 34px;border-left:8px solid var(--c,var(--blue));margin-left:6px}
+.stop::before{content:"";position:absolute;left:-17px;top:36px;width:26px;height:26px;border-radius:50%;background:var(--bg);border:7px solid var(--c,var(--blue))}
+.stop h2{font-size:28px;margin-bottom:8px}.lead{color:var(--soft);margin:0 0 18px}.note{font-size:14px;color:var(--soft);margin:8px 0 0}
+.kick{display:inline-block;font-size:13px;font-weight:700;color:var(--c,var(--blue));margin-bottom:6px}
+a{color:var(--blue)}html{scroll-padding-top:20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--blue);color:#fff;padding:30px 0 24px}
+.top h1{font-size:clamp(34px,8vw,50px)}
+.top p{margin:12px 0 0;font-size:18px;max-width:34em}
+.meter{margin-top:20px;background:rgba(255,255,255,.14);border-radius:16px;padding:14px 16px}
+.meter b{font-size:30px;font-weight:800}
+.mbar{height:14px;border-radius:7px;background:rgba(255,255,255,.25);overflow:hidden;margin:8px 0 6px}
+.mbar i{display:block;height:100%;width:0;background:#fff;transition:width .4s}
+.layers{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;margin-top:10px;font-size:13px}
+.layers span{background:rgba(255,255,255,.14);border-radius:10px;padding:6px 8px;line-height:1.25}
+.layers span.ok{background:#fff;color:var(--blue);font-weight:700}
+.scroll{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-top:16px}
+.scroll a{flex:none;color:#fff;text-decoration:none;font-weight:600;font-size:14px;border:2px solid rgba(255,255,255,.55);border-radius:999px;padding:8px 14px}
+.trust{margin:18px 0 0;background:var(--card);border-radius:14px;padding:14px 16px;border:2px solid var(--green)}
+</style>
+<header class="top"><div class="wrap">
+<h1>Scudo anti-truffa</h1>
+<p>Nessuno riconosce tutte le truffe, nemmeno gli esperti. Per questo chi lavora in sicurezza non si affida a una sola difesa ma a cinque strati: se uno cede, il successivo ferma il danno.</p>
+<div class="meter" aria-live="polite">
+<div>Il tuo livello di protezione: <b id="score">0%</b></div>
+<div class="mbar"><i id="sbar"></i></div>
+<div style="font-size:14px" id="snext">Inizia dalla blindatura qui sotto: ogni impostazione attivata alza il livello.</div>
+<div class="layers" id="layers"></div>
+</div>
+<nav class="scroll" aria-label="Sezioni">
+<a href="#avvisi">Avvisi</a><a href="#installa">Installa</a><a href="#vocale">Vocale falso</a><a href="#blindatura">Blindatura</a><a href="#protocollo">Protocollo di famiglia</a><a href="#cosa">Cosa mi chiedono?</a><a href="#telefonata">Telefonata</a><a href="#link">Leggi un link</a><a href="#allenamento">Allenati</a><a href="#emergenza">Se ci sei cascato</a><a href="#regole-in-vigore">Leggi</a><a href="#fonti">Fonti</a><a href="#correzioni">Correzioni</a>
+</nav>
+</div></header>
+<div class="wrap"><div class="trust"><b>Come capire che questa pagina è autentica</b><br>Questa pagina non ti chiederà mai dati personali, soldi, codici, password o di installare qualcosa, e non invia nulla a nessuno. Le tue spunte restano solo su questo telefono. Se una versione che ricevi chiede qualcosa, è falsa: chiudila.<br><br><b>Ultima verifica delle informazioni: <span id="lastcheck">17 dicembre 2026</span>.</b> Gli avvisi in cima si aggiornano da soli; consigli e regole vengono ricontrollati a mano sulle fonti ufficiali. Codice aperto su <a href="https://github.com/pezzaliapp/pezzaliapp.github.io/tree/main/scudo">GitHub</a>.</div></div>
+
+<style>
+.chain{display:grid;gap:8px;margin:0 0 18px;padding:0;list-style:none}
+.chain li{display:flex;gap:12px;align-items:flex-start;background:var(--card);border-radius:12px;padding:12px 14px}
+.chain .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;display:grid;place-items:center}
+.breaks{display:grid;gap:8px}
+.brk{border-radius:12px;padding:12px 14px;border:2px solid var(--green);background:light-dark(#eaf7f0,#0f2a1d)}
+.brk b{display:block}
+</style>
+<main class="wrap">
+
+<style>
+.alerts{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.alerts li{background:var(--card);border-radius:12px;padding:12px 14px;border-left:6px solid var(--line)}
+.alerts li.cittadini{border-left-color:var(--red)}
+.alerts li.nuovo{background:light-dark(#fff4d6,#3a2e00)}
+.alerts a{font-weight:600;text-decoration:none;color:var(--ink)}
+.alerts .meta{display:block;font-size:13px;color:var(--soft);margin-top:4px}
+.badge{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px;margin-right:6px;color:#fff;background:var(--red)}
+.badge.n{background:var(--amber);color:#111}
+.inst{background:var(--card);border-radius:14px;padding:14px 16px;margin-top:14px}
+.inst summary{color:var(--blue);font-weight:700}
+.inst ol{margin:8px 0 0;padding-left:20px}
+</style>
+<section class="stop" style="--c:var(--red)" id="avvisi">
+<span class="kick">Aggiornati in automatico ogni 6 ore</span>
+<h2>Avvisi ufficiali delle ultime settimane</h2>
+<p class="lead">Le campagne di truffa segnalate dal CERT-AGID, il centro per la sicurezza informatica dell'Agenzia per l'Italia Digitale. In rosso quelle che colpiscono i cittadini. Tocca un avviso per leggerlo sul sito ufficiale.</p>
+<p id="avvStato" class="note" aria-live="polite">Carico gli avvisi…</p>
+<ul class="alerts" id="avvLista"></ul>
+<p class="note">Avvisi della Polizia Postale: <a href="https://www.commissariatodips.it/notizie/index.html">commissariatodips.it/notizie</a>. Il loro sito non permette letture automatiche, quindi aprilo tu.</p>
+<details class="inst" id="installa">
+<summary>Installa lo Scudo sul telefono</summary>
+<p style="margin:8px 0 0"><b>iPhone (Safari):</b></p>
+<ol><li>Apri questa pagina con Safari.</li><li>Tocca il pulsante Condividi (il quadrato con la freccia).</li><li>Scegli "Aggiungi alla schermata Home" e conferma.</li></ol>
+<p style="margin:8px 0 0"><b>Android (Chrome):</b></p>
+<ol><li>Apri questa pagina con Chrome.</li><li>Tocca i tre puntini in alto a destra.</li><li>Scegli "Installa app" o "Aggiungi a schermata Home".</li></ol>
+<p class="note">L'app è gratuita, senza pubblicità, non raccoglie dati e funziona anche senza internet. Gli avvisi si aggiornano quando la apri con la connessione attiva.</p>
+</details>
+</section>
+<section class="stop" style="--c:var(--red)" id="vocale">
+<span class="kick">Il caso più pericoloso di oggi</span>
+<h2>Il vocale falso su WhatsApp</h2>
+<p class="lead">Spesso non arriva da un numero sconosciuto, ma dal numero vero di un amico o di un parente. Ecco come funziona la catena:</p>
+<ol class="chain">
+<li><span class="n">1</span><span>Al tuo amico arriva un messaggio da un contatto: "Ti ho mandato un codice a 6 cifre per sbaglio, me lo rigiri?". Lui lo manda.</span></li>
+<li><span class="n">2</span><span>Con quel codice il truffatore sposta il WhatsApp dell'amico sul suo telefono. Ora ha il suo numero, le chat, la rubrica e i vocali.</span></li>
+<li><span class="n">3</span><span>Dai vocali può copiare la sua voce con l'AI. Poi scrive o manda vocali a tutti i contatti: "sono nei guai, mandami un istantaneo".</span></li>
+<li><span class="n">4</span><span>Tu vedi il suo nome, il suo numero, senti la sua voce. Tutto sembra vero. Paghi.</span></li>
+</ol>
+<p style="margin:0 0 10px;font-weight:700">Tre difese spezzano la catena in punti diversi:</p>
+<div class="breaks">
+<div class="brk"><b>Spezza l'anello 2: la verifica in due passaggi di WhatsApp</b>Con la verifica in due passaggi attiva, il codice SMS da solo non basta per rubare l'account. Da agosto 2026 WhatsApp la sta rafforzando: il vecchio PIN di 6 cifre diventa una password più lunga, e si può aggiungere una passkey (accesso con impronta o volto). Va attivata da te e da tutte le persone a cui tieni.</div>
+<div class="brk"><b>Spezza l'anello 1: i codici non si girano mai</b>Un codice arrivato via SMS non si manda a nessuno, nemmeno al migliore amico. Se te lo chiede "lui", il suo account è già stato rubato.</div>
+<div class="brk"><b>Spezza l'anello 4: verifica fuori da WhatsApp</b>Per i soldi, chiama con una telefonata normale (non da WhatsApp) e chiedi la parola segreta. Il truffatore ha le chat, quindi non usare domande la cui risposta è scritta da qualche parte.</div>
+</div>
+</section>
+
+<style>
+.grp{margin:22px 0 6px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.grp h3{font-size:20px}.grp span{font-size:14px;color:var(--soft);font-weight:600}
+.item{border:2px solid var(--line);border-radius:14px;margin-bottom:8px;overflow:hidden}
+.item.done{border-color:var(--green)}
+.row{display:flex;gap:12px;align-items:flex-start;padding:12px 14px}
+.row input{width:24px;height:24px;margin-top:2px;accent-color:var(--green);flex:none;cursor:pointer}
+.row label{flex:1;cursor:pointer;font-weight:600;line-height:1.35}
+.crit{display:inline-block;font-size:12px;font-weight:700;background:var(--red);color:#fff;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:2px}
+details{padding:0 14px 12px 50px}
+summary{cursor:pointer;color:var(--blue);font-weight:600;font-size:15px;min-height:32px;list-style:none}
+summary::-webkit-details-marker{display:none}
+details p{margin:6px 0;color:var(--soft);font-size:15px}
+details ol{margin:6px 0 0;padding-left:20px;font-size:15px}
+</style>
+<section class="stop" style="--c:var(--blue)" id="blindatura">
+<span class="kick">Strati 1, 2 e 4: blocca, proteggi, limita</span>
+<h2>Blindatura in 20 minuti</h2>
+<p class="lead">Queste impostazioni ti proteggono anche nei giorni in cui sei stanco, distratto o di fretta, perché lavorano da sole. Quelle con il bollino rosso sono le più importanti: fai prima quelle. Tocca "Come si fa" per le istruzioni.</p>
+<div id="bl"></div>
+<p class="note">I menu possono cambiare un po' a seconda del telefono e della versione dell'app. Se non trovi una voce, cercala con la lente nelle Impostazioni.</p>
+</section>
+
+<style>
+.proto{background:var(--card);border-radius:16px;padding:18px;border:2px solid var(--green)}
+.proto ol{margin:8px 0 0;padding-left:22px}.proto li{margin-bottom:8px}
+.fields{display:grid;gap:10px;margin-top:14px}
+.fields label{font-size:14px;color:var(--soft);font-weight:600}
+.fields input{width:100%;font:16px Figtree,system-ui,sans-serif;min-height:44px;padding:0 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+#copied{font-size:14px;color:var(--green);font-weight:600;min-height:20px;margin-top:6px}
+</style>
+<section class="stop" style="--c:var(--green)" id="protocollo">
+<span class="kick">Strato 3: verifica</span>
+<h2>Il protocollo di famiglia</h2>
+<p class="lead">È la difesa più forte contro voci e video falsi, e non è tecnologica: è un accordo. Compila i nomi, copia il testo e mandalo nel gruppo di famiglia. Poi parlatene a voce.</p>
+<div class="fields">
+<div><label for="pf1">Chi chiamare se non rispondo (nome)</label><input id="pf1" placeholder="Anna, mia sorella"></div>
+<div><label for="pf2">Persona di fiducia da sentire prima di pagare</label><input id="pf2" placeholder="Marco"></div>
+</div>
+<div class="proto" style="margin-top:14px">
+<b style="font-size:18px">Il nostro patto anti-truffa</b>
+<ol id="protoList"></ol>
+<p class="note" style="margin-top:4px">La parola segreta non è in questo testo apposta: decidetela a voce e non scrivetela mai in chat.</p>
+</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="go" id="copyP" style="flex:1 1 200px">Copia il patto per WhatsApp</button></div>
+<div id="copied" aria-live="polite"></div>
+</section>
+
+<style>
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.act{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:6px;padding:14px;min-height:92px;background:var(--card);border:2px solid var(--line);border-radius:14px;font-size:16px;line-height:1.25}
+.act svg{width:28px;height:28px;stroke:var(--blue);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.act[aria-pressed=true]{border-color:var(--blue);background:light-dark(#e8efff,#14213d)}
+.path{margin-top:18px;border-radius:16px;padding:20px;background:var(--card);border-left:8px solid var(--c,var(--red))}
+.path h3{font-size:24px;margin-bottom:8px}
+.path .no{font-weight:700;color:var(--red);margin:0 0 12px}
+.path ol{margin:0;padding-left:22px}.path li{margin-bottom:8px}
+.path .why{margin:14px 0 0;color:var(--soft)}
+</style>
+<section class="stop" style="--c:var(--violet)" id="cosa">
+<span class="kick">Strato 3: verifica</span>
+<h2>Cosa ti stanno chiedendo di fare?</h2>
+<p class="lead">Hai ricevuto un messaggio, un vocale, una chiamata o una videochiamata. Non chiederti se è vero: chiediti cosa vuole che tu faccia. Tocca la risposta.</p>
+<div class="acts" id="acts"></div>
+<div id="path" aria-live="polite"></div>
+</section>
+
+<style>
+.qs{display:grid;gap:8px}
+.q{display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--card);border-radius:12px;padding:10px 12px}
+.q span{flex:1}
+.yn{display:flex;gap:6px;flex:none}
+.yn button{min-width:56px;padding:0 10px;background:var(--bg);border:2px solid var(--line)}
+.yn button[aria-pressed=true].y{background:var(--red);border-color:var(--red);color:#fff}
+.yn button[aria-pressed=true].n{background:var(--soft);border-color:var(--soft);color:var(--bg)}
+#callRes{margin-top:14px;border-radius:14px;padding:16px;font-size:18px;font-weight:600}
+</style>
+<section class="stop" style="--c:var(--red)" id="telefonata">
+<span class="kick">Strato 3: verifica</span>
+<h2>Sono al telefono adesso</h2>
+<p class="lead">Rispondi mentre sei in linea. Basta un "sì" per riattaccare.</p>
+<div class="qs" id="callQs"></div>
+<div id="callRes" style="background:var(--card)">Rispondi alle domande qui sopra.</div>
+<p class="note">Da novembre 2025 gli operatori bloccano le chiamate dall'estero che mostrano un numero italiano falso. Per questo oggi molti truffatori chiamano con prefissi stranieri: una "banca italiana" che ti chiama da un numero estero è un segnale d'allarme.</p>
+</section>
+
+<style>
+.lk{display:flex;gap:8px;flex-wrap:wrap}
+.lk input{flex:1 1 220px;font:16px Figtree,system-ui,sans-serif;min-height:48px;padding:0 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.addr{font-size:19px;word-break:break-all;background:var(--card);border-radius:12px;padding:14px;margin-top:14px;line-height:1.5}
+.addr .dim{color:var(--soft)}.addr mark{background:var(--hl);color:var(--ink);font-weight:800;padding:1px 4px;border-radius:4px}
+</style>
+<section class="stop" style="--c:var(--amber)" id="link">
+<span class="kick">Strato 3: verifica</span>
+<h2>Leggi un link come un esperto</h2>
+<p class="lead">In un indirizzo conta solo un pezzo: il nome che sta subito prima della prima barra "/". Tutto il resto lo può scrivere chiunque. Incolla un link e ti mostro qual è quel pezzo.</p>
+<div class="lk"><input id="url" placeholder="https://poste.it.verifica-conto.com/accesso" aria-label="Link da leggere" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="go" id="read">Leggi</button></div>
+<button class="ghost" id="lex" style="margin-top:10px">Prova un esempio</button>
+<div id="lres" aria-live="polite"></div>
+</section>
+
+<style>
+.quiz{background:var(--card);border-radius:14px;padding:18px}
+.quiz .msgq{background:var(--bg);border-radius:12px;padding:14px;margin:10px 0 14px;border:1px solid var(--line)}
+.quiz .btns{display:flex;gap:10px;flex-wrap:wrap}.quiz .btns button{flex:1 1 130px}
+.score{display:flex;justify-content:space-between;font-weight:600;font-size:14px;color:var(--soft)}
+#qFeed{margin-top:12px}
+</style>
+<section class="stop" style="--c:var(--violet)" id="allenamento">
+<span class="kick">Strato 3: verifica</span>
+<h2>Allenati: cosa fai?</h2>
+<p class="lead">Quattordici situazioni realistiche, comprese quelle con voce clonata e le campagne segnalate a dicembre 2026. Non devi indovinare se è una truffa: devi scegliere cosa fare.</p>
+<div class="quiz" id="quiz"></div>
+</section>
+
+<style>
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding:4px 0 18px 48px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:var(--amber);color:#111;font-weight:800;display:grid;place-items:center}
+.steps b{display:block;font-size:18px}
+.num{display:inline-block;background:var(--card);border-radius:8px;padding:2px 8px;font-weight:600;margin-top:4px}
+.bank{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.bank input{flex:1 1 180px;font:16px Figtree,system-ui,sans-serif;min-height:44px;padding:0 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+</style>
+<section class="stop" style="--c:var(--amber)" id="emergenza">
+<span class="kick">Strato 5: reagisci in fretta</span>
+<h2>Se ci sei cascato</h2>
+<p class="lead">Succede anche alle persone più attente. Conta la velocità: agisci subito, senza vergogna.</p>
+<ol class="steps">
+<li><b>Hai pagato o dato dati della carta? Blocca subito</b>Chiama il numero di blocco della tua banca, che trovi sul retro della carta o nell'app. Per un bonifico appena fatto chiedi anche il richiamo (a volte si riesce a fermarlo se sei velocissimo).
+<div class="bank"><input id="banknum" inputmode="tel" placeholder="Scrivi qui il numero della tua banca" aria-label="Numero di blocco della tua banca"></div>
+<div class="note">Per Postepay e carte di Poste Italiane: <span class="num">800 00 33 22</span></div></li>
+<li><b>Ti hanno rubato WhatsApp?</b>Apri WhatsApp e registra di nuovo il tuo numero con il codice SMS: chi lo sta usando viene scollegato. Se ti chiede una password o un PIN che non hai impostato tu, l'ha messo il truffatore: secondo WhatsApp bisogna attendere 7 giorni prima di poterlo reimpostare. Nel frattempo avvisa tutti i contatti e chiedi aiuto all'assistenza dall'app (Impostazioni, Aiuto).</li>
+<li><b>Avvisa tutti i contatti, ma non da WhatsApp</b>Con SMS, telefonate o un altro social: "Il mio WhatsApp è stato rubato, non mandate soldi o codici a nessuno che scrive a mio nome".</li>
+<li><b>Cambia le password</b>Prima quella della email, poi banca e social. Attiva la verifica in due passaggi dove puoi.</li>
+<li><b>Se hai dato accesso al telefono o al PC</b>Disinstalla l'app che ti hanno fatto installare (AnyDesk, TeamViewer o simili), avvisa la banca e fai controllare il dispositivo.</li>
+<li><b>Chiedi il rimborso: la strada indicata dalla Banca d'Italia</b>Fai subito il "disconoscimento" delle operazioni e un reclamo scritto alla banca: per i servizi di pagamento deve risponderti entro 15 giorni lavorativi. Se la risposta non ti convince, puoi fare un esposto alla Banca d'Italia e poi ricorso all'<a href="https://www.arbitrobancariofinanziario.it">Arbitro Bancario Finanziario</a> (arbitrobancariofinanziario.it). Per l'ABF serve prima il reclamo alla banca.</li>
+<li><b>Denuncia alla Polizia Postale</b>Online su <a href="https://www.commissariatodips.it">commissariatodips.it</a> oppure in qualsiasi commissariato o caserma dei Carabinieri. Porta screenshot, vocali, numeri, IBAN e date.</li>
+<li><b>Pericolo immediato o truffa in corso?</b>Chiama il <span class="num">112</span>, il numero unico di emergenza.</li>
+</ol>
+</section>
+
+<style>
+.law{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.law li{background:var(--card);border-radius:12px;padding:14px 16px}
+.law b{display:block;font-size:17px}
+.law .st{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;margin-bottom:6px;color:#fff}
+.src{list-style:none;padding:0;margin:0}
+.src li{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px;overflow-wrap:anywhere}
+.src span{display:block;color:var(--soft);font-size:13px}
+</style>
+<section class="stop" style="--c:var(--blue)" id="regole-in-vigore">
+<span class="kick">Aggiornato al 16 dicembre 2026</span>
+<h2>Le regole in vigore oggi, e quelle in arrivo</h2>
+<p class="lead">Le leggi cambiano spesso. Qui trovi lo stato di ognuna alla data di verifica, con la fonte in fondo alla pagina.</p>
+<ul class="law">
+<li><span class="st" style="background:var(--green)">In vigore dal 9 ottobre 2025</span><b>Verifica del beneficiario sui bonifici</b>Per ogni bonifico, ordinario o istantaneo, la banca controlla che il nome del beneficiario corrisponda all'IBAN e ti avvisa se non corrisponde. Regolamento UE 2024/886.</li>
+<li><span class="st" style="background:var(--green)">In vigore dal 19 agosto e dal 19 novembre 2025</span><b>Blocco delle chiamate con numeri italiani falsi dall'estero</b>Gli operatori devono bloccare le chiamate dall'estero che mostrano un numero italiano, prima fissi e poi cellulari (esclusi i clienti in roaming). Non blocca le chiamate con prefissi stranieri né quelle che partono davvero dall'Italia. Delibera AGCOM 106/25/CONS.</li>
+<li><span class="st" style="background:var(--green)">In vigore dal 10 ottobre 2025</span><b>Il deepfake è un reato</b>La legge italiana sull'intelligenza artificiale (Legge 132/2025) ha introdotto il reato di diffusione illecita di contenuti generati o alterati con l'AI (art. 612-quater del codice penale) e un'aggravante per i reati commessi usando l'AI. Una voce clonata usata per truffarti va denunciata.</li>
+<li><span class="st" style="background:var(--amber);color:#111">Approvato il 15 dicembre 2026, non ancora applicabile</span><b>Nuove regole europee sui pagamenti (PSR)</b>Il Parlamento europeo ha approvato il nuovo Regolamento sui servizi di pagamento. Tra le novità, la banca dovrà rimborsare chi viene truffato da qualcuno che si finge la banca stessa, se la vittima denuncia alla polizia e avvisa la banca. Entrerà in vigore 20 giorni dopo la pubblicazione nella Gazzetta Ufficiale dell'UE e si applicherà circa 21 mesi dopo: oggi non puoi ancora farci affidamento.</li>
+</ul>
+</section>
+
+<section class="stop" style="--c:var(--soft)" id="fonti">
+<span class="kick">Verificate il 16 dicembre 2026</span>
+<h2>Fonti ufficiali</h2>
+<p class="lead">Ogni consiglio di questa pagina viene da queste fonti. Le app cambiano i menu e le leggi si aggiornano: se una cosa non torna, vale quello che dice la fonte ufficiale.</p>
+<ul class="src">
+<li><a href="https://faq.whatsapp.com/506595211487528/?locale=it_IT">WhatsApp, Centro assistenza: registrazione e verifica in due passaggi</a><span>faq.whatsapp.com. Passaggio dal PIN alla password, attesa di 7 giorni per un PIN impostato da altri.</span></li>
+<li><a href="https://blog.whatsapp.com/one-billion-people-are-now-protected-with-passkeys-on-whatsapp-plus-more-account-security-features?lang=it">WhatsApp, blog ufficiale: passkey e nuove protezioni dell'account</a><span>blog.whatsapp.com, 25 agosto 2026.</span></li>
+<li><a href="https://blog.whatsapp.com/new-privacy-features-silence-unknown-callers-and-privacy-checkup?lang=it">WhatsApp, blog ufficiale: Silenzia chiamate da sconosciuti e Controllo della privacy</a><span>blog.whatsapp.com.</span></li>
+<li><a href="https://www.bancaditalia.it/media/notizia/la-banca-d-italia-fornisce-informazioni-sulla-verifica-del-beneficiario-vop-per-i-bonifici-ordinari-e-istantanei/">Banca d'Italia: verifica del beneficiario (VoP)</a><span>bancaditalia.it. Obbligatoria dal 9 ottobre 2025.</span></li>
+<li><a href="https://www.bancaditalia.it/focus/cybersicurezza/truffe-cyber">Banca d'Italia: cosa fare se si è stati vittima di truffe o frodi</a><span>bancaditalia.it. Blocco, denuncia, reclamo, esposto, Arbitro Bancario Finanziario.</span></li>
+<li><a href="https://www.arbitrobancariofinanziario.it">Arbitro Bancario Finanziario</a><span>arbitrobancariofinanziario.it.</span></li>
+<li><a href="https://www.agcom.it/sites/default/files/media/allegato/2025/Allegato%20A%20Delibera%20106-25-CONS_0.pdf">AGCOM, Delibera 106/25/CONS: specifiche di blocco dello spoofing</a><span>agcom.it. Integrata dalla delibera 271/25/CONS del 6 novembre 2025.</span></li>
+<li><a href="https://support.apple.com/it-it/126806">Apple, supporto ufficiale: chiamate da numeri sconosciuti su iPhone</a><span>support.apple.com. Opzioni "Mai", "Chiedi il motivo della chiamata" e "Silenzia".</span></li>
+<li><a href="https://www.commissariatodips.it/notizie/index.html">Polizia di Stato: avvisi sulle truffe in corso</a><span>commissariatodips.it/notizie. Controllalo quando ricevi un messaggio strano: le campagne del momento sono segnalate qui.</span></li>
+<li><a href="https://cert-agid.gov.it">CERT-AGID, Agenzia per l'Italia Digitale</a><span>cert-agid.gov.it. Gli avvisi in cima all'app vengono dal suo feed RSS pubblico (cert-agid.gov.it/feed), letto in automatico ogni 6 ore. L'app mostra solo titolo, data e link all'articolo ufficiale.</span></li>
+<li><a href="https://www.commissariatodips.it">Polizia di Stato: Commissariato di P.S. online</a><span>commissariatodips.it. Segnalazioni e denunce.</span></li>
+<li><a href="https://www.poste.it/support-layer/postepay-poste-it/ppay/private/pages/blocco-carta/">Poste Italiane: blocco carta</a><span>poste.it. Numero verde 800 00 33 22.</span></li>
+<li><a href="https://www.mimit.gov.it/it/mercato-e-consumatori/tutela-del-consumatore/truffe">Ministero delle Imprese e del Made in Italy: consigli contro le truffe</a><span>mimit.gov.it.</span></li>
+<li>Legge 23 settembre 2025, n. 132, "Disposizioni e deleghe al Governo in materia di intelligenza artificiale"<span>Gazzetta Ufficiale n. 223 del 25 settembre 2025, in vigore dal 10 ottobre 2025.</span></li>
+<li><a href="https://www.europarl.europa.eu/news/it/press-room">Parlamento europeo, sala stampa: Regolamento sui servizi di pagamento (PSR)</a><span>europarl.europa.eu. Accordo del novembre 2025, approvazione definitiva del 15 dicembre 2026.</span></li>
+</ul>
+</section>
+
+<section class="stop" style="--c:var(--soft)" id="correzioni">
+<span class="kick">Trasparenza</span>
+<h2>Registro delle correzioni</h2>
+<p class="lead">Ogni errore trovato e ogni aggiornamento viene scritto qui, con la data. Una guida sulla sicurezza che non ammette i propri errori non è affidabile.</p>
+<ul class="src" id="changelog">
+<li><b>17 dicembre 2026</b> · Lo Scudo diventa un'app installabile su iPhone e Android, gratuita e senza raccolta di dati. Aggiunti gli avvisi ufficiali del CERT-AGID, aggiornati in automatico ogni 6 ore.</li>
+<li><b>16 dicembre 2026</b> · Aggiunte le truffe segnalate a dicembre 2026: false email di Polizia Postale ed Europol, false PEC a nome di Procura e Polizia Postale, SMS del "Comune" con numeri 893. Nuovi casi "Rispondere a un'accusa" e "Richiamare un numero", due nuove situazioni nel quiz.</li>
+<li><b>16 dicembre 2026</b> · Corretto: le istruzioni per l'iPhone erano superate. Su iOS recente l'opzione è "Schermata numeri sconosciuti" (fonte: supporto Apple).</li>
+<li><b>16 dicembre 2026</b> · Corretto: la verifica in due passaggi di WhatsApp non usa più solo un PIN di 6 cifre ma una password; aggiunte le passkey. Rimossa la voce "notifiche di sicurezza", il cui percorso non risultava da fonti ufficiali. Procedura di rimborso riscritta secondo la Banca d'Italia. Aggiunte le sezioni "Regole in vigore" e "Fonti ufficiali".</li>
+</ul>
+</section>
+</main>
+
+<footer class="wrap" style="padding:20px 18px 40px;color:var(--soft);font-size:14px">Questa pagina non sostituisce la banca, un avvocato o le forze dell'ordine. Informazioni verificate sulle fonti ufficiali il 16 dicembre 2026. Non ti dirà mai che qualcosa è sicuro: ti aiuta a costruire difese che funzionano anche quando sbagli.</footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const ic=p=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>';
+
+const LAYERS=[['1','Blocca prima che arrivi'],['2','Proteggi gli account'],['3','Verifica sempre'],['4','Limita il danno'],['5','Reagisci in fretta']];
+const BL=[
+{g:'WhatsApp',k:'wa2',l:2,c:1,t:'Attiva la verifica in due passaggi di WhatsApp',w:'È la difesa principale contro il furto dell\'account, cioè l\'inizio della truffa del vocale falso. Senza la tua password, il codice SMS da solo non basta per spostare il tuo WhatsApp su un altro telefono.',h:['Apri WhatsApp e vai in Impostazioni, poi Account, poi "Verifica in due passaggi" e tocca "Attiva".','WhatsApp sta sostituendo il vecchio PIN di 6 cifre con una password più lunga: se hai già un PIN, aggiornalo alla password quando l\'app te lo propone.','Scegli una password lunga, che non usi da nessun\'altra parte, e aggiungi la tua email per recuperarla se la dimentichi.','Non dirla mai a nessuno: WhatsApp non te la chiederà mai in chat o al telefono.']},
+{g:'WhatsApp',k:'waPk',l:2,c:0,t:'Aggiungi una passkey a WhatsApp',w:'Con la passkey entri con impronta, volto o codice del telefono, senza codici SMS da intercettare o farsi girare. WhatsApp l\'ha annunciata ad agosto 2026: se non la vedi ancora, aggiorna l\'app.',h:['Apri WhatsApp e vai in Impostazioni, poi Account, poi "Passkey".','Segui le istruzioni e conferma con impronta, volto o codice di sblocco del telefono.']},
+{g:'WhatsApp',k:'waDev',l:2,c:0,t:'Controlla i dispositivi collegati',w:'Se qualcuno ha collegato il tuo WhatsApp a un suo computer, legge tutto in silenzio.',h:['Su iPhone: Impostazioni di WhatsApp, poi "Dispositivi collegati". Su Android: i tre puntini in alto, poi "Dispositivi collegati".','Se vedi un computer o un browser che non riconosci, toccalo e scegli "Disconnetti".']},
+{g:'WhatsApp',k:'waChk',l:1,c:0,t:'Fai il Controllo della privacy di WhatsApp',w:'È una procedura guidata ufficiale di WhatsApp che in pochi minuti rivede chi può contattarti, vedere i tuoi dati e aggiungerti ai gruppi.',h:['Impostazioni, poi Privacy.','Tocca "Controllo della privacy" e segui i passaggi uno per uno.']},
+{g:'WhatsApp',k:'waGrp',l:1,c:0,t:'Solo i tuoi contatti possono aggiungerti ai gruppi',w:'Blocca i gruppi truffa di "investimenti" e "lavoretti online".',h:['Impostazioni, poi Privacy, poi Gruppi.','Scegli "I miei contatti".']},
+{g:'WhatsApp',k:'waCall',l:1,c:0,t:'Silenzia le chiamate WhatsApp da sconosciuti',w:'Le chiamate da numeri che non hai in rubrica non squillano più: restano nell\'elenco e puoi richiamare tu se ti servono.',h:['Impostazioni, poi Privacy, poi Chiamate.','Attiva "Silenzia chiamate da sconosciuti".']},
+{g:'WhatsApp',k:'waPriv',l:1,c:0,t:'Foto profilo e stato visibili solo ai contatti',w:'Meno materiale pubblico vuol dire meno foto e video da cui copiare il tuo volto o la tua voce, e meno informazioni per una truffa su misura.',h:['Impostazioni, poi Privacy.','In "Foto del profilo" scegli "I miei contatti".','Fai lo stesso per "Info" e per la privacy dello Stato.']},
+{g:'Telefono',k:'telUnk',l:1,c:0,t:'Filtra le chiamate da numeri sconosciuti o spam',w:'Molte truffe iniziano con una telefonata. Il filtro le ferma prima che tu risponda.',h:['iPhone con iOS recente: Impostazioni, App, Telefono, poi "Schermata numeri sconosciuti". Scegli "Chiedi il motivo della chiamata" (l\'iPhone chiede a chi chiama chi è e perché, prima di farti squillare) oppure "Silenzia".','iPhone con iOS meno recente: Impostazioni, Telefono, e attiva "Silenzia numeri sconosciuti". Le chiamate restano nell\'elenco recenti.','Android: apri l\'app Telefono, tocca i tre puntini, Impostazioni, poi "ID chiamante e spam" e attiva il filtro delle chiamate spam.']},
+{g:'Telefono',k:'telLock',l:2,c:1,t:'Blocco schermo con codice o impronta',w:'Se perdi il telefono o te lo rubano, chi lo prende non può leggere i codici che arrivano via SMS né aprire banca e WhatsApp.',h:['Nelle Impostazioni cerca "Codice" o "Blocco schermo".','Scegli un codice di almeno 6 cifre, meglio se con impronta o riconoscimento del volto.']},
+{g:'Telefono',k:'telUpd',l:1,c:0,t:'Aggiornamenti automatici attivi',w:'Gli aggiornamenti chiudono le falle che i criminali usano per entrare nel telefono.',h:['Nelle Impostazioni cerca "Aggiornamento software" e attiva gli aggiornamenti automatici.','Fai lo stesso nell\'App Store o nel Play Store per le app.']},
+{g:'Email',k:'mail2',l:2,c:1,t:'Verifica in due passaggi sulla email',w:'La email è la chiave di tutti gli altri account: con quella si possono reimpostare le password di banca e social.',h:['Entra nelle impostazioni di sicurezza del tuo account email (Gmail, Outlook, Libero, ecc.).','Attiva la "verifica in due passaggi" o "autenticazione a due fattori".','Se il servizio lo propone, attiva anche le "passkey": sono più sicure delle password.']},
+{g:'Email',k:'mailPw',l:2,c:0,t:'Password diverse per email e banca',w:'Se una password viene rubata da un sito qualsiasi, i criminali la provano subito su email e banca.',h:['Usa per email e banca password che non usi da nessun\'altra parte.','Un gestore di password (quello già integrato nel telefono va benissimo) le ricorda al posto tuo.']},
+{g:'Banca',k:'bkLim',l:4,c:1,t:'Abbassa i massimali dei bonifici e dei pagamenti',w:'È lo strato che conta di più quando tutto il resto ha fallito: se un giorno ci caschi, il danno non può superare il limite che hai scelto tu.',h:['Nell\'app della banca cerca "massimali" o "limiti" (spesso nella sezione Sicurezza o nella scheda della carta).','Imposta un limite giornaliero per bonifici e bonifici istantanei adatto alle tue spese normali.','Quando ti serve fare un pagamento grande, alzalo tu per quel giorno e poi riabbassalo.']},
+{g:'Banca',k:'bkNot',l:4,c:1,t:'Notifiche per ogni movimento',w:'Vedi subito un pagamento che non hai fatto e puoi bloccare la carta in pochi minuti, non dopo giorni.',h:['Nell\'app della banca cerca "notifiche" o "avvisi".','Attiva le notifiche push per ogni pagamento con carta e ogni bonifico, anche piccolo.']},
+{g:'Banca',k:'bkSav',l:4,c:0,t:'Tieni i risparmi separati dal conto di tutti i giorni',w:'Se un truffatore entra nel conto che usi ogni giorno, i risparmi restano fuori dalla sua portata.',h:['Chiedi alla tua banca un conto deposito o un conto risparmio separato.','Sul conto di tutti i giorni tieni solo quello che ti serve per il mese.','Se la banca lo permette, rendi i movimenti dal conto risparmio possibili solo verso il tuo conto.']},
+{g:'Banca',k:'bkVop',l:3,c:0,t:'Rispetta sempre l\'avviso "il nome non corrisponde"',w:'Dal 9 ottobre 2025 la banca controlla, prima di ogni bonifico, che il nome del beneficiario corrisponda all\'IBAN. Se ti avvisa che non corrisponde, è spesso il segno che l\'IBAN è di un truffatore.',h:['Quando fai un bonifico, leggi sempre il risultato del controllo del beneficiario.','Se dice che il nome non corrisponde o corrisponde solo in parte, fermati.','Verifica l\'IBAN chiamando tu il destinatario a un numero che conosci, mai quello del messaggio.']},
+{g:'Famiglia',k:'faWord',l:3,c:1,t:'Avete scelto una parola segreta di famiglia',w:'Una voce clonata non la conosce. Funziona anche contro video falsi e account rubati.',h:['Sceglietela a voce, tutti insieme: una parola strana che non c\'entra niente con voi.','Non scrivetela mai in chat o nelle note: il truffatore che ruba un account legge tutto.','Regola: chiunque chieda soldi in un\'emergenza deve dirla.']},
+{g:'Famiglia',k:'faPin',l:2,c:1,t:'Tutti in famiglia hanno la verifica in due passaggi di WhatsApp',w:'Se l\'account di un tuo familiare viene rubato, i truffatori scrivono a te con il suo nome. Proteggere loro significa proteggere te.',h:['Aiuta genitori, nonni e figli ad attivare la verifica in due passaggi (prima voce di questa lista).','Manda il protocollo di famiglia qui sotto nel vostro gruppo.']},
+{g:'Famiglia',k:'faTalk',l:3,c:0,t:'I nonni e i ragazzi hanno fatto l\'allenamento',w:'Sono i bersagli preferiti: i primi perché si fidano, i secondi perché agiscono in fretta.',h:['Fate insieme l\'allenamento "Cosa fai?" più in basso.','Ripetetelo ogni qualche mese: le truffe cambiano.']}
+];
+let blDone=store.get('scudo-bl',[]);
+
+function drawBL(){
+const groups=[...new Set(BL.map(b=>b.g))];
+$('bl').innerHTML=groups.map(g=>{const it=BL.filter(b=>b.g===g),d=it.filter(b=>blDone.includes(b.k)).length;
+return '<div class="grp"><h3>'+g+'</h3><span>'+d+' su '+it.length+'</span></div>'+it.map(b=>'<div class="item'+(blDone.includes(b.k)?' done':'')+'"><div class="row"><input type="checkbox" id="b_'+b.k+'" data-k="'+b.k+'"'+(blDone.includes(b.k)?' checked':'')+'><label for="b_'+b.k+'">'+b.t+(b.c?'<span class="crit">Prioritaria</span>':'')+'</label></div><details><summary>Come si fa</summary><p>'+b.w+'</p><ol>'+b.h.map(x=>'<li>'+x+'</li>').join('')+'</ol></details></div>').join('')}).join('');
+drawScore();
+}
+function drawScore(){
+const tot=BL.reduce((a,b)=>a+(b.c?2:1),0),got=BL.reduce((a,b)=>a+(blDone.includes(b.k)?(b.c?2:1):0),0);
+const p=Math.round(got/tot*100);$('score').textContent=p+'%';$('sbar').style.width=p+'%';
+const next=BL.find(b=>b.c&&!blDone.includes(b.k))||BL.find(b=>!blDone.includes(b.k));
+$('snext').textContent=next?'Prossimo passo consigliato: '+next.t.charAt(0).toLowerCase()+next.t.slice(1)+'.':'Blindatura completa. Ripassa l\'allenamento ogni tanto e aiuta qualcun altro a farla.';
+$('layers').innerHTML=LAYERS.map(([n,t])=>{const its=BL.filter(b=>String(b.l)===n);const ok=n==='5'?!!store.get('scudo-bank',''):its.length&&its.every(b=>blDone.includes(b.k));return '<span class="'+(ok?'ok':'')+'">'+n+'. '+t+'</span>'}).join('');
+}
+$('bl').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;blDone=e.target.checked?[...new Set([...blDone,k])]:blDone.filter(x=>x!==k);store.set('scudo-bl',blDone);e.target.closest('.item').classList.toggle('done',e.target.checked);
+const g=BL.find(b=>b.k===k).g,it=BL.filter(b=>b.g===g);[...document.querySelectorAll('.grp')].forEach(h=>{if(h.querySelector('h3').textContent===g)h.querySelector('span').textContent=it.filter(b=>blDone.includes(b.k)).length+' su '+it.length});drawScore()});
+drawBL();
+
+function proto(){
+const a=$('pf1').value.trim()||'un altro di noi',b=$('pf2').value.trim()||'un\'altra persona della famiglia';
+return ['Nessuno di noi chiederà mai soldi, codici o IBAN solo con un messaggio o un vocale, nemmeno in emergenza.','Se arriva una richiesta di soldi, anche con la mia voce o il mio video, chiamami con una telefonata normale al mio numero solito, non da WhatsApp.','Chiedimi la parola segreta di famiglia. Se non la so, non sono io.','Se non rispondo, chiama '+a+' prima di fare qualsiasi cosa.','Prima di pagare cifre importanti, sentiamo '+b+'. Un\'emergenza vera aspetta 10 minuti.','Nessuno gira mai a nessuno un codice arrivato via SMS, nemmeno tra di noi.','Tutti attiviamo la verifica in due passaggi di WhatsApp (Impostazioni, Account, Verifica in due passaggi) e, se c\'è, una passkey.'];
+}
+function drawProto(){$('protoList').innerHTML=proto().map(x=>'<li>'+esc(x)+'</li>').join('')}
+['pf1','pf2'].forEach(i=>{$(i).value=store.get('scudo-'+i,'');$(i).addEventListener('input',()=>{store.set('scudo-'+i,$(i).value);drawProto()})});
+drawProto();
+$('copyP').onclick=async()=>{const t='🛡️ Il nostro patto anti-truffa\n\n'+proto().map((x,i)=>(i+1)+'. '+x).join('\n')+'\n\nLa parola segreta la decidiamo a voce, mai per scritto.';
+try{await navigator.clipboard.writeText(t);$('copied').textContent='Copiato. Ora incollalo nel gruppo WhatsApp di famiglia.'}
+catch(e){const ta=document.createElement('textarea');ta.value=t;ta.style.position='absolute';ta.style.left='-9999px';document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}ta.remove();$('copied').textContent=ok?'Copiato. Ora incollalo nel gruppo WhatsApp di famiglia.':'Non sono riuscito a copiare: tieni premuto sul testo del patto e copialo a mano.'}};
+
+const ACTS=[
+{k:'link',t:'Cliccare un link',i:ic('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'),c:'var(--amber)',h:'Non usare quel link',no:'Il link può portarti su una copia perfetta del sito vero, creata per rubarti i dati.',s:['Chiudi il messaggio senza toccare il link.','Apri tu l\'app ufficiale (banca, Poste, corriere) oppure scrivi tu l\'indirizzo che conosci.','Se l\'avviso è vero, lo troverai anche lì. Se lì non c\'è niente, il messaggio era falso.'],w:'Così non devi capire se il link è falso: arrivi comunque al posto giusto da solo.'},
+{k:'codice',t:'Dare o girare un codice, PIN o password',i:ic('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'),c:'var(--red)',h:'Mai. Nessuna eccezione.',no:'Chi ti chiede un codice, il PIN, la password o un codice arrivato via SMS ti sta truffando. Anche se è un amico: vuol dire che il suo account è già stato rubato.',s:['Non dettarlo e non girarlo, nemmeno se dicono che serve a "bloccare" o "proteggere" qualcosa, o che "te l\'hanno mandato per sbaglio".','Chiudi la chat o riattacca.','Se te l\'ha chiesto un amico, chiamalo con una telefonata normale e avvisalo: il suo WhatsApp è probabilmente rubato.'],w:'Un codice via SMS serve ad autorizzare qualcosa a tuo nome: spostare il tuo WhatsApp, fare un pagamento, entrare nel tuo conto.'},
+{k:'soldi',t:'Pagare o spostare soldi',i:ic('<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>'),c:'var(--red)',h:'Fermati e verifica da un\'altra strada',no:'Non esiste un "conto sicuro" dove mettere i soldi per proteggerli. Esiste solo il conto del truffatore.',s:['Non pagare usando i dati, i link o gli IBAN che ti hanno dato.','Cerca tu il numero ufficiale (sul sito vero, su una bolletta, sul retro della carta) e chiama.','Se la banca ti avvisa che il nome del beneficiario non corrisponde all\'IBAN, fermati del tutto.'],w:'La fretta serve a non farti fare questa telefonata. Dieci minuti di attesa non rovinano mai una richiesta vera.'},
+{k:'parente',t:'Aiutare un parente o un amico con dei soldi',i:ic('<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 11l2 2 4-4"/>'),c:'var(--red)',h:'Prima verifica che sia davvero lui',no:'Il suo nome, il suo numero e perfino la sua voce non bastano: l\'account può essere rubato e la voce copiata con l\'AI dai suoi vocali.',s:['Non rispondere in chat. Chiamalo con una telefonata normale al numero di sempre.','Chiedigli la parola segreta di famiglia. Non usare domande la cui risposta è scritta in chat: il truffatore le legge.','Se non risponde, chiama qualcuno che gli sta vicino. Non pagare finché non hai parlato con lui davvero.'],w:'Un parente vero capirà benissimo se richiami. Un truffatore farà di tutto per impedirtelo: "non chiamarmi", "ho il telefono rotto", "non dirlo a nessuno".'},
+{k:'app',t:'Installare un\'app o dare accesso al telefono o al PC',i:ic('<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>'),c:'var(--red)',h:'No. Riattacca.',no:'Chi ti fa installare un\'app per "aiutarti" può vedere e comandare il tuo telefono o il PC, banca compresa.',s:['Non installare niente e non leggere a nessuno codici che compaiono sullo schermo.','Riattacca o chiudi la finestra. Se il PC mostra un avviso che non si chiude, spegnilo.','Se hai già installato qualcosa, vai a "Se ci sei cascato".'],w:'Nessun tecnico vero ti chiama di sua iniziativa per sistemarti il computer o il conto.'},
+{k:'dati',t:'Dare dati personali o documenti',i:ic('<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="11" r="2"/><path d="M14 10h4M14 14h4M6 16c.5-1.2 1.5-2 2.5-2s2 .8 2.5 2"/>'),c:'var(--amber)',h:'Solo dove ci sei arrivato da solo',no:'Con la foto di un documento si possono aprire conti e chiedere prestiti a tuo nome.',s:['Non mandare foto di documenti o dati in chat o via email a chi ti ha contattato.','Se un ente ti serve davvero, entra tu nel suo sito o nella sua app, o vai allo sportello.','Se ti hanno già preso i documenti, fai denuncia e avvisa la banca.'],w:'La regola è sempre la stessa: sei tu a scegliere la strada, non chi ti scrive.'},
+{k:'accusa',t:'Rispondere a un\'accusa, una convocazione o una multa',i:ic('<path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M12 8v5M12 16h.01"/>'),c:'var(--red)',h:'Non rispondere e non pagare: verifica tu',no:'Polizia, Procura, Europol o il Comune non ti accusano via email, PEC o SMS chiedendoti di rispondere entro poche ore o di pagare per chiudere la questione.',s:['Non rispondere, non aprire allegati e non pagare niente.','Se vuoi essere sicuro, chiama tu il 112 o il commissariato della tua città, cercando il numero sul sito ufficiale.','Controlla gli avvisi della Polizia Postale su commissariatodips.it: le campagne false più diffuse sono segnalate lì.'],w:'La paura (un\'accusa grave, una scadenza di 72 ore) serve a farti agire prima di pensare. Un procedimento vero non si chiude con un bonifico.'},
+{k:'chiama',t:'Richiamare un numero',i:ic('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>'),c:'var(--amber)',h:'Chiama solo numeri che hai trovato tu',no:'Il numero nel messaggio può essere a pagamento (per esempio quelli che iniziano con 893 o 899) o portarti direttamente dal truffatore.',s:['Non richiamare il numero scritto nel messaggio o lasciato in segreteria.','Cerca tu il numero sul sito ufficiale dell\'ente o dell\'azienda, o sulla bolletta o sulla carta.','Se il messaggio dice di essere del Comune, della banca o di un ente, chiamali tu al numero ufficiale.'],w:'Chi controlla il numero da chiamare controlla anche chi ti risponde.'},
+{k:'niente',t:'Niente, è solo un avviso',i:ic('<path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6z"/><path d="M10 19a2 2 0 0 0 4 0"/>'),c:'var(--blue)',h:'Non c\'è niente da fare, quindi niente da rischiare',no:'Finché non devi fare nulla, nessuno può truffarti.',s:['Se l\'avviso ti interessa, controlla tu nell\'app o sul sito ufficiale.','Se più avanti arriva un secondo messaggio che chiede di cliccare, pagare o dare dati, torna qui.','Molte truffe iniziano proprio con un avviso innocuo, per creare fiducia.'],w:'Questo non vuol dire che il messaggio sia vero: vuol dire solo che, se non fai niente, non può farti danni.'}
+];
+let sel=null;
+function drawActs(){
+$('acts').innerHTML=ACTS.map(a=>'<button class="act" data-k="'+a.k+'" aria-pressed="'+(sel===a.k)+'">'+a.i+'<span>'+a.t+'</span></button>').join('');
+const a=ACTS.find(x=>x.k===sel);
+$('path').innerHTML=a?'<div class="path" style="--c:'+a.c+'"><h3>'+a.h+'</h3><p class="no">'+a.no+'</p><ol>'+a.s.map(x=>'<li>'+x+'</li>').join('')+'</ol><p class="why">'+a.w+'</p></div>':'';
+}
+$('acts').addEventListener('click',e=>{const b=e.target.closest('.act');if(!b)return;sel=b.dataset.k;drawActs();$('path').scrollIntoView({behavior:'smooth',block:'nearest'})});
+drawActs();
+
+const CALL=['Ti chiede codici, PIN, password o il codice arrivato via SMS?','Ti chiede di spostare soldi, anche su un "conto sicuro" o "protetto"?','Ti chiede di installare un\'app o di dare accesso al telefono o al PC?','Ti mette fretta, ti dice di non riattaccare o di non dirlo a nessuno?','Dice di essere un parente, un carabiniere o un avvocato e servono soldi per un\'emergenza?','Ti chiede di andare al bancomat o di consegnare soldi o gioielli a qualcuno?'];
+let ans=CALL.map(()=>null);
+function drawCall(){
+$('callQs').innerHTML=CALL.map((q,i)=>'<div class="q"><span>'+q+'</span><div class="yn"><button class="y" data-i="'+i+'" data-v="1" aria-pressed="'+(ans[i]===1)+'">Sì</button><button class="n" data-i="'+i+'" data-v="0" aria-pressed="'+(ans[i]===0)+'">No</button></div></div>').join('');
+const r=$('callRes'),y=ans.includes(1),all=ans.every(a=>a!==null);
+if(y){r.style.background='var(--red)';r.style.color='#fff';r.textContent='Riattacca adesso. Poi chiama tu la banca o il parente al numero che conosci già. Nessun ente vero si offende se riattacchi.'}
+else if(all){r.style.background='var(--card)';r.style.color='var(--ink)';r.textContent='Per ora non ti ha chiesto niente di pericoloso. Se la chiamata ti lascia un dubbio, riattacca e richiama tu il numero ufficiale: è sempre la scelta giusta.'}
+else{r.style.background='var(--card)';r.style.color='var(--ink)';r.textContent='Rispondi alle domande qui sopra.'}
+}
+$('callQs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ans[+b.dataset.i]=+b.dataset.v;drawCall()});
+drawCall();
+
+const SLD=['gov.it','co.uk','org.uk','com.br','com.au','co.jp','com.ar','com.mx','co.in'];
+function readLink(){
+let raw=$('url').value.trim(),out=$('lres');
+if(!raw){out.innerHTML='<p style="color:var(--red);margin:12px 0 0">Incolla prima un link.</p>';return}
+let rest=raw.replace(/^[a-z]+:\/\//i,'');
+let cut=rest.search(/[\/?#]/);let hostPart=cut<0?rest:rest.slice(0,cut),tail=cut<0?'':rest.slice(cut);
+const proto=raw.slice(0,raw.length-rest.length);
+let at=hostPart.lastIndexOf('@'),userinfo='';if(at>=0){userinfo=hostPart.slice(0,at+1);hostPart=hostPart.slice(at+1)}
+let host=hostPart.replace(/:\d+$/,'').toLowerCase(),port=hostPart.slice(host.length);
+if(!/\./.test(host)){out.innerHTML='<p style="color:var(--red);margin:12px 0 0">Non riesco a leggere un indirizzo in questo testo. Incolla il link intero.</p>';return}
+const L=host.split('.');let n=SLD.includes(L.slice(-2).join('.'))?3:2;
+const isIP=/^\d+(\.\d+){3}$/.test(host);if(isIP)n=4;
+const dom=L.slice(-n).join('.'),before=L.slice(0,-n).join('.');
+let h='<div class="addr"><span class="dim">'+esc(proto+userinfo)+(before?esc(before+'.'):'')+'</span><mark>'+esc(dom)+'</mark><span class="dim">'+esc(port+tail)+'</span></div>';
+h+='<p style="margin:14px 0 0;font-size:19px">Il sito a cui ti porta questo link è <b>'+esc(dom)+'</b>.</p>';
+const notes=[];
+if(before&&before!=='www')notes.push('La parte "'+esc(before)+'." prima del nome è decorazione: chiunque possiede '+esc(dom)+' può scriverci quello che vuole, anche il nome di una banca.');
+if(/[\/?#].*\.(it|com|net|org)/i.test(tail))notes.push('Anche i nomi che compaiono dopo la "/" non contano: fanno parte della pagina, non del sito.');
+if(userinfo)notes.push('Il link contiene una "@": tutto ciò che sta prima viene ignorato. È un trucco per ingannare.');
+if(isIP)notes.push('È un indirizzo fatto di soli numeri: i siti delle aziende vere usano un nome.');
+if(host.includes('xn--'))notes.push('Contiene "xn--": significa che usa lettere straniere che sembrano normali ma non lo sono.');
+if(/^(bit\.ly|tinyurl\.com|t\.co|cutt\.ly|is\.gd|rb\.gy|shorturl\.at|t\.ly|ow\.ly|rebrand\.ly|tiny\.cc)$/.test(dom))notes.push('È un link accorciato: nasconde dove ti porta davvero.');
+h+=notes.map(x=>'<p class="note" style="font-size:16px">'+x+'</p>').join('');
+h+='<p style="margin:14px 0 0;font-weight:700">È esattamente il sito che conosci, lettera per lettera? Se hai anche solo un dubbio, non usare il link: apri tu l\'app o scrivi tu l\'indirizzo.</p>';
+out.innerHTML=h;
+}
+$('read').onclick=readLink;$('url').addEventListener('keydown',e=>{if(e.key==='Enter')readLink()});
+$('lex').onclick=()=>{$('url').value='https://poste.it.verifica-conto.com/accesso/www.poste.it';readLink()};
+
+const QUIZ=[
+{m:'Email con un PDF intestato a Polizia Postale ed Europol: "È accusato di gravi reati online. Ha 72 ore per rispondere a questo indirizzo, altrimenti verrà arrestato."',o:['Rispondo subito per spiegare che è un errore','Non rispondo, non apro altro e verifico sul sito della Polizia Postale o chiamando il 112'],a:1,e:'È una campagna falsa segnalata dal CERT-AGID il 16 dicembre 2026. Le forze dell\'ordine non convocano così, e chi risponde poi riceve richieste di soldi per "chiudere la pratica".'},
+{m:'SMS: "Gentile Cittadino, l\'Amministrazione Comunale richiede un contatto tempestivo per comunicazioni urgenti. Chiama il numero 893…"',o:['Chiamo, magari è importante','Non chiamo: cerco io il numero del Comune sul sito ufficiale'],a:1,e:'Segnalato a dicembre 2026: i numeri 893 sono a pagamento. Se il Comune avesse davvero bisogno di te, lo trovi al suo numero ufficiale.'},
+{m:'WhatsApp dal numero vero della tua amica Laura: "Ciao! Ti ho mandato per sbaglio un codice a 6 cifre via SMS, me lo rigiri per favore?"',o:['Glielo mando, è Laura','Non lo mando e chiamo Laura con una telefonata normale'],a:1,e:'Quel codice serve a spostare il TUO WhatsApp su un altro telefono. Quasi certamente l\'account di Laura è già stato rubato: ora vogliono il tuo. Avvisala con una chiamata normale.'},
+{m:'Vocale dal numero vero di tuo fratello, con la sua voce: "Sono bloccato, mandami 800 € con un istantaneo a questo IBAN, poi ti spiego, non chiamarmi che non posso parlare."',o:['È il suo numero e la sua voce: pago','Lo chiamo comunque con una telefonata normale e chiedo la parola segreta'],a:1,e:'Il numero può essere il suo ma l\'account rubato, e la voce si può copiare dai suoi vecchi vocali. "Non chiamarmi" serve proprio a impedirti la verifica.'},
+{m:'SMS da "PosteInfo": La sua carta Postepay è stata sospesa. Riattivala entro 24 ore su poste.it.verifica-conto.com',o:['Clicco e controllo se il sito sembra quello vero','Ignoro il link e apro io l\'app di Poste'],a:1,e:'Il sito vero è verifica-conto.com, non poste.it. Ma non serve capirlo: aprendo tu l\'app, se c\'è un problema lo vedi lì.'},
+{m:'Telefonata: "Sono dell\'ufficio antifrode della sua banca. Vediamo un bonifico sospetto: per bloccarlo mi detti il codice che le arriva ora via SMS."',o:['Detto il codice, così bloccano il bonifico','Riattacco e chiamo io il numero sul retro della carta'],a:1,e:'Quel codice serve ad autorizzare un\'operazione: dettandolo, la fai fare a loro. Nessuna banca lo chiede mai.'},
+{m:'Fai un bonifico a un "nuovo IBAN del padrone di casa" arrivato via email. La banca avvisa: "Il nome del beneficiario non corrisponde all\'intestatario del conto".',o:['Confermo lo stesso, sarà un errore di battitura','Mi fermo e chiamo il padrone di casa al numero che ho sempre usato'],a:1,e:'Cambio di IBAN via email più avviso di mancata corrispondenza: è lo schema classico della email intercettata. Quell\'avviso della banca esiste proprio per fermarti qui.'},
+{m:'Videochiamata di tuo nipote, l\'immagine scatta un po\', la voce è la sua: "Ho avuto un incidente, mi servono 3.000 € subito, non dirlo ai miei."',o:['Lo vedo in faccia, quindi è lui: pago','Chiudo, chiedo la parola segreta o chiamo i suoi genitori'],a:1,e:'Con l\'AI si possono imitare volto e voce. "Non dirlo ai tuoi" serve proprio a impedirti di verificare.'},
+{m:'Email della tua palestra: "Vi ricordiamo che il 25 dicembre la palestra resterà chiusa. Buone feste!"',o:['Nessuna azione richiesta: non devo fare niente','Rispondo inviando i miei dati per conferma'],a:0,e:'Non ti chiede niente, quindi non c\'è niente da rischiare. Se in futuro ti chiedesse dati, vale la solita regola.'},
+{m:'Pubblicità con un volto famoso: "Il mio robot di trading con l\'AI garantisce il 30% al mese. Inizia con 250 €."',o:['Provo con poco, al massimo perdo 250 €','Non pago: guadagni garantiti non esistono'],a:1,e:'Dopo i primi 250 € ti chiameranno per chiederne altri, sempre di più. I volti famosi sono spesso falsi creati con l\'AI.'},
+{m:'Sul PC compare una finestra rossa: "Il tuo computer è infetto! Chiama subito il supporto Microsoft al numero 02…"',o:['Chiamo, così mi aiutano a toglierlo','Non chiamo, chiudo il browser o spengo il PC'],a:1,e:'Ti faranno installare un programma per controllare il PC e poi il conto. Le aziende vere non mostrano numeri così.'},
+{m:'Vendi una bici online. Un acquirente: "La compro senza vederla, ti mando un link per ricevere i soldi, inserisci i dati della carta."',o:['Inserisco i dati, devo solo ricevere','Rifiuto: per ricevere soldi non servono i dati della mia carta'],a:1,e:'Per ricevere un pagamento basta al massimo il tuo IBAN, mai i dati della carta. Quel link serve a rubarli.'},
+{m:'Chiamata: "Sono un carabiniere, suo figlio ha causato un incidente. Per evitare il carcere serve una cauzione: passa un collega a ritirare soldi o gioielli."',o:['Riattacco e chiamo il 112 e mio figlio','Preparo i soldi, si tratta di mio figlio'],a:0,e:'Le forze dell\'ordine non chiedono mai soldi o gioielli a domicilio. Chiamando il 112 verifichi subito.'},
+{m:'SMS: "Il suo pacco è in giacenza. Paghi 1,99 € di spese di spedizione qui per riceverlo."',o:['Sono solo 2 €, pago','Non pago dal link, controllo io nell\'app del corriere'],a:1,e:'I 2 € sono la scusa: vogliono i dati della tua carta. Se il pacco esiste davvero, lo vedi nell\'app del corriere.'}
+];
+let qi=0,qs=0,qa=false;
+function drawQuiz(){
+const box=$('quiz');
+if(qi>=QUIZ.length){box.innerHTML='<h3 style="font-size:24px">Hai fatto '+qs+' su '+QUIZ.length+'</h3><p>'+(qs>=13?'Ottimo: hai preso l\'abitudine giusta, verificare da solo.':qs>=10?'Buono! Ricorda: non serve indovinare, basta scegliere tu la strada.':'Nessun problema, è proprio per questo che ci si allena. Riprova tra qualche giorno.')+'</p><div class="btns"><button class="go" id="qR">Ricomincia</button></div>';$('qR').onclick=()=>{qi=0;qs=0;drawQuiz()};return}
+const q=QUIZ[qi];qa=false;
+box.innerHTML='<div class="score"><span>Situazione '+(qi+1)+' di '+QUIZ.length+'</span><span>Punti: '+qs+'</span></div><div class="msgq">'+esc(q.m)+'</div><div class="btns">'+q.o.map((o,i)=>'<button class="ghost" data-a="'+i+'" style="min-height:56px;line-height:1.25;padding:8px 14px">'+esc(o)+'</button>').join('')+'</div><div id="qFeed"></div>';
+box.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{if(qa)return;qa=true;const ok=+b.dataset.a===q.a;if(ok)qs++;
+b.style.borderColor=ok?'var(--green)':'var(--red)';
+$('qFeed').innerHTML='<p style="margin:0 0 10px"><b style="color:'+(ok?'var(--green)':'var(--red)')+'">'+(ok?'Giusto.':'Meglio di no.')+'</b> '+esc(q.e)+'</p><button class="go" id="qN" style="width:100%">'+(qi+1<QUIZ.length?'Avanti':'Vedi il risultato')+'</button>';
+$('qN').onclick=()=>{qi++;drawQuiz()}});
+}
+drawQuiz();
+
+$('banknum').value=store.get('scudo-bank','');
+$('banknum').addEventListener('input',()=>{store.set('scudo-bank',$('banknum').value);drawScore()});
+}
+
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let seen=null;try{seen=localStorage.getItem('scudo-avv-visto')}catch(e){}
+const fmt=d=>new Date(d).toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric'});
+fetch('avvisi.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{
+const items=Array.isArray(j.items)?j.items:[];
+let nuovi=0;
+$('avvLista').innerHTML=items.map(it=>{
+const isNew=seen&&it.data>seen; if(isNew)nuovi++;
+const ok=/^https:\/\/cert-agid\.gov\.it\//.test(it.link);
+const lab=it.tipo==='cittadini'?'<span class="badge">Cittadini</span>':it.tipo==='riepilogo'?'<span class="badge n">Riepilogo settimanale</span>':'';
+return '<li class="'+(it.tipo==='cittadini'?'cittadini ':'')+(isNew?'nuovo':'')+'">'+(isNew?'<span class="badge n">Nuovo</span>':'')+lab+(ok?'<a href="'+esc(it.link)+'" target="_blank" rel="noopener">'+esc(it.titolo)+'</a>':esc(it.titolo))+'<span class="meta">'+esc(fmt(it.data))+'</span></li>'}).join('');
+$('avvStato').textContent=(j.aggiornato?'Ultimo aggiornamento: '+fmt(j.aggiornato)+'. ':'')+(nuovi?nuovi+(nuovi===1?' avviso nuovo':' avvisi nuovi')+' dall\'ultima volta che hai aperto lo Scudo.':'')+(j.errore?' Il feed ufficiale non ha risposto all\'ultimo controllo: vedi gli avvisi salvati.':'');
+if(items[0]){try{localStorage.setItem('scudo-avv-visto',items[0].data)}catch(e){}}
+try{if(nuovi&&navigator.setAppBadge)navigator.setAppBadge(nuovi);else if(navigator.clearAppBadge)navigator.clearAppBadge()}catch(e){}
+}).catch(()=>{$('avvStato').textContent='Non riesco a caricare gli avvisi adesso. Controlla la connessione, oppure apri cert-agid.gov.it.'});
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+}
+</script>
+</body>
+</html>
