@@ -1,10 +1,16 @@
 {
   "fonte": "CERT-AGID, Agenzia per l'Italia Digitale",
   "fonte_url": "https://cert-agid.gov.it/feed/",
-  "aggiornato": "2026-12-17T06:33:38.486Z",
-  "ultimo_tentativo": "2026-12-17T06:33:38.486Z",
+  "aggiornato": "2026-12-18T22:05:31.809Z",
+  "ultimo_tentativo": "2026-12-18T22:05:31.809Z",
   "errore": "",
   "items": [
+    {
+      "titolo": "Sintesi riepilogativa delle campagne malevole nella settimana del 12 – 18 Dicembre",
+      "link": "https://cert-agid.gov.it/news/sintesi-riepilogativa-delle-campagne-malevole-nella-settimana-del-12-18-dicembre/",
+      "data": "2026-12-18T15:39:02.000Z",
+      "tipo": "riepilogo"
+    },
     {
       "titolo": "False convocazioni giudiziarie a nome della Polizia Postale e di Europol",
       "link": "https://cert-agid.gov.it/news/false-convocazioni-giudiziarie-a-nome-della-polizia-postale-e-di-europol/",
@@ -58,12 +64,6 @@
       "link": "https://cert-agid.gov.it/news/clickfix-falsa-verifica-cloudflare-su-un-portale-scolastico-diffonde-nuovo-rat-olympic-0-1-0/",
       "data": "2026-11-27T12:18:52.000Z",
       "tipo": "tecnico"
-    },
-    {
-      "titolo": "L'identità digitale CIE nel mirino dei criminali con phishing interattivo",
-      "link": "https://cert-agid.gov.it/news/lidentita-digitale-cie-nel-mirino-dei-criminali-con-phishing-interattivo/",
-      "data": "2026-11-26T09:26:18.000Z",
-      "tipo": "cittadini"
     }
   ]
 }
