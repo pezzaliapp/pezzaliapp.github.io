@@ -1,10 +1,22 @@
 {
   "fonte": "CERT-AGID, Agenzia per l'Italia Digitale",
   "fonte_url": "https://cert-agid.gov.it/feed/",
-  "aggiornato": "2026-12-22T00:43:17.279Z",
-  "ultimo_tentativo": "2026-12-22T00:43:17.279Z",
+  "aggiornato": "2026-12-23T13:56:17.026Z",
+  "ultimo_tentativo": "2026-12-23T13:56:17.026Z",
   "errore": "",
   "items": [
+    {
+      "titolo": "BTMob RAT diffuso via SMS attraverso un falso sito della Regione Toscana",
+      "link": "https://cert-agid.gov.it/news/btmob-rat-diffuso-via-sms-attraverso-un-falso-sito-della-regione-toscana/",
+      "data": "2026-12-23T13:13:21.000Z",
+      "tipo": "cittadini"
+    },
+    {
+      "titolo": "Falso rimborso INPS: un operatore guida la vittima in tempo reale",
+      "link": "https://cert-agid.gov.it/news/falso-rimborso-inps-un-operatore-guida-la-vittima-in-tempo-reale/",
+      "data": "2026-12-23T12:01:08.000Z",
+      "tipo": "cittadini"
+    },
     {
       "titolo": "Falsi documenti di spedizione veicolano Overlord RAT",
       "link": "https://cert-agid.gov.it/news/falsi-documenti-di-spedizione-veicolano-overlord-rat/",
@@ -51,18 +63,6 @@
       "titolo": "Sintesi riepilogativa delle campagne malevole nella settimana del 28 Novembre – 4 Dicembre",
       "link": "https://cert-agid.gov.it/news/sintesi-riepilogativa-delle-campagne-malevole-nella-settimana-del-28-novembre-4-dicembre/",
       "data": "2026-12-04T15:54:26.000Z",
-      "tipo": "riepilogo"
-    },
-    {
-      "titolo": "False richieste di documenti riservati via PEC a nome della Procura di Roma",
-      "link": "https://cert-agid.gov.it/news/false-richieste-di-documenti-riservati-via-pec-a-nome-della-procura-di-roma/",
-      "data": "2026-12-03T16:28:27.000Z",
-      "tipo": "cittadini"
-    },
-    {
-      "titolo": "Sintesi riepilogativa delle campagne malevole nella settimana del 21 – 27 novembre",
-      "link": "https://cert-agid.gov.it/news/sintesi-riepilogativa-delle-campagne-malevole-nella-settimana-del-21-27-novembre/",
-      "data": "2026-11-27T16:51:28.000Z",
       "tipo": "riepilogo"
     }
   ]
