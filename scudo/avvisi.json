@@ -1,10 +1,16 @@
 {
   "fonte": "CERT-AGID, Agenzia per l'Italia Digitale",
   "fonte_url": "https://cert-agid.gov.it/feed/",
-  "aggiornato": "2026-12-23T13:56:17.026Z",
-  "ultimo_tentativo": "2026-12-23T13:56:17.026Z",
+  "aggiornato": "2026-12-24T14:05:47.507Z",
+  "ultimo_tentativo": "2026-12-24T14:05:47.507Z",
   "errore": "",
   "items": [
+    {
+      "titolo": "Sintesi riepilogativa delle campagne malevole nella settimana del 19 – 24 Dicembre",
+      "link": "https://cert-agid.gov.it/news/sintesi-riepilogativa-delle-campagne-malevole-nella-settimana-del-19-24-dicembre/",
+      "data": "2026-12-24T11:14:23.000Z",
+      "tipo": "riepilogo"
+    },
     {
       "titolo": "BTMob RAT diffuso via SMS attraverso un falso sito della Regione Toscana",
       "link": "https://cert-agid.gov.it/news/btmob-rat-diffuso-via-sms-attraverso-un-falso-sito-della-regione-toscana/",
@@ -58,12 +64,6 @@
       "link": "https://cert-agid.gov.it/news/crittografia-post-quantistica-prepararsi-oggi-alle-minacce-di-domani/",
       "data": "2026-12-07T10:34:22.000Z",
       "tipo": "tecnico"
-    },
-    {
-      "titolo": "Sintesi riepilogativa delle campagne malevole nella settimana del 28 Novembre – 4 Dicembre",
-      "link": "https://cert-agid.gov.it/news/sintesi-riepilogativa-delle-campagne-malevole-nella-settimana-del-28-novembre-4-dicembre/",
-      "data": "2026-12-04T15:54:26.000Z",
-      "tipo": "riepilogo"
     }
   ]
 }
