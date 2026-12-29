@@ -1,10 +1,16 @@
 {
   "fonte": "CERT-AGID, Agenzia per l'Italia Digitale",
   "fonte_url": "https://cert-agid.gov.it/feed/",
-  "aggiornato": "2026-12-24T14:05:47.507Z",
-  "ultimo_tentativo": "2026-12-24T14:05:47.507Z",
+  "aggiornato": "2026-12-29T20:03:22.342Z",
+  "ultimo_tentativo": "2026-12-29T20:03:22.342Z",
   "errore": "",
   "items": [
+    {
+      "titolo": "Falsa attivazione SPID: un kit multi-banca con operatore ruba le credenziali di home banking",
+      "link": "https://cert-agid.gov.it/news/falsa-attivazione-spid-un-kit-multi-banca-con-operatore-ruba-le-credenziali-di-home-banking/",
+      "data": "2026-12-29T13:22:18.000Z",
+      "tipo": "cittadini"
+    },
     {
       "titolo": "Sintesi riepilogativa delle campagne malevole nella settimana del 19 – 24 Dicembre",
       "link": "https://cert-agid.gov.it/news/sintesi-riepilogativa-delle-campagne-malevole-nella-settimana-del-19-24-dicembre/",
@@ -58,12 +64,6 @@
       "link": "https://cert-agid.gov.it/news/campagna-di-phishing-via-pec-a-tema-bancoposta-mirata-a-truffare-clienti-di-poste-italiane/",
       "data": "2026-12-09T16:04:11.000Z",
       "tipo": "cittadini"
-    },
-    {
-      "titolo": "Crittografia post-quantistica: prepararsi oggi alle minacce di domani. Impatto sui servizi fiduciari in Italia",
-      "link": "https://cert-agid.gov.it/news/crittografia-post-quantistica-prepararsi-oggi-alle-minacce-di-domani/",
-      "data": "2026-12-07T10:34:22.000Z",
-      "tipo": "tecnico"
     }
   ]
 }
