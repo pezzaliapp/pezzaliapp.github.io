@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<title>Calcolatrice commerciale: margine, ricarico e sconti</title>
+<meta name="description" content="Calcolatrice gratuita per margine, ricarico, sconti a cascata, IVA e guadagno. Si installa sul telefono e funziona anche offline.">
+<meta name="author" content="Alessandro Pezzali">
+<link rel="canonical" href="https://www.alessandropezzali.it/calcolatrice-commerciale/">
+<meta property="og:title" content="Calcolatrice commerciale"><meta property="og:description" content="Calcolatrice gratuita per margine, ricarico, sconti a cascata, IVA e guadagno. Si installa sul telefono e funziona anche offline."><meta property="og:type" content="website"><meta property="og:url" content="https://www.alessandropezzali.it/calcolatrice-commerciale/"><meta property="og:image" content="https://www.alessandropezzali.it/calcolatrice-commerciale/icons/icon-512.png">
+<meta name="theme-color" content="#ffd60a">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Calcolatrice"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+@font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14130f);--ink:light-dark(#14130f,#f6f3e8);--soft:light-dark(#605d52,#b5b09f);--tile:light-dark(#f2f0e8,#25231c);--line:light-dark(#d3cfc0,#45423700);--tag:#ffd60a;--red:#c8001e;--neg:light-dark(#c8001e,#ff8087);--key:light-dark(#22201a,#353228)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Archivo,"Arial Narrow",Arial,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid #2b6fff;outline-offset:2px}
+.w{max-width:1120px;margin:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h2{font-size:26px;line-height:1.1;font-weight:800;margin:0 0 14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{background:var(--tag);color:#14130f}
+header .w{padding-top:calc(12px + env(safe-area-inset-top,0px));padding-bottom:16px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+h1{font-size:17px;font-weight:700;margin:0;line-height:1.2}
+.top button{background:#14130f;color:#fff;border-radius:6px;min-height:44px;padding:0 13px;font-weight:600}
+.top button:disabled{opacity:.35}
+.top div{display:flex;gap:6px;flex:none}
+.tag{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:end;margin-top:6px}
+.tag p{margin:0;font-size:14px;font-weight:600}
+#paid{font-size:clamp(38px,12.5vw,104px);font-weight:900;font-stretch:78%;line-height:.95;letter-spacing:-.02em;white-space:nowrap}
+#paid.l{font-size:clamp(26px,8vw,70px)}#paid small{font-size:.48em;vertical-align:.72em;letter-spacing:0}
+#was{min-height:20px}#was s{text-decoration-color:var(--red);text-decoration-thickness:2px}#was b{background:var(--red);color:#fff;border-radius:4px;padding:1px 6px;margin-left:6px;white-space:nowrap}
+.win{border-left:2px solid #14130f;padding-left:14px}
+#gain{font-size:clamp(25px,7vw,54px);font-weight:800;font-stretch:80%;line-height:1.05;white-space:nowrap}
+.loss #gain{color:#b0001a}
+</style>
+<header id="head"><div class="w">
+<div class="top"><h1>Calcolatrice commerciale</h1><div><button id="undo">Annulla</button><button id="reset">Azzera</button></div></div>
+<div class="tag"><div><p>Il cliente paga, IVA inclusa</p><div id="paid"></div><p id="was"></p></div>
+<div class="win"><p id="gl">Guadagno per pezzo</p><div id="gain"></div><p id="gm"></p><p id="gt"></p></div></div>
+</div></header>
+
+<style>
+.calc{display:grid;gap:12px;padding-top:12px}
+#hint{margin:0 0 8px;font-size:14px;color:var(--soft)}#hint.err{color:var(--neg);font-weight:700}
+#tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#tiles button{text-align:left;background:var(--tile);border-radius:8px;padding:7px 11px;min-height:58px;border:2px solid transparent;scroll-margin-bottom:340px}
+#tiles span{display:flex;justify-content:space-between;gap:4px;font-size:13px;color:var(--soft);line-height:1.25}
+#tiles b{display:block;font-size:21px;font-weight:750;line-height:1.25;white-space:nowrap;overflow:hidden;direction:ltr}
+#tiles em{font-style:normal;font-weight:700;color:var(--ink)}
+#tiles [aria-pressed=true]{background:var(--tag);color:#14130f;border-color:#14130f}#tiles [aria-pressed=true] :is(span,em,b){color:#14130f}
+.pad{position:sticky;bottom:0;background:var(--bg);padding:6px 0 calc(10px + env(safe-area-inset-bottom,0px));align-self:start;z-index:2}
+#chips{display:flex;gap:6px;margin-bottom:6px}#chips button{flex:1;min-height:44px;background:none;border:1.5px solid var(--soft);border-radius:22px;font-weight:650;font-size:15px;padding:0 4px;white-space:nowrap}
+#keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#keys button{min-height:46px;border-radius:8px;background:var(--key);color:#fff;font-size:21px;font-weight:650}
+#keys button:active{transform:translateY(2px)}
+#keys .o{background:var(--tag);color:#14130f}#keys .e{background:var(--red)}
+@media(min-width:680px){.calc{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;padding-block:22px}.pad{top:12px;bottom:auto;padding:0}#keys button{min-height:58px}#tiles button{min-height:66px}}
+</style>
+<style>
+.bar{background:#14130f;color:#fff;font-size:15px}.bar .w{display:flex;gap:8px 12px;align-items:center;flex-wrap:wrap;padding-block:8px}.bar p{margin:0;flex:1 1 110px;line-height:1.3}
+.bar button{min-height:44px;border-radius:6px;padding:0 14px;font-weight:700;background:var(--tag);color:#14130f}.bar .x{padding:0 2px;background:none;color:#fff;text-decoration:underline}
+[hidden]{display:none!important}
+</style>
+<div class="bar" id="inst" hidden><div class="w"><p id="itxt">Installala sul telefono: funziona anche senza internet.</p><button id="ido">Installa</button><button class="x" id="ino">Non ora</button></div></div>
+<div class="bar" id="upd" hidden><div class="w"><p>È pronta una versione nuova.</p><button id="udo">Aggiorna</button></div></div>
+<main><section class="w calc">
+<div><p id="hint" role="status"></p><div id="tiles"></div></div>
+<div class="pad"><div id="chips"></div><div id="keys"></div></div>
+</section>
+
+<style>
+.band{padding-block:30px}.alt{background:var(--tile)}
+#bars{display:grid;gap:10px}.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-weight:600}
+.row i{grid-column:1/-1;height:22px;border-radius:3px;background:var(--ink);min-width:2px}.row.g i{background:var(--tag)}.row.v i{background:var(--soft)}.row.x i{background:var(--red)}
+#facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:20px 28px;margin:0}
+#facts dt{font-weight:600}#facts dd{margin:0}#facts strong{display:block;font-size:34px;font-weight:850;font-stretch:82%;line-height:1.15}#facts small{font-size:14px;color:var(--soft)}
+</style>
+<section class="band alt"><div class="w"><h2>Fin dove puoi scontare</h2><dl id="facts"></dl></div></section>
+<section class="band"><div class="w"><h2>Dove finisce il prezzo pagato</h2><div id="bars"></div></div></section>
+
+<style>
+form{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+form input{flex:1 1 180px;min-height:48px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);padding:0 12px;font-size:16px}
+.b{min-height:48px;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:700;padding:0 18px}
+#list{list-style:none;margin:0 0 14px;padding:0}#list li{display:flex;gap:8px;border-top:1px solid var(--soft);align-items:center}
+#list .open{flex:1;background:none;text-align:left;padding:10px 0;min-height:56px}#list .open b{display:block;overflow-wrap:anywhere}#list .open span{font-size:14px;color:var(--soft)}
+#list .del{background:none;min-height:44px;text-decoration:underline;padding:0 6px;font-size:14px}
+.note{font-size:14px;color:var(--soft);max-width:65ch}
+details p{max-width:65ch}summary{font-weight:700;min-height:44px;cursor:pointer;display:list-item;padding-block:10px}
+</style>
+<section class="band alt"><div class="w"><h2>Il tuo listino</h2>
+<form id="save"><input id="pname" aria-label="Nome del prodotto" placeholder="Nome del prodotto" maxlength="60" autocomplete="off"><button class="b">Salva prezzo</button></form>
+<ul id="list"></ul><button class="b" id="copy" hidden>Copia per Excel</button>
+<p class="note" id="lnote"></p></div></section>
+<section class="band"><div class="w"><details><summary>Come funzionano i calcoli</summary>
+<p>Il <b>ricarico</b> è il guadagno diviso il costo. Il <b>margine</b> è il guadagno diviso il prezzo di vendita senza IVA. Con un costo di 50 e un prezzo di 100, il ricarico è 100% e il margine 50%.</p>
+<p>Ricarico, margine e prezzi nelle caselle sono quelli di listino, prima dello sconto e delle commissioni. Il guadagno in alto è quello reale, dopo entrambi.</p>
+<p>Negli <b>sconti a cascata</b> 10+5 toglie prima il 10%, poi il 5% da ciò che resta: in tutto 14,5%. Nel costo puoi scrivere il listino del fornitore con i suoi sconti: 100−40%−10% dà 54.</p>
+<p>Le <b>commissioni</b> (POS, marketplace) sono calcolate sul totale pagato dal cliente, IVA inclusa. Il costo va inserito senza IVA. Affitto, stipendi e imposte sul reddito non sono compresi.</p></details><p class="note">Gratuita, senza registrazione. Costi e listino restano sul tuo dispositivo. Di <a href="https://www.alessandropezzali.it/" style="color:inherit">Alessandro Pezzali</a>.</p></div></section></main>
+
+<script>{
+const $=i=>document.getElementById(i),K='calc-commerciale-1';
+const F={c:['Costo senza IVA','€'],ric:['Ricarico','%'],mar:['Margine','%'],d:['Sconto','%'],net:['Prezzo senza IVA','€'],gro:['Prezzo con IVA','€'],v:['IVA','%'],f:['Commissioni','%'],q:['Quantità',''],m:['Margine minimo','%']};
+const A=['ric','mar','net','gro'],C={c:['−10%','−20%','−30%','−50%'],ric:['30','50','100','150'],mar:['20','30','40','50'],v:['4','5','10','22'],d:['0','10','20','10+5'],f:['0','1,5','3','15'],q:['1','10','50','100'],m:['10','15','20','30'],net:['+5%','+10%','−5%','−10%'],gro:['+5%','+10%','−5%','−10%']};
+const ex={r:{c:'25',v:'22',d:'10',f:'1,5',q:'10',m:'20'},a:'ric',x:'100',sel:'c'};
+let s=structuredClone(ex),fresh=true,dirty=false,sample=true,undo=[],list=[];
+const nf=(n,a=2,b=a)=>n.toLocaleString('it-IT',{minimumFractionDigits:a,maximumFractionDigits:b,useGrouping:'always'}).replace('-','−');
+const ok=Number.isFinite,eur=n=>ok(n)?nf(Math.abs(n)<.005?0:n)+' €':'–',pc=n=>ok(n)?nf(Math.abs(n)<.00005?0:n*100,0,2)+'%':'–';
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+// 50+10% = 55; 100−40%−10% = 54; 200×10% = 20
+function calc(str){const t=(str||'').replace(/,/g,'.').match(/[\d.]+|[+−×÷%]/g)||[];let i=0;
+ const fac=()=>{const n=parseFloat(t[i++]);if(t[i]==='%'){i++;return[(n||0)/100,true]}return[n,false]};
+ const term=()=>{let[n,p]=fac();while(t[i]==='×'||t[i]==='÷'){const o=t[i++];if(i>=t.length)break;const[z]=fac();n=o==='×'?n*z:n/z;p=false}return[n,p]};
+ if(!t.length)return 0;let[a]=term();
+ while(t[i]==='+'||t[i]==='−'){const g=t[i++]==='+'?1:-1;if(i>=t.length)break;const[n,p]=term();a=p?a*(1+g*n):a+g*n}return a}
+function disc(str){return 1-(str||'').split('+').reduce((a,x)=>a*(1-(parseFloat(x.replace(',','.'))||0)/100),1)}
+function model(s){const c=calc(s.r.c),v=calc(s.r.v)/100,d=disc(s.r.d),f=calc(s.r.f)/100,q=calc(s.r.q),m=calc(s.r.m)/100,x=calc(s.x);
+ const net=s.a==='ric'?c*(1+x/100):s.a==='mar'?c/(1-x/100):s.a==='net'?x:x/(1+v);
+ let e='';if(s.a==='mar'&&x>=100)e='Il margine deve restare sotto il 100%: forse cercavi il ricarico.';
+ else if((s.r.d||'').split('+').some(z=>parseFloat(z.replace(',','.'))>100))e='Ogni sconto può arrivare al massimo al 100%.';
+ else if(c<0||x<0||v<0||f<0||q<0||m<0)e='Il risultato non può essere negativo.';
+ else if(![c,v,d,f,q,m,x].every(ok))e='Calcolo non valido: controlla la casella.';
+ const k=f*(1+v),n1=net*(1-d),fee=n1*k,g=n1-c-fee,g0=net*(1-k)-c;
+ const min=z=>1-k-z>0?c/(1-k-z):NaN;
+ return{c,v,d,f,q,m,net,gro:net*(1+v),ric:c>0?net/c-1:NaN,mar:net>0?1-c/net:NaN,n1,paid:n1*(1+v),fee,g,g0,gm:n1>0?g/n1:NaN,min0:min(0),minM:min(m),maxC:n1*(1-k-m),e}}
+function shown(k,M){if(k===s.a)return s.x;if(k in s.r)return s.r[k];const n=M[k];return ok(n)?nf(k==='net'||k==='gro'?n:n*100,0,2).replace(/\./g,''):''}
+function draw(){const M=model(s),E=M.e;
+ $('head').className=!E&&M.g<-.004?'loss':'';
+ const p=E?'–':nf(M.paid).split(',');$('paid').innerHTML=E?'–':p[0]+'<small>,'+p[1]+' €</small>';$('paid').className=!E&&p[0].length>4?'l':'';
+ $('was').innerHTML=!E&&M.d>0?`<s>${eur(M.gro)}</s><b>−${pc(M.d)}</b>`:'';
+ $('gl').textContent=!E&&M.g<-.004?'Perdita per pezzo':'Guadagno per pezzo';$('gain').textContent=E?'–':eur(M.g);
+ $('gm').textContent=E?'':'Margine reale '+pc(M.gm);$('gt').textContent=!E&&M.q!==1?`Su ${nf(M.q,0,2)} pezzi: ${eur(M.g*M.q)}`:'';
+ $('hint').className=E?'err':'';$('hint').textContent=E||(sample?'Valori di esempio: tocca una casella e scrivi i tuoi.':'Tocca una casella e scrivi: il resto si ricalcola.');
+ for(const k in F){const b=$('t-'+k),on=k===s.sel;b.setAttribute('aria-pressed',on);b.className=k===s.a?'fix':'';
+  b.querySelector('em').textContent=k===s.a?'fisso':'';const raw=shown(k,M),expr=/[+−×÷%]/.test(raw),u=F[k][1];
+  let t=raw;if(!(on&&!fresh)||!expr){if(k==='d')t=(raw||'0')+'%';else if(on&&!fresh)t=(raw||'0')+(u?' '+u:'');else{const z=k===s.a||k in s.r?calc(raw):k==='net'||k==='gro'?M[k]:M[k]*100;t=ok(z)?nf(z,u==='€'?2:0,2)+(u?' '+u:''):'–'}}
+  const o=b.querySelector('b');o.textContent=t;o.style.fontSize=t.length>11?'16px':'';if(on)o.scrollLeft=9999}
+ if($('chips').dataset.k!==s.sel){$('chips').dataset.k=s.sel;$('chips').innerHTML=C[s.sel].map(z=>`<button data-z="${z}">${z}${/%/.test(z)||s.sel==='q'?'':'%'}</button>`).join('')}
+ const md=z=>ok(z)&&M.net>0?1-z/M.net:NaN,D=md(M.minM),D0=md(M.min0),no=[];
+ const fa=(t,v,n)=>no.push(`<div><dt>${t}</dt><dd><strong>${v}</strong><small>${n}</small></dd></div>`);
+ if(E||!(M.c>0&&M.net>0))$('facts').innerHTML=`<div>${E?'Correggi il valore segnalato':'Inserisci costo e prezzo'} per vedere i limiti.</div>`;else{
+ fa('Sconto massimo',D>=0?pc(Math.floor(D*1e4)/1e4):'Nessuno',D>=0?`tenendo il ${pc(M.m)} di margine`:`il listino è già sotto il ${pc(M.m)} di margine`);
+ fa('Prezzo minimo con IVA',eur(Math.ceil(M.minM*(1+M.v)*100-1e-7)/100),`per tenere il ${pc(M.m)} di margine`);
+ fa(D0>=0?'In perdita oltre':'Prezzo di listino',D0>=0?'−'+pc(D0):'Già in perdita',D0>=0?'di sconto: lì il guadagno è zero':'il prezzo di listino non copre costo e commissioni');
+ if(M.d>0&&M.g0>0)fa('Pezzi da vendere',M.g>0?nf(Math.ceil(M.q*M.g0/M.g-1e-9),0):'Impossibile',M.g>0?`con lo sconto, per guadagnare quanto ${nf(M.q,0,2)} a prezzo pieno`:'con questo sconto non recuperi il guadagno');
+ fa('Costo massimo d’acquisto',M.maxC>0?eur(Math.floor(M.maxC*100+1e-7)/100):'–',`al prezzo scontato, con il ${pc(M.m)} di margine`)
+ $('facts').innerHTML=no.join('')}
+ const R=[['Costo della merce',M.c,''],['Commissioni',M.fee,''],[M.g<0?'Perdita':'Guadagno',M.g,M.g<0?'x':'g'],['IVA sulla vendita',M.paid-M.n1,'v']].filter(r=>Math.abs(r[1])>.004),mx=Math.max(...R.map(r=>Math.abs(r[1])),.01);
+ $('bars').innerHTML=E||!R.length?'<p>Inserisci costo e prezzo per vedere la ripartizione.</p>':R.map(r=>`<div class="row ${r[2]}"><span>${r[0]}</span><span>${eur(r[1])}</span><i style="width:${Math.abs(r[1])/mx*100}%"></i></div>`).join('');
+ $('undo').disabled=!undo.length}
+function mark(){if(!dirty){undo.push(JSON.stringify(s));if(undo.length>50)undo.shift();dirty=true}sample=false}
+function pick(k){s.sel=k;fresh=true;dirty=false;draw()}
+function get(){return shown(s.sel,model(s))}
+function set(t){if(A.includes(s.sel)){s.a=s.sel;s.x=t}else s.r[s.sel]=t}
+function press(k){const op=/[+−×÷]/.test(k),isD=s.sel==='d';let t=get();
+ if(isD&&/[−×÷%]/.test(k))return;
+ if(k==='='){if(!isD&&/[+−×÷%]/.test(t)){const n=calc(t);if(ok(n)){mark();set(nf(n,0,4).replace(/\./g,''))}}else if(isD)set(t.replace(/\+$/,''));fresh=true;dirty=false;return draw()}
+ if(t.length>28&&k!=='C'&&k!=='⌫'&&!fresh)return;
+ if(k==='C')t='';else if(k==='⌫')t=t.slice(0,-1);
+ else if(op){if(!t)return;t=t.replace(/[+−×÷,]$/,'')+k}
+ else if(k==='%'){if(!/\d$/.test(t))return;t+=k}
+ else{if(fresh)t='';if(/%$/.test(t))return;const last=t.split(/[+−×÷]/).pop();
+  if(k===','){if(last.includes(','))return;t+=last?',':'0,'}else if(last==='0')t=t.slice(0,-1)+(k==='00'?'0':k);else t+=k==='00'&&!last?'0':k}
+ mark();set(t);fresh=false;draw()}
+$('tiles').innerHTML=Object.keys(F).map(k=>`<button id="t-${k}" data-k="${k}"><span>${F[k][0]}<em></em></span><b></b></button>`).join('');
+$('keys').innerHTML=['C','⌫','%','÷','7','8','9','×','4','5','6','−','1','2','3','+','00','0',',','='].map(k=>`<button data-k="${k}" class="${k==='='?'e':/[C⌫%÷×−+]/.test(k)?'o':''}"${k==='⌫'?' aria-label="Cancella ultima cifra"':k==='C'?' aria-label="Svuota la casella"':''}>${k}</button>`).join('');
+$('tiles').onclick=e=>{const b=e.target.closest('button');if(b){pick(b.dataset.k);b.scrollIntoView({block:'nearest'})}};
+$('keys').onclick=e=>{const b=e.target.closest('button');if(b)press(b.dataset.k)};
+$('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;const z=b.dataset.z;dirty=false;if(/%/.test(z)){const t=get();if(!t)return;mark();set(t.replace(/[+−×÷,]$/,'')+z);fresh=false}else{mark();set(z);fresh=true}dirty=false;draw()};
+$('undo').onclick=()=>{if(undo.length){s=JSON.parse(undo.pop());fresh=true;dirty=false;draw()}};
+$('reset').onclick=()=>{dirty=false;mark();s={r:{c:'',v:s.r.v,d:'',f:s.r.f,q:'1',m:s.r.m},a:'ric',x:'',sel:'c'};fresh=true;dirty=false;draw()};
+addEventListener('keydown',e=>{if(e.target.matches('input')||e.ctrlKey||e.metaKey||e.altKey)return;const k={'*':'×','/':'÷','-':'−','.':',',Backspace:'⌫',Delete:'C',Enter:'='}[e.key]||e.key;
+ if(k==='='&&e.target.matches('button,summary')&&e.target.dataset.k!==s.sel)return;if(/^(\d|[,+−×÷%=C⌫])$/.test(k)){e.preventDefault();press(k)}});
+function drawList(){$('list').innerHTML=list.map((p,i)=>{const M=model(p.s);return`<li><button class="open" data-i="${i}"><b>${esc(p.n)}</b><span>${eur(M.paid)} con IVA, guadagno ${eur(M.g)}, margine ${pc(M.gm)}</span></button><button class="del" data-i="${i}" aria-label="Elimina ${esc(p.n)}">Elimina</button></li>`}).join('');
+ $('copy').hidden=!list.length;$('lnote').textContent=list.length?'Tocca un prodotto per riaprirlo. Il listino resta solo su questo dispositivo: copialo per conservarlo.':'Dai un nome al prodotto e salvalo: qui trovi prezzi e guadagni uno sotto l’altro.'}
+const store=()=>{try{localStorage.setItem(K,JSON.stringify(list))}catch{}drawList()};
+$('save').onsubmit=e=>{e.preventDefault();if(model(s).e){$('lnote').textContent='Correggi prima il valore segnalato nella calcolatrice.';return}list.unshift({n:$('pname').value.trim()||'Prodotto '+(list.length+1),s:structuredClone(s)});$('pname').value='';store()};
+$('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;if(b.className==='del'){list.splice(i,1);store()}else{dirty=false;mark();s=structuredClone(list[i].s);fresh=true;dirty=false;draw();scrollTo(0,0)}};
+$('copy').onclick=async()=>{const n=z=>ok(z)?z.toFixed(2).replace('.',','):'';const t=[['Prodotto','Costo','Prezzo senza IVA','IVA %','Prezzo con IVA','Sconto %','Cliente paga','Guadagno','Margine reale %'],...list.map(p=>{const M=model(p.s);return[p.n.replace(/^[=+\-@]/,"'$&"),n(M.c),n(M.net),n(M.v*100),n(M.gro),n(M.d*100),n(M.paid),n(M.g),n(M.gm*100)]})].map(r=>r.join('\t')).join('\n');
+ try{await navigator.clipboard.writeText(t);$('copy').textContent='Copiato'}catch{$('copy').textContent='Copia non riuscita'}setTimeout(()=>$('copy').textContent='Copia per Excel',1800)};
+function start(d){try{list=JSON.parse(localStorage.getItem(K))||[]}catch{}if(d?.s){s=d.s;sample=d.sample;undo=d.undo||[];$('pname').value=d.name||''}draw();drawList()}
+// Ultimo calcolo: si ritrova riaprendo l'app
+const KS=K+'-stato',keep=()=>{try{localStorage.setItem(KS,JSON.stringify({s,sample,name:$('pname').value}))}catch{}};
+addEventListener('pagehide',keep);document.addEventListener('visibilitychange',()=>document.hidden&&keep());
+let d0=null;try{d0=JSON.parse(localStorage.getItem(KS))}catch{}
+try{start(d0)}catch{s=structuredClone(ex);list=[];draw();drawList()}
+// Installazione
+const app=matchMedia('(display-mode:standalone)').matches||navigator.standalone,ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let ask=null,no=false;try{no=Date.now()-localStorage.getItem(K+'-dopo')<2592e6}catch{}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;if(!no&&!app)$('inst').hidden=false});
+addEventListener('appinstalled',()=>$('inst').hidden=true);
+if(ios&&!app&&!no){$('itxt').textContent='Per installarla: tocca Condividi, poi “Aggiungi alla schermata Home”.';$('ido').hidden=true;$('inst').hidden=false}
+$('ido').onclick=async()=>{if(!ask)return;$('inst').hidden=true;ask.prompt();await ask.userChoice;ask=null};
+$('ino').onclick=()=>{$('inst').hidden=true;try{localStorage.setItem(K+'-dopo',Date.now())}catch{}};
+// Uso offline e aggiornamenti
+if('serviceWorker'in navigator){let go=false;navigator.serviceWorker.register('sw.js').then(r=>{
+ const see=w=>{if(w&&navigator.serviceWorker.controller){$('upd').hidden=false;$('udo').onclick=()=>{go=true;keep();w.postMessage('aggiorna')}}};
+ see(r.waiting);r.addEventListener('updatefound',()=>{const w=r.installing;w.addEventListener('statechange',()=>w.state==='installed'&&see(w))})}).catch(()=>{});
+ navigator.serviceWorker.addEventListener('controllerchange',()=>go&&location.reload())}
+}</script></body></html>
